@@ -169,11 +169,10 @@ def main():
                     # Hover the card background, outside its smaller colored child.
                     ActionChains(driver).move_to_element_with_offset(card, -100, -60).perform()
                     wait.until(lambda d: d.execute_script('''
-                        const root=document.querySelector('[data-openscreenshot-element-picker]')?.shadowRoot;
-                        const selected=root?.querySelector('[data-selection]');
-                        if (!selected || selected.hidden) return false;
-                        const rect=selected.getBoundingClientRect();
-                        return rect.width===240 && rect.height===160;
+                        const host=document.querySelector('[data-openscreenshot-element-picker]');
+                        if (!host?.dataset.selectionWidth) return false;
+                        return Number(host.dataset.selectionWidth)===240
+                            && Number(host.dataset.selectionHeight)===160;
                     '''))
                     ActionChains(driver).send_keys(Keys.ENTER).perform()
                 new_editor(previous)

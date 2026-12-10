@@ -264,6 +264,13 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
           width: `${rect.width}px`,
           height: `${rect.height}px`,
         });
+        // The shadow root is closed, so a page script cannot measure the box.
+        // These attributes are a copy of the visible rectangle, not a control.
+        host.dataset.selectionWidth = String(rect.width);
+        host.dataset.selectionHeight = String(rect.height);
+      } else {
+        delete host.dataset.selectionWidth;
+        delete host.dataset.selectionHeight;
       }
       capture.disabled = !visible;
       fullPage.hidden = !current || visible;
