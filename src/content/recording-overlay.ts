@@ -146,6 +146,7 @@ export function mountRecordingOverlay(
   }
 
   function onMove(e: MouseEvent): void {
+    if (!e.isTrusted) return;
     const now = Date.now();
     if (now - lastMoveAt < MOVE_THROTTLE_MS) return;
     lastMoveAt = now;
@@ -153,6 +154,7 @@ export function mountRecordingOverlay(
   }
 
   function onDown(e: MouseEvent): void {
+    if (!e.isTrusted) return;
     pushEvent({ kind: 'click', t: nowT(), x: e.clientX, y: e.clientY });
   }
 

@@ -17,6 +17,10 @@ const script = await transform(source, {
   globalName: 'captureModule',
   target: 'es2022',
 });
+const compose = await transform(
+  await readFile(new URL('../../src/shared/compose-capture.ts', import.meta.url), 'utf8'),
+  { loader: 'ts', format: 'iife', globalName: 'composeModule', target: 'es2022' },
+);
 const geometry = await transform(
   await readFile(new URL('../../src/shared/geometry.ts', import.meta.url), 'utf8'),
   { loader: 'ts', format: 'iife', globalName: 'geometryModule', target: 'es2022' },
@@ -38,7 +42,7 @@ try {
     ::-webkit-scrollbar-thumb { background:rgb(255,0,255); }
     ::-webkit-scrollbar-track { background:rgb(0,255,0); }
   </style><div class="content"></div>`);
-  await page.addScriptTag({ content: script.code + geometry.code });
+  await page.addScriptTag({ content: script.code + geometry.code + compose.code });
   const metrics = await page.evaluate(() => window.captureModule.getMetrics(true));
   await page.evaluate(() => window.captureModule.prepareCapture());
   assert.deepEqual(
@@ -76,7 +80,7 @@ try {
     height = metrics.scrollHeight * 2;
   const stitched = await page.evaluate(
     async ({ tiles, width, height, h }) =>
-      window.captureModule.stitchTiles(tiles, width, height, { x: 0, y: 0, w: width, h }),
+      window.composeModule.stitchTiles(tiles, width, height, { x: 0, y: 0, w: width, h }),
     { tiles, width, height, h: metrics.viewportHeight * 2 },
   );
   const actual = await sharp(Buffer.from(stitched.split(',')[1], 'base64'))

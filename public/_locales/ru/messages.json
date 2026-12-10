@@ -2782,5 +2782,41 @@
   "ctlNoTarget": {
     "message": "Откройте эту страницу значком OpenScreenShot на панели инструментов, находясь на вкладке, которую нужно записать.",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
+  },
+  "captureReportIncludePage": {
+    "message": "Включить адрес и заголовок страницы",
+    "description": "Отчёт об ошибке: флажок, по умолчанию выключен."
+  },
+  "captureReportPageAddress": {
+    "message": "Адрес страницы",
+    "description": "Отчёт об ошибке: подпись адреса."
+  },
+  "captureReportPageTitle": {
+    "message": "Заголовок страницы",
+    "description": "Отчёт об ошибке: подпись заголовка."
+  },
+  "captureReportPageNote": {
+    "message": "Строка запроса и фрагмент удаляются. Оставьте флажок снятым, чтобы адрес и заголовок остались на этом устройстве.",
+    "description": "Отчёт об ошибке: адрес необязателен и сокращается."
+  },
+  "captureReportPermissionDenied": {
+    "message": "Браузер не разрешил включить адрес страницы. Снимите флажок, чтобы отправить отчёт без адреса и заголовка.",
+    "description": "Отчёт об ошибке: разрешение на данные отклонено."
+  },
+  "settingsKeepHistory": {
+    "message": "Хранить историю снимков",
+    "description": "Настройки: сохраняет недавние снимки на этом устройстве."
+  },
+  "settingsKeepHistoryHint": {
+    "message": "Сохраняет недавние снимки на этом устройстве вместе с адресом и заголовком страницы. Окна в приватном режиме не сохраняются.",
+    "description": "Настройки: поясняет историю и приватные окна."
+  },
+  "settingsClearHistory": {
+    "message": "Очистить историю снимков",
+    "description": "Настройки: удаляет сохранённые снимки и черновики."
+  },
+  "settingsHistoryCleared": {
+    "message": "История снимков очищена.",
+    "description": "Настройки: подтверждение после очистки."
   }
 }

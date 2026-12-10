@@ -12,6 +12,7 @@ import type {
 } from '../shared/types';
 import { DEFAULT_SETTINGS } from '../shared/types';
 import {
+  clearCaptureHistory,
   clearPendingCaptureError,
   getLastRegion,
   getPendingCaptureError,
@@ -21,6 +22,7 @@ import {
   setRecSettings,
   setSettings,
 } from '../shared/storage';
+import { captureErrorBody, pageAddressForReport } from '../shared/report';
 import { onPopupMessage, sendToBackground } from '../shared/messaging';
 import { BrandMark } from '../shared/BrandMark';
 import {
@@ -246,7 +248,10 @@ export function App() {
   const [progress, setProgress] = useState<number | null>(null);
   const [pendingCaptureError, setPendingCaptureError] = useState<PendingCaptureError | null>(null);
   const [reportDetail, setReportDetail] = useState('');
-  const [reportState, setReportState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const [includePage, setIncludePage] = useState(false);
+  const [reportState, setReportState] = useState<'idle' | 'sending' | 'sent' | 'failed' | 'denied'>(
+    'idle',
+  );
   const [toasts, setToasts] = useState<Toast[]>(() => {
     const message = new URLSearchParams(location.search).get('captureError');
     return message ? [{ id: Date.now(), message, tone: 'error' }] : [];
@@ -300,12 +305,27 @@ export function App() {
   async function submitCaptureError(event: Event): Promise<void> {
     event.preventDefault();
     if (!pendingCaptureError || reportState === 'sending') return;
+    if (includePage && !(await allowPageDetails())) {
+      setReportState('denied');
+      return;
+    }
     setReportState('sending');
     try {
       const response = await fetch('https://openscreenshot.app/api/capture-errors', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...pendingCaptureError, detail: reportDetail }),
+        body: JSON.stringify(
+          captureErrorBody({
+            code: pendingCaptureError.code,
+            message: pendingCaptureError.message,
+            detail: reportDetail,
+            version: pendingCaptureError.version,
+            locale: pendingCaptureError.locale,
+            url: pendingCaptureError.url,
+            title: pendingCaptureError.title,
+            includePage,
+          }),
+        ),
       });
       if (!response.ok) throw new Error(`report failed: ${response.status}`);
       await clearPendingCaptureError();
@@ -834,6 +854,25 @@ export function App() {
         <form class="capture-error-report" onSubmit={submitCaptureError}>
           <strong>{t('captureReportTitle')}</strong>
           <p>{t('captureReportBody')}</p>
+          <p class="report-page">
+            <span>
+              {t('captureReportPageAddress')}: {pageAddressLabel(pendingCaptureError.url)}
+            </span>
+            <span>
+              {t('captureReportPageTitle')}: {pendingCaptureError.title || '—'}
+            </span>
+          </p>
+          <p>{t('captureReportPageNote')}</p>
+          <label class="capture-error-include">
+            <input
+              type="checkbox"
+              checked={includePage}
+              onChange={(event) =>
+                setIncludePage((event.currentTarget as HTMLInputElement).checked)
+              }
+            />
+            <span>{t('captureReportIncludePage')}</span>
+          </label>
           <label>
             {t('captureReportDetails')}
             <textarea
@@ -851,6 +890,11 @@ export function App() {
           {reportState === 'failed' && (
             <p class="capture-error-report-status" role="alert">
               {t('captureReportFailed')}
+            </p>
+          )}
+          {reportState === 'denied' && (
+            <p class="capture-error-report-status" role="alert">
+              {t('captureReportPermissionDenied')}
             </p>
           )}
         </form>
@@ -1113,6 +1157,71 @@ export function App() {
   );
 }
 
+function pageAddressLabel(raw: string): string {
+  return pageAddressForReport(raw) || '—';
+}
+
+async function allowPageDetails(): Promise<boolean> {
+  if (!IS_FIREFOX) return true;
+  const request = (
+    chrome.permissions as typeof chrome.permissions & {
+      request?: (options: { data_collection: string[] }) => Promise<boolean>;
+    }
+  ).request;
+  if (!request) return false;
+  try {
+    return await request({ data_collection: ['browsingActivity', 'websiteContent'] });
+  } catch {
+    return false;
+  }
+}
+
+function HistorySetting({
+  settings,
+  onChange,
+}: {
+  settings: Settings;
+  onChange: (patch: Partial<Settings>) => void;
+}) {
+  const [cleared, setCleared] = useState(false);
+  return (
+    <div class="settings-row">
+      <div class="settings-copy">
+        <label class="settings-label" for="keep-history">
+          {t('settingsKeepHistory')}
+        </label>
+        <p class="settings-hint" id="keep-history-hint">
+          {t('settingsKeepHistoryHint')}
+        </p>
+      </div>
+      <input
+        id="keep-history"
+        type="checkbox"
+        class="switch"
+        aria-describedby="keep-history-hint"
+        checked={settings.keepCaptureHistory}
+        onChange={(event) =>
+          onChange({ keepCaptureHistory: (event.currentTarget as HTMLInputElement).checked })
+        }
+      />
+      <button
+        type="button"
+        class="btn-secondary"
+        onClick={() => {
+          void clearCaptureHistory().then(() => setCleared(true));
+        }}
+      >
+        {t('settingsClearHistory')}
+      </button>
+      {cleared && (
+        <p class="settings-hint" role="status">
+          {t('settingsHistoryCleared')}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function SettingsView({
   settings,
   onChange,
@@ -1307,6 +1416,7 @@ function SettingsView({
               <p class="settings-hint">{t('actionHintPng')}</p>
             )}
           </div>
+          <HistorySetting settings={settings} onChange={onChange} />
           <div class="settings-row">
             <div class="row-head">
               <span class="row-icon" aria-hidden="true">

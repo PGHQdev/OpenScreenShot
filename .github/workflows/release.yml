@@ -5,6 +5,9 @@ on:
     tags:
       - 'v*' # v0.1.0, v0.2.0, etc.
 
+permissions:
+  contents: read
+
 jobs:
   # A release tagged while the previous submission is still in review would
   # do a full build and then die at the Chrome Web Store upload step. This
@@ -16,6 +19,9 @@ jobs:
   # step, which must stay possible so a broken gate never blocks releases.
   review-gate:
     runs-on: ubuntu-24.04
+    environment: chrome-web-store
+    permissions:
+      contents: read
     steps:
       - name: Check for a version already in review
         env:
@@ -30,11 +36,13 @@ jobs:
             exit 0
           fi
 
+          umask 077
+          token_body=$(mktemp)
+          trap 'rm -f "$token_body"' EXIT
+          TOKEN_BODY="$token_body" python3 -c 'import os, urllib.parse, pathlib; pathlib.Path(os.environ["TOKEN_BODY"]).write_text(urllib.parse.urlencode({"client_id": os.environ["CLIENT_ID"], "client_secret": os.environ["CLIENT_SECRET"], "refresh_token": os.environ["REFRESH_TOKEN"], "grant_type": "refresh_token"}))'
           TOKEN=$(curl -sf https://oauth2.googleapis.com/token \
-            -d client_id="$CLIENT_ID" \
-            -d client_secret="$CLIENT_SECRET" \
-            -d refresh_token="$REFRESH_TOKEN" \
-            -d grant_type=refresh_token | jq -r '.access_token // empty')
+            -H 'content-type: application/x-www-form-urlencoded' \
+            --data-binary @"$token_body" | jq -r '.access_token // empty')
           if [ -z "$TOKEN" ]; then
             echo "::warning::Could not get a Chrome Web Store access token; skipping the review-status check."
             exit 0
@@ -57,15 +65,16 @@ jobs:
   build:
     needs: review-gate
     runs-on: ubuntu-24.04
+    environment: chrome-web-store
     permissions:
       contents: write # to create a GitHub release
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
 
       - name: Set up Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: pnpm
@@ -95,7 +104,7 @@ jobs:
         run: pnpm run package
 
       - name: Publish to Chrome Web Store
-        uses: mnao305/chrome-extension-upload@v6.0.0
+        uses: mnao305/chrome-extension-upload@fdfe79400af990f5145a319e834aee64907ccff4 # v6.0.0
         with:
           file-path: openscreenshot-v${{ env.VERSION }}.zip
           extension-id: hdabbojjccojlapnfjpdppcpfcnhgmdp
@@ -105,7 +114,7 @@ jobs:
           publish: true
 
       - name: Create release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           name: OpenScreenShot ${{ github.ref_name }}
           body: |

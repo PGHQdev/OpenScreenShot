@@ -2782,5 +2782,41 @@
   "ctlNoTarget": {
     "message": "請在要錄製的分頁上，透過工具列中的 OpenScreenShot 圖示開啟此頁面。",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
+  },
+  "captureReportIncludePage": {
+    "message": "包含頁面網址和標題",
+    "description": "錯誤回報：預設關閉的核取方塊。"
+  },
+  "captureReportPageAddress": {
+    "message": "頁面網址",
+    "description": "錯誤回報：網址標籤。"
+  },
+  "captureReportPageTitle": {
+    "message": "頁面標題",
+    "description": "錯誤回報：標題標籤。"
+  },
+  "captureReportPageNote": {
+    "message": "查詢字串和片段會被移除。不勾選時，網址和標題只留在這台裝置上。",
+    "description": "錯誤回報：網址為選用，送出前會截短。"
+  },
+  "captureReportPermissionDenied": {
+    "message": "瀏覽器不允許包含頁面網址。取消勾選後，可以不帶網址和標題送出回報。",
+    "description": "錯誤回報：資料收集權限被拒絕。"
+  },
+  "settingsKeepHistory": {
+    "message": "保留擷圖紀錄",
+    "description": "設定：在這台裝置上儲存最近的擷圖。"
+  },
+  "settingsKeepHistoryHint": {
+    "message": "在這台裝置上儲存最近的擷圖及其頁面網址和標題。隱私視窗中的擷圖不會被儲存。",
+    "description": "設定：說明紀錄和隱私視窗。"
+  },
+  "settingsClearHistory": {
+    "message": "清除擷圖紀錄",
+    "description": "設定：刪除已儲存的擷圖和編輯草稿。"
+  },
+  "settingsHistoryCleared": {
+    "message": "擷圖紀錄已清除。",
+    "description": "設定：清除後的確認。"
   }
 }

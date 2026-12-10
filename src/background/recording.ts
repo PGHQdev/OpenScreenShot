@@ -35,6 +35,7 @@ import {
   type RecState,
   type SegmentViewport,
 } from '../shared/recording-types';
+import { isExtensionPage, isOffscreenDocument } from './sender';
 import { PENDING_RECORD_KEY, pendingRecordIsLive, type PendingRecord } from '../shared/permissions';
 import {
   REC_FAILURE_KEY,
@@ -1231,6 +1232,9 @@ async function openRecorder(sessionId: string, controlTabId?: number): Promise<v
 
 chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
   if (isRecMessage(message)) {
+    // The cursor logger is injected into the page. It must not be able to
+    // start, stop, or query a recording.
+    if (!isExtensionPage(sender)) return false;
     if (message.type === 'REC_QUERY') {
       void handleQuery(sendResponse);
       return true; // async sendResponse
@@ -1265,6 +1269,7 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) =>
   }
 
   if (isEngineMessage(message)) {
+    if (!isOffscreenDocument(sender)) return false;
     switch (message.type) {
       case 'ENGINE_STARTED':
         void handleEngineStarted(message.sessionId, message.tracks);

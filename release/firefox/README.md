@@ -60,8 +60,11 @@ Add-ons Manager → gear menu → Manage Extension Shortcuts; the popup links to
    `metadata.json`. Provide screenshots taken in Firefox (do not use Chrome
    recording promotional images). The fixed add-on ID is `openscreenshot@pghq.dev`;
    retain it for all updates.
-4. The manifest declares no data collection. Screenshots/history stay local;
-   Firefox does not automatically open the hosted welcome or uninstall pages.
+4. The manifest declares no required data collection. Optional
+   `browsingActivity` and `websiteContent` are requested only if the user includes
+   the page address in an error report. Screenshots and history stay local, and
+   private windows are not saved. Firefox does not automatically open the hosted
+   welcome or uninstall pages.
    Support/donation links open only on user clicks. Rating buttons and post-export reminders open the Mozilla listing’s reviews page.
 5. The approved listing is [OpenScreenShot on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
    Website install buttons and Firefox rating actions point to this listing.

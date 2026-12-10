@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": "Privacy Policy — OpenScreenShot",
-    "description": "OpenScreenShot collects nothing. No analytics, no telemetry, no accounts. Every capture, annotation, and export runs locally in your browser."
+    "description": "OpenScreenShot does not collect data automatically. No analytics, no telemetry, no accounts. Captures stay in your browser unless you send an optional error report."
   },
-  "label": "Zero data collection",
+  "label": "No automatic collection",
   "heading": "Privacy Policy",
-  "lead": "OpenScreenShot collects nothing. The extension has no servers, no accounts, and no analytics.",
-  "updated": "Last updated: August 2026",
-  "callout": "<strong>Zero automatic data collection.</strong> OpenScreenShot does not collect, store, transmit, or share personal or usage data automatically. The exceptions are reports and feedback you explicitly choose to send from the extension or uninstall page — described below.",
+  "lead": "OpenScreenShot does not collect data automatically. The extension has no accounts and no analytics. Captures stay on your device.",
+  "updated": "Last updated: December 2026",
+  "callout": "<strong>No automatic data collection.</strong> OpenScreenShot does not collect, store, transmit, or share personal or usage data automatically. The exceptions are an error report you choose to send after a failed capture, and feedback you choose to send from the uninstall page — described below.",
   "howItWorks": {
     "heading": "How it works",
-    "body": "Every part of the extension runs locally in your browser: page capture, image compositing, annotation editing, screen recording, and export. No data ever leaves your device. The extension makes no network requests of its own and declares no standing host permissions, so it has no background access to any website you visit."
+    "body": "Page capture, image compositing, annotation editing, screen recording, and export run in your browser. Screenshots and recordings stay on your device. The extension makes no network request of its own except an error report you choose to send after a failed capture, described below. It declares no standing host permissions, so it has no background access to any website you visit. Recent captures can be kept on the device, with the page address and title, so you can reopen them. Private windows are not saved. Settings let you turn that history off and clear it, including editor drafts."
   },
   "permissions": {
     "heading": "Permissions",
@@ -27,7 +27,7 @@
   },
   "uninstall": {
     "heading": "Install and uninstall",
-    "body": "The extension makes no network request automatically, but your browser opens one page at each end of its life: openscreenshot.app/welcome when you install it, and openscreenshot.app/uninstall when you remove it. Both addresses carry two values and nothing else — the extension version and your browser’s interface language. No page URL, title, capture, or identifier goes with them. Neither page sets cookies or runs analytics. If a capture fails, the popup offers an optional error report: nothing is sent until you press Send, and the report contains only the details you review, plus the extension version, language, and optional page URL and title. The uninstall page has a feedback box with the same explicit-send rule. Screenshots, cookies, IP addresses, and browser identifiers are never stored."
+    "body": "Your browser opens one page at each end of the extension’s life: openscreenshot.app/welcome when you install it, and openscreenshot.app/uninstall when you remove it. Both addresses carry two values and nothing else — the extension version and your browser’s interface language. No page URL, title, capture, or identifier goes with them. Neither page sets cookies or runs analytics. Firefox does not open these pages automatically. If a capture fails, the popup offers an optional error report: nothing is sent until you press Send. The form shows the page address and title. They are omitted unless you check Include page address and title, and the query string and fragment are removed before sending. The report also contains the error text, any detail you type, the extension version, and your interface language. On Firefox, including the address asks permission to share browsing activity and website content for that report. The uninstall page has a feedback box with the same explicit-send rule. Screenshots, cookies, IP addresses, and browser identifiers are never stored."
   },
   "changes": {
     "heading": "Changes to this policy",

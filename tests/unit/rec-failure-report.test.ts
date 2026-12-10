@@ -57,6 +57,7 @@ function makeFakeChrome() {
   const fake = {
     __listeners: listeners,
     runtime: {
+      id: 'fake-extension',
       getURL: (path: string) => `chrome-extension://fake/${path}`,
       sendMessage: vi.fn((msg: { type?: string }) =>
         sendRejects.has(msg?.type ?? '')
@@ -130,10 +131,18 @@ async function loadWorker(): Promise<typeof import('../../src/background/recordi
  * fallback has to outlast that rather than beat it; it exists only so a
  * message nobody answers does not hang the test.
  */
+function senderFor(message: unknown) {
+  const type = (message as { type?: string } | null)?.type ?? '';
+  if (type.startsWith('ENGINE_') || type === 'OVERLAY_LOST' || type === 'OVERLAY_HEALED') {
+    return { id: 'fake-extension', url: 'chrome-extension://fake/src/offscreen/index.html' };
+  }
+  return { id: 'fake-extension', url: 'chrome-extension://fake/src/control/index.html' };
+}
+
 function send(message: unknown): Promise<unknown> {
   return new Promise((resolve) => {
     for (const fn of fakeChrome.__listeners.message) {
-      fn(message, {}, resolve);
+      fn(message, senderFor(message), resolve);
     }
     setTimeout(() => resolve(undefined), 500);
   });
@@ -1635,7 +1644,11 @@ describe('the control tab', () => {
     for (const fn of fakeChrome.__listeners.message) {
       fn(
         { type: 'REC_START', tabId: 3, settings: DEFAULT_RECORDING_SETTINGS },
-        { tab: { id: 9 } },
+        {
+          id: 'fake-extension',
+          url: 'chrome-extension://fake/src/control/index.html',
+          tab: { id: 9 },
+        },
         () => {},
       );
     }

@@ -1010,8 +1010,14 @@ export function useEditor() {
       }
       setCapture(cap);
       setImageSize({ w: cap.width, h: cap.height });
+      // A private-window capture, or one taken with history off, must not
+      // restore or become a draft. Drafts live in persistent storage.
+      if (cap.ephemeral) {
+        void clearDraft();
+        void clearDraftImage();
+      }
       // A draft only fits the capture it was drawn on. Anything else is stale.
-      const stored = parseDraft(await getDraft());
+      const stored = cap.ephemeral ? null : parseDraft(await getDraft());
       if (stored && stored.sourceCapturedAt === cap.capturedAt && draftHasWork(stored)) {
         setDraftPrompt(stored);
       } else if (stored) {
@@ -2282,7 +2288,7 @@ export function useEditor() {
    * annotations, and the frame is already persisted in settings.
    */
   useEffect(() => {
-    if (loading || !capture || draftPrompt || restoringRef.current) return;
+    if (loading || !capture || capture.ephemeral || draftPrompt || restoringRef.current) return;
     const timer = window.setTimeout(() => {
       if (annotations.length === 0 && bands.length === 0) {
         void clearDraft();
@@ -2299,7 +2305,7 @@ export function useEditor() {
   useEffect(() => {
     const onVisibility = () => {
       if (document.visibilityState !== 'hidden') return;
-      if (loading || !capture || draftPrompt || restoringRef.current) return;
+      if (loading || !capture || capture.ephemeral || draftPrompt || restoringRef.current) return;
       if (annotationsRef.current.length === 0 && bandsRef.current.length === 0) return;
       void setDraft(
         makeDraft(capture.capturedAt, annotationsRef.current, bandsRef.current, frameRef.current),
@@ -2413,8 +2419,13 @@ export function useEditor() {
           };
       // A fresh import is stashed like a capture, so the popup's "Reopen
       // last" and a page reload both find it. A shelf entry is already
-      // stashed — see the `history` field's own doc comment.
-      if (!p.history) void setLastCapture(cap);
+      // stashed — see the `history` field's own doc comment. A private
+      // session, or history turned off, does not write the import either.
+      if (!p.history && !capture?.ephemeral) {
+        void getSettings().then((settings) => {
+          if (settings.keepCaptureHistory !== false) void setLastCapture(cap);
+        });
+      }
       setCapture(cap);
       setImageSize({ w: width, h: height });
       // The old draft belongs to a document that no longer exists.
@@ -2435,7 +2446,7 @@ export function useEditor() {
       baseImageRef.current = p.img;
       c.setImage(p.img);
     },
-    [applyAnnotations, applyBands, applyHistory, cancelCrop, cancelCut, selectAnnotations],
+    [applyAnnotations, applyBands, applyHistory, cancelCrop, cancelCut, capture, selectAnnotations],
   );
 
   /** Read a dropped or pasted file, then import it — asking first if it would destroy work. */

@@ -2782,5 +2782,41 @@
   "ctlNoTarget": {
     "message": "Öffne diese Seite über das OpenScreenShot-Symbol in der Symbolleiste, auf dem Tab, den du aufnehmen willst.",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
+  },
+  "captureReportIncludePage": {
+    "message": "Seitenadresse und Titel mitsenden",
+    "description": "Popup-Fehlerbericht: Kontrollkästchen, standardmäßig aus."
+  },
+  "captureReportPageAddress": {
+    "message": "Seitenadresse",
+    "description": "Popup-Fehlerbericht: Bezeichnung der Seitenadresse."
+  },
+  "captureReportPageTitle": {
+    "message": "Seitentitel",
+    "description": "Popup-Fehlerbericht: Bezeichnung des Seitentitels."
+  },
+  "captureReportPageNote": {
+    "message": "Abfrage und Fragment werden entfernt. Lass dies deaktiviert, damit Adresse und Titel auf diesem Gerät bleiben.",
+    "description": "Popup-Fehlerbericht: die Adresse ist optional und wird gekürzt."
+  },
+  "captureReportPermissionDenied": {
+    "message": "Der Browser hat das Mitsenden der Seitenadresse nicht erlaubt. Deaktiviere die Option, um den Bericht ohne Adresse und Titel zu senden.",
+    "description": "Popup-Fehlerbericht: die optionale Datenfreigabe wurde abgelehnt."
+  },
+  "settingsKeepHistory": {
+    "message": "Aufnahmeverlauf behalten",
+    "description": "Einstellungen: speichert die letzten Aufnahmen auf diesem Gerät."
+  },
+  "settingsKeepHistoryHint": {
+    "message": "Speichert die letzten Screenshots auf diesem Gerät, mit Seitenadresse und Titel. Private Fenster werden nie gespeichert.",
+    "description": "Einstellungen: erklärt den Verlauf und private Fenster."
+  },
+  "settingsClearHistory": {
+    "message": "Aufnahmeverlauf löschen",
+    "description": "Einstellungen: löscht gespeicherte Aufnahmen und Entwürfe."
+  },
+  "settingsHistoryCleared": {
+    "message": "Aufnahmeverlauf gelöscht.",
+    "description": "Einstellungen: Bestätigung nach dem Löschen."
   }
 }

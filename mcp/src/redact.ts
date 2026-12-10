@@ -1,5 +1,6 @@
 import type { Page } from 'puppeteer-core';
 import { z } from 'zod';
+import { assertPageHeight, evaluateIsolated, measurePageHeight } from './isolated.js';
 
 export const RedactPattern = z.enum(['email', 'phone', 'secret']);
 export type RedactPattern = z.infer<typeof RedactPattern>;
@@ -233,12 +234,10 @@ export function hasRedaction(r: Redact | undefined): r is Redact {
 // content after the boxes are placed.
 async function fitViewportToPage(page: Page, width: number): Promise<void> {
   for (let i = 0; i < 3; i++) {
-    const height = await page.evaluate(() => {
-      window.scrollTo(0, 0);
-      return document.documentElement.scrollHeight;
-    });
+    const height = await measurePageHeight(page);
+    assertPageHeight(height);
     if (height === page.viewport()?.height) return;
-    await page.setViewport({ width, height });
+    await page.setViewport({ width, height: Math.max(1, height) });
     await page.waitForNetworkIdle({ idleTime: 500, timeout: 5000 }).catch(() => {});
   }
 }
@@ -250,7 +249,7 @@ export async function captureRedacted(
   width: number,
 ): Promise<Buffer> {
   if (fullPage) await fitViewportToPage(page, width);
-  await page.evaluate(() => {
+  await evaluateIsolated(page, () => {
     for (const a of document.getAnimations()) a.pause();
   });
   const size = page.viewport()!;
@@ -266,7 +265,7 @@ export async function captureRedacted(
     minDigits: PATTERNS[name].minDigits ?? 0,
     maxDigits: PATTERNS[name].maxDigits ?? Number.MAX_SAFE_INTEGER,
   }));
-  const before = await page.evaluate(findTargets, redact.selectors, specs);
+  const before = await evaluateIsolated(page, findTargets, redact.selectors, specs);
   if (before.missing.length > 0)
     throw new Error(`redact selector matched no elements: ${before.missing.join(', ')}`);
 
@@ -274,11 +273,11 @@ export async function captureRedacted(
     ...fit(before.boxes, size.width, size.height, 2),
     ...fit(redact.rects, size.width, size.height, 0),
   ];
-  await page.evaluate(drawBoxes, boxes);
+  await evaluateIsolated(page, drawBoxes, boxes);
   const png = await page.screenshot({ type: 'png' });
 
   // If the page moved a target after the boxes were placed, the image may show it.
-  const after = await page.evaluate(findTargets, redact.selectors, specs);
+  const after = await evaluateIsolated(page, findTargets, redact.selectors, specs);
   const moved = fit(after.boxes, size.width, size.height, 2).some((t) => !covered(t, boxes));
   if (moved || after.overlayBoxes !== boxes.length)
     throw new Error('the page changed during the capture, so the redaction may be incomplete');

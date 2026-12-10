@@ -2789,5 +2789,41 @@
   "ctlNoTarget": {
     "message": "Open this page with the OpenScreenShot toolbar icon, on the tab you want to record.",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
+  },
+  "captureReportIncludePage": {
+    "message": "Include page address and title",
+    "description": "Popup error report: checkbox, off by default, that adds the page address and title."
+  },
+  "captureReportPageAddress": {
+    "message": "Page address",
+    "description": "Popup error report: label for the page address the user can include."
+  },
+  "captureReportPageTitle": {
+    "message": "Page title",
+    "description": "Popup error report: label for the page title the user can include."
+  },
+  "captureReportPageNote": {
+    "message": "The query string and fragment are removed. Leave this unchecked to keep the address and title on this device.",
+    "description": "Popup error report: the address is optional and stripped before sending."
+  },
+  "captureReportPermissionDenied": {
+    "message": "The browser did not allow including the page address. Uncheck it to send the report without the address and title.",
+    "description": "Popup error report: the optional data-collection permission was denied."
+  },
+  "settingsKeepHistory": {
+    "message": "Keep capture history",
+    "description": "Settings: toggle that saves recent captures on this device."
+  },
+  "settingsKeepHistoryHint": {
+    "message": "Save recent screenshots on this device, with their page address and title. Private windows are never saved.",
+    "description": "Settings: explains capture history and that private windows are excluded."
+  },
+  "settingsClearHistory": {
+    "message": "Clear capture history",
+    "description": "Settings: button that deletes saved captures and editor drafts."
+  },
+  "settingsHistoryCleared": {
+    "message": "Capture history cleared.",
+    "description": "Settings: confirmation after capture history is cleared."
   }
 }

@@ -318,10 +318,36 @@ const CAPTURE_ERROR_MAX_CODE = 64;
 const CAPTURE_ERROR_MAX_VERSION = 32;
 const CAPTURE_ERROR_MAX_LOCALE = 16;
 
-function captureErrorOrigin(origin) {
-  if (!origin || origin === 'https://openscreenshot.app') return null;
-  if (/^(?:chrome|moz)-extension:\/\/[^/]+$/i.test(origin)) return origin;
+const CHROME_EXTENSION_ORIGIN = 'chrome-extension://hdabbojjccojlapnfjpdppcpfcnhgmdp';
+// Firefox assigns a per-install origin UUID, so a single id cannot be listed.
+const MOZ_EXTENSION_ORIGIN =
+  /^moz-extension:\/\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function captureErrorOrigin(origin, env) {
+  if (!origin) return undefined;
+  const extra = String(env?.CAPTURE_ERROR_ORIGINS ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  if (origin === CHROME_EXTENSION_ORIGIN || extra.includes(origin)) return origin;
+  if (MOZ_EXTENSION_ORIGIN.test(origin)) return origin;
   return undefined;
+}
+
+function reportPageAddress(value) {
+  const raw = boundedField(value, CAPTURE_ERROR_MAX_URL);
+  if (!raw) return '';
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return '';
+    url.username = '';
+    url.password = '';
+    url.search = '';
+    url.hash = '';
+    return url.toString().slice(0, CAPTURE_ERROR_MAX_URL);
+  } catch {
+    return '';
+  }
 }
 
 function captureErrorJson(status, body, origin = null) {
@@ -338,7 +364,7 @@ function captureErrorJson(status, body, origin = null) {
 
 async function submitCaptureError(request, env) {
   const origin = request.headers.get('Origin');
-  const allowedOrigin = captureErrorOrigin(origin);
+  const allowedOrigin = captureErrorOrigin(origin, env);
   if (allowedOrigin === undefined) return captureErrorJson(403, { ok: false, error: 'origin' });
   if (request.method === 'OPTIONS') {
     return new Response(null, {
@@ -355,6 +381,9 @@ async function submitCaptureError(request, env) {
     return captureErrorJson(405, { ok: false, error: 'method' }, allowedOrigin);
   if (!env.FEEDBACK_DB)
     return captureErrorJson(503, { ok: false, error: 'unavailable' }, allowedOrigin);
+  if (rateLimited(request.headers.get('CF-Connecting-IP') || 'unknown')) {
+    return captureErrorJson(429, { ok: false, error: 'rate' }, allowedOrigin);
+  }
 
   let payload;
   try {
@@ -369,7 +398,7 @@ async function submitCaptureError(request, env) {
   const version =
     boundedField(payload?.version, CAPTURE_ERROR_MAX_VERSION, /^[\w.+-]*$/) || 'unknown';
   const locale = boundedField(payload?.locale, CAPTURE_ERROR_MAX_LOCALE, /^[a-z-]*$/i) || 'en';
-  const url = boundedField(payload?.url, CAPTURE_ERROR_MAX_URL);
+  const url = reportPageAddress(payload?.url);
   const title = boundedField(payload?.title, CAPTURE_ERROR_MAX_TITLE);
   try {
     await env.FEEDBACK_DB.prepare(

@@ -1,18 +1,41 @@
-import { spawn } from 'node:child_process';
-import { readFileSync, writeFileSync, unlinkSync, existsSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import {
+  chmodSync,
+  closeSync,
+  constants,
+  existsSync,
+  fchmodSync,
+  openSync,
+  readFileSync,
+  renameSync,
+  unlinkSync,
+  writeFileSync,
+  writeSync,
+} from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { capture, CaptureOptions } from './capture.js';
+import {
+  assertCaptureUrl,
+  assertVerificationUrl,
+  browserOpenCommand,
+  CLI_POLICY,
+  resolveCloudBase,
+  type CapturePolicy,
+} from './policy.js';
 import { hasRedaction } from './redact.js';
 
 const USAGE =
   'usage: openscreenshot shot <url> [--out file|-] [--full] [--width n] [--height n]\n' +
   '         [--redact selector]... [--redact-pattern email|phone|secret]... [--redact-rect x,y,w,h]...\n' +
-  '         [--cloud [base-url]] [--key osc_live_…] [--format png|jpeg|webp|pdf|html|markdown]\n' +
+  '         [--cloud [base-url]] [--key osc_live_…] [--key-file path] [--format png|jpeg|webp|pdf|html|markdown]\n' +
+  '         [--no-sandbox]\n' +
   '         --cloud renders through OpenScreenShot Cloud instead of local Chrome.\n' +
-  '         Auth order: --key, OPENSCREENSHOT_API_KEY, key stored by `auth login`.\n' +
+  '         Auth order: --key or --key-file, OPENSCREENSHOT_API_KEY, key stored by `auth login`.\n' +
+  '         --key is discouraged: it is visible to other local users. Prefer the env var,\n' +
+  '         --key-file, or --key - to read the key from stdin.\n' +
   '         Base URL: --cloud <url> or OPENSCREENSHOT_CLOUD_URL\n' +
-  '         (default https://cloud.openscreenshot.app).\n' +
+  '         (default https://cloud.openscreenshot.app). https is required except for localhost.\n' +
   '       openscreenshot auth login [--cloud <url>]\n' +
   '         Shows a code and opens the browser to approve it, then stores an API key\n' +
   '         at ~/.openscreenshot.json.\n' +
@@ -40,21 +63,55 @@ export interface LoginDeps {
   save?: (key: string) => void;
 }
 
+/**
+ * Replace `path` with `contents` without following a symlink and without leaving
+ * a window where the file is world-readable. `mode` on writeFile only applies
+ * when the file is created, so a pre-existing loose file would otherwise keep
+ * its mode.
+ */
+export function writePrivateFile(path: string, contents: string): void {
+  const tmp = join(dirname(path), `.${basename(path)}.${process.pid}.${Date.now()}.tmp`);
+  const fd = openSync(tmp, constants.O_CREAT | constants.O_EXCL | constants.O_WRONLY, 0o600);
+  try {
+    writeSync(fd, contents);
+    if (process.platform !== 'win32') fchmodSync(fd, 0o600);
+  } catch (err) {
+    closeSync(fd);
+    try {
+      unlinkSync(tmp);
+    } catch {
+      /* already gone */
+    }
+    throw err;
+  }
+  closeSync(fd);
+  try {
+    renameSync(tmp, path);
+  } catch (err) {
+    try {
+      unlinkSync(tmp);
+    } catch {
+      /* already gone */
+    }
+    throw err;
+  }
+  if (process.platform !== 'win32') {
+    chmodSync(path, 0o600);
+    return;
+  }
+  const user = process.env.USERNAME;
+  if (!user) return;
+  spawnSync('icacls', [path, '/inheritance:r', '/grant:r', `${user}:(R,W)`], { stdio: 'ignore' });
+}
+
 function saveKey(key: string): void {
-  writeFileSync(CONFIG, JSON.stringify({ key, created_at: Date.now() }, null, 2) + '\n', {
-    mode: 0o600,
-  });
+  writePrivateFile(CONFIG, JSON.stringify({ key, created_at: Date.now() }, null, 2) + '\n');
 }
 
 function openInBrowser(url: string): void {
-  const [cmd, args] =
-    process.platform === 'darwin'
-      ? ['open', [url]]
-      : process.platform === 'win32'
-        ? ['cmd', ['/c', 'start', '""', url]]
-        : ['xdg-open', [url]];
+  const { command, args } = browserOpenCommand(url);
   try {
-    spawn(cmd, args, { detached: true, stdio: 'ignore' })
+    spawn(command, args, { detached: true, stdio: 'ignore' })
       .on('error', () => {})
       .unref();
   } catch {
@@ -92,7 +149,14 @@ export async function deviceLogin(base: string, deps: LoginDeps = {}): Promise<s
   const link = grant.verification_uri_complete ?? grant.verification_uri;
   say(`Your code: ${code}`);
   say(`Approve it at ${link}`);
-  (deps.openUrl ?? openInBrowser)(link);
+  let safeLink: string;
+  try {
+    safeLink = assertVerificationUrl(link, base);
+  } catch (err) {
+    say(err instanceof Error ? err.message : String(err));
+    throw err;
+  }
+  (deps.openUrl ?? openInBrowser)(safeLink);
 
   let interval = (grant.interval ?? 5) * 1000;
   const deadline = Date.now() + grant.expires_in * 1000;
@@ -144,17 +208,17 @@ export async function captureCloud(
   env: NodeJS.ProcessEnv = process.env,
   fetcher: typeof fetch = fetch,
   stored: () => string | undefined = storedKey,
+  policy: CapturePolicy = CLI_POLICY,
 ): Promise<Buffer> {
   const key = args.cloudKey ?? env.OPENSCREENSHOT_API_KEY ?? stored();
   if (!key)
     throw new Error(
       '--cloud needs an API key: --key, OPENSCREENSHOT_API_KEY, or `openscreenshot auth login`.',
     );
-  const base = (
-    args.cloudUrl ??
-    env.OPENSCREENSHOT_CLOUD_URL ??
-    'https://cloud.openscreenshot.app'
-  ).replace(/\/$/, '');
+  await assertCaptureUrl(args.url, policy);
+  const base = resolveCloudBase(
+    args.cloudUrl ?? env.OPENSCREENSHOT_CLOUD_URL ?? 'https://cloud.openscreenshot.app',
+  );
   const format = FORMATS.has(args.format ?? '') ? args.format! : 'png';
   const res = await fetcher(`${base}/v1/screenshot`, {
     method: 'POST',
@@ -202,15 +266,40 @@ function flags(argv: string[], name: string): string[] {
   return argv.flatMap((a, i) => (a === `--${name}` && i + 1 < argv.length ? [argv[i + 1]] : []));
 }
 
+/** `--key` is kept for existing scripts. The env var and `--key-file` do not show up in `ps`. */
+export function readApiKey(
+  argv: string[],
+  warn: (line: string) => void = (line) => process.stderr.write(line + '\n'),
+): string | undefined {
+  const file = flag(argv, 'key-file');
+  const key = flag(argv, 'key');
+  if (file && key) throw new Error('pass --key or --key-file, not both');
+  if (file) return readFileSync(file, 'utf8').trim();
+  if (key === '-') return readFileSync(0, 'utf8').trim();
+  if (key && !key.startsWith('--')) {
+    warn(
+      'warning: --key puts the API key in the process list and shell history. Prefer OPENSCREENSHOT_API_KEY or --key-file.',
+    );
+    return key;
+  }
+  return undefined;
+}
+
 export async function runCli(argv: string[]): Promise<number> {
   const [cmd, url] = argv;
   if (cmd === 'auth') {
     const sub = argv[1];
-    const base = (
-      flag(argv, 'cloud') ??
-      process.env.OPENSCREENSHOT_CLOUD_URL ??
-      'https://cloud.openscreenshot.app'
-    ).replace(/\/$/, '');
+    let base: string;
+    try {
+      base = resolveCloudBase(
+        flag(argv, 'cloud') ??
+          process.env.OPENSCREENSHOT_CLOUD_URL ??
+          'https://cloud.openscreenshot.app',
+      );
+    } catch (err) {
+      process.stderr.write('auth failed: ' + String(err) + '\n');
+      return 1;
+    }
     try {
       if (sub === 'login') {
         await deviceLogin(base);
@@ -255,15 +344,22 @@ export async function runCli(argv: string[]): Promise<number> {
     );
     return 2;
   }
+  let cloudKey: string | undefined;
+  try {
+    cloudKey = readApiKey(argv);
+  } catch (err) {
+    process.stderr.write(String(err instanceof Error ? err.message : err) + '\n');
+    return 2;
+  }
   try {
     const bytes = cloud
       ? await captureCloud({
           ...parsed.data,
           format: flag(argv, 'format'),
-          cloudKey: flag(argv, 'key'),
+          cloudKey,
           cloudUrl: cloudBase && !cloudBase.startsWith('--') ? cloudBase : undefined,
         })
-      : await capture(parsed.data);
+      : await capture(parsed.data, { noSandbox: argv.includes('--no-sandbox') });
     const out = flag(argv, 'out') ?? defaultOut(cloud ? flag(argv, 'format') : 'png');
     if (out === '-') process.stdout.write(bytes);
     else writeFileSync(out, bytes);

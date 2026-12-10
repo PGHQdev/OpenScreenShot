@@ -48,7 +48,7 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       'color-scheme': 'dark',
     }))
       host.style.setProperty(property, value, 'important');
-    const shadow = host.attachShadow({ mode: 'open' });
+    const shadow = host.attachShadow({ mode: 'closed' });
     const style = doc.createElement('style');
     style.textContent = `
       :host{all:initial} *{box-sizing:border-box}
@@ -283,7 +283,7 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       done = true;
       cancelAnimationFrame(frame);
       window.removeEventListener('keydown', onKey, true);
-      window.removeEventListener('pointermove', onMove, true);
+      shadow.removeEventListener('pointermove', onMove, true);
       for (const name of [
         'pointerdown',
         'pointerup',
@@ -296,7 +296,7 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
         'touchstart',
         'touchend',
       ]) {
-        window.removeEventListener(name, onInteraction, true);
+        shadow.removeEventListener(name, onInteraction, true);
       }
       window.removeEventListener('pagehide', onPageHide);
       host.removeEventListener('openscreenshot-cancel', onCancel);
@@ -478,7 +478,9 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       host.showPopover();
     }
     window.addEventListener('keydown', onKey, true);
-    window.addEventListener('pointermove', onMove, true);
+    // Listen inside the closed shadow. A window listener cannot see the button
+    // in composedPath, so clicks on the bar would be treated as page clicks.
+    shadow.addEventListener('pointermove', onMove, true);
     for (const name of [
       'pointerdown',
       'pointerup',
@@ -491,7 +493,7 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       'touchstart',
       'touchend',
     ]) {
-      window.addEventListener(name, onInteraction, { capture: true, passive: false });
+      shadow.addEventListener(name, onInteraction, { capture: true, passive: false });
     }
     window.addEventListener('pagehide', onPageHide);
     bar.focus({ preventScroll: true });

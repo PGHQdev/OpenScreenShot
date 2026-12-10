@@ -124,10 +124,16 @@ Clients that use an `mcpServers` object (Claude Desktop, Cursor, Windsurf, and o
 }
 ```
 
+`npx -y openscreenshot` installs the current release. To stay on a version you have reviewed, pin it:
+
+```json
+"args": ["-y", "openscreenshot@2.5.2"]
+```
+
 Claude Code:
 
 ```sh
-claude mcp add openscreenshot -- npx -y openscreenshot
+claude mcp add openscreenshot -- npx -y openscreenshot@2.5.2
 ```
 
 Restart or reload the client after you save the config. The client must find `npx` (or
@@ -137,7 +143,7 @@ Restart or reload the client after you save the config. The client must find `np
 
 | Input      | Type    | Default | Notes                                                         |
 | ---------- | ------- | ------- | ------------------------------------------------------------- |
-| `url`      | string  | —       | Required. A full page URL.                                    |
+| `url`      | string  | —       | Required. An `http` or `https` URL.                           |
 | `fullPage` | boolean | `false` | Capture the whole page.                                       |
 | `width`    | integer | `1280`  | 200 to 3840.                                                  |
 | `height`   | integer | `800`   | 200 to 2160.                                                  |
@@ -194,12 +200,25 @@ Patterns can miss text. They do not find text split across elements, text drawn 
 canvas or an image, or a format they do not know. They can also cover text that only looks
 like a match. Look at the image before you share it.
 
+Redaction looks up elements outside the page's own JavaScript world, so a page cannot
+hide a target by replacing `querySelector` or `getBoundingClientRect`. That does not make
+it a guarantee against a hostile page: text in a canvas or an image, and a page that
+changes after the boxes are placed, can still leave something visible. A page that moves
+a target fails the capture. A full-page capture taller than 16384px fails instead of
+growing the viewport without a limit.
+
 ## What it can and cannot capture
 
 Each capture starts a fresh headless browser with an empty profile.
 
-- **It can** capture any page a signed-out visitor can see: public sites, docs, status
-  pages, staging builds, and `localhost` dev servers.
+- **The CLI can** capture any `http` or `https` page a signed-out visitor can see: public
+  sites, docs, status pages, staging builds, and `localhost` or other private-network dev
+  servers. `file:`, `data:`, and other schemes are rejected. Cloud metadata addresses
+  (`169.254.0.0/16` and `fd00:ec2::254`) are rejected too, including after a redirect.
+- **MCP mode** captures public `http` and `https` pages only. Private, loopback, and
+  link-local addresses are rejected, including a public name that resolves to one, unless
+  you set `OPENSCREENSHOT_ALLOW_PRIVATE=1` in the server environment. Metadata addresses
+  stay blocked either way.
 - **It cannot** see your cookies or signed-in sessions. A page behind a login shows the
   login screen.
 - **It does not** click, type, wait for a selector, or set cookies. Navigation waits until
@@ -243,12 +262,18 @@ and `--height` work as in local mode.
 
 The CLI uses the first API key that it finds:
 
-1. `--key osc_live_…`
+1. `--key osc_live_…` or `--key-file path` (or `--key -` to read stdin)
 2. The `OPENSCREENSHOT_API_KEY` environment variable
 3. The key that `auth login` stored
 
+`--key` puts the key in the process list and in shell history. Prefer the environment
+variable or `--key-file`. The stored key is written so that only your user can read it,
+including when the file already existed with looser permissions.
+
 The base URL is `--cloud <url>`, then `OPENSCREENSHOT_CLOUD_URL`, then
-`https://cloud.openscreenshot.app`.
+`https://cloud.openscreenshot.app`. It must be `https`, except `http` on localhost for
+a local Cloud server. The sign-in page has to be on that same origin; anything else is
+printed and not opened. A host outside `openscreenshot.app` prints a warning.
 
 `--redact`, `--redact-pattern`, and `--redact-rect` work with `--cloud`. The Cloud server draws
 the black boxes before it returns the image. Redaction needs PNG output. As in local mode, a
@@ -319,8 +344,10 @@ has no extra wait option yet.
 - In MCP mode, your client receives the image. If the client uses a hosted model, it may
   send the image to that model's provider. Use `redact` to cover data before the image
   leaves the tool.
-- The headless browser runs with `--no-sandbox` so it works in containers and CI. Capture
-  only URLs you trust.
+- Chrome's renderer sandbox stays on. It is turned off only when you pass `--no-sandbox`
+  or set `OPENSCREENSHOT_NO_SANDBOX=1`, or when the process is root or `CI` is set,
+  because those environments often cannot start the sandbox. A warning is printed
+  whenever the sandbox is off. Capture only pages you trust, especially then.
 
 ## Links
 

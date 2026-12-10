@@ -2782,5 +2782,41 @@
   "ctlNoTarget": {
     "message": "Apri questa pagina con l’icona di OpenScreenShot nella barra degli strumenti, sulla scheda da registrare.",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
+  },
+  "captureReportIncludePage": {
+    "message": "Includi indirizzo e titolo della pagina",
+    "description": "Segnalazione di errore: casella disattivata per impostazione predefinita."
+  },
+  "captureReportPageAddress": {
+    "message": "Indirizzo della pagina",
+    "description": "Segnalazione di errore: etichetta dell’indirizzo."
+  },
+  "captureReportPageTitle": {
+    "message": "Titolo della pagina",
+    "description": "Segnalazione di errore: etichetta del titolo."
+  },
+  "captureReportPageNote": {
+    "message": "Query e frammento vengono rimossi. Lascialo deselezionato per tenere indirizzo e titolo su questo dispositivo.",
+    "description": "Segnalazione di errore: l’indirizzo è facoltativo e viene accorciato."
+  },
+  "captureReportPermissionDenied": {
+    "message": "Il browser non ha consentito di includere l’indirizzo. Deseleziona l’opzione per inviare la segnalazione senza indirizzo né titolo.",
+    "description": "Segnalazione di errore: permesso dati negato."
+  },
+  "settingsKeepHistory": {
+    "message": "Conserva la cronologia delle catture",
+    "description": "Impostazioni: salva le catture recenti su questo dispositivo."
+  },
+  "settingsKeepHistoryHint": {
+    "message": "Salva le catture recenti su questo dispositivo, con indirizzo e titolo della pagina. Le finestre private non vengono mai salvate.",
+    "description": "Impostazioni: spiega la cronologia e le finestre private."
+  },
+  "settingsClearHistory": {
+    "message": "Cancella la cronologia delle catture",
+    "description": "Impostazioni: elimina le catture e le bozze."
+  },
+  "settingsHistoryCleared": {
+    "message": "Cronologia delle catture cancellata.",
+    "description": "Impostazioni: conferma dopo la cancellazione."
   }
 }

@@ -3,8 +3,11 @@ import { capture, CaptureOptions, resolveChrome } from '../src/capture';
 
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
-test('schema rejects a non-url', () => {
+test('schema rejects a non-url and non-http schemes', () => {
   expect(CaptureOptions.safeParse({ url: 'not a url' }).success).toBe(false);
+  expect(CaptureOptions.safeParse({ url: 'file:///etc/passwd' }).success).toBe(false);
+  expect(CaptureOptions.safeParse({ url: 'javascript:alert(1)' }).success).toBe(false);
+  expect(CaptureOptions.safeParse({ url: 'https://example.com' }).success).toBe(true);
 });
 
 test('resolveChrome honors CHROME_PATH', () => {

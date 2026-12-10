@@ -2782,5 +2782,41 @@
   "ctlNoTarget": {
     "message": "Abra esta página pelo ícone do OpenScreenShot na barra de ferramentas, na aba que você quer gravar.",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
+  },
+  "captureReportIncludePage": {
+    "message": "Incluir o endereço e o título da página",
+    "description": "Relato de erro: caixa desmarcada por padrão."
+  },
+  "captureReportPageAddress": {
+    "message": "Endereço da página",
+    "description": "Relato de erro: rótulo do endereço."
+  },
+  "captureReportPageTitle": {
+    "message": "Título da página",
+    "description": "Relato de erro: rótulo do título."
+  },
+  "captureReportPageNote": {
+    "message": "A consulta e o fragmento são removidos. Deixe desmarcado para manter o endereço e o título neste dispositivo.",
+    "description": "Relato de erro: o endereço é opcional e é encurtado."
+  },
+  "captureReportPermissionDenied": {
+    "message": "O navegador não permitiu incluir o endereço. Desmarque a opção para enviar o relato sem o endereço e o título.",
+    "description": "Relato de erro: permissão de dados negada."
+  },
+  "settingsKeepHistory": {
+    "message": "Manter o histórico de capturas",
+    "description": "Ajustes: salva as capturas recentes neste dispositivo."
+  },
+  "settingsKeepHistoryHint": {
+    "message": "Salva as capturas recentes neste dispositivo, com o endereço e o título da página. Janelas privadas nunca são salvas.",
+    "description": "Ajustes: explica o histórico e as janelas privadas."
+  },
+  "settingsClearHistory": {
+    "message": "Limpar o histórico de capturas",
+    "description": "Ajustes: apaga as capturas e os rascunhos."
+  },
+  "settingsHistoryCleared": {
+    "message": "Histórico de capturas limpo.",
+    "description": "Ajustes: confirmação depois de limpar."
   }
 }

@@ -30,6 +30,9 @@ dist-firefox/
 web-ext-artifacts/
 *.xpi
 
+# Refresh token written by scripts/cws-token.mjs. Do not commit it.
+cws-refresh-token.txt
+
 # Python browser-test environments and bytecode
 .venv/
 __pycache__/

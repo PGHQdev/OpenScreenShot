@@ -36,7 +36,19 @@
         },
         {
           "name": "OPENSCREENSHOT_CLOUD_URL",
-          "description": "OpenScreenShot Cloud base URL for cloud: true. Defaults to https://cloud.openscreenshot.app.",
+          "description": "OpenScreenShot Cloud base URL for cloud: true. Defaults to https://cloud.openscreenshot.app. https is required except for localhost.",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "OPENSCREENSHOT_ALLOW_PRIVATE",
+          "description": "Set to 1 to let MCP mode capture loopback and private-network URLs. Cloud metadata addresses stay blocked. The CLI allows private URLs without this.",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "OPENSCREENSHOT_NO_SANDBOX",
+          "description": "Set to 1 to launch Chrome with --no-sandbox. Off by default. Also enabled when running as root or when CI is set.",
           "isRequired": false,
           "format": "string"
         }

@@ -1532,6 +1532,16 @@ label.settings-row .settings-label {
   font-size: var(--fs-xs);
   color: var(--text-2);
 }
+.capture-error-report .report-page {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.capture-error-include {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
 .capture-error-report textarea {
   width: 100%;
   min-height: 64px;

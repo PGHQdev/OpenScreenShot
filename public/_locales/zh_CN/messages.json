@@ -2782,5 +2782,41 @@
   "ctlNoTarget": {
     "message": "请在要录制的标签页上，通过工具栏中的 OpenScreenShot 图标打开此页面。",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
+  },
+  "captureReportIncludePage": {
+    "message": "包含页面地址和标题",
+    "description": "错误报告：默认关闭的复选框。"
+  },
+  "captureReportPageAddress": {
+    "message": "页面地址",
+    "description": "错误报告：地址标签。"
+  },
+  "captureReportPageTitle": {
+    "message": "页面标题",
+    "description": "错误报告：标题标签。"
+  },
+  "captureReportPageNote": {
+    "message": "查询字符串和片段会被去掉。不勾选时，地址和标题只留在这台设备上。",
+    "description": "错误报告：地址可选，发送前会截短。"
+  },
+  "captureReportPermissionDenied": {
+    "message": "浏览器不允许包含页面地址。取消勾选后，可以不带地址和标题发送报告。",
+    "description": "错误报告：数据收集权限被拒绝。"
+  },
+  "settingsKeepHistory": {
+    "message": "保留截图历史",
+    "description": "设置：在这台设备上保存最近的截图。"
+  },
+  "settingsKeepHistoryHint": {
+    "message": "在这台设备上保存最近的截图及其页面地址和标题。隐私窗口中的截图不会被保存。",
+    "description": "设置：说明历史记录和隐私窗口。"
+  },
+  "settingsClearHistory": {
+    "message": "清除截图历史",
+    "description": "设置：删除已保存的截图和编辑草稿。"
+  },
+  "settingsHistoryCleared": {
+    "message": "截图历史已清除。",
+    "description": "设置：清除后的确认。"
   }
 }
