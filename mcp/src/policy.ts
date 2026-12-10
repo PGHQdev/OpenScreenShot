@@ -66,9 +66,12 @@ NON_PUBLIC.addSubnet('ff00::', 8, 'ipv6');
 const METADATA_NAMES = new Set(['metadata.google.internal', 'metadata.goog']);
 
 export class CaptureUrlError extends Error {
-  constructor(message: string) {
+  /** 403 is a policy refusal. 502 is a lookup failure, not a decision to block the name. */
+  readonly status: 403 | 502;
+  constructor(message: string, status: 403 | 502 = 403) {
     super(message);
     this.name = 'CaptureUrlError';
+    this.status = status;
   }
 }
 
@@ -177,9 +180,9 @@ export async function assertCaptureUrl(
     try {
       addresses = await withTimeout(resolve(host), 5_000);
     } catch {
-      throw new CaptureUrlError(`could not resolve ${host}`);
+      throw new CaptureUrlError(`could not resolve ${host}`, 502);
     }
-    if (addresses.length === 0) throw new CaptureUrlError(`could not resolve ${host}`);
+    if (addresses.length === 0) throw new CaptureUrlError(`could not resolve ${host}`, 502);
     for (const address of addresses) {
       const addressRefused = refusalForHost(bareHost(address), policy);
       if (addressRefused) throw new CaptureUrlError(addressRefused);
@@ -248,7 +251,7 @@ export function createAddressPin(policy: CapturePolicy, base: AddressLookup = de
     const probe = host.includes(':') ? `http://[${host}]/` : `http://${host}/`;
     await assertCaptureUrl(probe, policy, lookup);
     const list = await lookup(host);
-    if (!list[0]) throw new CaptureUrlError(`could not resolve ${host}`);
+    if (!list[0]) throw new CaptureUrlError(`could not resolve ${host}`, 502);
     return list;
   }
   async function address(hostname: string): Promise<string> {

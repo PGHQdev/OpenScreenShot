@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
 import { z } from 'zod';
 import { assertPageHeight, measurePageHeight } from './isolated.js';
-import { chromeProxyArgs, startPinnedProxy } from './pinned-proxy.js';
+import { chromeProxyArgs, startPinnedProxy, upstreamProxyFor } from './pinned-proxy.js';
 import {
   assertCaptureRequest,
   assertCaptureUrl,
@@ -71,6 +71,9 @@ export async function capture(opts: CaptureOptions, launch: CaptureLaunch = {}):
       `openscreenshot: Chrome's renderer sandbox is off (${sandboxReason}). Only capture pages you trust.\n`,
     );
   }
+  const pageUrl = new URL(opts.url);
+  // A socks or unparseable proxy must fail here, not silently connect directly.
+  upstreamProxyFor(env, pageUrl.protocol === 'http:' ? 'http:' : 'https:', pageUrl.hostname);
   const proxy = await startPinnedProxy((host) => pins.addresses(host), { env });
   let browser: Awaited<ReturnType<typeof puppeteer.launch>> | undefined;
   try {

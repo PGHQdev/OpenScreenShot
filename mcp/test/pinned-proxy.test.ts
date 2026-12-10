@@ -1,6 +1,6 @@
 import { createServer, request, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { connect } from 'node:net';
+import { connect, createServer as createNetServer, type Socket } from 'node:net';
 import { afterEach, expect, test } from 'vitest';
 import { chromeProxyArgs, startPinnedProxy, upstreamProxyFor } from '../src/pinned-proxy';
 import {
@@ -319,10 +319,13 @@ test('HTTPS_PROXY is used for CONNECT and still checks the address', async () =>
   }
 });
 
-test('upstream proxy selection honours NO_PROXY and ignores other schemes', () => {
+test('upstream proxy selection accepts host:port and rejects other schemes', () => {
   expect(
     upstreamProxyFor({ HTTP_PROXY: 'http://proxy.test:8080' }, 'http:', 'example.com')?.host,
   ).toBe('proxy.test:8080');
+  expect(upstreamProxyFor({ HTTP_PROXY: 'proxy.corp:3128' }, 'http:', 'example.com')?.href).toBe(
+    'http://proxy.corp:3128/',
+  );
   expect(
     upstreamProxyFor(
       { HTTP_PROXY: 'http://proxy.test:8080', NO_PROXY: '.test' },
@@ -331,6 +334,194 @@ test('upstream proxy selection honours NO_PROXY and ignores other schemes', () =
     ),
   ).toBe(undefined);
   expect(
-    upstreamProxyFor({ HTTPS_PROXY: 'socks5://proxy.test:1080' }, 'https:', 'example.com'),
+    upstreamProxyFor(
+      { HTTPS_PROXY: 'socks5://proxy.test:1080', NO_PROXY: 'example.com' },
+      'https:',
+      'example.com',
+    ),
   ).toBe(undefined);
+  expect(() =>
+    upstreamProxyFor({ HTTPS_PROXY: 'socks5://proxy.test:1080' }, 'https:', 'example.com'),
+  ).toThrow(/socks5/);
+  expect(() => upstreamProxyFor({ ALL_PROXY: 'not a proxy' }, 'http:', 'example.com')).toThrow(
+    /not a valid proxy URL/,
+  );
+});
+
+test('a blocked address never reaches a configured upstream proxy', async () => {
+  const seen: string[] = [];
+  const upstream = createServer((req, res) => {
+    seen.push(req.url ?? '');
+    res.end('via-upstream');
+  });
+  const upstreamPort = await new Promise<number>((resolve) => {
+    upstream.listen(0, '127.0.0.1', () => resolve((upstream.address() as AddressInfo).port));
+  });
+  try {
+    const pin = createAddressPin(mcp, async () => ['127.0.0.1']);
+    proxy = await startPinnedProxy((host) => pin.addresses(host), {
+      env: { HTTP_PROXY: `http://127.0.0.1:${upstreamPort}` },
+    });
+    const status = await connectStatus(
+      proxy.port,
+      'GET http://blocked.test/secret HTTP/1.1\r\nHost: blocked.test\r\n\r\n',
+    );
+    expect(status).toBe(403);
+    expect(seen).toEqual([]);
+  } finally {
+    await new Promise<void>((resolve) => upstream.close(() => resolve()));
+  }
+});
+
+test('a scheme-less proxy is used, and an unsupported scheme does not connect directly', async () => {
+  const seen: string[] = [];
+  const upstream = createServer((req, res) => {
+    seen.push(req.url ?? '');
+    res.end('via-upstream');
+  });
+  const upstreamPort = await new Promise<number>((resolve) => {
+    upstream.listen(0, '127.0.0.1', () => resolve((upstream.address() as AddressInfo).port));
+  });
+  try {
+    const origin = await listen();
+    proxy = await startPinnedProxy(async () => ['127.0.0.1'], {
+      env: { HTTP_PROXY: `127.0.0.1:${upstreamPort}` },
+    });
+    expect(await proxyGet(proxy.port, `http://pinned.test:${origin}/item`)).toBe('via-upstream');
+    expect(seen).toEqual([`http://127.0.0.1:${origin}/item`]);
+    await proxy.close();
+    proxy = await startPinnedProxy(async () => ['127.0.0.1'], {
+      env: { HTTP_PROXY: 'socks5://127.0.0.1:1080' },
+    });
+    const status = await connectStatus(
+      proxy.port,
+      `GET http://pinned.test:${origin}/ HTTP/1.1\r\nHost: pinned.test:${origin}\r\n\r\n`,
+    );
+    expect(status).toBe(502);
+  } finally {
+    await new Promise<void>((resolve) => upstream.close(() => resolve()));
+  }
+});
+
+test('CONNECT through an upstream falls back to the next allowed address', async () => {
+  const origin = await listen();
+  const seen: string[] = [];
+  const upstream = createServer();
+  upstream.on('connect', (req, socket) => {
+    const target = req.url ?? '';
+    seen.push(target);
+    if (target.startsWith('192.0.2.1:')) {
+      socket.write('HTTP/1.1 502 Bad Gateway\r\nContent-Length: 0\r\n\r\n');
+      socket.end();
+      return;
+    }
+    const remote = connect(origin, '127.0.0.1', () => {
+      socket.write('HTTP/1.1 200 Connection Established\r\n\r\n');
+      remote.pipe(socket);
+      socket.pipe(remote);
+    });
+    remote.on('error', () => socket.destroy());
+  });
+  const upstreamPort = await new Promise<number>((resolve) => {
+    upstream.listen(0, '127.0.0.1', () => resolve((upstream.address() as AddressInfo).port));
+  });
+  try {
+    proxy = await startPinnedProxy(async () => ['192.0.2.1', '127.0.0.1'], {
+      env: { HTTPS_PROXY: `http://127.0.0.1:${upstreamPort}` },
+    });
+    const tunneled = await new Promise<string>((resolve, reject) => {
+      const socket = connect(proxy!.port, '127.0.0.1', () => {
+        socket.write(
+          `CONNECT public.test:${origin} HTTP/1.1\r\nHost: public.test:${origin}\r\n\r\n`,
+        );
+      });
+      let buf = '';
+      let sent = false;
+      socket.on('data', (chunk) => {
+        buf += String(chunk);
+        if (!sent && buf.includes('Connection Established')) {
+          sent = true;
+          socket.write(
+            `GET / HTTP/1.1\r\nHost: public.test:${origin}\r\nConnection: close\r\n\r\n`,
+          );
+        }
+        if (buf.includes('from-origin')) {
+          socket.end();
+          resolve(buf);
+        }
+      });
+      socket.on('error', reject);
+    });
+    expect(tunneled).toContain('from-origin');
+    expect(seen).toEqual([`192.0.2.1:${origin}`, `127.0.0.1:${origin}`]);
+  } finally {
+    await new Promise<void>((resolve) => upstream.close(() => resolve()));
+  }
+});
+
+test('a DNS failure is reported as 502', async () => {
+  const pin = createAddressPin(CLI_POLICY, async () => {
+    throw new Error('servfail');
+  });
+  proxy = await startPinnedProxy((host) => pin.addresses(host));
+  const status = await connectStatus(
+    proxy.port,
+    'CONNECT missing.test:443 HTTP/1.1\r\nHost: missing.test:443\r\n\r\n',
+  );
+  expect(status).toBe(502);
+});
+
+test('closing one side of a tunnel closes the other', async () => {
+  let originSocket: Socket | undefined;
+  const origin = createNetServer((socket) => {
+    originSocket = socket;
+  });
+  const originPort = await new Promise<number>((resolve) => {
+    origin.listen(0, '127.0.0.1', () => resolve((origin.address() as AddressInfo).port));
+  });
+  try {
+    proxy = await startPinnedProxy(async () => ['127.0.0.1']);
+    const closed = new Promise<void>((resolve, reject) => {
+      const socket = connect(proxy!.port, '127.0.0.1', () => {
+        socket.write(
+          `CONNECT public.test:${originPort} HTTP/1.1\r\nHost: public.test:${originPort}\r\n\r\n`,
+        );
+      });
+      const timer = setTimeout(() => reject(new Error('tunnel stayed open')), 1000);
+      socket.on('data', () => {
+        originSocket?.destroy();
+      });
+      socket.on('close', () => {
+        clearTimeout(timer);
+        resolve();
+      });
+      socket.on('error', () => {});
+    });
+    await closed;
+  } finally {
+    await new Promise<void>((resolve) => origin.close(() => resolve()));
+  }
+});
+
+test('an overlong chunk header is rejected', async () => {
+  let hits = 0;
+  const origin = await listenTo((_req, res) => {
+    hits += 1;
+    res.end('no');
+  });
+  proxy = await startPinnedProxy(async () => ['127.0.0.1']);
+  const status = await new Promise<number>((resolve, reject) => {
+    const socket = connect(proxy!.port, '127.0.0.1', () => {
+      socket.write(
+        `POST http://pinned.test:${origin}/ HTTP/1.1\r\nHost: pinned.test:${origin}\r\nTransfer-Encoding: chunked\r\n\r\n${'a'.repeat(5000)}`,
+      );
+    });
+    socket.on('data', (chunk) => {
+      resolve(Number(String(chunk).split(' ')[1]));
+      socket.end();
+    });
+    socket.on('error', reject);
+  });
+  expect(status).toBe(400);
+  expect(hits).toBe(0);
 });

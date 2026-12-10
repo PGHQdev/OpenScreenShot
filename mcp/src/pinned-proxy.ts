@@ -1,8 +1,10 @@
 import { connect, createServer, type Socket } from 'node:net';
 import type { AddressInfo } from 'node:net';
 import { connect as tlsConnect } from 'node:tls';
+import { CaptureUrlError } from './policy.js';
 
 const HEADER_LIMIT = 65_536;
+const CHUNK_LINE_LIMIT = 4_096;
 const BODY_LIMIT = 32_000_000;
 const CONNECT_TIMEOUT_MS = 10_000;
 const IDLE_TIMEOUT_MS = 60_000;
@@ -103,9 +105,18 @@ export function chromeProxyArgs(port: number): string[] {
   return [`--proxy-server=http://127.0.0.1:${port}`, '--proxy-bypass-list=<-loopback>'];
 }
 
+export class UpstreamProxyError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'UpstreamProxyError';
+  }
+}
+
 /**
  * The proxy Chrome should use for this destination, if the environment asks
- * for one. NO_PROXY skips it. Only http and https proxy URLs are understood.
+ * for one. NO_PROXY skips it. `host:port` with no scheme is http. Any other
+ * set value that is not http or https throws, so the capture does not connect
+ * directly by mistake.
  */
 export function upstreamProxyFor(
   env: NodeJS.ProcessEnv,
@@ -113,19 +124,52 @@ export function upstreamProxyFor(
   hostname: string,
 ): URL | undefined {
   if (bypassesProxy(env, hostname)) return undefined;
-  const raw =
+  const configured = configuredProxy(env, protocol);
+  if (!configured) return undefined;
+  return parseProxyUrl(configured.raw, configured.name);
+}
+
+function configuredProxy(
+  env: NodeJS.ProcessEnv,
+  protocol: 'http:' | 'https:',
+): { raw: string; name: string } | undefined {
+  const names =
     protocol === 'https:'
-      ? (env.HTTPS_PROXY ?? env.https_proxy ?? env.ALL_PROXY ?? env.all_proxy)
-      : (env.HTTP_PROXY ?? env.http_proxy ?? env.ALL_PROXY ?? env.all_proxy);
-  if (!raw) return undefined;
-  try {
-    const url = new URL(raw);
-    if (url.protocol !== 'http:' && url.protocol !== 'https:') return undefined;
-    if (!url.hostname || !validPort(proxyPort(url))) return undefined;
-    return url;
-  } catch {
-    return undefined;
+      ? (['HTTPS_PROXY', 'https_proxy', 'ALL_PROXY', 'all_proxy'] as const)
+      : (['HTTP_PROXY', 'http_proxy', 'ALL_PROXY', 'all_proxy'] as const);
+  for (const name of names) {
+    const raw = env[name];
+    if (raw?.trim()) return { raw, name };
   }
+  return undefined;
+}
+
+function parseProxyUrl(raw: string, name: string): URL {
+  const text = raw.trim();
+  const scheme = text.includes('://') ? text.slice(0, text.indexOf('://')).toLowerCase() : '';
+  if (scheme && scheme !== 'http' && scheme !== 'https') {
+    throw new UpstreamProxyError(
+      `${name} uses the ${scheme} scheme, which is not supported. Use http://host:port or https://host:port.`,
+    );
+  }
+  let url: URL;
+  try {
+    url = new URL(scheme ? text : `http://${text}`);
+  } catch {
+    throw new UpstreamProxyError(
+      `${name} is not a valid proxy URL. Use http://host:port or https://host:port.`,
+    );
+  }
+  if (
+    (url.protocol !== 'http:' && url.protocol !== 'https:') ||
+    !url.hostname ||
+    !validPort(proxyPort(url))
+  ) {
+    throw new UpstreamProxyError(
+      `${name} is not a valid proxy URL. Use http://host:port or https://host:port.`,
+    );
+  }
+  return url;
 }
 
 function bypassesProxy(env: NodeJS.ProcessEnv, hostname: string): boolean {
@@ -220,9 +264,11 @@ async function readChunked(socket: Socket, buf: Buffer): Promise<Buffer> {
   for (;;) {
     let lineEnd = buf.indexOf('\r\n');
     while (lineEnd < 0) {
+      if (buf.length > CHUNK_LINE_LIMIT) throw new Error('chunk header too long');
       buf = Buffer.concat([buf, await readSome(socket)]);
       lineEnd = buf.indexOf('\r\n');
     }
+    if (lineEnd > CHUNK_LINE_LIMIT) throw new Error('chunk header too long');
     const size = Number.parseInt(buf.subarray(0, lineEnd).toString('latin1').split(';')[0], 16);
     if (!Number.isInteger(size) || size < 0) throw new Error('bad chunk');
     let rest = buf.subarray(lineEnd + 2);
@@ -370,20 +416,21 @@ async function tunnel(
   let ips: string[];
   try {
     ips = await addresses(parsed.host);
-  } catch {
-    refuse(client, 403, 'Forbidden');
+  } catch (err) {
+    refuseLookup(client, err);
     return;
   }
   if (client.destroyed) return;
+  let upstream: URL | undefined;
+  try {
+    upstream = upstreamProxyFor(env, 'https:', parsed.host);
+  } catch {
+    refuse(client, 502, 'Bad Gateway');
+    return;
+  }
   let connected: { socket: Socket; early: Uint8Array };
   try {
-    connected = await connectToAddress(
-      ips,
-      parsed.port,
-      upstreamProxyFor(env, 'https:', parsed.host),
-      'https',
-      adopt,
-    );
+    connected = await connectToAddress(ips, parsed.port, upstream, 'https', adopt);
   } catch {
     refuse(client, 502, 'Bad Gateway');
     return;
@@ -398,6 +445,7 @@ async function tunnel(
   if (rest.length) remote.write(rest);
   client.pipe(remote);
   remote.pipe(client);
+  linkClose(client, remote);
   client.resume();
 }
 
@@ -434,12 +482,18 @@ async function forwardHttp(
   let ips: string[];
   try {
     ips = await addresses(url.hostname);
-  } catch {
-    refuse(client, 403, 'Forbidden');
+  } catch (err) {
+    refuseLookup(client, err);
     return;
   }
   if (client.destroyed) return;
-  const upstream = upstreamProxyFor(env, 'http:', url.hostname);
+  let upstream: URL | undefined;
+  try {
+    upstream = upstreamProxyFor(env, 'http:', url.hostname);
+  } catch {
+    refuse(client, 502, 'Bad Gateway');
+    return;
+  }
   let connected: { socket: Socket; ip: string };
   try {
     connected = await connectToAddress(ips, port, upstream, 'http', adopt);
@@ -462,7 +516,24 @@ async function forwardHttp(
   // keep-alive request, possibly for another host, to this server.
   remote.pipe(client);
   remote.on('end', () => client.end());
+  linkClose(client, remote);
   client.resume();
+}
+
+function refuseLookup(client: Socket, err: unknown): void {
+  if (err instanceof CaptureUrlError && err.status === 403) {
+    refuse(client, 403, 'Forbidden');
+    return;
+  }
+  refuse(client, 502, 'Bad Gateway');
+}
+
+/** An error or close on either side of a tunnel ends the other side. */
+function linkClose(left: Socket, right: Socket): void {
+  left.on('error', () => right.destroy());
+  left.on('close', () => right.destroy());
+  right.on('error', () => left.destroy());
+  right.on('close', () => left.destroy());
 }
 
 function absoluteTarget(ip: string, port: number, url: URL): string {

@@ -27,7 +27,8 @@ Local by default, with no account and no API key. [OpenScreenShot Cloud](#opensc
 - A full-page capture taller than 16384px fails.
 - A custom Cloud base URL must be `https`, except `http` on localhost.
 - A name is resolved once, and Chrome connects to that address through a local proxy. In MCP mode the name is refused if any address in that answer is disallowed. If the first address cannot be reached, the next address from that answer is tried.
-- When `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` is set, that connection is sent through the proxy after the address check. `NO_PROXY` still connects directly. A configured proxy used to be ignored.
+- When `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` is set, that connection is sent through the proxy after the address check. A scheme-less `host:port` is treated as `http`. Any other value, such as `socks5://`, fails the capture instead of connecting directly. `NO_PROXY` still connects directly. A configured proxy used to be ignored.
+- Names are resolved on this machine before the connection, including for Cloud captures. A network where only the corporate proxy can resolve names cannot capture those names.
 - The extension leaves the page address and title out of an error report unless you check **Include page address and title**. The query and fragment are never included.
 - Private-window captures, and captures taken with history off, stay out of the history shelf.
 
@@ -361,11 +362,14 @@ has no extra wait option yet.
   turns it off when `CI` is set. MCP mode does not, so an agent in CI still renders
   with the sandbox unless you opt out explicitly. A warning is printed whenever the
   sandbox is off. If Chrome cannot start with the sandbox, the error names that opt-out.
-- Names are resolved once and Chrome connects through a local proxy to that address,
-  so a later DNS answer cannot point the same name somewhere else during the capture.
+- Names are resolved once on this machine, then Chrome connects through a local proxy
+  to that address, so a later DNS answer cannot point the same name somewhere else
+  during the capture. Cloud captures check the name the same way before the URL is
+  sent. A network where only the corporate proxy can resolve a name cannot capture it.
   If `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` is set, the local proxy forwards the
-  already-checked connection through it. `NO_PROXY` is connected to directly. The proxy
-  URL can be `http` or `https` and can include a username and password.
+  already-checked connection through it. A scheme-less `host:port` is `http`. `socks`
+  and any other scheme fail the capture instead of connecting directly. `NO_PROXY`
+  is connected to directly. The proxy URL can include a username and password.
 
 ## Links
 
