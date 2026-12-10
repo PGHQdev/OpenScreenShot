@@ -209,14 +209,60 @@ export async function assertCaptureRequest(
   await assertCaptureUrl(raw, policy, resolve);
 }
 
-/** Why the sandbox is off, or undefined when it stays on. */
-export function chromeSandboxOff(env: NodeJS.ProcessEnv, explicit = false): string | undefined {
+/**
+ * Why the sandbox is off, or undefined when it stays on.
+ * CI auto-disables only for the CLI. MCP mode keeps the sandbox in CI, because
+ * the caller can be an agent following an untrusted page. Root still disables
+ * it in both modes: Chrome refuses to sandbox as root.
+ */
+export function chromeSandboxOff(
+  env: NodeJS.ProcessEnv,
+  explicit = false,
+  mode: 'cli' | 'mcp' = 'cli',
+): string | undefined {
   if (explicit || /^(1|true|yes)$/i.test(env.OPENSCREENSHOT_NO_SANDBOX ?? '')) {
     return 'requested with --no-sandbox or OPENSCREENSHOT_NO_SANDBOX';
   }
   if (typeof process.getuid === 'function' && process.getuid() === 0) return 'running as root';
-  if (env.CI && env.CI !== '0' && env.CI !== 'false') return 'CI environment';
+  if (mode === 'cli' && env.CI && env.CI !== '0' && env.CI !== 'false') return 'CI environment';
   return undefined;
+}
+
+/** Remember the first DNS answer for each host so a later lookup cannot rebind it. */
+export function createAddressPin(policy: CapturePolicy, base: AddressLookup = defaultLookup) {
+  const cache = new Map<string, Promise<string[]>>();
+  const lookup: AddressLookup = (hostname) => {
+    const host = bareHost(hostname);
+    let pending = cache.get(host);
+    if (!pending) {
+      pending = ipKind(host) ? Promise.resolve([host]) : base(host);
+      cache.set(host, pending);
+      pending.catch(() => {
+        if (cache.get(host) === pending) cache.delete(host);
+      });
+    }
+    return pending;
+  };
+  async function address(hostname: string): Promise<string> {
+    const host = bareHost(hostname);
+    const probe = host.includes(':') ? `http://[${host}]/` : `http://${host}/`;
+    await assertCaptureUrl(probe, policy, lookup);
+    const addresses = await lookup(host);
+    if (!addresses[0]) throw new CaptureUrlError(`could not resolve ${host}`);
+    return addresses[0];
+  }
+  return { lookup, address };
+}
+
+export function explainChromeLaunchError(err: unknown, sandboxDisabled: boolean): Error {
+  const message = err instanceof Error ? err.message : String(err);
+  if (!sandboxDisabled && /sandbox/i.test(message)) {
+    return new Error(
+      `${message}\nThe renderer sandbox is on. If this machine cannot use it, pass --no-sandbox or set OPENSCREENSHOT_NO_SANDBOX=1.`,
+      err instanceof Error ? { cause: err } : undefined,
+    );
+  }
+  return err instanceof Error ? err : new Error(message);
 }
 
 export function browserOpenCommand(

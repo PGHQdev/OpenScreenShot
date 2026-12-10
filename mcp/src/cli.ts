@@ -108,6 +108,15 @@ function saveKey(key: string): void {
   writePrivateFile(CONFIG, JSON.stringify({ key, created_at: Date.now() }, null, 2) + '\n');
 }
 
+/** Print only a short alphanumeric code. Server text is not echoed raw. */
+function displayUserCode(raw: string): string {
+  if (typeof raw !== 'string' || !/^[A-Za-z0-9-]{4,16}$/.test(raw)) {
+    throw new Error('sign-in code from the server was not usable');
+  }
+  const compact = raw.replace(/-/g, '');
+  return compact.length === 8 ? compact.replace(/^(.{4})(.{4})$/, '$1-$2') : compact;
+}
+
 function openInBrowser(url: string): void {
   const { command, args } = browserOpenCommand(url);
   try {
@@ -145,17 +154,17 @@ export async function deviceLogin(base: string, deps: LoginDeps = {}): Promise<s
     expires_in: number;
     interval?: number;
   };
-  const code = grant.user_code.replace(/^(.{4})(.{4})$/, '$1-$2');
+  const code = displayUserCode(grant.user_code);
   const link = grant.verification_uri_complete ?? grant.verification_uri;
-  say(`Your code: ${code}`);
-  say(`Approve it at ${link}`);
   let safeLink: string;
   try {
     safeLink = assertVerificationUrl(link, base);
   } catch (err) {
-    say(err instanceof Error ? err.message : String(err));
+    say('Refusing to open the sign-in link from the server.');
     throw err;
   }
+  say(`Your code: ${code}`);
+  say(`Approve it at ${safeLink}`);
   (deps.openUrl ?? openInBrowser)(safeLink);
 
   let interval = (grant.interval ?? 5) * 1000;

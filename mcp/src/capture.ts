@@ -2,11 +2,14 @@ import { existsSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
 import { z } from 'zod';
 import { assertPageHeight, measurePageHeight } from './isolated.js';
+import { proxyPacUrl, startPinnedProxy } from './pinned-proxy.js';
 import {
   assertCaptureRequest,
   assertCaptureUrl,
   chromeSandboxOff,
   CLI_POLICY,
+  createAddressPin,
+  explainChromeLaunchError,
   HttpCaptureUrl,
   type CapturePolicy,
 } from './policy.js';
@@ -60,19 +63,29 @@ export function resolveChrome(env: NodeJS.ProcessEnv = process.env): string {
 export async function capture(opts: CaptureOptions, launch: CaptureLaunch = {}): Promise<Buffer> {
   const policy = launch.policy ?? CLI_POLICY;
   const env = launch.env ?? process.env;
-  await assertCaptureUrl(opts.url, policy);
-  const sandboxReason = chromeSandboxOff(env, launch.noSandbox === true);
+  const pins = createAddressPin(policy);
+  await assertCaptureUrl(opts.url, policy, pins.lookup);
+  const sandboxReason = chromeSandboxOff(env, launch.noSandbox === true, policy.mode);
   if (sandboxReason) {
     process.stderr.write(
       `openscreenshot: Chrome's renderer sandbox is off (${sandboxReason}). Only capture pages you trust.\n`,
     );
   }
-  const browser = await puppeteer.launch({
-    executablePath: resolveChrome(env),
-    headless: true,
-    args: sandboxReason ? ['--no-sandbox'] : [],
-  });
+  const proxy = await startPinnedProxy((host) => pins.address(host));
+  let browser: Awaited<ReturnType<typeof puppeteer.launch>> | undefined;
   try {
+    try {
+      browser = await puppeteer.launch({
+        executablePath: resolveChrome(env),
+        headless: true,
+        args: [
+          `--proxy-pac-url=${proxyPacUrl(proxy.port)}`,
+          ...(sandboxReason ? ['--no-sandbox'] : []),
+        ],
+      });
+    } catch (err) {
+      throw explainChromeLaunchError(err, !!sandboxReason);
+    }
     const page = await browser.newPage();
     await page.setViewport({ width: opts.width, height: opts.height });
     let blocked: string | undefined;
@@ -82,7 +95,7 @@ export async function capture(opts: CaptureOptions, launch: CaptureLaunch = {}):
         const frame = request.frame();
         const navigation = request.isNavigationRequest() && !!frame && frame.parentFrame() === null;
         try {
-          await assertCaptureRequest(request.url(), policy, navigation);
+          await assertCaptureRequest(request.url(), policy, navigation, pins.lookup);
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err);
           if (navigation) blocked = message;
@@ -104,6 +117,7 @@ export async function capture(opts: CaptureOptions, launch: CaptureLaunch = {}):
     const png = await page.screenshot({ fullPage: opts.fullPage, type: 'png' });
     return Buffer.from(png);
   } finally {
-    await browser.close();
+    await browser?.close();
+    await proxy.close();
   }
 }

@@ -124,16 +124,12 @@ Clients that use an `mcpServers` object (Claude Desktop, Cursor, Windsurf, and o
 }
 ```
 
-`npx -y openscreenshot` installs the current release. To stay on a version you have reviewed, pin it:
-
-```json
-"args": ["-y", "openscreenshot@2.5.2"]
-```
+`npx -y openscreenshot` installs the current release. After you have reviewed a release, pin that version (`openscreenshot@x.y.z`) instead of floating on `latest`.
 
 Claude Code:
 
 ```sh
-claude mcp add openscreenshot -- npx -y openscreenshot@2.5.2
+claude mcp add openscreenshot -- npx -y openscreenshot
 ```
 
 Restart or reload the client after you save the config. The client must find `npx` (or
@@ -344,10 +340,13 @@ has no extra wait option yet.
 - In MCP mode, your client receives the image. If the client uses a hosted model, it may
   send the image to that model's provider. Use `redact` to cover data before the image
   leaves the tool.
-- Chrome's renderer sandbox stays on. It is turned off only when you pass `--no-sandbox`
-  or set `OPENSCREENSHOT_NO_SANDBOX=1`, or when the process is root or `CI` is set,
-  because those environments often cannot start the sandbox. A warning is printed
-  whenever the sandbox is off. Capture only pages you trust, especially then.
+- Chrome's renderer sandbox stays on. It is turned off when you pass `--no-sandbox`
+  or set `OPENSCREENSHOT_NO_SANDBOX=1`, or when the process is root. The CLI also
+  turns it off when `CI` is set. MCP mode does not, so an agent in CI still renders
+  with the sandbox unless you opt out explicitly. A warning is printed whenever the
+  sandbox is off. If Chrome cannot start with the sandbox, the error names that opt-out.
+- Names are resolved once and Chrome connects through a local proxy to that address,
+  so a later DNS answer cannot point the same name somewhere else during the capture.
 
 ## Links
 

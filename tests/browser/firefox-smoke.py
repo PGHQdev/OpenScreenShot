@@ -168,12 +168,21 @@ def main():
                     ''', card)
                     # Hover the card background, outside its smaller colored child.
                     ActionChains(driver).move_to_element_with_offset(card, -100, -60).perform()
-                    wait.until(lambda d: d.execute_script('''
-                        const host=document.querySelector('[data-openscreenshot-element-picker]');
-                        if (!host?.dataset.selectionWidth) return false;
-                        return Number(host.dataset.selectionWidth)===240
-                            && Number(host.dataset.selectionHeight)===160;
-                    '''))
+                    # Chrome-privileged code can see a closed shadow root. A page script cannot.
+                    driver.set_context('chrome')
+                    try:
+                        wait.until(lambda d: d.execute_script('''
+                            const win = Services.wm.getMostRecentBrowserWindow();
+                            const host = win.gBrowser.selectedBrowser.contentDocument
+                                .querySelector("[data-openscreenshot-element-picker]");
+                            const root = host && (host.openOrClosedShadowRoot || host.shadowRoot);
+                            const selected = root && root.querySelector("[data-selection]");
+                            if (!selected || selected.hidden) return false;
+                            const rect = selected.getBoundingClientRect();
+                            return rect.width === 240 && rect.height === 160;
+                        '''))
+                    finally:
+                        driver.set_context('content')
                     ActionChains(driver).send_keys(Keys.ENTER).perform()
                 new_editor(previous)
                 entry = history()[0]

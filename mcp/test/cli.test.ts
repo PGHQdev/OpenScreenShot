@@ -173,7 +173,30 @@ test('auth login refuses to open a sign-in link on another origin', async () => 
     }),
   ).rejects.toThrow(/not on https:\/\/cloud.test/);
   expect(opened).toEqual([]);
-  expect(lines.some((line) => line.includes('https://evil.example/phish'))).toBe(true);
+  expect(lines).toEqual(['Refusing to open the sign-in link from the server.']);
+  expect(lines.join('\n')).not.toContain('evil.example');
+});
+
+test('auth login does not print a sign-in link that contains a terminal escape', async () => {
+  const lines: string[] = [];
+  const { fetcher } = deviceServer(
+    [{ status: 200, body: { access_token: 'session-token' } }],
+    'https://cloud.test/device?\u001b[2J',
+  );
+  await expect(
+    deviceLogin('https://cloud.test', {
+      fetcher,
+      sleep: async () => {},
+      say: (line) => void lines.push(line),
+      openUrl: () => {
+        throw new Error('must not open');
+      },
+      save: () => {
+        throw new Error('must not save');
+      },
+    }),
+  ).rejects.toThrow(/control/);
+  expect(lines.join('\n')).not.toContain('\u001b');
 });
 
 test('auth login approves a device code in the browser and stores the minted key', async () => {

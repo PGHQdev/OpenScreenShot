@@ -10,6 +10,7 @@ import {
   browserOpenCommand,
   chromeSandboxOff,
   CLI_POLICY,
+  explainChromeLaunchError,
   mcpPolicy,
   resolveCloudBase,
   type CapturePolicy,
@@ -82,14 +83,23 @@ test('redirects and subresources cannot leave http(s) or the address policy', as
   );
 });
 
-test('sandbox stays on unless opted in, root, or CI', () => {
+test('sandbox stays on unless opted in, root, or CLI in CI', () => {
   expect(chromeSandboxOff({})).toBeUndefined();
   expect(chromeSandboxOff({ OPENSCREENSHOT_NO_SANDBOX: '1' })).toMatch(/requested/);
   expect(chromeSandboxOff({}, true)).toMatch(/requested/);
-  expect(chromeSandboxOff({ CI: 'true' })).toMatch(/CI/);
+  expect(chromeSandboxOff({ CI: 'true' }, false, 'cli')).toMatch(/CI/);
+  expect(chromeSandboxOff({ CI: 'true' }, false, 'mcp')).toBeUndefined();
   expect(chromeSandboxOff({ CI: 'false' })).toBeUndefined();
   expect(mcpPolicy({ OPENSCREENSHOT_ALLOW_PRIVATE: 'yes' }).allowPrivate).toBe(true);
   expect(mcpPolicy({}).allowPrivate).toBe(false);
+});
+
+test('a sandbox launch failure names the explicit opt-out', () => {
+  const wrapped = explainChromeLaunchError(new Error('No usable sandbox'), false);
+  expect(wrapped.message).toMatch(/OPENSCREENSHOT_NO_SANDBOX=1/);
+  expect(explainChromeLaunchError(new Error('No usable sandbox'), true).message).toBe(
+    'No usable sandbox',
+  );
 });
 
 test('sign-in links must stay on the cloud origin', () => {
