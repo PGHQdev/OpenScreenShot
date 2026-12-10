@@ -15,7 +15,11 @@ export interface ElementPickerLabels {
 export type ElementSelection = { kind: 'element'; rect: PageRect } | { kind: 'full-page' };
 
 /** Injected with executeScript: all runtime helpers must stay inside this function. */
-export function selectElement(labels: ElementPickerLabels): Promise<ElementSelection | null> {
+export function selectElement(
+  labels: ElementPickerLabels,
+  /** Set only by the Firefox smoke, via extension storage the page cannot write. */
+  probe = false,
+): Promise<ElementSelection | null> {
   return new Promise((resolve) => {
     const doc = document;
     const marker = 'data-openscreenshot-element-picker';
@@ -247,8 +251,24 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       }
       return true;
     };
-    // The Firefox smoke sets this in extension session storage. A page cannot.
-    let probing = false;
+    // The page cannot see extension messages. Nothing is written onto the host.
+    let published = '';
+    const publishProbe = (rect: DOMRect | undefined) => {
+      if (!probe) return;
+      const width = rect ? rect.width : null;
+      const height = rect ? rect.height : null;
+      const key = `${width}:${height}`;
+      if (key === published) return;
+      published = key;
+      try {
+        const sent = chrome.runtime.sendMessage({ type: 'PICKER_PROBE', width, height });
+        if (sent && typeof (sent as Promise<unknown>).catch === 'function') {
+          (sent as Promise<unknown>).catch(() => {});
+        }
+      } catch {
+        // The page smoke runs this function without an extension API.
+      }
+    };
     const render = () => {
       if (current && !usable(current)) {
         current = null;
@@ -271,13 +291,7 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       fullPage.hidden = !current || visible;
       larger.disabled = !ancestor(current);
       smaller.disabled = !history.some(usable) && !(smallerTarget && usable(smallerTarget));
-      if (probing) {
-        chrome.storage.session
-          .set({
-            'openscreenshot:picker-rect': rect ? { width: rect.width, height: rect.height } : null,
-          })
-          .catch(() => {});
-      }
+      publishProbe(rect);
       const text =
         current && rect
           ? `${Math.round(rect.width)} × ${Math.round(rect.height)}${visible ? '' : ` — ${labels.clipped}`}`
@@ -480,17 +494,6 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
     };
     const onCancel = () => finish(null);
     const onPageHide = () => finish(null);
-    try {
-      chrome.storage.session
-        .get('openscreenshot:picker-probe')
-        .then((stored) => {
-          probing = !!stored['openscreenshot:picker-probe'];
-          if (probing) render();
-        })
-        .catch(() => {});
-    } catch {
-      // The browser smoke runs this function as a page script, with no extension API.
-    }
     host.addEventListener('openscreenshot-cancel', onCancel);
     doc.documentElement.append(host);
     // Popover top layer keeps the picker above page dialogs and transformed roots.

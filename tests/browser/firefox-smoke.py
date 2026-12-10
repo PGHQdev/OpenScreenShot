@@ -12,7 +12,7 @@ import tempfile
 import threading
 
 from selenium import webdriver
-from selenium.common.exceptions import NoSuchWindowException
+from selenium.common.exceptions import NoSuchWindowException, TimeoutException
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
@@ -147,9 +147,12 @@ def main():
                 previous = set(driver.window_handles)
                 extension_page = driver.current_window_handle
                 if mode == 'element':
-                    # Only the test sets this. The picker then records the selection
-                    # in extension storage, which a page cannot read.
-                    api('await chrome.storage.session.set({"openscreenshot:picker-probe": true});')
+                    # Only the test sets this. The picker reports through the
+                    # extension, and a page cannot read the stored rectangle.
+                    api('''
+                        await chrome.storage.local.set({"openscreenshot:picker-probe": true});
+                        await chrome.storage.local.remove("openscreenshot:picker-rect");
+                    ''')
                 # The toolbar click granted this fixture's activeTab permission.
                 # The message exercises the same controller used by the popup.
                 api('''
@@ -174,13 +177,22 @@ def main():
                     # Hover the card background, outside its smaller colored child.
                     ActionChains(driver).move_to_element_with_offset(card, -100, -60).perform()
                     driver.switch_to.window(extension_page)
-                    wait.until(lambda d: d.execute_async_script('''
-                        const done=arguments[0];
-                        chrome.storage.session.get("openscreenshot:picker-rect").then(stored => {
-                            const rect=stored["openscreenshot:picker-rect"];
-                            done(!!rect && rect.width===240 && rect.height===160);
-                        }, () => done(false));
-                    '''))
+                    seen = {}
+
+                    def selection_ready(d):
+                        seen['rect'] = d.execute_async_script('''
+                            const done=arguments[0];
+                            chrome.storage.local.get("openscreenshot:picker-rect").then(stored => {
+                                done(stored["openscreenshot:picker-rect"] || null);
+                            }, () => done(null));
+                        ''')
+                        rect = seen['rect']
+                        return isinstance(rect, dict) and rect.get('width') == 240 and rect.get('height') == 160
+
+                    try:
+                        wait.until(selection_ready)
+                    except TimeoutException:
+                        raise AssertionError(f'element selection was {seen.get("rect")!r}') from None
                     driver.switch_to.window(fixture_handle)
                     ActionChains(driver).send_keys(Keys.ENTER).perform()
                 new_editor(previous)

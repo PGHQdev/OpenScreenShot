@@ -334,6 +334,29 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) =>
     void syncExpressMode();
     return false;
   }
+  if ((message as { type?: string })?.type === 'PICKER_PROBE') {
+    // The Firefox smoke arms this. A page cannot set the flag or read the rect.
+    const reported = message as { width?: unknown; height?: unknown };
+    const width = reported.width;
+    const height = reported.height;
+    const rect =
+      typeof width === 'number' &&
+      typeof height === 'number' &&
+      Number.isFinite(width) &&
+      Number.isFinite(height)
+        ? { width, height }
+        : null;
+    void (async () => {
+      try {
+        const stored = await chrome.storage.local.get('openscreenshot:picker-probe');
+        if (stored['openscreenshot:picker-probe'] !== true) return;
+        await chrome.storage.local.set({ 'openscreenshot:picker-rect': rect });
+      } catch {
+        // Unit tests run this worker without storage.
+      }
+    })();
+    return false;
+  }
   if ((message as { type?: string })?.type === 'GET_CAPTURE_PROGRESS') {
     sendResponse(getCaptureProgress());
     return false;
@@ -561,6 +584,14 @@ async function captureRegion(tab: chrome.tabs.Tab, repeat = false): Promise<void
 
 async function captureElement(tab: chrome.tabs.Tab): Promise<void> {
   const tabId = tab.id as number;
+  let probe: boolean;
+  try {
+    const stored = await chrome.storage.local.get('openscreenshot:picker-probe');
+    probe = stored['openscreenshot:picker-probe'] === true;
+    if (probe) await chrome.storage.local.remove('openscreenshot:picker-rect');
+  } catch {
+    probe = false;
+  }
   const selection = await execInTab(tabId, selectElement, [
     {
       title: chrome.i18n.getMessage('elementPickerTitle'),
@@ -573,6 +604,7 @@ async function captureElement(tab: chrome.tabs.Tab): Promise<void> {
       larger: chrome.i18n.getMessage('elementPickerLarger'),
       smaller: chrome.i18n.getMessage('elementPickerSmaller'),
     },
+    probe,
   ]);
   if (!selection) return;
 
