@@ -145,6 +145,11 @@ def main():
 
             for mode in ['visible', 'region', 'element']:
                 previous = set(driver.window_handles)
+                extension_page = driver.current_window_handle
+                if mode == 'element':
+                    # Only the test sets this. The picker then records the selection
+                    # in extension storage, which a page cannot read.
+                    api('await chrome.storage.session.set({"openscreenshot:picker-probe": true});')
                 # The toolbar click granted this fixture's activeTab permission.
                 # The message exercises the same controller used by the popup.
                 api('''
@@ -168,21 +173,15 @@ def main():
                     ''', card)
                     # Hover the card background, outside its smaller colored child.
                     ActionChains(driver).move_to_element_with_offset(card, -100, -60).perform()
-                    # Chrome-privileged code can see a closed shadow root. A page script cannot.
-                    driver.set_context('chrome')
-                    try:
-                        wait.until(lambda d: d.execute_script('''
-                            const win = Services.wm.getMostRecentBrowserWindow();
-                            const host = win.gBrowser.selectedBrowser.contentDocument
-                                .querySelector("[data-openscreenshot-element-picker]");
-                            const root = host && (host.openOrClosedShadowRoot || host.shadowRoot);
-                            const selected = root && root.querySelector("[data-selection]");
-                            if (!selected || selected.hidden) return false;
-                            const rect = selected.getBoundingClientRect();
-                            return rect.width === 240 && rect.height === 160;
-                        '''))
-                    finally:
-                        driver.set_context('content')
+                    driver.switch_to.window(extension_page)
+                    wait.until(lambda d: d.execute_async_script('''
+                        const done=arguments[0];
+                        chrome.storage.session.get("openscreenshot:picker-rect").then(stored => {
+                            const rect=stored["openscreenshot:picker-rect"];
+                            done(!!rect && rect.width===240 && rect.height===160);
+                        }, () => done(false));
+                    '''))
+                    driver.switch_to.window(fixture_handle)
                     ActionChains(driver).send_keys(Keys.ENTER).perform()
                 new_editor(previous)
                 entry = history()[0]

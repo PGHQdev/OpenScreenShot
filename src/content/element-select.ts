@@ -247,6 +247,8 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       }
       return true;
     };
+    // The Firefox smoke sets this in extension session storage. A page cannot.
+    let probing = false;
     const render = () => {
       if (current && !usable(current)) {
         current = null;
@@ -269,6 +271,13 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       fullPage.hidden = !current || visible;
       larger.disabled = !ancestor(current);
       smaller.disabled = !history.some(usable) && !(smallerTarget && usable(smallerTarget));
+      if (probing) {
+        chrome.storage.session
+          .set({
+            'openscreenshot:picker-rect': rect ? { width: rect.width, height: rect.height } : null,
+          })
+          .catch(() => {});
+      }
       const text =
         current && rect
           ? `${Math.round(rect.width)} × ${Math.round(rect.height)}${visible ? '' : ` — ${labels.clipped}`}`
@@ -471,6 +480,17 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
     };
     const onCancel = () => finish(null);
     const onPageHide = () => finish(null);
+    try {
+      chrome.storage.session
+        .get('openscreenshot:picker-probe')
+        .then((stored) => {
+          probing = !!stored['openscreenshot:picker-probe'];
+          if (probing) render();
+        })
+        .catch(() => {});
+    } catch {
+      // The browser smoke runs this function as a page script, with no extension API.
+    }
     host.addEventListener('openscreenshot-cancel', onCancel);
     doc.documentElement.append(host);
     // Popover top layer keeps the picker above page dialogs and transformed roots.
