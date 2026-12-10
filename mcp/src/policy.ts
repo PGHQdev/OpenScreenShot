@@ -243,15 +243,19 @@ export function createAddressPin(policy: CapturePolicy, base: AddressLookup = de
     }
     return pending;
   };
-  async function address(hostname: string): Promise<string> {
+  async function addresses(hostname: string): Promise<string[]> {
     const host = bareHost(hostname);
     const probe = host.includes(':') ? `http://[${host}]/` : `http://${host}/`;
     await assertCaptureUrl(probe, policy, lookup);
-    const addresses = await lookup(host);
-    if (!addresses[0]) throw new CaptureUrlError(`could not resolve ${host}`);
-    return addresses[0];
+    const list = await lookup(host);
+    if (!list[0]) throw new CaptureUrlError(`could not resolve ${host}`);
+    return list;
   }
-  return { lookup, address };
+  async function address(hostname: string): Promise<string> {
+    const list = await addresses(hostname);
+    return list[0];
+  }
+  return { lookup, address, addresses };
 }
 
 export function explainChromeLaunchError(err: unknown, sandboxDisabled: boolean): Error {

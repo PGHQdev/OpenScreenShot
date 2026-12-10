@@ -26,7 +26,8 @@ Local by default, with no account and no API key. [OpenScreenShot Cloud](#opensc
 - The fixed Chrome 131 user agent is gone. Chrome sends its own.
 - A full-page capture taller than 16384px fails.
 - A custom Cloud base URL must be `https`, except `http` on localhost.
-- A name is resolved once, and Chrome connects to that address through a local proxy. In MCP mode the name is refused if any address in that answer is disallowed.
+- A name is resolved once, and Chrome connects to that address through a local proxy. In MCP mode the name is refused if any address in that answer is disallowed. If the first address cannot be reached, the next address from that answer is tried.
+- When `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` is set, that connection is sent through the proxy after the address check. `NO_PROXY` still connects directly. A configured proxy used to be ignored.
 - The extension leaves the page address and title out of an error report unless you check **Include page address and title**. The query and fragment are never included.
 - Private-window captures, and captures taken with history off, stay out of the history shelf.
 
@@ -362,6 +363,9 @@ has no extra wait option yet.
   sandbox is off. If Chrome cannot start with the sandbox, the error names that opt-out.
 - Names are resolved once and Chrome connects through a local proxy to that address,
   so a later DNS answer cannot point the same name somewhere else during the capture.
+  If `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` is set, the local proxy forwards the
+  already-checked connection through it. `NO_PROXY` is connected to directly. The proxy
+  URL can be `http` or `https` and can include a username and password.
 
 ## Links
 

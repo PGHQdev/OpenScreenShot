@@ -1,49 +1,91 @@
 import { connect, createServer, type Socket } from 'node:net';
 import type { AddressInfo } from 'node:net';
+import { connect as tlsConnect } from 'node:tls';
+
+const HEADER_LIMIT = 65_536;
+const BODY_LIMIT = 32_000_000;
+const CONNECT_TIMEOUT_MS = 10_000;
+const IDLE_TIMEOUT_MS = 60_000;
+
+export interface PinnedProxyOptions {
+  /** Used for HTTP(S)_PROXY, ALL_PROXY, and NO_PROXY. Defaults to process.env. */
+  env?: NodeJS.ProcessEnv;
+}
 
 /**
- * Local forward proxy. Chrome is pointed at it and does not resolve names
- * itself. Each hostname is connected to the first address that already passed
- * the capture policy, so a DNS rebind cannot change the destination.
+ * Local forward proxy. Chrome is pointed at it with --proxy-server and does
+ * not resolve names itself. Each request is connected to an address that
+ * already passed the capture policy. A later DNS answer cannot move it.
  */
-export async function startPinnedProxy(address: (hostname: string) => Promise<string>): Promise<{
+export async function startPinnedProxy(
+  addresses: (hostname: string) => Promise<string[]>,
+  options: PinnedProxyOptions = {},
+): Promise<{
   port: number;
   close: () => Promise<void>;
 }> {
+  const env = options.env ?? process.env;
   const sockets = new Set<Socket>();
+  const track = (socket: Socket) => {
+    sockets.add(socket);
+    socket.setTimeout(IDLE_TIMEOUT_MS);
+    socket.on('timeout', () => socket.destroy());
+    socket.on('close', () => sockets.delete(socket));
+  };
   const server = createServer((client) => {
-    sockets.add(client);
-    client.on('close', () => sockets.delete(client));
+    track(client);
+    // A reset while we wait for DNS must not be an unhandled 'error' event.
+    let remote: Socket | undefined;
+    client.on('error', () => {
+      client.destroy();
+      remote?.destroy();
+    });
     let buffer = Buffer.alloc(0);
     const onData = (chunk: Buffer) => {
       buffer = Buffer.concat([buffer, chunk]);
       const end = buffer.indexOf('\r\n\r\n');
       if (end === -1) {
-        if (buffer.length > 65_536) client.destroy();
+        if (buffer.length > HEADER_LIMIT) client.destroy();
         return;
       }
+      client.pause();
       client.off('data', onData);
       const head = buffer.subarray(0, end).toString('latin1');
       const rest = buffer.subarray(end + 4);
       const [requestLine, ...headerLines] = head.split('\r\n');
       const [method, target, version = 'HTTP/1.1'] = requestLine.split(' ');
       if (!method || !target) {
-        client.end('HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\n\r\n');
+        refuse(client, 400, 'Bad Request');
         return;
       }
-      if (method === 'CONNECT') {
-        const parsed = splitHostPort(target, 443);
-        if (!parsed) {
-          client.end('HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\n\r\n');
-          return;
-        }
-        void tunnel(client, parsed.host, parsed.port, rest, address);
-        return;
-      }
-      void forwardHttp(client, method, target, version, headerLines, rest, address);
+      const run =
+        method === 'CONNECT'
+          ? tunnel(client, target, rest, addresses, env, (socket) => {
+              remote = socket;
+              track(socket);
+            })
+          : forwardHttp(
+              client,
+              method,
+              target,
+              version,
+              headerLines,
+              rest,
+              addresses,
+              env,
+              (socket) => {
+                remote = socket;
+                track(socket);
+              },
+            );
+      // connect() throws synchronously on a bad port. That must not escape a void call.
+      void run.catch(() => {
+        if (!client.destroyed) client.destroy();
+      });
     };
     client.on('data', onData);
   });
+  server.on('error', () => {});
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
   const port = (server.address() as AddressInfo).port;
   return {
@@ -56,8 +98,64 @@ export async function startPinnedProxy(address: (hostname: string) => Promise<st
   };
 }
 
-export function proxyPacUrl(port: number): string {
-  return `data:application/x-ns-proxy-autoconfig,function FindProxyForURL(){return "PROXY 127.0.0.1:${port}";}`;
+/** Chrome args that send every host, including loopback, to the local proxy. */
+export function chromeProxyArgs(port: number): string[] {
+  return [`--proxy-server=http://127.0.0.1:${port}`, '--proxy-bypass-list=<-loopback>'];
+}
+
+/**
+ * The proxy Chrome should use for this destination, if the environment asks
+ * for one. NO_PROXY skips it. Only http and https proxy URLs are understood.
+ */
+export function upstreamProxyFor(
+  env: NodeJS.ProcessEnv,
+  protocol: 'http:' | 'https:',
+  hostname: string,
+): URL | undefined {
+  if (bypassesProxy(env, hostname)) return undefined;
+  const raw =
+    protocol === 'https:'
+      ? (env.HTTPS_PROXY ?? env.https_proxy ?? env.ALL_PROXY ?? env.all_proxy)
+      : (env.HTTP_PROXY ?? env.http_proxy ?? env.ALL_PROXY ?? env.all_proxy);
+  if (!raw) return undefined;
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return undefined;
+    if (!url.hostname || !validPort(proxyPort(url))) return undefined;
+    return url;
+  } catch {
+    return undefined;
+  }
+}
+
+function bypassesProxy(env: NodeJS.ProcessEnv, hostname: string): boolean {
+  const raw = env.NO_PROXY ?? env.no_proxy;
+  if (!raw) return false;
+  const host = hostname.toLowerCase().replace(/\.$/, '');
+  for (const part of raw.split(/[,\s]+/)) {
+    if (!part) continue;
+    if (part === '*') return true;
+    const entry = part.toLowerCase().replace(/^\./, '').replace(/:\d+$/, '');
+    if (host === entry || host.endsWith(`.${entry}`)) return true;
+  }
+  return false;
+}
+
+function proxyPort(url: URL): number {
+  if (url.port) return Number(url.port);
+  return url.protocol === 'https:' ? 443 : 80;
+}
+
+function proxyAuthorization(url: URL): string | undefined {
+  if (!url.username && !url.password) return undefined;
+  const token = Buffer.from(
+    `${decodeURIComponent(url.username)}:${decodeURIComponent(url.password)}`,
+  ).toString('base64');
+  return `Basic ${token}`;
+}
+
+function validPort(port: number): boolean {
+  return Number.isInteger(port) && port >= 1 && port <= 65535;
 }
 
 function splitHostPort(
@@ -68,8 +166,8 @@ function splitHostPort(
     const end = value.indexOf(']');
     if (end < 0) return undefined;
     const host = value.slice(1, end);
-    const port = value.slice(end + 1);
-    return { host, port: port.startsWith(':') ? Number(port.slice(1)) : fallback };
+    const portText = value.slice(end + 1);
+    return { host, port: portText.startsWith(':') ? Number(portText.slice(1)) : fallback };
   }
   const colon = value.lastIndexOf(':');
   if (colon < 0) return { host: value, port: fallback };
@@ -77,32 +175,230 @@ function splitHostPort(
 }
 
 function refuse(client: Socket, status: number, reason: string): void {
-  client.end(`HTTP/1.1 ${status} ${reason}\r\nContent-Length: 0\r\n\r\n`);
+  if (client.destroyed) return;
+  client.end(`HTTP/1.1 ${status} ${reason}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`);
+}
+
+function readSome(socket: Socket): Promise<Buffer> {
+  if (socket.destroyed) return Promise.reject(new Error('socket closed'));
+  return new Promise((resolve, reject) => {
+    const onData = (chunk: Buffer) => {
+      cleanup();
+      resolve(chunk);
+    };
+    const onError = (err: Error) => {
+      cleanup();
+      reject(err);
+    };
+    const onClose = () => {
+      cleanup();
+      reject(new Error('socket closed'));
+    };
+    const cleanup = () => {
+      socket.off('data', onData);
+      socket.off('error', onError);
+      socket.off('close', onClose);
+    };
+    socket.on('data', onData);
+    socket.on('error', onError);
+    socket.on('close', onClose);
+    socket.resume();
+  });
+}
+
+async function readAtLeast(socket: Socket, buf: Buffer, n: number): Promise<Buffer> {
+  while (buf.length < n) {
+    if (buf.length > BODY_LIMIT) throw new Error('body too large');
+    buf = Buffer.concat([buf, await readSome(socket)]);
+  }
+  return buf;
+}
+
+async function readChunked(socket: Socket, buf: Buffer): Promise<Buffer> {
+  const parts: Buffer[] = [];
+  let total = 0;
+  for (;;) {
+    let lineEnd = buf.indexOf('\r\n');
+    while (lineEnd < 0) {
+      buf = Buffer.concat([buf, await readSome(socket)]);
+      lineEnd = buf.indexOf('\r\n');
+    }
+    const size = Number.parseInt(buf.subarray(0, lineEnd).toString('latin1').split(';')[0], 16);
+    if (!Number.isInteger(size) || size < 0) throw new Error('bad chunk');
+    let rest = buf.subarray(lineEnd + 2);
+    rest = await readAtLeast(socket, rest, size + 2);
+    if (size === 0) return Buffer.concat(parts);
+    total += size;
+    if (total > BODY_LIMIT) throw new Error('body too large');
+    parts.push(rest.subarray(0, size));
+    buf = rest.subarray(size + 2);
+  }
+}
+
+function headerValue(lines: string[], name: string): string | undefined {
+  const prefix = `${name.toLowerCase()}:`;
+  for (const line of lines) {
+    if (line.toLowerCase().startsWith(prefix)) return line.slice(prefix.length).trim();
+  }
+  return undefined;
+}
+
+async function readBody(client: Socket, headerLines: string[], rest: Buffer): Promise<Buffer> {
+  const encoding = headerValue(headerLines, 'transfer-encoding');
+  if (encoding && /chunked/i.test(encoding)) return readChunked(client, rest);
+  const length = headerValue(headerLines, 'content-length');
+  if (length == null) return Buffer.alloc(0);
+  const n = Number(length);
+  if (!Number.isInteger(n) || n < 0 || n > BODY_LIMIT) throw new Error('bad length');
+  if (n === 0) return Buffer.alloc(0);
+  const all = await readAtLeast(client, rest, n);
+  return all.subarray(0, n);
+}
+
+function connectOnce(
+  host: string,
+  port: number,
+  tls = false,
+  servername?: string,
+): Promise<Socket> {
+  return new Promise((resolve, reject) => {
+    const socket = tls
+      ? tlsConnect({ host, port, servername: servername ?? host })
+      : connect({ host, port });
+    const timer = setTimeout(() => {
+      cleanup();
+      socket.destroy();
+      reject(new Error('connect timeout'));
+    }, CONNECT_TIMEOUT_MS);
+    const onError = (err: Error) => {
+      cleanup();
+      socket.destroy();
+      reject(err);
+    };
+    const onReady = () => {
+      cleanup();
+      socket.on('error', () => socket.destroy());
+      resolve(socket);
+    };
+    const cleanup = () => {
+      clearTimeout(timer);
+      socket.off('error', onError);
+      socket.off('connect', onReady);
+      socket.off('secureConnect', onReady);
+    };
+    socket.on('error', onError);
+    socket.on(tls ? 'secureConnect' : 'connect', onReady);
+  });
+}
+
+async function openUpstream(proxy: URL): Promise<Socket> {
+  const tls = proxy.protocol === 'https:';
+  return connectOnce(proxy.hostname, proxyPort(proxy), tls, proxy.hostname);
+}
+
+async function connectToAddress(
+  ips: string[],
+  port: number,
+  upstream: URL | undefined,
+  kind: 'http' | 'https',
+  adopt: (socket: Socket) => void,
+): Promise<{ socket: Socket; ip: string; early: Buffer }> {
+  let last: unknown;
+  for (const ip of ips) {
+    let socket: Socket | undefined;
+    try {
+      socket = upstream ? await openUpstream(upstream) : await connectOnce(ip, port);
+      adopt(socket);
+      if (upstream && kind === 'https') {
+        const early = await establishConnect(socket, upstream, ip, port);
+        return { socket, ip, early };
+      }
+      return { socket, ip, early: Buffer.alloc(0) };
+    } catch (err) {
+      socket?.destroy();
+      last = err;
+    }
+  }
+  throw last instanceof Error ? last : new Error('connect failed');
+}
+
+async function establishConnect(
+  socket: Socket,
+  proxy: URL,
+  ip: string,
+  port: number,
+): Promise<Buffer> {
+  const auth = proxyAuthorization(proxy);
+  const host = ip.includes(':') ? `[${ip}]` : ip;
+  socket.write(
+    `CONNECT ${host}:${port} HTTP/1.1\r\nHost: ${host}:${port}\r\n${auth ? `Proxy-Authorization: ${auth}\r\n` : ''}Connection: close\r\n\r\n`,
+  );
+  const { status, rest } = await readHeaders(socket);
+  if (status < 200 || status >= 300) {
+    socket.destroy();
+    throw new Error(`upstream proxy refused CONNECT (${status})`);
+  }
+  return rest;
+}
+
+async function readHeaders(socket: Socket): Promise<{ status: number; rest: Buffer }> {
+  let buf = Buffer.alloc(0);
+  while (buf.indexOf('\r\n\r\n') < 0) {
+    if (buf.length > HEADER_LIMIT) throw new Error('headers too long');
+    buf = Buffer.concat([buf, await readSome(socket)]);
+  }
+  const end = buf.indexOf('\r\n\r\n');
+  const head = buf.subarray(0, end).toString('latin1');
+  const status = Number(head.split(' ')[1]);
+  if (!Number.isInteger(status)) throw new Error('bad upstream status');
+  return { status, rest: buf.subarray(end + 4) };
 }
 
 async function tunnel(
   client: Socket,
-  host: string,
-  port: number,
+  target: string,
   rest: Buffer,
-  address: (hostname: string) => Promise<string>,
+  addresses: (hostname: string) => Promise<string[]>,
+  env: NodeJS.ProcessEnv,
+  adopt: (socket: Socket) => void,
 ): Promise<void> {
-  let ip: string;
+  const parsed = splitHostPort(target, 443);
+  if (!parsed || !parsed.host || !validPort(parsed.port)) {
+    refuse(client, 400, 'Bad Request');
+    return;
+  }
+  let ips: string[];
   try {
-    ip = await address(host);
+    ips = await addresses(parsed.host);
   } catch {
     refuse(client, 403, 'Forbidden');
     return;
   }
-  const remote = connect({ host: ip, port });
-  remote.on('connect', () => {
-    client.write('HTTP/1.1 200 Connection Established\r\n\r\n');
-    if (rest.length) remote.write(rest);
-    client.pipe(remote);
-    remote.pipe(client);
-  });
-  remote.on('error', () => client.destroy());
-  client.on('error', () => remote.destroy());
+  if (client.destroyed) return;
+  let connected: { socket: Socket; early: Uint8Array };
+  try {
+    connected = await connectToAddress(
+      ips,
+      parsed.port,
+      upstreamProxyFor(env, 'https:', parsed.host),
+      'https',
+      adopt,
+    );
+  } catch {
+    refuse(client, 502, 'Bad Gateway');
+    return;
+  }
+  const remote = connected.socket;
+  if (client.destroyed) {
+    remote.destroy();
+    return;
+  }
+  client.write('HTTP/1.1 200 Connection Established\r\n\r\n');
+  if (connected.early.length) client.write(connected.early);
+  if (rest.length) remote.write(rest);
+  client.pipe(remote);
+  remote.pipe(client);
+  client.resume();
 }
 
 async function forwardHttp(
@@ -112,7 +408,9 @@ async function forwardHttp(
   version: string,
   headerLines: string[],
   rest: Buffer,
-  address: (hostname: string) => Promise<string>,
+  addresses: (hostname: string) => Promise<string[]>,
+  env: NodeJS.ProcessEnv,
+  adopt: (socket: Socket) => void,
 ): Promise<void> {
   let url: URL;
   try {
@@ -121,29 +419,86 @@ async function forwardHttp(
     refuse(client, 400, 'Bad Request');
     return;
   }
-  if (url.protocol !== 'http:') {
+  if (url.protocol !== 'http:' || !validPort(url.port ? Number(url.port) : 80)) {
     refuse(client, 400, 'Bad Request');
     return;
   }
-  let ip: string;
+  const port = url.port ? Number(url.port) : 80;
+  let body: Buffer;
   try {
-    ip = await address(url.hostname);
+    body = await readBody(client, headerLines, rest);
+  } catch {
+    refuse(client, 400, 'Bad Request');
+    return;
+  }
+  let ips: string[];
+  try {
+    ips = await addresses(url.hostname);
   } catch {
     refuse(client, 403, 'Forbidden');
     return;
   }
-  const port = url.port ? Number(url.port) : 80;
-  const remote = connect({ host: ip, port });
-  const path = `${url.pathname}${url.search}` || '/';
-  const headers = headerLines.filter(
-    (line) => !/^(proxy-connection|proxy-authorization):/i.test(line),
+  if (client.destroyed) return;
+  const upstream = upstreamProxyFor(env, 'http:', url.hostname);
+  let connected: { socket: Socket; ip: string };
+  try {
+    connected = await connectToAddress(ips, port, upstream, 'http', adopt);
+  } catch {
+    refuse(client, 502, 'Bad Gateway');
+    return;
+  }
+  const remote = connected.socket;
+  const ip = connected.ip;
+  if (client.destroyed) {
+    remote.destroy();
+    return;
+  }
+  const path = upstream ? absoluteTarget(ip, port, url) : `${url.pathname}${url.search}` || '/';
+  remote.write(
+    `${method} ${path} ${version}\r\n${forwardHeaders(headerLines, url.host, body.length, upstream)}\r\n\r\n`,
   );
-  remote.on('connect', () => {
-    remote.write(`${method} ${path} ${version}\r\n${headers.join('\r\n')}\r\n\r\n`);
-    if (rest.length) remote.write(rest);
-    client.pipe(remote);
-    remote.pipe(client);
+  if (body.length) remote.write(body);
+  // One request per connection. Piping the client would send a later
+  // keep-alive request, possibly for another host, to this server.
+  remote.pipe(client);
+  remote.on('end', () => client.end());
+  client.resume();
+}
+
+function absoluteTarget(ip: string, port: number, url: URL): string {
+  const host = ip.includes(':') ? `[${ip}]` : ip;
+  const suffix = port === 80 ? '' : `:${port}`;
+  return `http://${host}${suffix}${url.pathname}${url.search}`;
+}
+
+function forwardHeaders(
+  lines: string[],
+  host: string,
+  bodyLength: number,
+  upstream: URL | undefined,
+): string {
+  const kept = lines.filter((line) => {
+    const name = line.split(':')[0]?.trim().toLowerCase();
+    return (
+      name &&
+      name !== 'proxy-connection' &&
+      name !== 'proxy-authorization' &&
+      name !== 'connection' &&
+      name !== 'keep-alive' &&
+      name !== 'transfer-encoding' &&
+      name !== 'te' &&
+      name !== 'trailer' &&
+      name !== 'upgrade' &&
+      name !== 'host' &&
+      name !== 'content-length'
+    );
   });
-  remote.on('error', () => client.destroy());
-  client.on('error', () => remote.destroy());
+  const auth = upstream ? proxyAuthorization(upstream) : undefined;
+  return [
+    `Host: ${host}`,
+    `Content-Length: ${bodyLength}`,
+    'Connection: close',
+    ...(auth ? [`Proxy-Authorization: ${auth}`] : []),
+    ...kept,
+  ].join('\r\n');
 }

@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
 import { z } from 'zod';
 import { assertPageHeight, measurePageHeight } from './isolated.js';
-import { proxyPacUrl, startPinnedProxy } from './pinned-proxy.js';
+import { chromeProxyArgs, startPinnedProxy } from './pinned-proxy.js';
 import {
   assertCaptureRequest,
   assertCaptureUrl,
@@ -71,17 +71,14 @@ export async function capture(opts: CaptureOptions, launch: CaptureLaunch = {}):
       `openscreenshot: Chrome's renderer sandbox is off (${sandboxReason}). Only capture pages you trust.\n`,
     );
   }
-  const proxy = await startPinnedProxy((host) => pins.address(host));
+  const proxy = await startPinnedProxy((host) => pins.addresses(host), { env });
   let browser: Awaited<ReturnType<typeof puppeteer.launch>> | undefined;
   try {
     try {
       browser = await puppeteer.launch({
         executablePath: resolveChrome(env),
         headless: true,
-        args: [
-          `--proxy-pac-url=${proxyPacUrl(proxy.port)}`,
-          ...(sandboxReason ? ['--no-sandbox'] : []),
-        ],
+        args: [...chromeProxyArgs(proxy.port), ...(sandboxReason ? ['--no-sandbox'] : [])],
       });
     } catch (err) {
       throw explainChromeLaunchError(err, !!sandboxReason);
