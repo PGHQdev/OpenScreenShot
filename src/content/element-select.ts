@@ -425,7 +425,8 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
         confirm();
       }
     };
-    const onMove = (event: PointerEvent) => {
+    const onMove = (event: Event) => {
+      if (!(event instanceof PointerEvent)) return;
       event.stopImmediatePropagation();
       if (event.composedPath().includes(bar)) return;
       pointer = { x: event.clientX, y: event.clientY };
