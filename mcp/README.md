@@ -19,6 +19,17 @@ Local by default, with no account and no API key. [OpenScreenShot Cloud](#opensc
 
 ---
 
+## Breaking changes in 3.0.0
+
+- MCP captures refuse private, loopback, and link-local addresses, including a public name that resolves to one, unless `OPENSCREENSHOT_ALLOW_PRIVATE=1`. The CLI still captures those dev servers. Both modes refuse `file:` and `data:` URLs, and cloud metadata addresses (`169.254.0.0/16` and `fd00:ec2::254`).
+- MCP no longer turns the Chrome sandbox off when `CI` is set. Pass `--no-sandbox` or set `OPENSCREENSHOT_NO_SANDBOX=1`. The CLI still turns it off when `CI` is set.
+- The fixed Chrome 131 user agent is gone. Chrome sends its own.
+- A full-page capture taller than 16384px fails.
+- A custom Cloud base URL must be `https`, except `http` on localhost.
+- A name is resolved once, and Chrome connects to that address through a local proxy. In MCP mode the name is refused if any address in that answer is disallowed.
+- The extension leaves the page address and title out of an error report unless you check **Include page address and title**. The query and fragment are never included.
+- Private-window captures, and captures taken with history off, stay out of the history shelf.
+
 ## Quick start
 
 ```sh
@@ -88,8 +99,8 @@ See [Redaction](#redaction) for how it works and what it can miss.
 Local output is always PNG. A `.jpg` or `.pdf` file name does not convert it. For other
 formats, use `--cloud` with `--format`.
 
-A narrow viewport changes the layout width only. The CLI keeps a desktop user agent, so it
-does not emulate a phone's touch input or pixel ratio.
+A narrow viewport changes the layout width only. Chrome sends its own user agent, and the
+capture does not emulate a phone's touch input or pixel ratio.
 
 ### Exit codes
 
@@ -124,12 +135,16 @@ Clients that use an `mcpServers` object (Claude Desktop, Cursor, Windsurf, and o
 }
 ```
 
-`npx -y openscreenshot` installs the current release. After you have reviewed a release, pin that version (`openscreenshot@x.y.z`) instead of floating on `latest`.
+`npx -y openscreenshot` installs the current release. To stay on the release you have reviewed, pin it:
+
+```json
+"args": ["-y", "openscreenshot@3.0.0"]
+```
 
 Claude Code:
 
 ```sh
-claude mcp add openscreenshot -- npx -y openscreenshot
+claude mcp add openscreenshot -- npx -y openscreenshot@3.0.0
 ```
 
 Restart or reload the client after you save the config. The client must find `npx` (or
