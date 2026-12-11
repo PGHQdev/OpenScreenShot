@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "puppeteer-core": "^25.10.0",
+    "puppeteer-core": "^26.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
