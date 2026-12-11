@@ -71,6 +71,6 @@ Every page on this site has a Markdown copy at `<page URL>index.md`, linked from
 
 ## Optional
 
-- [Privacy policy](https://openscreenshot.app/privacy/): no data collection, all processing local
+- [Privacy policy](https://openscreenshot.app/privacy/): captures stay on the device; the only outbound report is one the user chooses to send after a failed capture
 - [Cool stuff](https://openscreenshot.app/cool-stuff/): other free tools by the same maker
 - [License](https://github.com/pghqdev/OpenScreenShot/blob/main/LICENSE): MIT

@@ -17,6 +17,7 @@ function makeFakeChrome() {
   const fake = {
     runtime: {
       openOptionsPage: vi.fn(() => Promise.resolve()),
+      id: 'ext',
       onInstalled: { addListener: vi.fn() },
       onStartup: { addListener: vi.fn() },
       onMessage: { addListener: vi.fn() },
@@ -173,7 +174,7 @@ describe('toolbar-click branching', () => {
     const messageListener = fakeChrome.runtime.onMessage.addListener.mock.calls.map(
       ([fn]) => fn as (message: unknown) => void,
     );
-    for (const fn of messageListener) fn({ type: 'CAPTURE_ERROR_POPUP_OPENED' });
+    for (const fn of messageListener) fn({ type: 'CAPTURE_ERROR_POPUP_OPENED' }, { id: 'ext' });
     await flushMicrotasks();
     expect(lastPopupBinding()).toBe('');
   });

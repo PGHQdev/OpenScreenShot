@@ -15,7 +15,11 @@ export interface ElementPickerLabels {
 export type ElementSelection = { kind: 'element'; rect: PageRect } | { kind: 'full-page' };
 
 /** Injected with executeScript: all runtime helpers must stay inside this function. */
-export function selectElement(labels: ElementPickerLabels): Promise<ElementSelection | null> {
+export function selectElement(
+  labels: ElementPickerLabels,
+  /** Set only by the Firefox smoke, via extension storage the page cannot write. */
+  probe = false,
+): Promise<ElementSelection | null> {
   return new Promise((resolve) => {
     const doc = document;
     const marker = 'data-openscreenshot-element-picker';
@@ -48,7 +52,7 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       'color-scheme': 'dark',
     }))
       host.style.setProperty(property, value, 'important');
-    const shadow = host.attachShadow({ mode: 'open' });
+    const shadow = host.attachShadow({ mode: 'closed' });
     const style = doc.createElement('style');
     style.textContent = `
       :host{all:initial} *{box-sizing:border-box}
@@ -247,6 +251,24 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       }
       return true;
     };
+    // The page cannot see extension messages. Nothing is written onto the host.
+    let published = '';
+    const publishProbe = (rect: DOMRect | undefined) => {
+      if (!probe) return;
+      const width = rect ? rect.width : null;
+      const height = rect ? rect.height : null;
+      const key = `${width}:${height}`;
+      if (key === published) return;
+      published = key;
+      try {
+        const sent = chrome.runtime.sendMessage({ type: 'PICKER_PROBE', width, height });
+        if (sent && typeof (sent as Promise<unknown>).catch === 'function') {
+          (sent as Promise<unknown>).catch(() => {});
+        }
+      } catch {
+        // The page smoke runs this function without an extension API.
+      }
+    };
     const render = () => {
       if (current && !usable(current)) {
         current = null;
@@ -269,6 +291,7 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       fullPage.hidden = !current || visible;
       larger.disabled = !ancestor(current);
       smaller.disabled = !history.some(usable) && !(smallerTarget && usable(smallerTarget));
+      publishProbe(rect);
       const text =
         current && rect
           ? `${Math.round(rect.width)} × ${Math.round(rect.height)}${visible ? '' : ` — ${labels.clipped}`}`
@@ -283,7 +306,7 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       done = true;
       cancelAnimationFrame(frame);
       window.removeEventListener('keydown', onKey, true);
-      window.removeEventListener('pointermove', onMove, true);
+      shadow.removeEventListener('pointermove', onMove, true);
       for (const name of [
         'pointerdown',
         'pointerup',
@@ -296,7 +319,7 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
         'touchstart',
         'touchend',
       ]) {
-        window.removeEventListener(name, onInteraction, true);
+        shadow.removeEventListener(name, onInteraction, true);
       }
       window.removeEventListener('pagehide', onPageHide);
       host.removeEventListener('openscreenshot-cancel', onCancel);
@@ -425,7 +448,8 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
         confirm();
       }
     };
-    const onMove = (event: PointerEvent) => {
+    const onMove = (event: Event) => {
+      if (!(event instanceof PointerEvent)) return;
       event.stopImmediatePropagation();
       if (event.composedPath().includes(bar)) return;
       pointer = { x: event.clientX, y: event.clientY };
@@ -478,7 +502,9 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       host.showPopover();
     }
     window.addEventListener('keydown', onKey, true);
-    window.addEventListener('pointermove', onMove, true);
+    // Listen inside the closed shadow. A window listener cannot see the button
+    // in composedPath, so clicks on the bar would be treated as page clicks.
+    shadow.addEventListener('pointermove', onMove, true);
     for (const name of [
       'pointerdown',
       'pointerup',
@@ -491,7 +517,7 @@ export function selectElement(labels: ElementPickerLabels): Promise<ElementSelec
       'touchstart',
       'touchend',
     ]) {
-      window.addEventListener(name, onInteraction, { capture: true, passive: false });
+      shadow.addEventListener(name, onInteraction, { capture: true, passive: false });
     }
     window.addEventListener('pagehide', onPageHide);
     bar.focus({ preventScroll: true });

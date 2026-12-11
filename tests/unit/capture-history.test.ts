@@ -15,18 +15,25 @@ vi.mock('../../src/shared/thumbnail', () => ({
 
 /** In-memory `chrome.storage.local`, single-string-key `get` only — the
  * shape every call site in storage.ts actually uses. */
+function makeArea(store: Map<string, unknown>) {
+  return {
+    get: vi.fn(async (key: string) => (store.has(key) ? { [key]: store.get(key) } : {})),
+    set: vi.fn(async (items: Record<string, unknown>) => {
+      for (const [k, v] of Object.entries(items)) store.set(k, v);
+    }),
+    remove: vi.fn(async (key: string) => void store.delete(key)),
+    getBytesInUse: vi.fn(async () => 0),
+  };
+}
+
 function makeStorageStub() {
   const store = new Map<string, unknown>();
+  const sessionStore = new Map<string, unknown>();
   return {
     store,
-    local: {
-      get: vi.fn(async (key: string) => (store.has(key) ? { [key]: store.get(key) } : {})),
-      set: vi.fn(async (items: Record<string, unknown>) => {
-        for (const [k, v] of Object.entries(items)) store.set(k, v);
-      }),
-      remove: vi.fn(async (key: string) => void store.delete(key)),
-      getBytesInUse: vi.fn(async () => 0),
-    },
+    sessionStore,
+    local: makeArea(store),
+    session: makeArea(sessionStore),
   };
 }
 
@@ -34,12 +41,14 @@ let uuidCounter: number;
 /** Kept so a test can inspect what is actually left in storage — e.g. to
  * prove no `capture-image:{id}` key survives without a row that names it. */
 let storeRef: Map<string, unknown>;
+let sessionRef: Map<string, unknown>;
 
 beforeEach(() => {
   uuidCounter = 0;
   const stub = makeStorageStub();
   storeRef = stub.store;
-  vi.stubGlobal('chrome', { storage: { local: stub.local } });
+  sessionRef = stub.sessionStore;
+  vi.stubGlobal('chrome', { storage: { local: stub.local, session: stub.session } });
   vi.stubGlobal('crypto', {
     ...crypto,
     randomUUID: vi.fn(
@@ -392,6 +401,24 @@ describe('thumbnail fallback observability (R-28a Important #2)', () => {
     expect(storage.thumbnailFallbackCount).toBe(before + 1);
     expect(warnSpy).toHaveBeenCalledTimes(1);
     warnSpy.mockRestore();
+  });
+
+  it('keeps a private capture out of the shelf and clears it with the history', async () => {
+    const storage = await import('../../src/shared/storage');
+    const id = await storage.setLastCapture(
+      capture({ title: 'private', url: 'https://secret.example' }),
+      1,
+      false,
+    );
+    expect(await storage.listCaptureHistory()).toEqual([]);
+    expect(storeRef.size).toBe(0);
+    const opened = await storage.openCapture(id);
+    expect(opened?.ephemeral).toBe(true);
+    expect(opened?.title).toBe('private');
+    expect(await storage.getLastCapture()).toBeNull();
+    await storage.clearCaptureHistory();
+    expect(await storage.openCapture(id)).toBeNull();
+    expect(sessionRef.size).toBe(0);
   });
 
   it('does not warn or bump the counter when the encode succeeds', async () => {

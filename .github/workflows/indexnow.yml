@@ -20,10 +20,14 @@ env:
   HOST: openscreenshot.app
   KEY: c1d1bb7ffad56c908d5177e00c8b5f5f
 
+permissions:
+  contents: read
+
 jobs:
   submit:
     runs-on: ubuntu-24.04
     permissions:
+      contents: read
       checks: read
     steps:
       - name: Wait for the Workers Builds deploy

@@ -105,45 +105,75 @@ try {
     await page.waitForFunction(() => globalThis.result !== undefined);
     return page.evaluate(() => globalThis.result);
   }
+  // The picker shadow root is closed, so the page and CSS selectors cannot see
+  // inside it. The DevTools DOM agent can, and a node can still describe itself.
+  async function pickerNodes(selector) {
+    const client = await page.createCDPSession();
+    try {
+      const { root } = await client.send('DOM.getDocument', { depth: -1, pierce: true });
+      let host = null;
+      const walk = (node) => {
+        const attrs = node.attributes ?? [];
+        for (let i = 0; i < attrs.length; i += 2) {
+          if (attrs[i] === 'data-openscreenshot-element-picker') host = node;
+        }
+        for (const child of node.children ?? []) walk(child);
+        for (const child of node.shadowRoots ?? []) walk(child);
+      };
+      walk(root);
+      const rootId = host?.shadowRoots?.[0]?.nodeId;
+      if (!rootId) return [];
+      const { nodeIds } = await client.send('DOM.querySelectorAll', { nodeId: rootId, selector });
+      const described = [];
+      for (const nodeId of nodeIds) {
+        const { object } = await client.send('DOM.resolveNode', { nodeId });
+        const { result } = await client.send('Runtime.callFunctionOn', {
+          objectId: object.objectId,
+          functionDeclaration: `function () {
+            const r = this.getBoundingClientRect();
+            return {
+              text: this.textContent,
+              disabled: this.disabled,
+              hidden: this.hidden,
+              focused: this.getRootNode().activeElement === this,
+              x: r.x,
+              y: r.y,
+              width: r.width,
+              height: r.height,
+            };
+          }`,
+          returnByValue: true,
+        });
+        described.push(result.value);
+      }
+      return described;
+    } finally {
+      await client.detach();
+    }
+  }
   async function selectedRect() {
-    return page.evaluate(() => {
-      const box = document
-        .querySelector('[data-openscreenshot-element-picker]')
-        ?.shadowRoot.querySelector('[data-selection]');
-      if (!box || box.hidden) return null;
-      const r = box.getBoundingClientRect();
-      return { x: r.x, y: r.y, width: r.width, height: r.height };
-    });
+    const [box] = await pickerNodes('[data-selection]');
+    if (!box || box.hidden) return null;
+    return { x: box.x, y: box.y, width: box.width, height: box.height };
   }
   async function control(label) {
-    return page.evaluate((label) => {
-      const root = document.querySelector('[data-openscreenshot-element-picker]').shadowRoot;
-      const button = [...root.querySelectorAll('button')].find(
-        (button) => button.textContent === label,
-      );
-      return button
-        ? {
-            disabled: button.disabled,
-            hidden: button.hidden,
-            focused: root.activeElement === button,
-          }
-        : null;
-    }, label);
+    const button = (await pickerNodes('button')).find((item) => item.text === label);
+    if (!button) return null;
+    return { disabled: button.disabled, hidden: button.hidden, focused: button.focused };
   }
   async function clickControl(label) {
-    const point = await page.evaluate((label) => {
-      const button = [
-        ...document
-          .querySelector('[data-openscreenshot-element-picker]')
-          .shadowRoot.querySelectorAll('button'),
-      ].find((button) => button.textContent === label);
-      const r = button.getBoundingClientRect();
-      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
-    }, label);
-    await page.mouse.click(point.x, point.y);
+    const button = (await pickerNodes('button')).find((item) => item.text === label);
+    await page.mouse.click(button.x + button.width / 2, button.y + button.height / 2);
   }
 
   await setup();
+  assert.equal(
+    await page.evaluate(
+      () => document.querySelector('[data-openscreenshot-element-picker]').shadowRoot,
+    ),
+    null,
+    'the picker shadow root is closed to the page',
+  );
   await page.mouse.move(130, 130);
   assert.deepEqual(
     await selectedRect(),

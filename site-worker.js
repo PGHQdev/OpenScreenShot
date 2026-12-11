@@ -231,7 +231,6 @@ const FEEDBACK_MAX_CONTACT = 200;
 /** Submissions one IP may make per window. The IP is used here and never stored. */
 const FEEDBACK_RATE_LIMIT = 5;
 const FEEDBACK_WINDOW_MS = 10 * 60 * 1000;
-const feedbackHits = new Map();
 
 /** Shape-check a value the client controls, and bound it. '' when it fails. */
 function boundedField(value, max, shape) {
@@ -248,19 +247,27 @@ function boundedField(value, max, shape) {
  * flooding. A Durable Object would make it exact, at the cost of a stateful
  * dependency for a form that sees a handful of writes a day.
  */
-function rateLimited(ip) {
-  if (!ip) return false;
-  const now = Date.now();
-  for (const [key, hits] of feedbackHits) {
-    const live = hits.filter((t) => now - t < FEEDBACK_WINDOW_MS);
-    if (live.length === 0) feedbackHits.delete(key);
-    else feedbackHits.set(key, live);
-  }
-  const mine = feedbackHits.get(ip) ?? [];
-  if (mine.length >= FEEDBACK_RATE_LIMIT) return true;
-  feedbackHits.set(ip, [...mine, now]);
-  return false;
+function makeLimiter() {
+  const hits = new Map();
+  return function limited(ip) {
+    if (!ip) return false;
+    const now = Date.now();
+    for (const [key, times] of hits) {
+      const live = times.filter((t) => now - t < FEEDBACK_WINDOW_MS);
+      if (live.length === 0) hits.delete(key);
+      else hits.set(key, live);
+    }
+    const mine = hits.get(ip) ?? [];
+    if (mine.length >= FEEDBACK_RATE_LIMIT) return true;
+    hits.set(ip, [...mine, now]);
+    return false;
+  };
 }
+
+// Separate buckets with the same cap. A burst of error reports must not lock
+// the uninstall form, and the other way around.
+const feedbackLimited = makeLimiter();
+const captureErrorLimited = makeLimiter();
 
 function feedbackJson(status, body) {
   return new Response(JSON.stringify(body), {
@@ -279,7 +286,7 @@ async function submitFeedback(request, env) {
     return feedbackJson(403, { error: 'origin' });
   }
   if (!env.FEEDBACK_DB) return feedbackJson(503, { error: 'unavailable' });
-  if (rateLimited(request.headers.get('CF-Connecting-IP'))) {
+  if (feedbackLimited(request.headers.get('CF-Connecting-IP'))) {
     return feedbackJson(429, { error: 'rate' });
   }
 
@@ -318,10 +325,42 @@ const CAPTURE_ERROR_MAX_CODE = 64;
 const CAPTURE_ERROR_MAX_VERSION = 32;
 const CAPTURE_ERROR_MAX_LOCALE = 16;
 
-function captureErrorOrigin(origin) {
-  if (!origin || origin === 'https://openscreenshot.app') return null;
-  if (/^(?:chrome|moz)-extension:\/\/[^/]+$/i.test(origin)) return origin;
+const CHROME_EXTENSION_ORIGIN = 'chrome-extension://hdabbojjccojlapnfjpdppcpfcnhgmdp';
+// Firefox's moz-extension origin is a UUID generated per profile
+// (extensions.webextensions.uuids), not the stable add-on id
+// openscreenshot@pghq.dev. There is no single published origin that every
+// install shares, so a UUID-shaped moz-extension origin is accepted.
+// CAPTURE_ERROR_ORIGINS can add further origins, such as an unpacked Chrome id.
+// The site itself does not call this endpoint; a missing Origin or
+// https://openscreenshot.app is refused. The popup always sends its extension origin.
+const MOZ_EXTENSION_ORIGIN =
+  /^moz-extension:\/\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function captureErrorOrigin(origin, env) {
+  if (!origin) return undefined;
+  const extra = String(env?.CAPTURE_ERROR_ORIGINS ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  if (origin === CHROME_EXTENSION_ORIGIN || extra.includes(origin)) return origin;
+  if (MOZ_EXTENSION_ORIGIN.test(origin)) return origin;
   return undefined;
+}
+
+function reportPageAddress(value) {
+  const raw = boundedField(value, CAPTURE_ERROR_MAX_URL);
+  if (!raw) return '';
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return '';
+    url.username = '';
+    url.password = '';
+    url.search = '';
+    url.hash = '';
+    return url.toString().slice(0, CAPTURE_ERROR_MAX_URL);
+  } catch {
+    return '';
+  }
 }
 
 function captureErrorJson(status, body, origin = null) {
@@ -338,7 +377,7 @@ function captureErrorJson(status, body, origin = null) {
 
 async function submitCaptureError(request, env) {
   const origin = request.headers.get('Origin');
-  const allowedOrigin = captureErrorOrigin(origin);
+  const allowedOrigin = captureErrorOrigin(origin, env);
   if (allowedOrigin === undefined) return captureErrorJson(403, { ok: false, error: 'origin' });
   if (request.method === 'OPTIONS') {
     return new Response(null, {
@@ -355,6 +394,9 @@ async function submitCaptureError(request, env) {
     return captureErrorJson(405, { ok: false, error: 'method' }, allowedOrigin);
   if (!env.FEEDBACK_DB)
     return captureErrorJson(503, { ok: false, error: 'unavailable' }, allowedOrigin);
+  if (captureErrorLimited(request.headers.get('CF-Connecting-IP') || 'unknown')) {
+    return captureErrorJson(429, { ok: false, error: 'rate' }, allowedOrigin);
+  }
 
   let payload;
   try {
@@ -369,7 +411,7 @@ async function submitCaptureError(request, env) {
   const version =
     boundedField(payload?.version, CAPTURE_ERROR_MAX_VERSION, /^[\w.+-]*$/) || 'unknown';
   const locale = boundedField(payload?.locale, CAPTURE_ERROR_MAX_LOCALE, /^[a-z-]*$/i) || 'en';
-  const url = boundedField(payload?.url, CAPTURE_ERROR_MAX_URL);
+  const url = reportPageAddress(payload?.url);
   const title = boundedField(payload?.title, CAPTURE_ERROR_MAX_TITLE);
   try {
     await env.FEEDBACK_DB.prepare(

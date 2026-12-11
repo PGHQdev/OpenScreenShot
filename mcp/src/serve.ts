@@ -3,6 +3,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { capture, CaptureOptions } from './capture.js';
 import { captureCloud } from './cli.js';
+import { HttpCaptureUrl, mcpPolicy } from './policy.js';
 import { Redact } from './redact.js';
 
 export function buildServer(): McpServer {
@@ -11,13 +12,16 @@ export function buildServer(): McpServer {
     'capture_screenshot',
     {
       description:
-        'Capture a PNG screenshot of a public web page via the system Chrome, or on ' +
-        'OpenScreenShot Cloud with cloud: true. ' +
+        'Capture a PNG screenshot of a public http or https page via the system Chrome, or on ' +
+        'OpenScreenShot Cloud with cloud: true. file:, data:, and other schemes are rejected. ' +
+        'Private, loopback, and link-local addresses are rejected unless the server was started ' +
+        'with OPENSCREENSHOT_ALLOW_PRIVATE=1. Cloud metadata addresses are always rejected. ' +
         'Use redact to cover elements, text patterns, or rectangles with black boxes before ' +
         'the screenshot is taken, in either mode. The capture fails with no image if a selector ' +
-        'matches nothing or the page changes during the capture.',
+        'matches nothing or the page changes during the capture. Redaction runs outside the ' +
+        "page's JavaScript world; it is not a guarantee against a hostile page.",
       inputSchema: {
-        url: z.string().url(),
+        url: HttpCaptureUrl,
         fullPage: z.boolean().optional(),
         width: z.number().int().min(200).max(3840).optional(),
         height: z.number().int().min(200).max(2160).optional(),
@@ -33,7 +37,10 @@ export function buildServer(): McpServer {
     },
     async ({ cloud, ...args }) => {
       const options = CaptureOptions.parse(args);
-      const png = cloud ? await captureCloud(options) : await capture(options);
+      const policy = mcpPolicy();
+      const png = cloud
+        ? await captureCloud(options, process.env, fetch, undefined, policy)
+        : await capture(options, { policy });
       return {
         content: [{ type: 'image', data: png.toString('base64'), mimeType: 'image/png' }],
       };

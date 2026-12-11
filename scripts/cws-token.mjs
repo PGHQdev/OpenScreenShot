@@ -3,7 +3,8 @@
 // Usage: CLIENT_ID=... CLIENT_SECRET=... node scripts/cws-token.mjs
 // Opens a browser, captures the code on a loopback port, prints the refresh token.
 import http from 'node:http';
-import { exec } from 'node:child_process';
+import { spawn } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
 
 const CLIENT_ID = process.env.CLIENT_ID;
 const CLIENT_SECRET = process.env.CLIENT_SECRET;
@@ -36,9 +37,13 @@ const server = http.createServer(async (req, res) => {
   });
   const json = await resp.json();
   if (json.refresh_token) {
-    console.log('\nREFRESH TOKEN:\n' + json.refresh_token + '\n');
+    const out = 'cws-refresh-token.txt';
+    writeFileSync(out, json.refresh_token + '\n', { mode: 0o600 });
+    console.log(
+      `\nRefresh token written to ${out} with mode 0600. It is a secret: store it, then delete the file. It was not printed.\n`,
+    );
   } else {
-    console.error('\nNo refresh_token in response:', json);
+    console.error('\nNo refresh_token in response. HTTP', resp.status);
   }
   server.close();
 });
@@ -56,7 +61,13 @@ server.listen(0, '127.0.0.1', () => {
       prompt: 'consent',
     });
   console.log('Opening browser… if it does not open, visit:\n' + authUrl + '\n');
-  const open =
-    process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'start' : 'xdg-open';
-  exec(`${open} "${authUrl}"`);
+  const command =
+    process.platform === 'darwin'
+      ? 'open'
+      : process.platform === 'win32'
+        ? 'explorer.exe'
+        : 'xdg-open';
+  const child = spawn(command, [authUrl], { detached: true, stdio: 'ignore' });
+  child.on('error', () => {});
+  child.unref();
 });

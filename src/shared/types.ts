@@ -126,6 +126,12 @@ export interface LastCapture {
   url?: string;
   capturedAt: number;
   id?: string;
+  /**
+   * Held only in session storage. Set for private-window captures and when
+   * capture history is off, so the editor can open the image without writing
+   * it to the persistent shelf.
+   */
+  ephemeral?: boolean;
 }
 
 /**
@@ -205,6 +211,11 @@ export interface Settings {
   captureAction: CaptureAction;
   /** When true, a toolbar-icon click captures the full page instead of opening the popup. */
   expressMode: boolean;
+  /**
+   * Keep recent captures, with page address and title, on this device.
+   * Private windows are never stored, whatever this is set to.
+   */
+  keepCaptureHistory: boolean;
   /** Beautify frame (editor). Sliders are 0..100; see src/editor/frame.ts. */
   beautifyEnabled: boolean;
   beautifyPadding: number;
@@ -238,6 +249,7 @@ export const DEFAULT_SETTINGS: Settings = {
   // On by default: the toolbar icon is the one-click full-page capture.
   // Existing installs are flipped once by migrateExpressDefault (storage.ts).
   expressMode: true,
+  keepCaptureHistory: true,
   beautifyEnabled: false,
   beautifyPadding: 40,
   beautifyRadius: 30,

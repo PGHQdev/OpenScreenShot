@@ -5,6 +5,9 @@ on:
     tags: ['v*']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 # Firefox submissions run independently of Chrome's review queue.
 concurrency:
   group: firefox-release
@@ -13,10 +16,14 @@ concurrency:
 jobs:
   package:
     runs-on: ubuntu-24.04
+    environment: amo
+    permissions:
+      contents: read
+      actions: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: pnpm
@@ -30,7 +37,7 @@ jobs:
       - run: pnpm run package:firefox
       - run: pnpm run lint:firefox
       - run: pnpm run source:firefox
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: firefox-submission
           path: openscreenshot-firefox-*.zip
@@ -46,7 +53,7 @@ jobs:
           --upload-source-code "openscreenshot-firefox-source-v${GITHUB_REF_NAME#v}.zip"
           --amo-metadata release/firefox/metadata.json
           --approval-timeout 0
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
           name: firefox-signed

@@ -24,7 +24,10 @@ export default defineConfig(({ mode }) => {
         gecko: {
           id: 'openscreenshot@pghq.dev',
           strict_min_version: '140.0',
-          data_collection_permissions: { required: ['none'] },
+          data_collection_permissions: {
+            required: ['none'],
+            optional: ['browsingActivity', 'websiteContent'],
+          },
         },
       },
       permissions: manifest.permissions.filter((p) => p !== 'offscreen'),

@@ -12,10 +12,10 @@ import { IS_FIREFOX } from '../shared/browser';
  *
  * Coordinates capture requests from the popup (and keyboard commands) and runs
  * them against the active tab using `activeTab` + `scripting` — no broad host
- * permissions. In-page work (measurement, scrolling, canvas compositing) is done
- * by injecting self-contained functions via `chrome.scripting.executeScript`;
- * the service worker itself only orchestrates and captures viewport tiles with
- * `chrome.tabs.captureVisibleTab`.
+ * permissions. In-page work (measurement, scrolling, overlays) is injected with
+ * `chrome.scripting.executeScript`. Stitching and cropping run in this process
+ * so captured pixels, which can include cross-origin frames, are not sent into
+ * the page renderer. Viewport tiles come from `chrome.tabs.captureVisibleTab`.
  *
  * After a capture completes, the image is stashed in storage, then delivered per
  * the user's capture action: opened in the editor, copied to the clipboard, or
@@ -50,15 +50,15 @@ import {
   splitHeight,
 } from '../shared/geometry';
 import { recordExportSuccess } from '../shared/rating';
+import { cropTile, stitchTiles } from '../shared/compose-capture';
+import { isExtensionSender } from './sender';
 import {
-  cropTile,
   getWindowViewport,
   getMetrics,
   hideFixedElements,
   prepareCapture,
   restoreCapture,
   scrollToPosition,
-  stitchTiles,
 } from '../content/scroll-capture';
 import { updateCaptureOverlay } from '../content/capture-overlay';
 import { selectRegion } from '../content/region-select';
@@ -325,12 +325,36 @@ chrome.commands.onCommand.addListener((command) => {
   if (mode) void handleCapture(mode).catch(onCaptureError);
 });
 
-chrome.runtime.onMessage.addListener((message: unknown, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
+  if (!isExtensionSender(sender)) return false;
   if (
     (message as { type?: string })?.type === 'RESTRICTED_POPUP_OPENED' ||
     (message as { type?: string })?.type === 'CAPTURE_ERROR_POPUP_OPENED'
   ) {
     void syncExpressMode();
+    return false;
+  }
+  if ((message as { type?: string })?.type === 'PICKER_PROBE') {
+    // The Firefox smoke arms this. A page cannot set the flag or read the rect.
+    const reported = message as { width?: unknown; height?: unknown };
+    const width = reported.width;
+    const height = reported.height;
+    const rect =
+      typeof width === 'number' &&
+      typeof height === 'number' &&
+      Number.isFinite(width) &&
+      Number.isFinite(height)
+        ? { width, height }
+        : null;
+    void (async () => {
+      try {
+        const stored = await chrome.storage.local.get('openscreenshot:picker-probe');
+        if (stored['openscreenshot:picker-probe'] !== true) return;
+        await chrome.storage.local.set({ 'openscreenshot:picker-rect': rect });
+      } catch {
+        // Unit tests run this worker without storage.
+      }
+    })();
     return false;
   }
   if ((message as { type?: string })?.type === 'GET_CAPTURE_PROGRESS') {
@@ -502,6 +526,7 @@ async function captureVisible(tab: chrome.tabs.Tab): Promise<void> {
       tab.title ?? '',
       tab.url ?? '',
       windowId,
+      tab.incognito === true,
     );
     if (delivered) broadcast({ type: 'CAPTURE_COMPLETE', imageUrl: dataUrl, width, height });
   } finally {
@@ -527,7 +552,7 @@ async function captureRegion(tab: chrome.tabs.Tab, repeat = false): Promise<void
   } else {
     rect = await execInTab(tabId, selectRegion, []);
     if (!rect) return; // user pressed Esc — nothing to capture
-    await setLastRegion(rect);
+    if (!tab.incognito) await setLastRegion(rect);
     await ensureRepeatMenuItem();
   }
   const windowId = tab.windowId ?? chrome.windows.WINDOW_ID_CURRENT;
@@ -539,7 +564,7 @@ async function captureRegion(tab: chrome.tabs.Tab, repeat = false): Promise<void
     const y = Math.round(rect.y * dpr);
     const w = Math.round(rect.width * dpr);
     const h = Math.round(rect.height * dpr);
-    const dataUrl = await execInTab(tabId, cropTile, [tile, x, y, w, h]);
+    const dataUrl = await cropTile(tile, x, y, w, h);
     const delivered = await deliverCapture(
       tabId,
       dataUrl,
@@ -549,6 +574,7 @@ async function captureRegion(tab: chrome.tabs.Tab, repeat = false): Promise<void
       tab.title ?? '',
       tab.url ?? '',
       windowId,
+      tab.incognito === true,
     );
     if (delivered) broadcast({ type: 'CAPTURE_COMPLETE', imageUrl: dataUrl, width: w, height: h });
   } finally {
@@ -558,6 +584,14 @@ async function captureRegion(tab: chrome.tabs.Tab, repeat = false): Promise<void
 
 async function captureElement(tab: chrome.tabs.Tab): Promise<void> {
   const tabId = tab.id as number;
+  let probe: boolean;
+  try {
+    const stored = await chrome.storage.local.get('openscreenshot:picker-probe');
+    probe = stored['openscreenshot:picker-probe'] === true;
+    if (probe) await chrome.storage.local.remove('openscreenshot:picker-rect');
+  } catch {
+    probe = false;
+  }
   const selection = await execInTab(tabId, selectElement, [
     {
       title: chrome.i18n.getMessage('elementPickerTitle'),
@@ -570,6 +604,7 @@ async function captureElement(tab: chrome.tabs.Tab): Promise<void> {
       larger: chrome.i18n.getMessage('elementPickerLarger'),
       smaller: chrome.i18n.getMessage('elementPickerSmaller'),
     },
+    probe,
   ]);
   if (!selection) return;
 
@@ -613,7 +648,7 @@ async function captureElement(tab: chrome.tabs.Tab): Promise<void> {
     const y = Math.round(rect.y * dpr);
     const width = Math.round((rect.x + rect.width) * dpr) - x;
     const height = Math.round((rect.y + rect.height) * dpr) - y;
-    const dataUrl = await execInTab(tabId, cropTile, [tile, x, y, width, height]);
+    const dataUrl = await cropTile(tile, x, y, width, height);
     const delivered = await deliverCapture(
       tabId,
       dataUrl,
@@ -623,6 +658,7 @@ async function captureElement(tab: chrome.tabs.Tab): Promise<void> {
       tab.title ?? '',
       tab.url ?? '',
       windowId,
+      tab.incognito === true,
     );
     if (delivered) broadcast({ type: 'CAPTURE_COMPLETE', imageUrl: dataUrl, width, height });
   } finally {
@@ -674,6 +710,7 @@ async function captureFullPage(tab: chrome.tabs.Tab): Promise<void> {
         h: Math.round(metrics.viewportHeight * dpr),
       };
   const canvasWidth = crop.w;
+  const persistHistory = !tab.incognito && (await getSettings()).keepCaptureHistory !== false;
 
   await openCaptureProgress(windowId);
   try {
@@ -690,27 +727,36 @@ async function captureFullPage(tab: chrome.tabs.Tab): Promise<void> {
         const partTiles = tiles
           .filter((t) => t.y < part.top + part.height && t.y + crop.h > part.top)
           .map((t) => ({ dataUrl: t.dataUrl, y: t.y - part.top }));
-        const dataUrl = await execInTab(tabId, stitchTiles, [
-          partTiles,
-          canvasWidth,
-          part.height,
-          crop,
-        ]);
+        const dataUrl = await stitchTiles(partTiles, canvasWidth, part.height, crop);
         if (stitched === 0) firstPartUrl = dataUrl;
         if (parts.length > 1) {
           captureIds.push(
-            await setLastCapture(
-              {
-                dataUrl,
-                width: canvasWidth,
-                height: part.height,
-                mode: 'full-page',
-                title: tab.title ?? '',
-                url: tab.url ?? '',
-                capturedAt: Date.now(),
-              },
-              stitched + 1,
-            ),
+            await (persistHistory
+              ? setLastCapture(
+                  {
+                    dataUrl,
+                    width: canvasWidth,
+                    height: part.height,
+                    mode: 'full-page',
+                    title: tab.title ?? '',
+                    url: tab.url ?? '',
+                    capturedAt: Date.now(),
+                  },
+                  stitched + 1,
+                )
+              : setLastCapture(
+                  {
+                    dataUrl,
+                    width: canvasWidth,
+                    height: part.height,
+                    mode: 'full-page',
+                    title: tab.title ?? '',
+                    url: tab.url ?? '',
+                    capturedAt: Date.now(),
+                  },
+                  stitched + 1,
+                  false,
+                )),
           );
         }
         stitched++;
@@ -763,6 +809,7 @@ async function captureFullPage(tab: chrome.tabs.Tab): Promise<void> {
             tab.title ?? '',
             tab.url ?? '',
             windowId,
+            tab.incognito === true,
           );
     if (delivered) {
       broadcast({
@@ -804,9 +851,11 @@ async function removeCaptureProgress(tabId: number): Promise<void> {
 }
 
 /**
- * Deliver a finished capture the way the user asked for. Every path stashes the
- * capture first, so the popup's "Reopen last" link still works after a quick
- * capture. Settings are read here rather than passed down: a full-page capture
+ * Deliver a finished capture the way the user asked for. A persisted capture is
+ * stashed first, so the popup's "Reopen last" link still works after a quick
+ * capture. Private-window captures and captures taken with history off stay in
+ * session storage so the editor can open them, and they are not added to the
+ * shelf. Settings are read here rather than passed down: a full-page capture
  * can take seconds, and the newest value is the one the user meant.
  *
  * Returns whether delivery actually happened — callers broadcast `CAPTURE_COMPLETE`
@@ -822,8 +871,11 @@ async function deliverCapture(
   title: string,
   url: string,
   windowId: number,
+  incognito = false,
 ): Promise<boolean> {
-  const captureId = await setLastCapture({
+  const settings = await getSettings();
+  const persist = !incognito && settings.keepCaptureHistory !== false;
+  const record = {
     dataUrl,
     width,
     height,
@@ -831,13 +883,13 @@ async function deliverCapture(
     title,
     url,
     capturedAt: Date.now(),
-  });
-  const settings = await getSettings();
+  };
+  const captureId = persist ? await setLastCapture(record) : await setLastCapture(record, 1, false);
   const action = normalizeCaptureAction(settings.captureAction);
 
   if (action === 'editor') {
     if (!(await finishCaptureProgress('editor', windowId, captureId))) {
-      await chrome.tabs.create({ url: EDITOR_URL, windowId });
+      await chrome.tabs.create({ url: `${EDITOR_URL}?capture=${captureId}`, windowId });
     }
     // The editor tab is the confirmation, so any progress badge left by a
     // full-page stitch hands the badge back here. The clipboard and download

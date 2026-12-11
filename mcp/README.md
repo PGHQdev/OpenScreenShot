@@ -19,6 +19,19 @@ Local by default, with no account and no API key. [OpenScreenShot Cloud](#opensc
 
 ---
 
+## Breaking changes in 3.0.0
+
+- MCP captures refuse private, loopback, and link-local addresses, including a public name that resolves to one, unless `OPENSCREENSHOT_ALLOW_PRIVATE=1`. The CLI still captures those dev servers. Both modes refuse `file:` and `data:` URLs, and cloud metadata addresses (`169.254.0.0/16` and `fd00:ec2::254`).
+- MCP no longer turns the Chrome sandbox off when `CI` is set. Pass `--no-sandbox` or set `OPENSCREENSHOT_NO_SANDBOX=1`. The CLI still turns it off when `CI` is set.
+- The fixed Chrome 131 user agent is gone. Chrome sends its own.
+- A full-page capture taller than 16384px fails.
+- A custom Cloud base URL must be `https`, except `http` on localhost.
+- A name is resolved once, and Chrome connects to that address through a local proxy. In MCP mode the name is refused if any address in that answer is disallowed. If the first address cannot be reached, the next address from that answer is tried.
+- When `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` is set, that connection is sent through the proxy after the address check. A scheme-less `host:port` is treated as `http`. Any other value, such as `socks5://`, fails the capture instead of connecting directly. `NO_PROXY` still connects directly. A configured proxy used to be ignored.
+- Names are resolved on this machine before the connection, including for Cloud captures. A network where only the corporate proxy can resolve names cannot capture those names.
+- The extension leaves the page address and title out of an error report unless you check **Include page address and title**. The query and fragment are never included.
+- Private-window captures, and captures taken with history off, stay out of the history shelf.
+
 ## Quick start
 
 ```sh
@@ -88,8 +101,8 @@ See [Redaction](#redaction) for how it works and what it can miss.
 Local output is always PNG. A `.jpg` or `.pdf` file name does not convert it. For other
 formats, use `--cloud` with `--format`.
 
-A narrow viewport changes the layout width only. The CLI keeps a desktop user agent, so it
-does not emulate a phone's touch input or pixel ratio.
+A narrow viewport changes the layout width only. Chrome sends its own user agent, and the
+capture does not emulate a phone's touch input or pixel ratio.
 
 ### Exit codes
 
@@ -124,10 +137,16 @@ Clients that use an `mcpServers` object (Claude Desktop, Cursor, Windsurf, and o
 }
 ```
 
+`npx -y openscreenshot` installs the current release. To stay on the release you have reviewed, pin it:
+
+```json
+"args": ["-y", "openscreenshot@3.0.0"]
+```
+
 Claude Code:
 
 ```sh
-claude mcp add openscreenshot -- npx -y openscreenshot
+claude mcp add openscreenshot -- npx -y openscreenshot@3.0.0
 ```
 
 Restart or reload the client after you save the config. The client must find `npx` (or
@@ -137,7 +156,7 @@ Restart or reload the client after you save the config. The client must find `np
 
 | Input      | Type    | Default | Notes                                                         |
 | ---------- | ------- | ------- | ------------------------------------------------------------- |
-| `url`      | string  | —       | Required. A full page URL.                                    |
+| `url`      | string  | —       | Required. An `http` or `https` URL.                           |
 | `fullPage` | boolean | `false` | Capture the whole page.                                       |
 | `width`    | integer | `1280`  | 200 to 3840.                                                  |
 | `height`   | integer | `800`   | 200 to 2160.                                                  |
@@ -194,12 +213,25 @@ Patterns can miss text. They do not find text split across elements, text drawn 
 canvas or an image, or a format they do not know. They can also cover text that only looks
 like a match. Look at the image before you share it.
 
+Redaction looks up elements outside the page's own JavaScript world, so a page cannot
+hide a target by replacing `querySelector` or `getBoundingClientRect`. That does not make
+it a guarantee against a hostile page: text in a canvas or an image, and a page that
+changes after the boxes are placed, can still leave something visible. A page that moves
+a target fails the capture. A full-page capture taller than 16384px fails instead of
+growing the viewport without a limit.
+
 ## What it can and cannot capture
 
 Each capture starts a fresh headless browser with an empty profile.
 
-- **It can** capture any page a signed-out visitor can see: public sites, docs, status
-  pages, staging builds, and `localhost` dev servers.
+- **The CLI can** capture any `http` or `https` page a signed-out visitor can see: public
+  sites, docs, status pages, staging builds, and `localhost` or other private-network dev
+  servers. `file:`, `data:`, and other schemes are rejected. Cloud metadata addresses
+  (`169.254.0.0/16` and `fd00:ec2::254`) are rejected too, including after a redirect.
+- **MCP mode** captures public `http` and `https` pages only. Private, loopback, and
+  link-local addresses are rejected, including a public name that resolves to one, unless
+  you set `OPENSCREENSHOT_ALLOW_PRIVATE=1` in the server environment. Metadata addresses
+  stay blocked either way.
 - **It cannot** see your cookies or signed-in sessions. A page behind a login shows the
   login screen.
 - **It does not** click, type, wait for a selector, or set cookies. Navigation waits until
@@ -243,12 +275,18 @@ and `--height` work as in local mode.
 
 The CLI uses the first API key that it finds:
 
-1. `--key osc_live_…`
+1. `--key osc_live_…` or `--key-file path` (or `--key -` to read stdin)
 2. The `OPENSCREENSHOT_API_KEY` environment variable
 3. The key that `auth login` stored
 
+`--key` puts the key in the process list and in shell history. Prefer the environment
+variable or `--key-file`. The stored key is written so that only your user can read it,
+including when the file already existed with looser permissions.
+
 The base URL is `--cloud <url>`, then `OPENSCREENSHOT_CLOUD_URL`, then
-`https://cloud.openscreenshot.app`.
+`https://cloud.openscreenshot.app`. It must be `https`, except `http` on localhost for
+a local Cloud server. The sign-in page has to be on that same origin; anything else is
+printed and not opened. A host outside `openscreenshot.app` prints a warning.
 
 `--redact`, `--redact-pattern`, and `--redact-rect` work with `--cloud`. The Cloud server draws
 the black boxes before it returns the image. Redaction needs PNG output. As in local mode, a
@@ -319,8 +357,19 @@ has no extra wait option yet.
 - In MCP mode, your client receives the image. If the client uses a hosted model, it may
   send the image to that model's provider. Use `redact` to cover data before the image
   leaves the tool.
-- The headless browser runs with `--no-sandbox` so it works in containers and CI. Capture
-  only URLs you trust.
+- Chrome's renderer sandbox stays on. It is turned off when you pass `--no-sandbox`
+  or set `OPENSCREENSHOT_NO_SANDBOX=1`, or when the process is root. The CLI also
+  turns it off when `CI` is set. MCP mode does not, so an agent in CI still renders
+  with the sandbox unless you opt out explicitly. A warning is printed whenever the
+  sandbox is off. If Chrome cannot start with the sandbox, the error names that opt-out.
+- Names are resolved once on this machine, then Chrome connects through a local proxy
+  to that address, so a later DNS answer cannot point the same name somewhere else
+  during the capture. Cloud captures check the name the same way before the URL is
+  sent. A network where only the corporate proxy can resolve a name cannot capture it.
+  If `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` is set, the local proxy forwards the
+  already-checked connection through it. A scheme-less `host:port` is `http`. `socks`
+  and any other scheme fail the capture instead of connecting directly. `NO_PROXY`
+  is connected to directly. The proxy URL can include a username and password.
 
 ## Links
 

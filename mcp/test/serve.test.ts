@@ -3,6 +3,12 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { buildServer } from '../src/serve';
 
+// Cloud mode resolves the page name before calling Cloud. Pin a public address
+// so this file does not depend on the machine's DNS.
+vi.mock('node:dns/promises', () => ({
+  lookup: async () => [{ address: '93.184.216.34', family: 4 }],
+}));
+
 test('server exposes capture_screenshot', async () => {
   const server = buildServer();
   const client = new Client({ name: 'test', version: '0.0.0' });
@@ -44,4 +50,24 @@ test('capture_screenshot with cloud renders on OpenScreenShot Cloud', async () =
   await client.close();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+});
+
+test('capture_screenshot rejects file and loopback urls', async () => {
+  vi.stubEnv('OPENSCREENSHOT_ALLOW_PRIVATE', '');
+  const server = buildServer();
+  const client = new Client({ name: 'test', version: '0.0.0' });
+  const [clientT, serverT] = InMemoryTransport.createLinkedPair();
+  await Promise.all([server.connect(serverT), client.connect(clientT)]);
+  const fileUrl = await client.callTool({
+    name: 'capture_screenshot',
+    arguments: { url: 'file:///etc/passwd' },
+  });
+  const loopback = await client.callTool({
+    name: 'capture_screenshot',
+    arguments: { url: 'http://127.0.0.1/' },
+  });
+  expect(fileUrl.isError).toBe(true);
+  expect(loopback.isError).toBe(true);
+  await client.close();
+  vi.unstubAllEnvs();
 });

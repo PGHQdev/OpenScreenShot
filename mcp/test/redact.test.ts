@@ -31,6 +31,21 @@ const PAGES: Record<string, string> = {
   '/filtered': `<html style="filter:invert(1)"><body style="margin:0;background:#fff">
     <div id="card" style="${at(10, 10, 'width:100px;height:50px;background:#0ff')}"></div>
   </body></html>`,
+  '/poison': `<body style="margin:0;background:#fff">
+    <div id="card" style="${at(10, 10, 'width:100px;height:50px;background:#f00')}"></div>
+    <script>
+      const empty = function() { return []; };
+      Document.prototype.querySelectorAll = empty;
+      Element.prototype.querySelectorAll = empty;
+      ShadowRoot.prototype.querySelectorAll = empty;
+      Element.prototype.getBoundingClientRect = function() { return new DOMRect(); };
+      Range.prototype.getBoundingClientRect = function() { return new DOMRect(); };
+      Range.prototype.getClientRects = empty;
+      Element.prototype.closest = function() { return null; };
+      Object.defineProperty(Element.prototype, 'scrollHeight', { get() { return 999999; } });
+    </script>
+  </body>`,
+  '/too-tall': `<body style="margin:0;height:20000px;background:#fff"></body>`,
 };
 
 let server: Server;
@@ -127,6 +142,15 @@ describe('capture with redact', () => {
     await expect(
       shot('/', { redact: { rects: [{ x: 500, y: 0, width: 5, height: 5 }] } }),
     ).rejects.toThrow('outside the 400x300 image');
+  });
+
+  test('prototype overrides in the page cannot hide a redaction target', async () => {
+    const png = await shot('/poison', { redact: { selectors: ['#card'] } });
+    expect(png.pixel(60, 35)).toEqual(BLACK);
+  });
+
+  test('a page taller than the texture limit fails before a huge viewport is set', async () => {
+    await expect(shot('/too-tall', { fullPage: true })).rejects.toThrow(/16384/);
   });
 
   test('a target that moves during the capture fails', async () => {

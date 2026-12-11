@@ -494,16 +494,28 @@ async function testEditor(browser, base, messages) {
   await page.evaluate(() => {
     document.querySelector('.modal').scrollTop = 200;
   });
+  // The dialog focuses itself in an effect. Tabbing before that lands on the canvas.
+  await page.waitForFunction(() => !!document.activeElement?.closest?.('.modal'));
   let stayedInModal = true;
+  let escaped = '';
   for (let i = 0; i < focusableCount + 3; i++) {
     await page.keyboard.press('Tab');
-    const inside = await page.evaluate(
-      () =>
-        !!document.activeElement?.closest?.('.modal') && document.activeElement !== document.body,
-    );
-    if (!inside) stayedInModal = false;
+    const inside = await page.evaluate(() => {
+      const el = document.activeElement;
+      const ok = !!el?.closest?.('.modal') && el !== document.body;
+      if (ok) return true;
+      return `${el?.tagName ?? 'null'}.${el?.className ?? ''} ${el?.id ?? ''} ${el?.getAttribute?.('aria-label') ?? ''}`;
+    });
+    if (inside !== true) {
+      stayedInModal = false;
+      escaped = `tab ${i + 1}: ${inside}`;
+      break;
+    }
   }
-  assert(stayedInModal, `Tab pressed ${focusableCount + 3} times stayed inside the scrolled modal`);
+  assert(
+    stayedInModal,
+    `Tab pressed ${focusableCount + 3} times stayed inside the scrolled modal (${escaped})`,
+  );
   await page.keyboard.press('Escape');
 
   step('EDITOR — shortcut sheet (?) also scrolls and stacks its grid below --bp-sm');

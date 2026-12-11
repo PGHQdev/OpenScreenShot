@@ -73,7 +73,9 @@ export as PNG, JPEG, WebP, or PDF, and record a tab. Everything runs on your dev
 </div>
 
 Capture the whole web page, crop it, mark it up, blur what is private, and save it as an
-image or a PDF. Every step runs in your browser: nothing is uploaded, and there is no account.
+image or a PDF. Every step runs in your browser, and there is no account. Screenshots stay
+on your device. The only thing the extension can send is an error report you review and
+choose to send after a failed capture. See [PRIVACY.md](./PRIVACY.md).
 
 ## Capture → edit → share
 

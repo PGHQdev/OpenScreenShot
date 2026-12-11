@@ -2782,5 +2782,41 @@
   "ctlNoTarget": {
     "message": "Abre esta página con el icono de OpenScreenShot de la barra de herramientas, en la pestaña que quieres grabar.",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
+  },
+  "captureReportIncludePage": {
+    "message": "Incluir la dirección y el título de la página",
+    "description": "Informe de error: casilla desactivada por defecto."
+  },
+  "captureReportPageAddress": {
+    "message": "Dirección de la página",
+    "description": "Informe de error: etiqueta de la dirección."
+  },
+  "captureReportPageTitle": {
+    "message": "Título de la página",
+    "description": "Informe de error: etiqueta del título."
+  },
+  "captureReportPageNote": {
+    "message": "Se quitan la consulta y el fragmento. Déjalo sin marcar para que la dirección y el título se queden en este dispositivo.",
+    "description": "Informe de error: la dirección es opcional y se recorta."
+  },
+  "captureReportPermissionDenied": {
+    "message": "El navegador no permitió incluir la dirección. Desmarca la opción para enviar el informe sin la dirección ni el título.",
+    "description": "Informe de error: permiso de datos denegado."
+  },
+  "settingsKeepHistory": {
+    "message": "Conservar el historial de capturas",
+    "description": "Ajustes: guarda las capturas recientes en este dispositivo."
+  },
+  "settingsKeepHistoryHint": {
+    "message": "Guarda las capturas recientes en este dispositivo, con su dirección y título. Las ventanas privadas no se guardan.",
+    "description": "Ajustes: explica el historial y las ventanas privadas."
+  },
+  "settingsClearHistory": {
+    "message": "Borrar el historial de capturas",
+    "description": "Ajustes: elimina las capturas y los borradores."
+  },
+  "settingsHistoryCleared": {
+    "message": "Historial de capturas borrado.",
+    "description": "Ajustes: confirmación tras borrar el historial."
   }
 }

@@ -313,14 +313,46 @@ export async function listCaptureHistory(): Promise<CaptureHistoryEntry[]> {
   });
 }
 
+const EPHEMERAL_KEY = 'openscreenshot:ephemeral-captures';
+const EPHEMERAL_LIMIT = 12;
+
+async function readEphemeralBag(): Promise<Record<string, LastCapture>> {
+  const session = chrome.storage?.session;
+  if (!session) return {};
+  const stored = await session.get(EPHEMERAL_KEY);
+  return (stored[EPHEMERAL_KEY] as Record<string, LastCapture> | undefined) ?? {};
+}
+
+async function writeEphemeral(capture: LastCapture): Promise<void> {
+  const session = chrome.storage.session;
+  const bag = await readEphemeralBag();
+  bag[capture.id as string] = capture;
+  const newest = Object.values(bag).sort((a, b) => b.capturedAt - a.capturedAt);
+  const keep = new Set(newest.slice(0, EPHEMERAL_LIMIT).map((entry) => entry.id));
+  for (const id of Object.keys(bag)) if (!keep.has(id)) delete bag[id];
+  await session.set({ [EPHEMERAL_KEY]: bag });
+}
+
 /**
  * Stash a capture: thumbnail it, prepend it to the shelf, evict past the
  * count and byte budgets, keeping at least the newest `floor` entries. The
  * thumbnail encode runs *before* the lock is taken — see `withCaptureLock`'s
  * own doc comment for why.
+ *
+ * `persist` false keeps the image in session storage only. Private-window
+ * captures and captures taken while history is off use that path, so they
+ * are not written to the profile and do not outlive the browser session.
  */
-export async function setLastCapture(capture: LastCapture, floor = 1): Promise<string> {
+export async function setLastCapture(
+  capture: LastCapture,
+  floor = 1,
+  persist = true,
+): Promise<string> {
   const id = crypto.randomUUID();
+  if (!persist) {
+    await writeEphemeral({ ...capture, id, ephemeral: true });
+    return id;
+  }
   const thumbnail = await safeThumbnail(capture.dataUrl);
   const entry: CaptureHistoryEntry = {
     id,
@@ -363,6 +395,8 @@ export async function setLastCapture(capture: LastCapture, floor = 1): Promise<s
  * shows for a row deleted from another tab entirely.
  */
 export async function openCapture(id: string): Promise<LastCapture | null> {
+  const ephemeral = (await readEphemeralBag())[id];
+  if (ephemeral) return ephemeral;
   const list = await listCaptureHistory();
   const entry = list.find((e) => e.id === id);
   if (!entry) return null;
@@ -390,6 +424,20 @@ export async function getLastCapture(): Promise<LastCapture | null> {
 /** True if the shelf has at least one capture — reads thumbnails only. */
 export async function hasLastCapture(): Promise<boolean> {
   return (await listCaptureHistory()).length > 0;
+}
+
+/** Drop the shelf, its images, session-only captures, and editor drafts. */
+export async function clearCaptureHistory(): Promise<void> {
+  await withCaptureLock(async () => {
+    await migrateLegacyCaptureLocked();
+    const list = await readCaptureList();
+    await chrome.storage.local.set({ [CAPTURES_KEY]: [] });
+    await chrome.storage.local.remove(LAST_CAPTURE_KEY);
+    for (const entry of list) await chrome.storage.local.remove(captureImageKey(entry.id));
+  });
+  await chrome.storage.session?.remove(EPHEMERAL_KEY);
+  await clearDraft();
+  await clearDraftImage();
 }
 
 /** Remove one shelf entry and its full image. A no-op if `id` is not there. */

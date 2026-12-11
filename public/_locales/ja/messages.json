@@ -2782,5 +2782,41 @@
   "ctlNoTarget": {
     "message": "録画するタブで、ツールバーの OpenScreenShot アイコンからこのページを開いてください。",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
+  },
+  "captureReportIncludePage": {
+    "message": "ページのアドレスとタイトルを含める",
+    "description": "エラー報告: 既定ではオフのチェックボックス。"
+  },
+  "captureReportPageAddress": {
+    "message": "ページのアドレス",
+    "description": "エラー報告: アドレスのラベル。"
+  },
+  "captureReportPageTitle": {
+    "message": "ページのタイトル",
+    "description": "エラー報告: タイトルのラベル。"
+  },
+  "captureReportPageNote": {
+    "message": "クエリとフラグメントは除きます。オフのままにすると、アドレスとタイトルはこのデバイスに残ります。",
+    "description": "エラー報告: アドレスは任意で、送信前に短縮されます。"
+  },
+  "captureReportPermissionDenied": {
+    "message": "ブラウザがページのアドレスを含めることを許可しませんでした。チェックを外すと、アドレスとタイトルなしで報告を送れます。",
+    "description": "エラー報告: データ収集の許可が拒否された。"
+  },
+  "settingsKeepHistory": {
+    "message": "キャプチャ履歴を残す",
+    "description": "設定: 最近のキャプチャをこのデバイスに保存します。"
+  },
+  "settingsKeepHistoryHint": {
+    "message": "最近のスクリーンショットを、ページのアドレスとタイトルとともにこのデバイスに保存します。プライベートウィンドウは保存されません。",
+    "description": "設定: 履歴とプライベートウィンドウの説明。"
+  },
+  "settingsClearHistory": {
+    "message": "キャプチャ履歴を消去",
+    "description": "設定: 保存したキャプチャと下書きを削除します。"
+  },
+  "settingsHistoryCleared": {
+    "message": "キャプチャ履歴を消去しました。",
+    "description": "設定: 消去後の確認。"
   }
 }

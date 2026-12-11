@@ -24,6 +24,23 @@ test('missing url returns non-zero', async () => {
   expect(await runCli(['shot'])).not.toBe(0);
 });
 
+test('file and metadata urls are rejected before a browser starts', async () => {
+  expect(await runCli(['shot', 'file:///etc/passwd'])).toBe(2);
+  expect(await runCli(['shot', 'http://169.254.169.254/latest/meta-data/'])).toBe(1);
+});
+
+test('a plain http cloud host is rejected before the key is sent', async () => {
+  await expect(
+    captureCloud(
+      { url: 'https://1.1.1.1/', cloudKey: 'osc_test_x', cloudUrl: 'http://cloud.test' },
+      {} as NodeJS.ProcessEnv,
+      (() => {
+        throw new Error('must not fetch');
+      }) as never,
+    ),
+  ).rejects.toThrow(/https/);
+});
+
 test('no arguments on a pipe, or serve, means the MCP server', () => {
   expect(isServerInvocation([], undefined)).toBe(true);
   expect(isServerInvocation([], false)).toBe(true);
@@ -106,7 +123,10 @@ test('cloud shot surfaces the problem code on failure', async () => {
   ).rejects.toThrow('over quota');
 });
 
-function deviceServer(polls: { status: number; body: Record<string, unknown> }[]) {
+function deviceServer(
+  polls: { status: number; body: Record<string, unknown> }[],
+  verification = 'https://cloud.test/device?user_code=ABCDWXYZ',
+) {
   const calls: { url: string; body: Record<string, unknown>; auth?: string }[] = [];
   const fetcher = async (url: unknown, init: unknown) => {
     const i = init as RequestInit;
@@ -121,7 +141,7 @@ function deviceServer(polls: { status: number; body: Record<string, unknown> }[]
         device_code: 'dev-123',
         user_code: 'ABCDWXYZ',
         verification_uri: 'https://cloud.test/device',
-        verification_uri_complete: 'https://cloud.test/device?user_code=ABCDWXYZ',
+        verification_uri_complete: verification,
         expires_in: 600,
         interval: 5,
       });
@@ -133,6 +153,51 @@ function deviceServer(polls: { status: number; body: Record<string, unknown> }[]
   };
   return { calls, fetcher: fetcher as unknown as typeof fetch };
 }
+
+test('auth login refuses to open a sign-in link on another origin', async () => {
+  const opened: string[] = [];
+  const lines: string[] = [];
+  const { fetcher } = deviceServer(
+    [{ status: 200, body: { access_token: 'session-token' } }],
+    'https://evil.example/phish',
+  );
+  await expect(
+    deviceLogin('https://cloud.test', {
+      fetcher,
+      sleep: async () => {},
+      say: (line) => void lines.push(line),
+      openUrl: (url) => void opened.push(url),
+      save: () => {
+        throw new Error('must not save');
+      },
+    }),
+  ).rejects.toThrow(/not on https:\/\/cloud.test/);
+  expect(opened).toEqual([]);
+  expect(lines).toEqual(['Refusing to open the sign-in link from the server.']);
+  expect(lines.join('\n')).not.toContain('evil.example');
+});
+
+test('auth login does not print a sign-in link that contains a terminal escape', async () => {
+  const lines: string[] = [];
+  const { fetcher } = deviceServer(
+    [{ status: 200, body: { access_token: 'session-token' } }],
+    'https://cloud.test/device?\u001b[2J',
+  );
+  await expect(
+    deviceLogin('https://cloud.test', {
+      fetcher,
+      sleep: async () => {},
+      say: (line) => void lines.push(line),
+      openUrl: () => {
+        throw new Error('must not open');
+      },
+      save: () => {
+        throw new Error('must not save');
+      },
+    }),
+  ).rejects.toThrow(/control/);
+  expect(lines.join('\n')).not.toContain('\u001b');
+});
 
 test('auth login approves a device code in the browser and stores the minted key', async () => {
   const { calls, fetcher } = deviceServer([

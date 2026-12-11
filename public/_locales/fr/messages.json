@@ -2782,5 +2782,41 @@
   "ctlNoTarget": {
     "message": "Ouvrez cette page avec l’icône OpenScreenShot de la barre d’outils, sur l’onglet à enregistrer.",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
+  },
+  "captureReportIncludePage": {
+    "message": "Inclure l’adresse et le titre de la page",
+    "description": "Rapport d’erreur : case décochée par défaut."
+  },
+  "captureReportPageAddress": {
+    "message": "Adresse de la page",
+    "description": "Rapport d’erreur : libellé de l’adresse."
+  },
+  "captureReportPageTitle": {
+    "message": "Titre de la page",
+    "description": "Rapport d’erreur : libellé du titre."
+  },
+  "captureReportPageNote": {
+    "message": "La requête et le fragment sont retirés. Laissez ceci décoché pour garder l’adresse et le titre sur cet appareil.",
+    "description": "Rapport d’erreur : l’adresse est facultative et raccourcie."
+  },
+  "captureReportPermissionDenied": {
+    "message": "Le navigateur n’a pas autorisé l’adresse. Décochez l’option pour envoyer le rapport sans l’adresse ni le titre.",
+    "description": "Rapport d’erreur : permission de données refusée."
+  },
+  "settingsKeepHistory": {
+    "message": "Conserver l’historique des captures",
+    "description": "Réglages : enregistre les captures récentes sur cet appareil."
+  },
+  "settingsKeepHistoryHint": {
+    "message": "Enregistre les captures récentes sur cet appareil, avec leur adresse et leur titre. Les fenêtres privées ne sont jamais enregistrées.",
+    "description": "Réglages : explique l’historique et les fenêtres privées."
+  },
+  "settingsClearHistory": {
+    "message": "Effacer l’historique des captures",
+    "description": "Réglages : supprime les captures et les brouillons."
+  },
+  "settingsHistoryCleared": {
+    "message": "Historique des captures effacé.",
+    "description": "Réglages : confirmation après l’effacement."
   }
 }

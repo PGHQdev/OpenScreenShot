@@ -24,7 +24,10 @@ browser-protected pages cannot be captured. Desktop Firefox 140 or later require
 
 **Support/source:** https://github.com/pghqdev/OpenScreenShot
 
-**Privacy:** The Firefox add-on does not collect or transmit screenshots, browsing
-history or usage telemetry. Images and settings are stored locally in the browser.
-User-initiated support and donation links open external websites subject to their
-own privacy policies.
+**Privacy:** The Firefox add-on does not collect screenshots or usage telemetry.
+Images, settings, and capture history stay in the browser. Private windows are not
+saved to history. If a capture fails, the user can send an optional error report.
+The page address and title are omitted unless the user checks a box and grants the
+optional browsing-activity and website-content permission; the query string and
+fragment are removed. User-initiated support and donation links open external
+websites subject to their own privacy policies.

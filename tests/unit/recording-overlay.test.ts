@@ -100,4 +100,13 @@ describe('the in-page logger', () => {
   it('adds nothing to the page', () => {
     expect(SOURCE).not.toMatch(/createElement|appendChild|attachShadow|insertAdjacent/);
   });
+
+  it('ignores synthetic pointer events', () => {
+    expect(SOURCE).toMatch(
+      /function onMove\(e: MouseEvent\): void \{\n\s+if \(!e\.isTrusted\) return;/,
+    );
+    expect(SOURCE).toMatch(
+      /function onDown\(e: MouseEvent\): void \{\n\s+if \(!e\.isTrusted\) return;/,
+    );
+  });
 });
