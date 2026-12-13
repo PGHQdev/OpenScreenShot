@@ -24,6 +24,12 @@ A menu or tooltip often closes when you click elsewhere. Set **Delay** to 3, 5, 
 
 The delay runs before a region selection starts, so a drag can still close the menu. For a hover state, use **Visible Area** with a delay and crop afterward with **Crop** (`C`). You can also select the region once, then use **Repeat region** from the right-click menu with a delay: it captures the same rectangle without another drag.
 
+## Import a capture from a remote browser
+
+If the issue appears in a [browser running inside your browser](https://cloudbrowser.tv/browser-in-browser), capture the page in the inner browser. A full-page capture of the local viewer can show the streamed desktop, but it cannot scroll the remote page to reveal content below the visible area.
+
+Save a PNG from the inner browser or its automation client to your computer. Open an OpenScreenShot editor tab, then [drop the file onto the editor](/docs/#import). Add your annotations and export the image as usual. When you file the bug, record the inner browser's name and version.
+
 ## Skip the editor with the Clipboard action
 
 When a screenshot needs no marks, set **After capture** to **Clipboard** in the popup or in **Settings**. Each capture then goes straight to the clipboard, and the toolbar badge confirms it. Paste the image into the issue with `Ctrl+V` or `⌘V`.
