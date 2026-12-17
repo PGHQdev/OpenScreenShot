@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "@crxjs/vite-plugin": "^2.7.1",
+    "@crxjs/vite-plugin": "^3.0.0",
     "@eslint/js": "^10.0.1",
     "@preact/preset-vite": "^2.10.6",
     "@types/chrome": "^0.2.9",
