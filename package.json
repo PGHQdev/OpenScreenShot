@@ -54,7 +54,7 @@
     "@crxjs/vite-plugin": "^2.7.1",
     "@eslint/js": "^10.0.1",
     "@preact/preset-vite": "^2.10.6",
-    "@types/chrome": "^0.2.9",
+    "@types/chrome": "^0.3.10",
     "astro": "^7.5.0",
     "axe-core": "^4.13.0",
     "esbuild": "^0.28.2",
