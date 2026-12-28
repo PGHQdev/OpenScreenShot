@@ -33,7 +33,8 @@ export type Tool =
   | 'spotlight'
   | 'eyedropper'
   | 'crop'
-  | 'cut';
+  | 'cut'
+  | 'stitch';
 
 export type ShapeTool = 'rect' | 'arrow' | 'line' | 'pen' | 'highlight' | 'blur' | 'spotlight';
 
@@ -57,6 +58,7 @@ export const TOOL_LIST: ToolDef[] = [
   { id: 'eyedropper', label: t('editorToolEyedropper'), shortcut: 'I' },
   { id: 'crop', label: t('editorToolCrop'), shortcut: 'C' },
   { id: 'cut', label: t('editorToolCut'), shortcut: 'X' },
+  { id: 'stitch', label: t('editorToolStitch'), shortcut: 'J' },
 ];
 
 /**

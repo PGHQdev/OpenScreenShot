@@ -106,6 +106,26 @@ export interface TileSpec {
   y: number;
 }
 
+/**
+ * One seam between two overlapping tiles, in the stitched image's device pixels.
+ * The final image shows the lower tile's copy over `[y, y + h)`; `upperDataUrl`
+ * holds the upper tile's copy of the same rows so the editor can let the user
+ * move the seam anywhere inside that band without changing the image height.
+ */
+export interface SeamStrip {
+  /** Where the lower tile starts overriding the upper one. */
+  y: number;
+  /** Height of the shared overlap band, in device pixels. */
+  h: number;
+  /** PNG of the upper tile's copy of `[y, y + h)`, same width as the capture. */
+  upperDataUrl: string;
+}
+
+/** Extra overlap data stored alongside a full-page capture for seam repair. */
+export interface StitchMeta {
+  seams: SeamStrip[];
+}
+
 /** Where the editor's image came from. An import is not a capture mode. */
 export type CaptureSource = CaptureMode | 'import';
 
@@ -132,6 +152,8 @@ export interface LastCapture {
    * it to the persistent shelf.
    */
   ephemeral?: boolean;
+  /** Overlap strips for manual seam adjustment. Absent on older/other captures. */
+  stitchMeta?: StitchMeta;
 }
 
 /**

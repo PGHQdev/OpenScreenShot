@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { transform } from 'esbuild';
+import { build, transform } from 'esbuild';
 import sharp from 'sharp';
 import { loadPuppeteer } from './dist-server.mjs';
 
@@ -17,10 +17,14 @@ const script = await transform(source, {
   globalName: 'captureModule',
   target: 'es2022',
 });
-const compose = await transform(
-  await readFile(new URL('../../src/shared/compose-capture.ts', import.meta.url), 'utf8'),
-  { loader: 'ts', format: 'iife', globalName: 'composeModule', target: 'es2022' },
-);
+const compose = await build({
+  entryPoints: [fileURLToPath(new URL('../../src/shared/compose-capture.ts', import.meta.url))],
+  bundle: true,
+  write: false,
+  format: 'iife',
+  globalName: 'composeModule',
+  target: 'es2022',
+});
 const geometry = await transform(
   await readFile(new URL('../../src/shared/geometry.ts', import.meta.url), 'utf8'),
   { loader: 'ts', format: 'iife', globalName: 'geometryModule', target: 'es2022' },
@@ -42,7 +46,7 @@ try {
     ::-webkit-scrollbar-thumb { background:rgb(255,0,255); }
     ::-webkit-scrollbar-track { background:rgb(0,255,0); }
   </style><div class="content"></div>`);
-  await page.addScriptTag({ content: script.code + geometry.code + compose.code });
+  await page.addScriptTag({ content: script.code + geometry.code + compose.outputFiles[0].text });
   const metrics = await page.evaluate(() => window.captureModule.getMetrics(true));
   await page.evaluate(() => window.captureModule.prepareCapture());
   assert.deepEqual(
@@ -237,8 +241,102 @@ try {
       colors,
     );
   }
-  console.log(
-    'Capture stitching: hidden scrollbars, native 2× pixels, exact seams, nested borders, expanded inner boxes and restoration passed.',
+  // Splunk-like dashboard: a fixed app shell holds the inner log scroller while
+  // a sticky header, an absolute toolbar and an explicit visibility:visible
+  // child overlay the logs. Those overlays must not duplicate across tiles.
+  await page.setContent(`<!doctype html><style>
+    html,body{margin:0;height:100%;overflow:hidden}
+    .shell{position:fixed;inset:0;display:flex;flex-direction:column}
+    .bar{position:sticky;top:0;height:24px;background:#ff00ff;flex:none}
+    .body{position:relative;flex:1;min-height:0}
+    .toolbar{position:absolute;top:8px;left:10px;width:200px;height:20px;background:#00ff00;z-index:5}
+    .toolbar span{visibility:visible;display:block;width:100%;height:100%;background:#00ff00}
+    #logs{position:absolute;inset:0;overflow:auto;background:#112233}
+    .row{height:40px;color:#eef;background:#223344;border-bottom:1px solid #556;font:12px monospace}
+  </style><div class="shell"><div class="bar"></div><div class="body">
+    <div class="toolbar"><span></span></div>
+    <main id="logs">${Array.from({ length: 60 }, (_, i) => `<div class="row">${i} INFO search chunk=${i % 7} duration=${(i * 13) % 97}ms</div>`).join('')}</main>
+  </div></div>`);
+  await page.addScriptTag({ content: script.code + geometry.code + compose.outputFiles[0].text });
+  const splunkBefore = await page.evaluate(() => document.documentElement.outerHTML);
+  const overlap = 72;
+  const splunkMetrics = await page.evaluate(() => window.captureModule.getMetrics(true));
+  await page.evaluate(() => window.captureModule.prepareCapture());
+  const splunkPositions = await page.evaluate(
+    ({ h, vh, ov }) => window.geometryModule.computeScrollPositions(h, vh, ov),
+    { h: splunkMetrics.scrollHeight, vh: splunkMetrics.viewportHeight, ov: overlap },
+  );
+  const splunkTiles = [];
+  for (const [i, pos] of splunkPositions.entries()) {
+    if (i === 1) await page.evaluate(() => window.captureModule.hideFixedElements());
+    const actual = await page.evaluate((y) => window.captureModule.scrollToPosition(y), pos);
+    await page.evaluate(
+      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+    );
+    const data = await page.screenshot();
+    splunkTiles.push({
+      dataUrl: `data:image/png;base64,${data.toString('base64')}`,
+      y: Math.round(actual.scrollY * splunkMetrics.devicePixelRatio),
+    });
+  }
+  const visibility = await page.evaluate(() => ({
+    scroller: getComputedStyle(document.querySelector('#logs')).visibility,
+    bar: getComputedStyle(document.querySelector('.bar')).visibility,
+    toolbar: getComputedStyle(document.querySelector('.toolbar')).visibility,
+    visibleChild: getComputedStyle(document.querySelector('.toolbar span')).visibility,
+  }));
+  assert.equal(visibility.scroller, 'visible', 'the log scroller stays visible');
+  assert.equal(visibility.bar, 'hidden', 'the fixed header is hidden on later tiles');
+  assert.equal(visibility.toolbar, 'hidden', 'the absolute toolbar is hidden on later tiles');
+  assert.equal(
+    visibility.visibleChild,
+    'hidden',
+    'explicit visibility:visible children are hidden',
+  );
+
+  const dpr = splunkMetrics.devicePixelRatio;
+  const splunkCrop = {
+    x: Math.round(splunkMetrics.container.x * dpr),
+    y: Math.round(splunkMetrics.container.y * dpr),
+    w: Math.round(splunkMetrics.container.width * dpr),
+    h: Math.round(splunkMetrics.container.height * dpr),
+  };
+  const splunkStep = Math.round((splunkMetrics.viewportHeight - overlap) * dpr);
+  const splunkResult = await page.evaluate(
+    async ({ tiles, crop, width, height, step }) =>
+      window.composeModule.stitchTilesWithSeams(tiles, width, height, crop, step),
+    {
+      tiles: splunkTiles,
+      crop: splunkCrop,
+      width: splunkCrop.w,
+      height: Math.round(splunkMetrics.scrollHeight * dpr),
+      step: splunkStep,
+    },
+  );
+  assert.equal(
+    splunkResult.seams.length,
+    splunkPositions.length - 1,
+    'every seam exports its upper-tile overlap strip',
+  );
+  const stitchedPixels = await sharp(Buffer.from(splunkResult.dataUrl.split(',')[1], 'base64'))
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+  let green = 0;
+  for (let i = 0; i < stitchedPixels.length; i += 3) {
+    if (stitchedPixels[i] === 0 && stitchedPixels[i + 1] === 255 && stitchedPixels[i + 2] === 0)
+      green++;
+  }
+  const oneToolbar = 20 * 200 * dpr * dpr;
+  assert(
+    green > 0 && green < oneToolbar * 1.5,
+    `the floating toolbar must appear once, not on every tile (got ${green} green px, one ≈ ${oneToolbar})`,
+  );
+  await page.evaluate(() => window.captureModule.restoreCapture());
+  assert.equal(
+    await page.evaluate(() => document.documentElement.outerHTML),
+    splunkBefore,
+    'restore puts back every hidden overlay and inline style',
   );
 } finally {
   await browser.close();

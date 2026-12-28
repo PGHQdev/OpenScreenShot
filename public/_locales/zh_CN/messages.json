@@ -2818,5 +2818,31 @@
   "settingsHistoryCleared": {
     "message": "截图历史已清除。",
     "description": "设置：清除后的确认。"
+  },
+  "editorToolStitch": {
+    "message": "拼接缝",
+    "description": "Editor tool rail: the Stitch tool for overlapping capture seams."
+  },
+  "editorHintStitch": {
+    "message": "上下拖动接缝，选择重叠区域显示哪一张截图。",
+    "description": "Editor status bar hint for the Stitch tool."
+  },
+  "editorStitchUnavailable": {
+    "message": "仅带重叠区域的全页截图支持调整拼接缝。",
+    "description": "Editor notice when Stitch is chosen on a capture without overlap strips."
+  },
+  "editorAnnounceStitch": {
+    "message": "接缝已移动 $SHIFT$ / $HEIGHT$ 像素。",
+    "description": "Editor live region: a stitch seam was moved inside its overlap band.",
+    "placeholders": {
+      "shift": {
+        "content": "$1",
+        "example": "24"
+      },
+      "height": {
+        "content": "$2",
+        "example": "96"
+      }
+    }
   }
 }

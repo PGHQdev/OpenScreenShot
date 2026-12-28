@@ -13,6 +13,7 @@
  */
 import { DEFAULT_BLUR_STRENGTH, type Annotation, type AnnotationType } from './annotations';
 import type { Band } from './bands';
+import type { SeamShift } from './seams';
 import { frameFromSettings, frameToSettings, type FrameOptions } from './frame';
 import { DEFAULT_SETTINGS, type Settings } from '../shared/types';
 
@@ -27,6 +28,8 @@ export interface Draft {
   annotations: Annotation[];
   /** Cut bands, in the same source pixels the annotations are stored in. */
   bands: Band[];
+  /** Stitch seam shifts, in the same source pixels. Absent in older drafts. */
+  seams?: SeamShift[];
   frame: FrameSettings;
   savedAt: number;
 }
@@ -49,13 +52,25 @@ export function makeDraft(
   bands: Band[],
   frame: FrameOptions,
   savedAt: number = Date.now(),
+  seams: SeamShift[] = [],
 ): Draft {
-  return { sourceCapturedAt, annotations, bands, frame: frameToSettings(frame), savedAt };
+  return {
+    sourceCapturedAt,
+    annotations,
+    bands,
+    frame: frameToSettings(frame),
+    ...(seams.some((s) => s.shift > 0) ? { seams } : {}),
+    savedAt,
+  };
 }
 
 /** Whether a draft holds anything worth offering back. */
 export function draftHasWork(draft: Draft): boolean {
-  return draft.annotations.length > 0 || draft.bands.length > 0;
+  return (
+    draft.annotations.length > 0 ||
+    draft.bands.length > 0 ||
+    (draft.seams?.some((s) => s.shift > 0) ?? false)
+  );
 }
 
 /** The frame a draft was saved with, clamped and vetted on the way out. */
@@ -85,6 +100,7 @@ export function parseDraft(value: unknown): Draft | null {
     sourceCapturedAt?: unknown;
     annotations?: unknown;
     bands?: unknown;
+    seams?: unknown;
     frame?: unknown;
     savedAt?: unknown;
   };
@@ -98,11 +114,17 @@ export function parseDraft(value: unknown): Draft | null {
   for (const b of rawBands) {
     if (!isBand(b)) return null;
   }
+  const rawSeams = v.seams ?? [];
+  if (!Array.isArray(rawSeams)) return null;
+  for (const s of rawSeams) {
+    if (!isSeamAdjustment(s)) return null;
+  }
   const stored = (v.frame ?? {}) as Partial<Settings>;
   return {
     sourceCapturedAt: v.sourceCapturedAt,
     annotations: (v.annotations as Annotation[]).map(withBlurStrength),
     bands: rawBands as Band[],
+    ...(rawSeams.length > 0 ? { seams: rawSeams as SeamShift[] } : {}),
     frame: frameToSettings(frameFromSettings({ ...DEFAULT_SETTINGS, ...stored })),
     savedAt: typeof v.savedAt === 'number' && Number.isFinite(v.savedAt) ? v.savedAt : 0,
   };
@@ -139,6 +161,19 @@ function isBand(value: unknown): value is Band {
  * seven types only produce `NaN` from a missing numeric field, which every
  * canvas 2D call involved already no-ops on silently.
  */
+function isSeamAdjustment(value: unknown): value is SeamShift {
+  if (!isBand(value)) return false;
+  const s = value as { y?: unknown; h?: unknown; shift?: unknown };
+  return (
+    typeof s.y === 'number' &&
+    typeof s.h === 'number' &&
+    typeof s.shift === 'number' &&
+    Number.isFinite(s.shift) &&
+    s.shift >= 0 &&
+    s.shift <= s.h
+  );
+}
+
 function isAnnotation(value: unknown): value is Annotation {
   if (!value || typeof value !== 'object') return false;
   const a = value as { id?: unknown; type?: unknown; points?: unknown };

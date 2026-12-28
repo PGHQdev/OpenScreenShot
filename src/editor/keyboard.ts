@@ -394,6 +394,8 @@ export type Mutation =
   | { kind: 'cut-cancelled' }
   | { kind: 'cut-refused' }
   | { kind: 'cut-none' }
+  /** A stitch seam moved inside its overlap band. */
+  | { kind: 'stitch'; shift: number; height: number }
   /** A mark left the picture, and what is still selected after it went. */
   | { kind: 'hidden'; count: number; remaining: number };
 
@@ -529,6 +531,8 @@ export function announce(m: Mutation): string {
       return t('editorAnnounceCutRefused');
     case 'cut-none':
       return t('editorAnnounceCutNone');
+    case 'stitch':
+      return t('editorAnnounceStitch', [String(m.shift), String(m.height)]);
     case 'hidden':
       return (
         `${t('editorAnnounceOutOfPicture', [count(m.count)])} ` +

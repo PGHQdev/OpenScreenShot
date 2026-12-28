@@ -25,12 +25,12 @@ import {
   inBand,
   normalizeBand,
   seamPositions,
-  segments,
   toComposed,
   toSource,
   type Band,
 } from './bands';
 import { drawCropHandles } from './crop';
+import { drawStitchSeamHandles, seamDrawRuns, type SeamAdjustment } from './seams';
 import { centerView, clampZoom, fitZoom, fitWidthView, scrollView, FIT_PADDING } from './viewport';
 import { clipToFrame, DEFAULT_FRAME, frameMetrics, paintFrame, type FrameOptions } from './frame';
 import { rgbToHex } from './eyedropper';
@@ -98,6 +98,14 @@ export class CanvasController {
    * the point that sets it.
    */
   cutDraft: Band | null = null;
+  /**
+   * Stitch seam adjustments, in source pixels, paired with the upper-tile
+   * overlap strips decoded from `capture.stitchMeta`.
+   */
+  seams: SeamAdjustment[] = [];
+  stitchStrips: HTMLImageElement[] = [];
+  /** Whether the Stitch tool is active and the draggable seams are shown. */
+  seamHandlesVisible = false;
   /**
    * The Select tool's in-progress marquee, in composed image pixels — the
    * space it is dragged across and drawn in. Source coordinates would be the
@@ -237,6 +245,22 @@ export class CanvasController {
 
   setCutDraft(b: Band | null): void {
     this.cutDraft = b;
+    this.render();
+  }
+
+  setSeams(next: SeamAdjustment[]): void {
+    this.seams = next;
+    this.render();
+  }
+
+  setStitchStrips(strips: HTMLImageElement[]): void {
+    this.stitchStrips = strips;
+    this.render();
+  }
+
+  setSeamHandlesVisible(visible: boolean): void {
+    if (this.seamHandlesVisible === visible) return;
+    this.seamHandlesVisible = visible;
     this.render();
   }
 
@@ -568,6 +592,15 @@ export class CanvasController {
     for (const at of seamPositions(this.bands)) {
       drawSeam(ctx, this.view.panY + at * this.view.zoom, this.view.panX, this.view.panX + sw);
     }
+    if (this.seamHandlesVisible && this.stitchStrips.length > 0) {
+      drawStitchSeamHandles(
+        ctx,
+        this.seams,
+        (y) => this.view.panY + toComposed(this.bands, y) * this.view.zoom,
+        this.view.panX,
+        this.view.panX + sw,
+      );
+    }
     // Hairline frame in screen space, drawn under the selection handles.
     if (!this.frame.enabled) {
       ctx.save();
@@ -667,11 +700,20 @@ export class CanvasController {
     if (draft) this.paintAnnotation(ctx, draft, img);
   }
 
-  /** The image drawn a kept run at a time, each pulled up by the cuts above it. */
+  /**
+   * The image drawn a kept run at a time, each pulled up by the cuts above it.
+   * Rows inside a stitch seam's shifted band come from the upper tile's strip
+   * when one is available, so the preview and every export agree.
+   */
   private drawImageCut(ctx: CanvasRenderingContext2D, img: HTMLImageElement): void {
     const w = img.naturalWidth;
-    for (const s of segments(this.bands, img.naturalHeight)) {
-      ctx.drawImage(img, 0, s.sy, w, s.h, 0, s.dy, w, s.h);
+    for (const s of seamDrawRuns(this.bands, this.seams, img.naturalHeight)) {
+      const source =
+        s.strip !== undefined && s.stripSy !== undefined
+          ? (this.stitchStrips[s.strip] ?? img)
+          : img;
+      const sy = s.strip !== undefined && s.stripSy !== undefined ? s.stripSy : s.sy;
+      ctx.drawImage(source, 0, sy, w, s.h, 0, s.dy, w, s.h);
     }
   }
 

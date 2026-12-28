@@ -22,6 +22,7 @@
  */
 import type { Annotation } from './annotations';
 import type { Band } from './bands';
+import type { SeamAdjustment } from './seams';
 
 /** One point on the timeline: what was on the canvas, and what was selected. */
 export interface HistoryEntry {
@@ -32,6 +33,8 @@ export interface HistoryEntry {
    * has to put the removed strip back with the annotations that were on it.
    */
   bands: Band[];
+  /** Stitch seam shifts that went with that picture. */
+  seams?: SeamAdjustment[];
   selectedIds: string[];
   /**
    * The picture those coordinates were measured against, or null before one

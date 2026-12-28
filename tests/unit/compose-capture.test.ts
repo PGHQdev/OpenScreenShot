@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   cropTile,
   stitchTiles,
+  stitchTilesWithSeams,
   type BitmapLike,
   type ComposeDeps,
 } from '../../src/shared/compose-capture';
@@ -58,5 +59,27 @@ describe('extension-side compositing', () => {
       [2, 0, 90, 80, 0, 0, 90, 80],
       [2, 0, 90, 80, 0, 70, 90, 80],
     ]);
+  });
+
+  it('exports the upper tile copy of each overlapping seam', async () => {
+    const draws: unknown[][] = [];
+    const result = await stitchTilesWithSeams(
+      [
+        { dataUrl: '100x80', y: 0 },
+        { dataUrl: '100x80', y: 60 },
+      ],
+      100,
+      140,
+      { x: 0, y: 0, w: 100, h: 80 },
+      60,
+      fakeDeps(draws),
+    );
+    expect(draws[0]).toEqual([0, 0, 100, 80, 0, 0, 100, 80]);
+    expect(draws[1]).toEqual([0, 0, 100, 80, 0, 60, 100, 80]);
+    expect(draws[2]).toEqual([0, 60, 100, 20, 0, 0, 100, 20]);
+    expect(result.seams).toHaveLength(1);
+    expect(result.seams[0]).toMatchObject({ y: 60, h: 20 });
+    expect(result.seams[0].upperDataUrl.startsWith('data:image/png;base64,')).toBe(true);
+    expect(result.dataUrl.startsWith('data:image/png;base64,')).toBe(true);
   });
 });
