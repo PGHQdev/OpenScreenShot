@@ -78,8 +78,8 @@ device — no account, no uploads, no telemetry.
 - **Four capture modes** — full page, visible area, selected region, and a single element
   (card, image, chart, table), from the popup, the right-click menu, or keyboard shortcuts.
   Optional 3, 5, or 10 second delay.
-- **Built-in editor** — arrows, shapes, text, numbered steps, spotlight, highlighter, and
-  crop, with full undo.
+- **Built-in editor** — arrows, shapes, text, numbered steps, spotlight, highlighter, crop,
+  and draggable stitch seams for aligning overlapping tiles, with full undo.
 - **Redaction** — soft blur, mosaic, or opaque fill before you share a capture.
 - **Tab recording (Chrome)** — auto-zoom at your clicks, optional mic and webcam, area
   selection, trim, and WebM export. Recording controls stay out of the video.

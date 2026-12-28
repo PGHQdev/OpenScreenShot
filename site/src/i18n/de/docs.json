@@ -75,7 +75,8 @@
       "<strong>Spotlight</strong> <kbd>O</kbd> — Rechteck-, abgerundete oder Ellipsen-Ausschnitte, die zu einer abgedunkelten Ebene verschmelzen.",
       "<strong>Pipette</strong> <kbd>I</kbd> — eine Farbe aus der Aufnahme übernehmen. Sie tastet ab, was du siehst, sodass eine Farbe in einem Spotlight oder auf einem Beautify-Verlauf so gewählt wird, wie sie aussieht. Das Farbfeld in der Farbzeile öffnet Chromes bildschirmweiten Wähler für alles außerhalb der Leinwand.",
       "<strong>Zuschneiden</strong> <kbd>C</kbd> — das Bild auf einen gewählten Bereich beschneiden.",
-      "<strong>Cut</strong> <kbd>X</kbd> — waagerechte Streifen auf einer langen Aufnahme markieren und mit Live-Vorschau entfernen."
+      "<strong>Cut</strong> <kbd>X</kbd> — waagerechte Streifen auf einer langen Aufnahme markieren und mit Live-Vorschau entfernen.",
+      "<strong>Stitch</strong> <kbd>J</kbd> — ziehe eine Naht innerhalb der Überlappung einer Vollseiten-Aufnahme, um zu wählen, welche überlappende Aufnahme angezeigt wird."
     ],
     "outro": "Halte <kbd>Shift</kbd> beim Zeichnen für gleichseitige Formen und für Linien und Pfeile auf 45°. Die Stilleiste trägt eine 8-Farben-Palette auf <kbd>1</kbd>–<kbd>8</kbd>, eine eigene Farbe, zuletzt genutzte Farben, vier Linienstärken, die mit der Größe der Aufnahme skalieren, und einen Schriftgrößen-Regler. Deine Wahl bleibt über Sitzungen erhalten. Ziehe Werkzeuge in der Leiste, um deine Favoriten nach vorn zu stellen, oder verschiebe das fokussierte Werkzeug mit <kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd>. Rückgängig und Wiederholen sind <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd>, auf macOS <kbd>⌘Z</kbd> / <kbd>⌘⇧Z</kbd>."
   },

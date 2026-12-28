@@ -142,6 +142,17 @@ export function IconCut(props: IconProps) {
   );
 }
 
+/** Two stacked panels with a seam bar between them. */
+export function IconStitch(props: IconProps) {
+  return (
+    <SfIcon {...props}>
+      <rect x="3" y="3.5" width="18" height="6.5" rx="1.5" />
+      <rect x="3" y="14" width="18" height="6.5" rx="1.5" />
+      <path d="M8 12h8" />
+    </SfIcon>
+  );
+}
+
 export function IconMore(props: IconProps) {
   return (
     <SfIcon {...props}>

@@ -75,7 +75,8 @@
       "<strong>Spotlight</strong> <kbd>O</kbd> — ritagli a rettangolo, rettangolo arrotondato o ellisse che si fondono in un solo livello scurito.",
       "<strong>Contagocce</strong> <kbd>I</kbd> — preleva un colore dalla cattura. Campiona quello che vedi, quindi un colore dentro uno spotlight o su una sfumatura Beautify viene preso come appare. Il pulsante campione nella riga colore apre il selettore di Chrome per tutto lo schermo, per tutto ciò che è fuori dal canvas.",
       "<strong>Ritaglia</strong> <kbd>C</kbd> — riduce l'immagine a un'area selezionata.",
-      "<strong>Cut</strong> <kbd>X</kbd> — segna fasce orizzontali su una cattura lunga e le rimuove, con un'anteprima dal vivo."
+      "<strong>Cut</strong> <kbd>X</kbd> — segna fasce orizzontali su una cattura lunga e le rimuove, con un'anteprima dal vivo.",
+      "<strong>Stitch</strong> <kbd>J</kbd> — trascina una cucitura nell’area di sovrapposizione di una cattura a pagina intera per scegliere quale cattura sovrapposta viene mostrata."
     ],
     "outro": "Tieni premuto <kbd>Shift</kbd> mentre disegni per forme quadrate e linee e frecce a 45°. La barra degli stili ha una palette di 8 colori su <kbd>1</kbd>–<kbd>8</kbd>, un colore personalizzato, i colori recenti, quattro spessori di tratto che si adattano alla dimensione della cattura e un controllo della dimensione del carattere. Le tue scelte vengono ricordate tra le sessioni. Trascina gli strumenti sulla barra laterale per mettere i preferiti in cima, o sposta lo strumento attivo con <kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd>. Annulla e ripeti sono <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd>, o <kbd>⌘Z</kbd> / <kbd>⌘⇧Z</kbd> su macOS."
   },

@@ -50,6 +50,7 @@ import {
   IconSelect,
   IconSpotlight,
   IconStep,
+  IconStitch,
   IconText,
   IconTrash,
   IconUndo,
@@ -1932,6 +1933,8 @@ function ToolIcon({ id }: { id: Tool }) {
       return <IconCrop />;
     case 'cut':
       return <IconCut />;
+    case 'stitch':
+      return <IconStitch />;
   }
 }
 

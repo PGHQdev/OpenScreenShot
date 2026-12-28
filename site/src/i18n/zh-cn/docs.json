@@ -75,7 +75,8 @@
       "<strong>Spotlight（聚光）</strong> <kbd>O</kbd>——矩形、圆角矩形或椭圆挖空区域，合并成一个变暗图层。",
       "<strong>吸管</strong> <kbd>I</kbd>——从截图中取色。它取样的是你看到的画面，因此聚光内或 Beautify 渐变上的颜色所见即所得。颜色行上的色块按钮可打开 Chrome 的全屏取色器，取画布之外的颜色。",
       "<strong>裁剪</strong> <kbd>C</kbd>——把图片修剪到选定区域。",
-      "<strong>Cut（裁切）</strong> <kbd>X</kbd>——在长截图上标记水平条带并将其删除，带实时预览。"
+      "<strong>Cut（裁切）</strong> <kbd>X</kbd>——在长截图上标记水平条带并将其删除，带实时预览。",
+      "<strong>Stitch（拼接缝）</strong> <kbd>J</kbd>——在全页截图的重叠区域内拖动接缝，选择显示哪一张重叠截图。"
     ],
     "outro": "绘制时按住 <kbd>Shift</kbd> 可得到等边形状，以及吸附到 45° 的直线和箭头。样式栏提供绑定在 <kbd>1</kbd>–<kbd>8</kbd> 上的 8 色调色板、自定义颜色、最近使用的颜色、四种随截图尺寸缩放的线宽和一个字号控件。你的选择会跨会话记住。在工具条上拖动工具可把常用工具排到前面，也可以用 <kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd> 移动当前聚焦的工具。撤销和重做是 <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd>，macOS 上是 <kbd>⌘Z</kbd> / <kbd>⌘⇧Z</kbd>。"
   },
