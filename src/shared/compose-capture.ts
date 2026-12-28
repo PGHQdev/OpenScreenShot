@@ -1,4 +1,5 @@
-import type { TileSpec } from './types';
+import { bestSeamOffset, rowSignature } from './align-tiles';
+import type { SeamStrip, TileSpec } from './types';
 
 /**
  * Stitch and crop captured tiles in the extension's own process.
@@ -26,6 +27,8 @@ export interface DrawContext {
     dw: number,
     dh: number,
   ): void;
+  /** Optional; when present, enables conservative overlap alignment. */
+  getImageData?(sx: number, sy: number, sw: number, sh: number): { data: Uint8ClampedArray };
 }
 
 export interface ComposeSurface {
@@ -58,29 +61,142 @@ const browserDeps: ComposeDeps = {
   },
 };
 
+export type CropRect = { x: number; y: number; w: number; h: number };
+
+export interface StitchOptions {
+  /** Expected vertical step between consecutive tiles, in device pixels. */
+  expectedStepPx?: number;
+  /** Also export the upper tile's copy of each overlapping seam. */
+  withSeams?: boolean;
+}
+
+export interface StitchResult {
+  dataUrl: string;
+  seams: SeamStrip[];
+}
+
+export function stitchTiles(
+  tiles: TileSpec[],
+  width: number,
+  height: number,
+  crop: CropRect | null,
+  deps?: ComposeDeps,
+): Promise<string>;
+export function stitchTiles(
+  tiles: TileSpec[],
+  width: number,
+  height: number,
+  crop: CropRect | null,
+  deps: ComposeDeps | undefined,
+  options: StitchOptions & { withSeams: true },
+): Promise<StitchResult>;
+/**
+ * Stitch tiles in order (later tiles overwrite earlier ones in any overlap).
+ * With `expectedStepPx`, a conservative row-signature comparison may apply a
+ * small correction to the lower tile's `y`; low-contrast or repetitive overlaps
+ * keep the exact `scrollY` placement. With `withSeams`, the upper tile's copy
+ * of each overlap band is exported so the editor can move seams non-destructively.
+ */
 export async function stitchTiles(
   tiles: TileSpec[],
   width: number,
   height: number,
-  crop: { x: number; y: number; w: number; h: number } | null,
+  crop: CropRect | null,
   deps: ComposeDeps = browserDeps,
-): Promise<string> {
+  options: StitchOptions = {},
+): Promise<string | StitchResult> {
   const surface = deps.createSurface(
     Math.max(1, Math.round(width)),
     Math.max(1, Math.round(height)),
   );
   const ctx = surface.getContext('2d');
   if (!ctx) throw new Error('canvas 2d context unavailable');
-  for (const tile of tiles) {
-    const img = await deps.decode(tile.dataUrl);
-    try {
-      if (crop) ctx.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, tile.y, crop.w, crop.h);
-      else ctx.drawImage(img, 0, 0, img.width, img.height, 0, tile.y, img.width, img.height);
-    } finally {
-      img.close();
+
+  const decoded: Array<{ img: BitmapLike; y: number; sig: number[] | null }> = [];
+  try {
+    for (const tile of tiles) {
+      const img = await deps.decode(tile.dataUrl);
+      decoded.push({
+        img,
+        y: tile.y,
+        sig:
+          crop && options.expectedStepPx && options.expectedStepPx > 0
+            ? signatureOf(img, crop.x, crop.y, crop.w, crop.h, deps)
+            : null,
+      });
     }
+    for (let i = 1; i < decoded.length; i++) {
+      const prev = decoded[i - 1];
+      const cur = decoded[i];
+      if (!prev.sig || !cur.sig || !crop) continue;
+      const overlap = crop.h - (cur.y - prev.y);
+      if (overlap <= 0) continue;
+      const { offset } = bestSeamOffset(prev.sig, cur.sig, overlap);
+      if (offset !== 0) cur.y = Math.max(prev.y + 1, Math.min(prev.y + crop.h - 2, cur.y + offset));
+    }
+    for (const { img, y } of decoded) {
+      if (crop) ctx.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, y, crop.w, crop.h);
+      else ctx.drawImage(img, 0, 0, img.width, img.height, 0, y, img.width, img.height);
+    }
+  } finally {
+    for (const { img } of decoded) img.close();
   }
-  return blobToDataUrl(await surface.convertToBlob({ type: 'image/png' }));
+
+  const dataUrl = await blobToDataUrl(await surface.convertToBlob({ type: 'image/png' }));
+  if (!options.withSeams || !crop || crop.h <= 0) return dataUrl;
+
+  const seams: SeamStrip[] = [];
+  for (let i = 1; i < decoded.length; i++) {
+    const topInCrop = decoded[i].y - decoded[i - 1].y;
+    const h = crop.h - topInCrop;
+    if (topInCrop <= 0 || h <= 0) continue;
+    seams.push({
+      y: decoded[i].y,
+      h,
+      upperDataUrl: await cropTile(
+        tiles[i - 1].dataUrl,
+        crop.x,
+        crop.y + topInCrop,
+        crop.w,
+        h,
+        deps,
+      ),
+    });
+  }
+  return { dataUrl, seams };
+}
+
+/**
+ * Convenience wrapper for overlapping captures: align tiles and export seam
+ * strips alongside the stitched image.
+ */
+export async function stitchTilesWithSeams(
+  tiles: TileSpec[],
+  width: number,
+  height: number,
+  crop: CropRect | null,
+  expectedStepPx: number,
+  deps: ComposeDeps = browserDeps,
+): Promise<StitchResult> {
+  return stitchTiles(tiles, width, height, crop, deps, {
+    expectedStepPx,
+    withSeams: true,
+  });
+}
+
+function signatureOf(
+  img: BitmapLike,
+  cx: number,
+  cy: number,
+  cw: number,
+  ch: number,
+  deps: ComposeDeps,
+): number[] | null {
+  const surface = deps.createSurface(cw, ch);
+  const ctx = surface.getContext('2d');
+  if (!ctx?.getImageData) return null;
+  ctx.drawImage(img, cx, cy, cw, ch, 0, 0, cw, ch);
+  return rowSignature(ctx.getImageData(0, 0, cw, ch).data, cw, ch);
 }
 
 export async function cropTile(

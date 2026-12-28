@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   clampRegionRect,
   computeScrollPositions,
+  fullPageOverlap,
   MAX_CANVAS_HEIGHT_PX,
+  MAX_OVERLAP_CSS_PX,
+  OVERLAP_RATIO,
   splitHeight,
 } from '../../src/shared/geometry';
 
@@ -41,6 +44,25 @@ describe('computeScrollPositions', () => {
     for (let i = 1; i < positions.length; i++) {
       expect(positions[i]).toBeGreaterThan(positions[i - 1]);
     }
+  });
+
+  it('steps by less than a viewport when overlap is requested, ending at the bottom', () => {
+    // 1800px page, 600px viewport, 72px overlap -> step 528, final pinned to 1200.
+    const positions = computeScrollPositions(1800, 600, 72);
+    expect(positions).toEqual([0, 528, 1056, 1200]);
+    expect(positions[positions.length - 1]).toBe(1800 - 600);
+  });
+
+  it('caps overlap to at most half a viewport', () => {
+    const positions = computeScrollPositions(1000, 200, 500);
+    expect(positions).toEqual([0, 100, 200, 300, 400, 500, 600, 700, 800]);
+  });
+
+  it('fullPageOverlap stays bounded', () => {
+    expect(fullPageOverlap(600)).toBe(72);
+    expect(fullPageOverlap(4000)).toBe(MAX_OVERLAP_CSS_PX);
+    expect(fullPageOverlap(0)).toBe(0);
+    expect(MAX_OVERLAP_CSS_PX).toBeLessThan(4000 * OVERLAP_RATIO);
   });
 });
 

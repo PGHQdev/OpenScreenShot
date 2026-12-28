@@ -21,7 +21,14 @@ import { IS_FIREFOX } from '../shared/browser';
  * the user's capture action: opened in the editor, copied to the clipboard, or
  * downloaded directly.
  */
-import type { CaptureMode, CaptureRequest, PopupMessage, TileSpec } from '../shared/types';
+import type {
+  CaptureMode,
+  CaptureRequest,
+  PopupMessage,
+  SeamStrip,
+  StitchMeta,
+  TileSpec,
+} from '../shared/types';
 import {
   getLastRegion,
   getSettings,
@@ -45,10 +52,12 @@ import {
 import {
   clampRegionRect,
   computeScrollPositions,
+  fullPageOverlap,
   MAX_CANVAS_HEIGHT_PX,
   MAX_CAPTURE_PARTS,
   splitHeight,
 } from '../shared/geometry';
+import { ALIGN_MAX_CORRECTION_PX } from '../shared/align-tiles';
 import { cropTile, stitchTiles } from '../shared/compose-capture';
 import { isExtensionSender } from './sender';
 import {
@@ -691,7 +700,9 @@ async function captureFullPage(tab: chrome.tabs.Tab): Promise<void> {
     return;
   }
 
-  const positions = computeScrollPositions(metrics.scrollHeight, metrics.viewportHeight);
+  const overlap = fullPageOverlap(metrics.viewportHeight);
+  const expectedStepPx = Math.max(1, Math.round((metrics.viewportHeight - overlap) * dpr));
+  const positions = computeScrollPositions(metrics.scrollHeight, metrics.viewportHeight, overlap);
   const windowId = tab.windowId ?? chrome.windows.WINDOW_ID_CURRENT;
   // Crop every tile to the content viewport, excluding scrollbar gutters.
   // Inner scrollers also exclude their border and surrounding page.
@@ -717,6 +728,7 @@ async function captureFullPage(tab: chrome.tabs.Tab): Promise<void> {
     const captureIds: string[] = [];
     let stitched = 0;
     let firstPartUrl = '';
+    let firstPartSeams: SeamStrip[] = [];
     // Stitch and store each part as soon as the tiles reach its bottom, then
     // drop the tiles above the next part: memory holds one part, not the page.
     const flushParts = async (coveredBottom: number): Promise<void> => {
@@ -724,43 +736,46 @@ async function captureFullPage(tab: chrome.tabs.Tab): Promise<void> {
         const part = parts[stitched];
         if (part.top + part.height > coveredBottom) return;
         const partTiles = tiles
-          .filter((t) => t.y < part.top + part.height && t.y + crop.h > part.top)
+          .filter(
+            (t) =>
+              t.y < part.top + part.height + ALIGN_MAX_CORRECTION_PX &&
+              t.y + crop.h > part.top - ALIGN_MAX_CORRECTION_PX,
+          )
           .map((t) => ({ dataUrl: t.dataUrl, y: t.y - part.top }));
-        const dataUrl = await stitchTiles(partTiles, canvasWidth, part.height, crop);
-        if (stitched === 0) firstPartUrl = dataUrl;
+        const stitchedPart = await stitchTiles(
+          partTiles,
+          canvasWidth,
+          part.height,
+          crop,
+          undefined,
+          { expectedStepPx, withSeams: true },
+        );
+        const { dataUrl, seams: partSeams } =
+          typeof stitchedPart === 'string' ? { dataUrl: stitchedPart, seams: [] } : stitchedPart;
+        if (stitched === 0) {
+          firstPartUrl = dataUrl;
+          firstPartSeams = partSeams;
+        }
         if (parts.length > 1) {
+          const record = {
+            dataUrl,
+            width: canvasWidth,
+            height: part.height,
+            mode: 'full-page' as const,
+            title: tab.title ?? '',
+            url: tab.url ?? '',
+            capturedAt: Date.now(),
+            stitchMeta: { seams: partSeams } satisfies StitchMeta,
+          };
           captureIds.push(
             await (persistHistory
-              ? setLastCapture(
-                  {
-                    dataUrl,
-                    width: canvasWidth,
-                    height: part.height,
-                    mode: 'full-page',
-                    title: tab.title ?? '',
-                    url: tab.url ?? '',
-                    capturedAt: Date.now(),
-                  },
-                  stitched + 1,
-                )
-              : setLastCapture(
-                  {
-                    dataUrl,
-                    width: canvasWidth,
-                    height: part.height,
-                    mode: 'full-page',
-                    title: tab.title ?? '',
-                    url: tab.url ?? '',
-                    capturedAt: Date.now(),
-                  },
-                  stitched + 1,
-                  false,
-                )),
+              ? setLastCapture(record, stitched + 1)
+              : setLastCapture(record, stitched + 1, false)),
           );
         }
         stitched++;
         const next = parts[stitched];
-        if (next) tiles = tiles.filter((t) => t.y + crop.h > next.top);
+        if (next) tiles = tiles.filter((t) => t.y + crop.h > next.top - ALIGN_MAX_CORRECTION_PX);
       }
     };
     // Disable smooth scrolling (but keep fixed elements visible) for the first tile.
@@ -809,6 +824,7 @@ async function captureFullPage(tab: chrome.tabs.Tab): Promise<void> {
             tab.url ?? '',
             windowId,
             tab.incognito === true,
+            { seams: firstPartSeams },
           );
     if (delivered) {
       broadcast({
@@ -871,6 +887,7 @@ async function deliverCapture(
   url: string,
   windowId: number,
   incognito = false,
+  stitchMeta?: StitchMeta,
 ): Promise<boolean> {
   const settings = await getSettings();
   const persist = !incognito && settings.keepCaptureHistory !== false;
@@ -882,6 +899,7 @@ async function deliverCapture(
     title,
     url,
     capturedAt: Date.now(),
+    stitchMeta,
   };
   const captureId = persist ? await setLastCapture(record) : await setLastCapture(record, 1, false);
   const action = normalizeCaptureAction(settings.captureAction);

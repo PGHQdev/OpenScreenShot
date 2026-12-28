@@ -67,6 +67,14 @@ import {
   type Band,
 } from './bands';
 import {
+  hasSeamAdjustment,
+  normalizeSeams,
+  seamAtY,
+  seamShifts,
+  SEAM_DRAG_HIT_PX,
+  type SeamAdjustment,
+} from './seams';
+import {
   DEFAULT_FRAME,
   frameFromSettings,
   frameMetrics,
@@ -107,6 +115,7 @@ import type {
   BoxShape,
   CaptureHistoryEntry,
   LastCapture,
+  SeamStrip,
   Settings,
 } from '../shared/types';
 import {
@@ -203,6 +212,8 @@ type Interaction =
     }
   /** A cut band being dragged out; `start` is its fixed edge, in source pixels. */
   | { kind: 'cut'; start: number }
+  /** A stitch seam being dragged within its overlap band (source pixels). */
+  | { kind: 'stitch'; index: number; startY: number; startShift: number }
   | { kind: 'shape' }
   | { kind: 'pen' }
   | { kind: 'move'; ids: string[]; hit: string; lastX: number; lastY: number }
@@ -245,6 +256,8 @@ export function useEditor() {
   const [cropActive, setCropActive] = useState(false);
   const [cropDraft, setCropDraft] = useState<Rect | null>(null);
   const [bands, setBandsState] = useState<Band[]>([]);
+  const [seams, setSeamsState] = useState<SeamAdjustment[]>([]);
+  const [hasStitchStrips, setHasStitchStrips] = useState(false);
   const [spaceHeld, setSpaceHeld] = useState(false);
   const [settings, setSettingsState] = useState<Settings | null>(null);
   const [exporting, setExporting] = useState(false);
@@ -284,6 +297,9 @@ export function useEditor() {
    */
   const cropHandleRef = useRef<Handle | null>(null);
   const bandsRef = useRef<Band[]>([]);
+  const seamsRef = useRef<SeamAdjustment[]>([]);
+  /** The seam strips the current capture came with, before any adjustment. */
+  const baseSeamsRef = useRef<SeamStrip[]>([]);
   /**
    * The decoded picture on the canvas right now, written before the controller
    * sees it so a timeline entry taken inside the same event names the picture
@@ -490,6 +506,17 @@ export function useEditor() {
     controllerRef.current?.setBands(next);
   }, []);
 
+  /** The one way stitch seam shifts change, on the same timeline as cuts. */
+  const applySeams = useCallback((next: SeamAdjustment[]) => {
+    seamsRef.current = next;
+    setSeamsState(next);
+    controllerRef.current?.setSeams(next);
+  }, []);
+
+  useEffect(() => {
+    controllerRef.current?.setSeamHandlesVisible(tool === 'stitch' && hasStitchStrips);
+  }, [tool, hasStitchStrips]);
+
   useEffect(() => {
     spotlightShapeRef.current = spotlightShape;
   }, [spotlightShape]);
@@ -515,20 +542,28 @@ export function useEditor() {
   }, [blurStrength]);
 
   /** The one way the active tool changes. */
-  const selectTool = useCallback((t: Tool) => {
-    // A drafted cut goes with its tool. Without this the canvas stays in cut
-    // mode after `X Enter R`, and the next Enter takes the band out instead of
-    // placing a rectangle. Crop keeps its draft across a tool change because
-    // its confirm pill is on screen the whole time saying that it is open;
-    // a cut draft has only the dim strip, which the new tool's own preview
-    // would sit over.
-    if (t !== 'cut' && cutDraftRef.current) {
-      cutDraftRef.current = null;
-      controllerRef.current?.setCutDraft(null);
-    }
-    toolRef.current = t;
-    setTool(t);
-  }, []);
+  const selectTool = useCallback(
+    (nextTool: Tool) => {
+      // Stitch seams only exist for overlapping full-page captures.
+      if (nextTool === 'stitch' && !hasStitchStrips) {
+        setStageNotice(t('editorStitchUnavailable'));
+        return;
+      }
+      // A drafted cut goes with its tool. Without this the canvas stays in cut
+      // mode after `X Enter R`, and the next Enter takes the band out instead of
+      // placing a rectangle. Crop keeps its draft across a tool change because
+      // its confirm pill is on screen the whole time saying that it is open;
+      // a cut draft has only the dim strip, which the new tool's own preview
+      // would sit over.
+      if (nextTool !== 'cut' && cutDraftRef.current) {
+        cutDraftRef.current = null;
+        controllerRef.current?.setCutDraft(null);
+      }
+      toolRef.current = nextTool;
+      setTool(nextTool);
+    },
+    [hasStitchStrips],
+  );
 
   // The eyedropper is a one-shot: it sets the colour for whatever you were
   // drawing with, then hands that tool back. Clearing the selection matters too
@@ -692,6 +727,7 @@ export function useEditor() {
     (): HistoryEntry => ({
       annotations: annotationsRef.current,
       bands: bandsRef.current,
+      seams: seamsRef.current,
       selectedIds: selectedIdsRef.current,
       image: imageRef.current,
     }),
@@ -779,6 +815,7 @@ export function useEditor() {
     applyHistory(step.past, step.future);
     applyAnnotations(step.entry.annotations);
     applyBands(step.entry.bands);
+    applySeams(step.entry.seams ?? []);
     // The four were captured together, so these ids name layers in the list
     // that just landed, and that list's coordinates belong to the picture that
     // landed with it — the state the undone edit was made against.
@@ -787,6 +824,7 @@ export function useEditor() {
   }, [
     applyAnnotations,
     applyBands,
+    applySeams,
     applyHistory,
     entry,
     restoreStepImage,
@@ -803,11 +841,13 @@ export function useEditor() {
     applyHistory(step.past, step.future);
     applyAnnotations(step.entry.annotations);
     applyBands(step.entry.bands);
+    applySeams(step.entry.seams ?? []);
     selectAnnotations(step.entry.selectedIds);
     say({ kind: 'redo', total: step.entry.annotations.length, ...size });
   }, [
     applyAnnotations,
     applyBands,
+    applySeams,
     applyHistory,
     entry,
     restoreStepImage,
@@ -1041,6 +1081,30 @@ export function useEditor() {
         img.onerror = () => reject(new Error('decode'));
         img.src = cap.dataUrl;
       });
+      const strips = cap.stitchMeta?.seams ?? [];
+      baseSeamsRef.current = strips;
+      try {
+        const imgs = await Promise.all(
+          strips.map(
+            (s) =>
+              new Promise<HTMLImageElement>((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = () => reject(new Error('strip'));
+                img.src = s.upperDataUrl;
+              }),
+          ),
+        );
+        c.setStitchStrips(imgs);
+        applySeams(normalizeSeams(strips, [], cap.height));
+        setHasStitchStrips(imgs.length > 0);
+      } catch {
+        // A corrupt strip must not keep the capture itself from opening.
+        baseSeamsRef.current = [];
+        c.setStitchStrips([]);
+        applySeams([]);
+        setHasStitchStrips(false);
+      }
       setLoading(false);
     } catch (err) {
       setError(
@@ -1050,7 +1114,7 @@ export function useEditor() {
       );
       setLoading(false);
     }
-  }, []);
+  }, [applySeams]);
 
   // dismissError also clears capture/imageSize: img.onerror can fire after
   // setCapture(cap) already ran above, so without this the topbar's
@@ -1433,6 +1497,19 @@ export function useEditor() {
         c.setCutDraft(b);
         return;
       }
+      if (it.kind === 'stitch') {
+        const seam = seamsRef.current[it.index];
+        if (!seam) return;
+        if (!dragSnapshottedRef.current) {
+          snapshot();
+          dragSnapshottedRef.current = true;
+        }
+        const cy = c.toComposedPoint(sx, sy).y;
+        const shift = Math.max(0, Math.min(seam.h, it.startShift + (cy - it.startY)));
+        const next = seamsRef.current.map((s, i) => (i === it.index ? { ...s, shift } : s));
+        applySeams(next);
+        return;
+      }
       if (it.kind === 'marquee') {
         // Composed space, like the rectangle the user is watching: a marquee
         // held in source coordinates would cover the rows a cut took and miss
@@ -1520,7 +1597,7 @@ export function useEditor() {
       extendDraft(draft, p, e.shiftKey);
       c.setDraft(draft);
     },
-    [applyAnnotations, movedGroupBox, snapshot],
+    [applyAnnotations, applySeams, movedGroupBox, snapshot],
   );
 
   const onDragUp = useCallback(() => {
@@ -1565,6 +1642,17 @@ export function useEditor() {
       // A stray click pulls no band at all, and is discarded the way a stray
       // click with a shape tool is (shouldCommit).
       if (b && b.h > MIN_BAND) applyCutBand(b);
+      return;
+    }
+    if (it.kind === 'stitch') {
+      const seam = seamsRef.current[it.index];
+      if (dragged && seam) {
+        say({
+          kind: 'stitch',
+          shift: Math.round(seam.shift),
+          height: Math.round(seam.h),
+        });
+      }
       return;
     }
     if (it.kind === 'marquee') {
@@ -1812,6 +1900,21 @@ export function useEditor() {
         window.addEventListener('mouseup', onDragUp);
         return;
       }
+      if (t === 'stitch') {
+        const cy = c.toComposedPoint(sx, sy).y;
+        const hit = seamAtY(seamsRef.current, cy, SEAM_DRAG_HIT_PX / c.view.zoom);
+        if (hit === -1) return;
+        const seam = seamsRef.current[hit];
+        interactionRef.current = {
+          kind: 'stitch',
+          index: hit,
+          startY: cy,
+          startShift: seam.shift,
+        };
+        window.addEventListener('mousemove', onDragMove);
+        window.addEventListener('mouseup', onDragUp);
+        return;
+      }
       if (t === 'cut') {
         // A seam is where a band was removed, so clicking one is how a cut is
         // put back. It is hit-tested in composed space, at the same tolerance
@@ -2028,10 +2131,16 @@ export function useEditor() {
     img.src = cropped;
     applyAnnotations(stepped.annotations);
     applyBands([]);
+    // A crop rasterises from the composed image, so seam strips and their
+    // source-space coordinates no longer describe this picture.
+    applySeams([]);
+    c.setStitchStrips([]);
+    baseSeamsRef.current = [];
+    setHasStitchStrips(false);
     selectAnnotations([]);
     cancelCrop();
     say({ kind: 'crop-applied', w, h });
-  }, [applyAnnotations, applyBands, applyHistory, cancelCrop, selectAnnotations, say]);
+  }, [applyAnnotations, applyBands, applySeams, applyHistory, cancelCrop, selectAnnotations, say]);
 
   // --- Keyboard on the canvas ---
   /**
@@ -2044,8 +2153,9 @@ export function useEditor() {
     const c = controllerRef.current;
     if (!c || !c.image) return;
     const t = toolRef.current;
-    // Select has nothing to place, and the eyedropper needs a pixel to aim at.
-    if (t === 'select' || t === 'eyedropper') return;
+    // Select has nothing to place, the eyedropper needs a pixel to aim at,
+    // and stitch seams are dragged rather than placed from the keyboard.
+    if (t === 'select' || t === 'eyedropper' || t === 'stitch') return;
     const iw = c.image.naturalWidth;
     const ih = c.image.naturalHeight;
     const rect = c.canvas.getBoundingClientRect();
@@ -2296,15 +2406,17 @@ export function useEditor() {
   useEffect(() => {
     if (loading || !capture || capture.ephemeral || draftPrompt || restoringRef.current) return;
     const timer = window.setTimeout(() => {
-      if (annotations.length === 0 && bands.length === 0) {
+      if (annotations.length === 0 && bands.length === 0 && !hasSeamAdjustment(seams)) {
         void clearDraft();
         void clearDraftImage();
         return;
       }
-      void setDraft(makeDraft(capture.capturedAt, annotations, bands, frame));
+      void setDraft(
+        makeDraft(capture.capturedAt, annotations, bands, frame, Date.now(), seamShifts(seams)),
+      );
     }, DRAFT_DEBOUNCE_MS);
     return () => window.clearTimeout(timer);
-  }, [annotations, bands, frame, loading, capture, draftPrompt]);
+  }, [annotations, bands, seams, frame, loading, capture, draftPrompt]);
 
   // A closing tab does not wait out the debounce. `beforeunload` is not used:
   // a storage write started there is not guaranteed to land.
@@ -2312,9 +2424,21 @@ export function useEditor() {
     const onVisibility = () => {
       if (document.visibilityState !== 'hidden') return;
       if (loading || !capture || capture.ephemeral || draftPrompt || restoringRef.current) return;
-      if (annotationsRef.current.length === 0 && bandsRef.current.length === 0) return;
+      if (
+        annotationsRef.current.length === 0 &&
+        bandsRef.current.length === 0 &&
+        !hasSeamAdjustment(seamsRef.current)
+      )
+        return;
       void setDraft(
-        makeDraft(capture.capturedAt, annotationsRef.current, bandsRef.current, frameRef.current),
+        makeDraft(
+          capture.capturedAt,
+          annotationsRef.current,
+          bandsRef.current,
+          frameRef.current,
+          Date.now(),
+          seamShifts(seamsRef.current),
+        ),
       );
     };
     document.addEventListener('visibilitychange', onVisibility);
@@ -2358,6 +2482,9 @@ export function useEditor() {
     const land = (imgH: number) => {
       applyBands(normalizeBands(d.bands, imgH));
       applyAnnotations(d.annotations);
+      if (d.seams) {
+        applySeams(normalizeSeams(baseSeamsRef.current, d.seams as SeamAdjustment[], imgH));
+      }
     };
     void getDraftImage()
       .then((dataUrl) => {
@@ -2694,6 +2821,8 @@ export function useEditor() {
     textEdit,
     cropActive,
     cropDraft,
+    seams,
+    hasStitchStrips,
     spaceHeld,
     zoomPct,
     fitMode: c?.fitMode ?? null,

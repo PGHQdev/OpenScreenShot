@@ -2765,5 +2765,31 @@
   "settingsHistoryCleared": {
     "message": "Capture history cleared.",
     "description": "Settings: confirmation after capture history is cleared."
+  },
+  "editorToolStitch": {
+    "message": "Stitch",
+    "description": "Editor tool rail: the Stitch tool for overlapping capture seams."
+  },
+  "editorHintStitch": {
+    "message": "Drag a seam up or down to choose which overlapping capture is shown.",
+    "description": "Editor status bar hint for the Stitch tool."
+  },
+  "editorStitchUnavailable": {
+    "message": "Stitch seams are only available on overlapping full-page captures.",
+    "description": "Editor notice when Stitch is chosen on a capture without overlap strips."
+  },
+  "editorAnnounceStitch": {
+    "message": "Seam moved $SHIFT$ of $HEIGHT$ pixels.",
+    "description": "Editor live region: a stitch seam was moved inside its overlap band.",
+    "placeholders": {
+      "shift": {
+        "content": "$1",
+        "example": "24"
+      },
+      "height": {
+        "content": "$2",
+        "example": "96"
+      }
+    }
   }
 }

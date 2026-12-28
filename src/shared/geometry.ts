@@ -51,23 +51,44 @@ export function clampRegionRect(
 }
 
 /**
+ * Fraction of the viewport consecutive full-page tiles overlap, so seams have
+ * a shared strip of page content for alignment and manual seam adjustment.
+ */
+export const OVERLAP_RATIO = 0.12;
+/** Cap the overlap on tall viewports — more overlap means more capture calls. */
+export const MAX_OVERLAP_CSS_PX = 160;
+
+/** Overlap in CSS pixels for a viewport of `viewportHeight` CSS pixels. */
+export function fullPageOverlap(viewportHeight: number): number {
+  if (viewportHeight <= 0) return 0;
+  return Math.min(MAX_OVERLAP_CSS_PX, Math.round(viewportHeight * OVERLAP_RATIO));
+}
+
+/**
  * Compute the scroll positions (in CSS px, from the top of the page) at which to
  * capture a viewport-sized tile, so that every part of a `scrollHeight`-tall page
- * is covered exactly once (the final tile may overlap the previous one by design,
- * which is harmless because the content matches).
+ * is covered (with `overlapCssPx` of shared content between consecutive tiles,
+ * and the final tile pinned to `scrollHeight - viewportHeight`).
  *
  * - If the page fits in one viewport, returns `[0]`.
- * - Otherwise returns `[0, vh, 2vh, ..., scrollHeight - vh]`.
+ * - With no overlap, returns `[0, vh, 2vh, ..., scrollHeight - vh]`.
+ * - With overlap, each step is `vh - overlap`, still ending at `scrollHeight - vh`.
  */
-export function computeScrollPositions(scrollHeight: number, viewportHeight: number): number[] {
+export function computeScrollPositions(
+  scrollHeight: number,
+  viewportHeight: number,
+  overlapCssPx = 0,
+): number[] {
   if (scrollHeight <= viewportHeight) return [0];
   const last = scrollHeight - viewportHeight;
+  const overlap = Math.max(0, Math.min(overlapCssPx, viewportHeight / 2));
+  const step = viewportHeight - overlap;
   const positions: number[] = [];
   let y = 0;
   while (y < last) {
     positions.push(y);
-    y += viewportHeight;
+    y += step;
   }
-  positions.push(last);
+  if (positions.length === 0 || positions[positions.length - 1] !== last) positions.push(last);
   return positions;
 }

@@ -1755,7 +1755,9 @@ function MoreTools({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
 
-  const overflow: ToolDef[] = overflowTools(rail).map((id) => TOOL_LIST.find((x) => x.id === id)!);
+  const overflow: ToolDef[] = overflowTools(rail)
+    .filter((id) => id !== 'stitch' || ed.hasStitchStrips)
+    .map((id) => TOOL_LIST.find((x) => x.id === id)!);
   const active = overflow.find((x) => x.id === ed.tool) ?? null;
 
   useLayoutEffect(() => {
@@ -1975,6 +1977,8 @@ function hintForTool(tool: Tool): string {
       return t('editorHintCrop');
     case 'cut':
       return t('editorHintCut');
+    case 'stitch':
+      return t('editorHintStitch');
     case 'eyedropper':
       return t('editorHintEyedropper');
     case 'select':

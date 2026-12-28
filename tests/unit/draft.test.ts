@@ -249,4 +249,14 @@ describe('looks through the draft', () => {
     expect(parsed?.frame.beautifyLook).toBe('clean');
     expect(draftFrame(parsed!).look).toBe('clean');
   });
+
+  it('round-trips seam shifts and rejects invalid ones', () => {
+    const seams = [{ y: 100, h: 40, shift: 12 }];
+    const d = makeDraft(1700, [rect], [], DEFAULT_FRAME, 1800, seams);
+    expect(draftHasWork(d)).toBe(true);
+    expect(parseDraft(JSON.parse(JSON.stringify(d)))).toEqual(d);
+    expect(
+      parseDraft({ sourceCapturedAt: 1, annotations: [], seams: [{ y: 100, h: 40, shift: 99 }] }),
+    ).toBeNull();
+  });
 });

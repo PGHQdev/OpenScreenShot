@@ -120,6 +120,7 @@ export function onSettingsChanged(callback: () => void): void {
 
 const CAPTURES_KEY = 'openscreenshot:captures';
 const captureImageKey = (id: string) => `openscreenshot:capture-image:${id}`;
+const stitchMetaKey = (id: string) => `openscreenshot:stitch-meta:${id}`;
 
 /**
  * How many recent captures the shelf keeps. `unlimitedStorage` (already
@@ -301,7 +302,12 @@ async function migrateLegacyCaptureLocked(): Promise<void> {
   );
 
   await chrome.storage.local.set({ [CAPTURES_KEY]: kept, [captureImageKey(id)]: legacy.dataUrl });
-  await Promise.all(evicted.map((e) => chrome.storage.local.remove(captureImageKey(e.id))));
+  await Promise.all(
+    evicted.flatMap((e) => [
+      chrome.storage.local.remove(captureImageKey(e.id)),
+      chrome.storage.local.remove(stitchMetaKey(e.id)),
+    ]),
+  );
   await chrome.storage.local.remove(LAST_CAPTURE_KEY);
 }
 
@@ -378,8 +384,14 @@ export async function setLastCapture(
     await chrome.storage.local.set({
       [CAPTURES_KEY]: kept,
       [captureImageKey(id)]: capture.dataUrl,
+      ...(capture.stitchMeta ? { [stitchMetaKey(id)]: capture.stitchMeta } : {}),
     });
-    await Promise.all(evicted.map((e) => chrome.storage.local.remove(captureImageKey(e.id))));
+    await Promise.all(
+      evicted.flatMap((e) => [
+        chrome.storage.local.remove(captureImageKey(e.id)),
+        chrome.storage.local.remove(stitchMetaKey(e.id)),
+      ]),
+    );
   });
   return id;
 }
@@ -400,7 +412,10 @@ export async function openCapture(id: string): Promise<LastCapture | null> {
   const list = await listCaptureHistory();
   const entry = list.find((e) => e.id === id);
   if (!entry) return null;
-  const stored = await chrome.storage.local.get(captureImageKey(id));
+  const stored = {
+    ...(await chrome.storage.local.get(captureImageKey(id))),
+    ...(await chrome.storage.local.get(stitchMetaKey(id))),
+  };
   const dataUrl = stored[captureImageKey(id)] as string | undefined;
   if (!dataUrl) return null;
   return {
@@ -412,6 +427,7 @@ export async function openCapture(id: string): Promise<LastCapture | null> {
     url: entry.url,
     capturedAt: entry.capturedAt,
     id: entry.id,
+    stitchMeta: stored[stitchMetaKey(id)] as LastCapture['stitchMeta'],
   };
 }
 
@@ -433,7 +449,10 @@ export async function clearCaptureHistory(): Promise<void> {
     const list = await readCaptureList();
     await chrome.storage.local.set({ [CAPTURES_KEY]: [] });
     await chrome.storage.local.remove(LAST_CAPTURE_KEY);
-    for (const entry of list) await chrome.storage.local.remove(captureImageKey(entry.id));
+    for (const entry of list) {
+      await chrome.storage.local.remove(captureImageKey(entry.id));
+      await chrome.storage.local.remove(stitchMetaKey(entry.id));
+    }
   });
   await chrome.storage.session?.remove(EPHEMERAL_KEY);
   await clearDraft();
@@ -449,6 +468,7 @@ export async function deleteCapture(id: string): Promise<void> {
     if (next.length === list.length) return;
     await chrome.storage.local.set({ [CAPTURES_KEY]: next });
     await chrome.storage.local.remove(captureImageKey(id));
+    await chrome.storage.local.remove(stitchMetaKey(id));
   });
 }
 

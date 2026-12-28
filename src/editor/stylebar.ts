@@ -92,6 +92,7 @@ export function stylebarFields(
     case 'select':
     case 'crop':
     case 'cut':
+    case 'stitch':
       return NONE;
   }
 }
