@@ -84,8 +84,8 @@ choose to send after a failed capture. See [PRIVACY.md](./PRIVACY.md).
   the mode picker)
 - **Visible area, region, and element capture** from the popup, the right-click menu,
   or keyboard shortcuts, with an optional 3, 5, or 10 second delay
-- **Annotate** with arrows, shapes, text, numbered steps, spotlight, highlighter, and crop,
-  with full undo
+- **Annotate** with arrows, shapes, text, numbered steps, spotlight, highlighter, crop, and
+  draggable stitch seams, with full undo
 - **Blur or redact secrets** before you share: soft blur, mosaic, or an opaque fill
 - **Record the tab in Chrome** with auto-zoom at your clicks, mic and webcam, and trim. Pick
   the part of the tab to record and check your camera first; the controls stay out of the video

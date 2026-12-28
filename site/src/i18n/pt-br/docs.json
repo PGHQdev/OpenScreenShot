@@ -75,7 +75,8 @@
       "<strong>Spotlight</strong> <kbd>O</kbd> — recortes em retângulo, retângulo arredondado ou elipse que se fundem em uma única camada escurecida.",
       "<strong>Conta-gotas</strong> <kbd>I</kbd> — pega uma cor da captura. Ele amostra o que você vê, então uma cor dentro de um spotlight ou em um gradiente do Beautify é capturada como aparece. O botão de amostra na linha de cores abre o seletor de tela inteira do Chrome para qualquer coisa fora do canvas.",
       "<strong>Recortar</strong> <kbd>C</kbd> — apara a imagem para uma área selecionada.",
-      "<strong>Cut</strong> <kbd>X</kbd> — marca faixas horizontais em uma captura longa e as remove, com prévia ao vivo."
+      "<strong>Cut</strong> <kbd>X</kbd> — marca faixas horizontais em uma captura longa e as remove, com prévia ao vivo.",
+      "<strong>Stitch</strong> <kbd>J</kbd> — arraste uma emenda dentro da sobreposição de uma captura de página inteira para escolher qual captura sobreposta é exibida."
     ],
     "outro": "Segure <kbd>Shift</kbd> enquanto desenha para formas com lados iguais e linhas e setas a 45°. A barra de estilo traz uma paleta de 8 cores em <kbd>1</kbd>–<kbd>8</kbd>, uma cor personalizada, cores recentes, quatro espessuras de traço que se ajustam ao tamanho da captura e um controle de tamanho de fonte. Suas escolhas são lembradas entre sessões. Arraste as ferramentas na barra lateral para colocar suas favoritas primeiro, ou mova a ferramenta em foco com <kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd>. Desfazer e refazer são <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd>, ou <kbd>⌘Z</kbd> / <kbd>⌘⇧Z</kbd> no macOS."
   },

@@ -358,6 +358,16 @@ describe('tool rail grouping', () => {
   it('draws every divider after a tool the rail actually shows', () => {
     for (const id of TOOL_DIVIDER_AFTER) expect(PRIMARY_TOOLS).toContain(id);
   });
+
+  it('puts Stitch on the primary rail and gives every tool an icon', () => {
+    expect(PRIMARY_TOOLS).toContain('stitch');
+    const app = readFileSync(join(process.cwd(), 'src/editor/App.tsx'), 'utf8');
+    const toolIcon = app.slice(
+      app.indexOf('function ToolIcon('),
+      app.indexOf('function annotationCount('),
+    );
+    for (const tool of TOOL_LIST) expect(toolIcon).toContain(`case '${tool.id}':`);
+  });
 });
 
 describe('custom tool rail', () => {

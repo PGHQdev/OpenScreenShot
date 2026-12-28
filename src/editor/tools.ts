@@ -63,9 +63,10 @@ export const TOOL_LIST: ToolDef[] = [
 
 /**
  * The tool rail's default: Select, the four most-used drawing tools, and
- * the two redaction tools. Everything else stays reachable behind the rail's
- * More button ({@link overflowTools}) and through its shortcut letter. The
- * user can reorder the rail; that order lives in settings (`toolRail`).
+ * the redaction / layout tools including Stitch. Everything else stays
+ * reachable behind the rail's More button ({@link overflowTools}) and through
+ * its shortcut letter. The user can reorder the rail; that order lives in
+ * settings (`toolRail`).
  */
 export const PRIMARY_TOOLS: readonly Tool[] = [
   'select',
@@ -75,6 +76,7 @@ export const PRIMARY_TOOLS: readonly Tool[] = [
   'pen',
   'blur',
   'crop',
+  'stitch',
 ];
 
 /** The tools not on `rail`, in TOOL_LIST order — the More button's menu. */

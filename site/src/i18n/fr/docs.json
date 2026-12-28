@@ -75,7 +75,8 @@
       "<strong>Spotlight</strong> <kbd>O</kbd> — des découpes en rectangle, rectangle arrondi ou ellipse qui fusionnent en un seul calque assombri.",
       "<strong>Pipette</strong> <kbd>I</kbd> — prélever une couleur dans la capture. Elle échantillonne ce que vous voyez : une couleur dans un spotlight ou sur un dégradé Beautify se prélève telle qu’elle apparaît. La pastille de la ligne de couleurs ouvre le sélecteur plein écran de Chrome pour tout ce qui est hors du canevas.",
       "<strong>Recadrer</strong> <kbd>C</kbd> — rogner l’image à une zone sélectionnée.",
-      "<strong>Cut</strong> <kbd>X</kbd> — marquer des bandes horizontales sur une longue capture et les retirer, avec un aperçu en direct."
+      "<strong>Cut</strong> <kbd>X</kbd> — marquer des bandes horizontales sur une longue capture et les retirer, avec un aperçu en direct.",
+      "<strong>Stitch</strong> <kbd>J</kbd> — faites glisser une couture dans la zone de chevauchement d’une capture de page entière pour choisir quelle capture superposée est affichée."
     ],
     "outro": "Maintenez <kbd>Shift</kbd> pendant le tracé pour des formes à côtés égaux et des lignes et flèches à 45°. La barre de style porte une palette de 8 couleurs sur <kbd>1</kbd>–<kbd>8</kbd>, une couleur personnalisée, les couleurs récentes, quatre épaisseurs de trait qui s’adaptent à la taille de la capture et un réglage de taille de police. Vos choix sont mémorisés d’une session à l’autre. Faites glisser les outils dans la barre latérale pour placer vos favoris en premier, ou déplacez l’outil qui a le focus avec <kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd>. Annuler et rétablir : <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd>, ou <kbd>⌘Z</kbd> / <kbd>⌘⇧Z</kbd> sur macOS."
   },

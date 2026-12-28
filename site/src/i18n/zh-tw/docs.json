@@ -75,7 +75,8 @@
       "<strong>Spotlight（聚光）</strong> <kbd>O</kbd>——矩形、圓角矩形或橢圓挖空，會合併成同一層變暗遮罩。",
       "<strong>滴管</strong> <kbd>I</kbd>——從擷取取色。它取樣的是你看到的畫面，所以聚光範圍內或美化漸層上的顏色都照所見取色。顏色列上的色票按鈕會開啟 Chrome 的全螢幕取色器，可取畫布以外的任何顏色。",
       "<strong>裁切</strong> <kbd>C</kbd>——把圖片修剪成選取的範圍。",
-      "<strong>Cut（剪除）</strong> <kbd>X</kbd>——在長擷取上標出水平區帶並將其移除，附即時預覽。"
+      "<strong>Cut（剪除）</strong> <kbd>X</kbd>——在長擷取上標出水平區帶並將其移除，附即時預覽。",
+      "<strong>Stitch（接縫）</strong> <kbd>J</kbd>——在全頁擷取的重疊區域內拖曳接縫，選擇顯示哪一張重疊擷取。"
     ],
     "outro": "繪製時按住 <kbd>Shift</kbd> 可畫出等邊的形狀，以及對齊 45° 的直線和箭頭。樣式列有對應 <kbd>1</kbd>–<kbd>8</kbd> 的 8 色調色盤、自訂顏色、最近使用的顏色、四種會依擷取大小縮放的線寬，以及字級控制項。你的選擇會跨工作階段記住。在工具欄上拖曳工具，即可把常用的工具排在前面，或用 <kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd> 移動目前聚焦的工具。復原和重做是 <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd>，macOS 上是 <kbd>⌘Z</kbd> / <kbd>⌘⇧Z</kbd>。"
   },
