@@ -229,29 +229,108 @@ export function prepareCapture(): void {
 }
 
 /**
- * Hide fixed/sticky elements so they don't duplicate across tiles. Hidden
- * elements are tagged with a `data-oss-hidden` attribute so
- * {@link restoreCapture} can find them again.
+ * Hide fixed/sticky elements so they don't duplicate across tiles, including
+ * floating chrome attached to a fixed app shell that holds the scroller.
+ *
+ * A pinned ancestor of the scroller cannot be hidden itself — that would blank
+ * the scrolling content — but its non-scroller branches (headers, sidebars,
+ * floating toolbars and popovers) stay pinned while the page scrolls and would
+ * otherwise be painted into every tile. Those branches, plus absolute overlays
+ * anchored to a pinned ancestor, are hidden with `visibility: hidden` (never
+ * `display: none`, which would reflow the captured geometry). Hidden elements
+ * are tagged with `data-oss-hidden` so {@link restoreCapture} can find them.
  */
 export function hideFixedElements(): void {
-  const scroller = document.querySelector('[data-oss-scroller="1"]');
-  const els = document.querySelectorAll('*');
-  for (const el of els) {
-    if (el.hasAttribute('data-oss-capture-overlay')) continue;
-    // A fixed app shell holds the scroller; hiding it would blank every later tile.
-    if (scroller && el.contains(scroller)) continue;
-    const cs = getComputedStyle(el);
-    if (cs.position === 'fixed' || cs.position === 'sticky') {
-      if (el.hasAttribute('data-oss-hidden')) continue;
-      (el as HTMLElement).dataset.ossVisibility = (el as HTMLElement).style.getPropertyValue(
-        'visibility',
-      );
-      (el as HTMLElement).dataset.ossVisibilityPriority = (
-        el as HTMLElement
-      ).style.getPropertyPriority('visibility');
-      (el as HTMLElement).dataset.ossHidden = '1';
-      (el as HTMLElement).style.setProperty('visibility', 'hidden', 'important');
+  const scroller = document.querySelector<HTMLElement>('[data-oss-scroller="1"]');
+  // The scroller and its ancestors must stay visible; everything else is fair game.
+  const chain = new Set<Element>();
+  for (let el: Element | null = scroller; el; el = el.parentElement) chain.add(el);
+  const pinnedChain: Element[] = [];
+  for (const el of chain) {
+    if (el === document.documentElement || el === document.body) continue;
+    const pos = getComputedStyle(el).position;
+    if (pos === 'fixed' || pos === 'sticky') pinnedChain.push(el);
+  }
+
+  const r = scroller?.getBoundingClientRect();
+  const crop =
+    scroller && r
+      ? {
+          left: r.left + scroller.clientLeft,
+          top: r.top + scroller.clientTop,
+          right: r.left + scroller.clientLeft + scroller.clientWidth,
+          bottom: r.top + scroller.clientTop + scroller.clientHeight,
+        }
+      : { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
+
+  const hide = (el: Element): void => {
+    if (el.hasAttribute('data-oss-capture-overlay') || chain.has(el)) return;
+    const node = el as HTMLElement;
+    if (node.hasAttribute('data-oss-hidden')) return;
+    node.dataset.ossVisibility = node.style.getPropertyValue('visibility');
+    node.dataset.ossVisibilityPriority = node.style.getPropertyPriority('visibility');
+    node.dataset.ossHidden = '1';
+    node.style.setProperty('visibility', 'hidden', 'important');
+  };
+
+  // Inherited `visibility: hidden` can be overridden by a descendant with an
+  // explicit `visibility: visible`, so hide those descendants too. Once the
+  // root is hidden, computed visibility distinguishes them in one pass.
+  const hideBranch = (el: Element): void => {
+    hide(el);
+    if (!el.hasAttribute('data-oss-hidden')) return;
+    for (const d of el.querySelectorAll<HTMLElement>('*')) {
+      if (chain.has(d) || d.hasAttribute('data-oss-capture-overlay')) continue;
+      if (getComputedStyle(d).visibility !== 'hidden') hide(d);
     }
+  };
+
+  const els = document.querySelectorAll<HTMLElement>('*');
+  for (const el of els) {
+    if (chain.has(el) || el.hasAttribute('data-oss-capture-overlay')) continue;
+    const cs = getComputedStyle(el);
+    if (cs.position === 'fixed' || cs.position === 'sticky') hideBranch(el);
+  }
+
+  // Hide sibling branches along the path from the scroller up to the outermost
+  // pinned ancestor: headers, sidebars, static bars and floating toolbars on
+  // the app shell stay pinned while the logs scroll, so they would otherwise
+  // repeat on every tile. Layout is untouched because only visibility changes.
+  const outerPinned = pinnedChain[pinnedChain.length - 1];
+  if (outerPinned) {
+    for (const el of chain) {
+      if (el === document.documentElement || el === document.body) continue;
+      if (el !== outerPinned && !outerPinned.contains(el)) continue;
+      const parent = el.parentElement;
+      if (!parent) continue;
+      for (const sibling of Array.from(parent.children)) {
+        if (!chain.has(sibling)) hideBranch(sibling);
+      }
+    }
+  }
+
+  // Absolute toolbars/popovers anchored to a pinned ancestor (common in
+  // dashboard UIs such as Splunk) do not scroll with the log rows, so they
+  // would duplicate across tiles. Content inside the scroller does scroll with
+  // it and is left alone.
+  for (const el of els) {
+    if (
+      chain.has(el) ||
+      (scroller && scroller.contains(el)) ||
+      el.hasAttribute('data-oss-capture-overlay')
+    )
+      continue;
+    if (getComputedStyle(el).position !== 'absolute') continue;
+    if (!pinnedChain.some((pinned) => pinned.contains(el))) continue;
+    if (el.hasAttribute('data-oss-hidden')) continue;
+    const box = el.getBoundingClientRect();
+    if (
+      box.right > crop.left &&
+      box.left < crop.right &&
+      box.bottom > crop.top &&
+      box.top < crop.bottom
+    )
+      hideBranch(el);
   }
 }
 
