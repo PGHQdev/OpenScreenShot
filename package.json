@@ -6,7 +6,7 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=24.24.0"
   },
   "author": "OpenScreenShot @PGHQdev",
   "repository": {

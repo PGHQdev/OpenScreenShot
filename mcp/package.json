@@ -31,7 +31,7 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=24.24.0"
   },
   "bin": {
     "openscreenshot": "dist/bin.js",
@@ -51,7 +51,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^22.20.2",
+    "@types/node": "^24.19.5",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },

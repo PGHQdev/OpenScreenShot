@@ -171,7 +171,7 @@ broader access for recording across sites; Firefox does not request recording pe
 ## Development
 
 TypeScript (strict) + Preact, bundled by Vite + [@crxjs/vite-plugin](https://github.com/crxjs/crxjs).
-One runtime dependency (Preact); unit tests with Vitest. Node.js 22.19+ and pnpm 10.33.0.
+One runtime dependency (Preact); unit tests with Vitest. Node.js 24.24+ and pnpm 10.33.0.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -234,7 +234,7 @@ openscreenshot/
 [![openscreenshot MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/PGHQdev/OpenScreenShot/badges/card.svg)](https://glama.ai/mcp/servers/PGHQdev/OpenScreenShot)
 
 `openscreenshot` (npm) is a separate, optional tool that drives the Chrome already on your
-machine. It is local by default and needs no account. Node.js 22.12 or newer and Chrome,
+machine. It is local by default and needs no account. Node.js 24.24 or newer and Chrome,
 Chromium, or Edge are required. The [package README](./mcp/README.md) has every option.
 
 Optional: `openscreenshot auth login`, then `--cloud` on the CLI or `cloud: true` on the MCP

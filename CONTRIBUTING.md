@@ -5,7 +5,7 @@ Thanks for your interest in contributing! 🎉 OpenScreenShot is an open-source 
 ## Getting set up
 
 1. Fork and clone the repo.
-2. Install Node.js 22+ and npm 10+.
+2. Install Node.js 24.24+ and npm 11+.
 3. Run `npm install`.
 4. Run `npm run icons` to generate the extension icons.
 5. Run `npm run dev` and load `dist/` as an unpacked extension (see [README](./README.md)).

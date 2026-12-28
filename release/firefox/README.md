@@ -8,7 +8,7 @@ The optional local MCP server still drives Chromium; this release does not port 
 
 ## Reproduce the submitted build
 
-Use Node.js 22.19+ and pnpm 10.33.0. From the root of the source archive:
+Use Node.js 24.24+ and pnpm 10.33.0. From the root of the source archive:
 
 ```sh
 corepack enable

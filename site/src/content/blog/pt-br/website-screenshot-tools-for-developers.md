@@ -15,7 +15,7 @@ O pacote `openscreenshot` é nosso produto, e esta página diz onde ele é a op�
 
 | Ferramenta          | Linguagem / runtime                                | Página inteira       | CLI                                  | MCP                       | Vídeo              | Licença    |
 | ------------------- | -------------------------------------------------- | -------------------- | ------------------------------------ | ------------------------- | ------------------ | ---------- |
-| openscreenshot      | Node.js 22.12+, Chrome, Chromium ou Edge instalado | `--full`             | Sim                                  | Sim, stdio; HTTP no Cloud | Não                | MIT        |
+| openscreenshot      | Node.js 24.24+, Chrome, Chromium ou Edge instalado | `--full`             | Sim                                  | Sim, stdio; HTTP no Cloud | Não                | MIT        |
 | shot-scraper        | Python 3.10+, navegadores do Playwright            | Padrão               | Sim                                  | Não listado               | Sim, WebM ou MP4   | Apache-2.0 |
 | capture-website-cli | Node.js 20+, Chrome do Puppeteer                   | `--full-page`        | Sim                                  | Não listado               | Não                | MIT        |
 | pageres-cli         | Node.js 20+, Chrome do Puppeteer                   | Padrão               | Sim                                  | Não listado               | Não                | MIT        |

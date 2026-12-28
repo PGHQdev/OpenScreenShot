@@ -15,7 +15,7 @@ updated: 2026-10-21
 
 | 工具                | 语言 / 运行环境                                   | 整页             | CLI                          | MCP                        | 视频                  | 许可证     |
 | ------------------- | ------------------------------------------------- | ---------------- | ---------------------------- | -------------------------- | --------------------- | ---------- |
-| openscreenshot      | Node.js 22.12+，已安装的 Chrome、Chromium 或 Edge | `--full`         | 是                           | 是，stdio；Cloud 上为 HTTP | 否                    | MIT        |
+| openscreenshot      | Node.js 24.24+，已安装的 Chrome、Chromium 或 Edge | `--full`         | 是                           | 是，stdio；Cloud 上为 HTTP | 否                    | MIT        |
 | shot-scraper        | Python 3.10+，Playwright 浏览器                   | 默认             | 是                           | 未列出                     | 是，WebM 或 MP4       | Apache-2.0 |
 | capture-website-cli | Node.js 20+，Puppeteer Chrome                     | `--full-page`    | 是                           | 未列出                     | 否                    | MIT        |
 | pageres-cli         | Node.js 20+，Puppeteer Chrome                     | 默认             | 是                           | 未列出                     | 否                    | MIT        |

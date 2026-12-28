@@ -15,7 +15,7 @@ updated: 2026-10-21
 
 | Инструмент          | Язык / среда выполнения                                 | Вся страница        | CLI                             | MCP                         | Видео            | Лицензия   |
 | ------------------- | ------------------------------------------------------- | ------------------- | ------------------------------- | --------------------------- | ---------------- | ---------- |
-| openscreenshot      | Node.js 22.12+, установленный Chrome, Chromium или Edge | `--full`            | Да                              | Да, stdio; HTTP через Cloud | Нет              | MIT        |
+| openscreenshot      | Node.js 24.24+, установленный Chrome, Chromium или Edge | `--full`            | Да                              | Да, stdio; HTTP через Cloud | Нет              | MIT        |
 | shot-scraper        | Python 3.10+, браузеры Playwright                       | По умолчанию        | Да                              | Не указано                  | Да, WebM или MP4 | Apache-2.0 |
 | capture-website-cli | Node.js 20+, Chrome из Puppeteer                        | `--full-page`       | Да                              | Не указано                  | Нет              | MIT        |
 | pageres-cli         | Node.js 20+, Chrome из Puppeteer                        | По умолчанию        | Да                              | Не указано                  | Нет              | MIT        |

@@ -93,7 +93,7 @@ CLI and MCP (`mcp/README.md`):
 - `openscreenshot` with no arguments on a pipe, or `openscreenshot serve`, starts the MCP server
   over stdio. Tool: `capture_screenshot` with `url`, `fullPage`, `width`, `height`, `redact`.
 - Fresh headless browser each run: no cookies, no signed-in sessions, no clicks or waits;
-  `networkidle2` up to 30 s. Needs Node 22.12+ and a local Chrome, Chromium, or Edge
+  `networkidle2` up to 30 s. Needs Node 24.24+ and a local Chrome, Chromium, or Edge
   (`CHROME_PATH` override). Runs with `--no-sandbox`.
 
 ## Claims we make, and their basis

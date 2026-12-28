@@ -21,6 +21,7 @@ Local by default, with no account and no API key. [OpenScreenShot Cloud](#opensc
 
 ## Breaking changes in 3.0.0
 
+- Node.js 24.24 or newer is required. 2.x ran on 22.12.
 - MCP captures refuse private, loopback, and link-local addresses, including a public name that resolves to one, unless `OPENSCREENSHOT_ALLOW_PRIVATE=1`. The CLI still captures those dev servers. Both modes refuse `file:` and `data:` URLs, and cloud metadata addresses (`169.254.0.0/16` and `fd00:ec2::254`).
 - MCP no longer turns the Chrome sandbox off when `CI` is set. Pass `--no-sandbox` or set `OPENSCREENSHOT_NO_SANDBOX=1`. The CLI still turns it off when `CI` is set.
 - The fixed Chrome 131 user agent is gone. Chrome sends its own.
@@ -40,7 +41,7 @@ npx openscreenshot shot https://example.com --out example.png --full
 
 That opens a headless Chrome, loads the page, saves a full-page PNG, and closes the browser.
 
-**You need:** Node.js 22.12 or newer, and Google Chrome, Chromium, or Microsoft Edge.
+**You need:** Node.js 24.24 or newer, and Google Chrome, Chromium, or Microsoft Edge.
 The package ships no browser of its own, so the install stays small.
 
 | Package manager | Run once                             | Install globally             |

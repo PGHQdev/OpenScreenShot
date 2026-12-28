@@ -15,7 +15,7 @@ updated: 2026-10-21
 
 | 도구                | 언어 / 런타임                                     | 전체 페이지         | CLI                           | MCP                        | 동영상             | 라이선스   |
 | ------------------- | ------------------------------------------------- | ------------------- | ----------------------------- | -------------------------- | ------------------ | ---------- |
-| openscreenshot      | Node.js 22.12+, 설치된 Chrome, Chromium 또는 Edge | `--full`            | 예                            | 예, stdio, Cloud에서 HTTP  | 아니요             | MIT        |
+| openscreenshot      | Node.js 24.24+, 설치된 Chrome, Chromium 또는 Edge | `--full`            | 예                            | 예, stdio, Cloud에서 HTTP  | 아니요             | MIT        |
 | shot-scraper        | Python 3.10+, Playwright 브라우저                 | 기본값              | 예                            | 명시되지 않음              | 예, WebM 또는 MP4  | Apache-2.0 |
 | capture-website-cli | Node.js 20+, Puppeteer Chrome                     | `--full-page`       | 예                            | 명시되지 않음              | 아니요             | MIT        |
 | pageres-cli         | Node.js 20+, Puppeteer Chrome                     | 기본값              | 예                            | 명시되지 않음              | 아니요             | MIT        |

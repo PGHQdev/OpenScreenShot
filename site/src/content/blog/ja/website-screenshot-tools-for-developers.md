@@ -15,7 +15,7 @@ updated: 2026-10-21
 
 | ツール              | 言語 / 実行環境                                           | ページ全体              | CLI                               | MCP                          | 動画                  | ライセンス |
 | ------------------- | --------------------------------------------------------- | ----------------------- | --------------------------------- | ---------------------------- | --------------------- | ---------- |
-| openscreenshot      | Node.js 22.12+、インストール済みの Chrome、Chromium、Edge | `--full`                | あり                              | あり、stdio、Cloud では HTTP | なし                  | MIT        |
+| openscreenshot      | Node.js 24.24+、インストール済みの Chrome、Chromium、Edge | `--full`                | あり                              | あり、stdio、Cloud では HTTP | なし                  | MIT        |
 | shot-scraper        | Python 3.10+、Playwright のブラウザ                       | デフォルト              | あり                              | 記載なし                     | あり、WebM または MP4 | Apache-2.0 |
 | capture-website-cli | Node.js 20+、Puppeteer の Chrome                          | `--full-page`           | あり                              | 記載なし                     | なし                  | MIT        |
 | pageres-cli         | Node.js 20+、Puppeteer の Chrome                          | デフォルト              | あり                              | 記載なし                     | なし                  | MIT        |
