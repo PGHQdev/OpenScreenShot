@@ -39,7 +39,48 @@ export function canvasToDataUrl(
   return canvas.toDataURL('image/webp', quality);
 }
 
-export { downloadDataUrl } from '../shared/download';
+/**
+ * Encode a canvas to a Blob for download. Uses `toBlob()` rather than
+ * `toDataURL()`: large PNGs produce multi-megabyte data URLs that Chrome cannot
+ * pass through the extension download API's ~2 MiB IPC URL limit, whereas a
+ * Blob is downloaded by object URL.
+ */
+export function canvasToBlob(
+  canvas: HTMLCanvasElement,
+  format: ImageFormat,
+  quality: number,
+): Promise<Blob> {
+  const mime = format === 'png' ? 'image/png' : format === 'jpeg' ? 'image/jpeg' : 'image/webp';
+  let source = canvas;
+  if (format === 'jpeg') {
+    // JPEG has no alpha channel — paint a white background behind the image.
+    const tmp = document.createElement('canvas');
+    tmp.width = canvas.width;
+    tmp.height = canvas.height;
+    const ctx = tmp.getContext('2d');
+    if (ctx) {
+      ctx.fillStyle = tokens.canvasPaper;
+      ctx.fillRect(0, 0, tmp.width, tmp.height);
+      ctx.drawImage(canvas, 0, 0);
+      source = tmp;
+    }
+  }
+  return new Promise<Blob>((resolve, reject) => {
+    source.toBlob(
+      (blob) => {
+        if (!blob || blob.size === 0) {
+          reject(new Error(`Could not encode ${format} image`));
+          return;
+        }
+        resolve(blob);
+      },
+      mime,
+      format === 'png' ? undefined : quality,
+    );
+  });
+}
+
+export { downloadBlob, downloadDataUrl } from '../shared/download';
 
 /** Append the right extension for a format. */
 export function withExtension(base: string, format: ImageFormat): string {

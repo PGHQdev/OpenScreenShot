@@ -134,7 +134,13 @@ import {
   parseDraft,
   type Draft,
 } from './draft';
-import { canvasToDataUrl, downloadDataUrl, withExtension, type ImageFormat } from './export';
+import {
+  canvasToBlob,
+  canvasToDataUrl,
+  downloadBlob,
+  withExtension,
+  type ImageFormat,
+} from './export';
 import {
   coalesceUpdates,
   hasPinWindow,
@@ -154,7 +160,7 @@ import {
 import { agreed } from './stylebar';
 import { decodeDataUrl, importSizeError, readImageFile, titleFromFilename } from './import-image';
 import { exportPdf as exportPdfFile, type PdfExportProgress, type PdfOptions } from './pdf';
-import { resampleToWidth } from './scale';
+import { clampTargetWidth, resampleToWidth } from './scale';
 import { t } from './i18n';
 
 export interface TextOverlayPos {
@@ -2528,12 +2534,14 @@ export function useEditor() {
       setExporting(true);
       try {
         const composed = c.composeFinal();
-        const canvas =
-          targetWidth && targetWidth !== composed.width
-            ? resampleToWidth(composed, targetWidth)
-            : composed;
-        const dataUrl = canvasToDataUrl(canvas, format, quality);
-        await downloadDataUrl(dataUrl, withExtension(filenameBase, format));
+        const width = clampTargetWidth(
+          targetWidth ?? composed.width,
+          composed.width,
+          composed.height,
+        );
+        const canvas = width !== composed.width ? resampleToWidth(composed, width) : composed;
+        const blob = await canvasToBlob(canvas, format, quality);
+        await downloadBlob(blob, withExtension(filenameBase, format));
       } finally {
         setExporting(false);
       }

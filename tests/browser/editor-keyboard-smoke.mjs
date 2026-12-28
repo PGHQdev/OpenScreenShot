@@ -120,12 +120,23 @@ function installChromeStub(messages, seed) {
             globalThis.__smoke.releaseHold = resolve;
           });
         }
+        // Editor image exports use a blob: URL (large data: URLs hit Chrome's
+        // IPC limit). Read the blob back into a data: URL so the existing
+        // export-purity checks can decode the real pixels, and keep rawUrl to
+        // assert the download went through a blob URL.
+        let url = opts.url;
+        if (url.startsWith('blob:')) {
+          const blob = await (await fetch(url)).blob();
+          const buf = Buffer.from(await blob.arrayBuffer());
+          url = `data:${blob.type || 'application/octet-stream'};base64,${buf.toString('base64')}`;
+        }
         // `url` is kept (not just its length) for task 22's export-purity
         // check, which decodes the exported PNG's real pixels.
         globalThis.__smoke.downloads.push({
           filename: opts.filename,
-          bytes: opts.url.length,
-          url: opts.url,
+          bytes: url.length,
+          url,
+          rawUrl: opts.url,
         });
         return 1;
       },
@@ -5257,6 +5268,10 @@ async function main() {
     assert(
       downloads.length === 1 && downloads[0].filename.endsWith('.png') && downloads[0].bytes > 1000,
       `a PNG was exported (${downloads[0]?.filename}, ${downloads[0]?.bytes} bytes)`,
+    );
+    assert(
+      downloads[0].rawUrl.startsWith('blob:'),
+      `the 100% PNG export used a blob: URL, not a large data: URL (${downloads[0].rawUrl.slice(0, 24)})`,
     );
 
     // The two menus below sit in the topbar, independent of tool/selection
