@@ -1,9 +1,7 @@
-/* Hallmark · genre: modern-minimal · macrostructure: Workbench · design-system: design.md · designed-as-app */
-/*
- * OpenScreenShot recorder editor styles. Design tokens (spacing, radius,
- * shadows, typography, light/dark themes) live in src/shared/tokens.css and
- * are shared with the popup and editor. This file only holds recorder
- * surface styles.
+/* One Frame · recorder workbench. Design tokens (spacing, radius, shadows,
+ * typography, light/dark themes) live in src/shared/tokens.css and are shared
+ * with the popup and editor; see docs/design/one-page-design-system.md.
+ * This file only holds recorder surface styles.
  */
 
 @import '../shared/tokens.css';
@@ -50,8 +48,16 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: var(--s-3) var(--s-5);
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--hairline);
   background: var(--surface-1);
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .rec-header {
+    background: var(--material-sidebar);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
 }
 
 .brand {
@@ -105,9 +111,12 @@ body {
   width: 40px;
   height: 40px;
   border: none;
-  border-radius: var(--r-full);
+  border-radius: var(--r-sm);
   background: var(--accent-ink);
   color: var(--on-accent);
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
   cursor: pointer;
   transition:
     background var(--dur-mid) var(--ease-out),
@@ -146,9 +155,18 @@ body {
   border-radius: var(--r-md);
   font-size: var(--fs-sm);
   font-weight: 500;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  box-shadow: var(--sh-md);
+  border: var(--hairline);
+  background: var(--surface-1);
+  box-shadow:
+    var(--sh-md),
+    inset 0 1px 0 var(--inner-highlight);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .toast {
+    background: var(--material-popover);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
 }
 
 .toast-text {
@@ -159,8 +177,8 @@ body {
   color: var(--text-2);
 }
 
-/* Same spelling as the popup's error toast: amber is this product's danger
-   accent, and a failure must not read as a neutral hint. */
+/* Same spelling as the popup's error toast: a failure must not read as a
+   neutral hint. */
 .toast-error {
   background: color-mix(in srgb, var(--danger) 14%, var(--surface-1));
   color: var(--danger-ink);
@@ -225,9 +243,12 @@ body {
   justify-content: space-between;
   gap: var(--s-3);
   padding: var(--s-3) var(--s-4);
-  border: 1px solid var(--border);
+  border: var(--hairline);
   border-radius: var(--r-md);
-  background: var(--surface-2);
+  background: var(--surface-1);
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
   margin-bottom: var(--s-2);
 }
 
@@ -339,8 +360,15 @@ body {
      and export sections can run taller than that at 200% zoom, so this
      scrolls instead of clipping. */
   overflow-y: auto;
-  border-left: 1px solid var(--border);
-  background: var(--surface-1);
+  border-left: var(--hairline);
+  background: var(--surface-2);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .rail {
+    background: var(--material-sidebar);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
 }
 
 /* Below --bp-md (tokens.css — a var() cannot appear in this condition, so
@@ -360,7 +388,7 @@ body {
     flex: 0 1 auto;
     min-height: 0;
     border-left: none;
-    border-top: 1px solid var(--border);
+    border-top: var(--hairline);
   }
 }
 
@@ -373,7 +401,7 @@ body {
 }
 
 .rail-section + .rail-section {
-  border-top: 1px solid var(--border);
+  border-top: var(--hairline);
 }
 
 /* `inert` (App.tsx's dialogs already use it the same way) blocks interaction
@@ -463,10 +491,19 @@ body {
   gap: var(--s-3);
   margin-top: var(--s-2);
   padding: var(--s-4);
-  border: 1px solid var(--border);
+  border: var(--hairline);
   border-radius: var(--r-md);
   background: var(--surface-1);
-  box-shadow: var(--sh-md);
+  box-shadow:
+    var(--sh-md),
+    inset 0 1px 0 var(--inner-highlight);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .rec-beautify-popover {
+    background: var(--material-popover);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
 }
 
 /* ---- Beautify background swatches ---- */
@@ -671,8 +708,16 @@ body {
   align-items: center;
   gap: var(--s-3);
   padding: var(--s-3) var(--s-5);
-  border-top: 1px solid var(--border);
+  border-top: var(--hairline);
   background: var(--surface-1);
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .rec-transport {
+    background: var(--material-popover);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
 }
 
 .rec-time {
@@ -684,6 +729,7 @@ body {
 /* ---- Timeline ---- */
 .rec-timeline {
   padding: var(--s-4) var(--s-5) var(--s-5);
+  border-top: var(--hairline);
   background: var(--surface-1);
 }
 
@@ -896,11 +942,20 @@ body {
   align-items: center;
   gap: var(--s-2);
   padding: var(--s-1) var(--s-2);
-  border: 1px solid var(--border);
+  border: var(--hairline);
   border-radius: var(--r-md);
   background: var(--surface-1);
-  box-shadow: var(--sh-md);
+  box-shadow:
+    var(--sh-md),
+    inset 0 1px 0 var(--inner-highlight);
   white-space: nowrap;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .rec-zoom-tools {
+    background: var(--material-popover);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
 }
 
 .rec-zoom-tools-label {
@@ -912,8 +967,10 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-self: stretch;
-  border: 1px solid var(--border);
+  border: none;
   border-radius: var(--r-sm);
+  background: var(--surface-3);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
   overflow: hidden;
 }
 
@@ -926,11 +983,11 @@ body {
   min-height: 36px;
   padding: var(--s-2);
   border: none;
-  border-right: 1px solid var(--border);
+  border-right: var(--hairline);
   line-height: 1.2;
   overflow-wrap: anywhere;
-  background: var(--surface-1);
-  color: var(--text-1);
+  background: transparent;
+  color: var(--text-2);
   font-size: var(--fs-xs);
   cursor: pointer;
   transition: transform var(--dur-fast) var(--ease-out);
@@ -940,7 +997,7 @@ body {
   border-right: none;
 }
 .rec-seg-btn:nth-child(-n + 2) {
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--hairline);
 }
 /* A two-option seg is one row, so nothing sits under the first two. */
 .rec-seg-pair .rec-seg-btn:nth-child(-n + 2) {
@@ -948,7 +1005,7 @@ body {
 }
 
 .rec-seg-btn:hover {
-  background: var(--surface-2);
+  color: var(--text-1);
 }
 
 .rec-seg-btn:active {
@@ -956,9 +1013,12 @@ body {
 }
 
 .rec-seg-btn[aria-pressed='true'] {
-  background: var(--accent-subtle);
-  color: var(--accent-ink);
+  background: var(--surface-1);
+  color: var(--text-1);
   font-weight: 600;
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
 }
 
 .rec-zoom-delete {
@@ -1018,26 +1078,25 @@ body {
 }
 .rec-header {
   min-height: 64px;
-  border-bottom: none;
-  background: var(--surface-2);
+  border-bottom: var(--hairline);
 }
 .brand-name {
   font-size: var(--fs-lg);
-  font-weight: 500;
-  letter-spacing: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 .rec-list {
   max-width: 800px;
 }
 .rec-list-title {
   font-size: var(--fs-2xl);
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   margin: var(--s-4) 0 var(--s-5);
 }
 .rec-row {
   min-height: 80px;
-  border-color: transparent;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
   background: var(--surface-1);
   padding: var(--s-4);
 }
@@ -1048,23 +1107,22 @@ body {
 .rec-main {
   border-radius: var(--r-lg);
   background: var(--surface-1);
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
 }
 .rail {
-  border: none;
   border-radius: var(--r-lg);
-}
-.rail-section + .rail-section {
-  border-color: transparent;
 }
 .rec-stage {
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
 }
 .rec-btn-primary {
-  border-radius: var(--r-full);
+  border-radius: var(--r-sm);
 }
 .link-btn {
   min-height: 32px;
-  border-radius: var(--r-full);
+  border-radius: var(--r-sm);
 }
 
 @media (prefers-reduced-motion: reduce) {

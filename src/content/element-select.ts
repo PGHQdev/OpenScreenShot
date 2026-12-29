@@ -60,17 +60,22 @@ export function selectElement(
       .selection{position:absolute;pointer-events:none;border:2px dashed #000;
         outline:1px solid #fff;outline-offset:1px;box-shadow:0 0 0 99999px #0007}
       .shade{position:absolute;inset:0;background:#0007;pointer-events:none}
+      /* Fixed dark-theme values from src/shared/tokens.css: closed shadow root
+         on the host page, so no external CSS and no backdrop-filter. */
       .bar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
         width:max-content;max-width:calc(100% - 24px);max-height:calc(100% - 24px);
-        overflow:auto;background:#202124;color:#fff;border:1px solid #777;
-        border-radius:12px;padding:12px 16px;font:13px/1.5 system-ui,sans-serif;
-        box-shadow:0 4px 20px #0006;cursor:default}
-      h2{font:600 15px/1.4 system-ui,sans-serif;margin:0 0 4px}
+        overflow:auto;background:#1c1c1e;color:#f5f5f7;border:1px solid #8e8e93;
+        border-radius:20px;padding:12px 16px;
+        font:13px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+        box-shadow:0 1px 3px rgba(0,0,0,0.25), 0 8px 24px rgba(0,0,0,0.35);cursor:default}
+      h2{font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;margin:0 0 4px}
       p{margin:3px 0;white-space:normal} .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-      button{font:600 13px/1.4 system-ui,sans-serif;border:1px solid #858585;border-radius:6px;
-        padding:8px 12px;background:#303134;color:#fff;cursor:pointer;min-height:36px}
-      button.primary{background:#a8c7fa;color:#062e6f;border-color:#a8c7fa}
-      button:disabled{opacity:.5;cursor:default} button:focus-visible,.bar:focus-visible{outline:3px solid #a8c7fa;outline-offset:3px}
+      button{font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+        border:1px solid #8e8e93;border-radius:10px;
+        padding:8px 12px;background:#2c2c2e;color:#f5f5f7;cursor:pointer;min-height:36px}
+      button.primary{background:#66b2ff;color:#062e6f;border-color:#66b2ff}
+      button:disabled{opacity:.5;cursor:default}
+      button:focus-visible,.bar:focus-visible{outline:3px solid #66b2ff;outline-offset:3px}
       [hidden]{display:none!important}
     `;
     const layer = doc.createElement('div');

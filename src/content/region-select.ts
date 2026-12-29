@@ -57,9 +57,9 @@ export function selectRegion(): Promise<PageRect | null> {
 
     const readout = doc.createElement('div');
     readout.style.cssText =
-      'position:absolute;background:rgba(32,33,36,0.92);color:#fff;font:500 12px/1.4 ' +
-      'Roboto,Arial,sans-serif;padding:4px 8px;border-radius:8px;' +
-      'pointer-events:none;white-space:nowrap;';
+      'position:absolute;background:rgba(28,28,30,0.92);color:#f5f5f7;font:500 12px/1.4 ' +
+      '-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;' +
+      'padding:4px 8px;border-radius:10px;pointer-events:none;white-space:nowrap;';
     root.appendChild(readout);
 
     type HandleEl = { el: HTMLElement; corner: 'nw' | 'ne' | 'sw' | 'se' };
@@ -79,22 +79,23 @@ export function selectRegion(): Promise<PageRect | null> {
     const bar = doc.createElement('div');
     bar.style.cssText =
       'position:absolute;display:none;gap:8px;align-items:center;pointer-events:auto;' +
-      'background:rgba(32,33,36,0.96);padding:8px;border-radius:24px;' +
-      'box-shadow:0 4px 16px rgba(0,0,0,0.35);' +
-      'font:500 12px/1 Roboto,Arial,sans-serif;';
+      'background:rgba(28,28,30,0.96);padding:8px;border-radius:20px;' +
+      'border:1px solid #8e8e93;' +
+      'box-shadow:0 1px 3px rgba(0,0,0,0.25), 0 8px 24px rgba(0,0,0,0.35);' +
+      'font:500 12px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;';
     const captureBtn = doc.createElement('button');
     captureBtn.textContent = 'Capture';
     // The bar's own background is a fixed near-black regardless of the
     // extension's theme, so this hardcodes the dark theme's --accent-ink
-    // (#a8c7fa) / --on-accent (#062e6f) pairing from src/shared/tokens.css —
+    // (#66b2ff) / --on-accent (#062e6f) pairing from src/shared/tokens.css —
     // same fixed choice, same reason as the mask/handle colours above.
     captureBtn.style.cssText =
-      'border:none;border-radius:18px;padding:8px 16px;background:#a8c7fa;color:#062e6f;' +
+      'border:none;border-radius:10px;padding:8px 16px;background:#66b2ff;color:#062e6f;' +
       'font:inherit;cursor:pointer;';
     const cancelBtn = doc.createElement('button');
     cancelBtn.textContent = 'Cancel';
     cancelBtn.style.cssText =
-      'border:none;border-radius:18px;padding:8px 12px;background:transparent;color:#cfcfcf;' +
+      'border:none;border-radius:10px;padding:8px 12px;background:transparent;color:#d1d1d6;' +
       'font:inherit;cursor:pointer;';
     bar.appendChild(captureBtn);
     bar.appendChild(cancelBtn);

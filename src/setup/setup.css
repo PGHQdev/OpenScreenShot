@@ -1,7 +1,6 @@
-/* Hallmark · genre: modern-minimal · macrostructure: Workbench · design-system: design.md · designed-as-app */
-/*
- * Recording setup page. Tokens come from src/shared/tokens.css (shared with
- * the popup and editor); this file only holds the page's surface styles.
+/* One Frame · recording setup page. Tokens come from src/shared/tokens.css
+ * (shared with the popup and editor); see
+ * docs/design/one-page-design-system.md. This file only holds surface styles.
  */
 
 @import '../shared/tokens.css';
@@ -45,7 +44,8 @@ body {
 .setup-header h1 {
   margin: 0;
   font-size: var(--fs-xl);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .setup-intro {
@@ -91,6 +91,7 @@ a.trust-pill:hover {
 }
 
 .banner {
+  border: var(--hairline);
   border-radius: var(--r-md);
   padding: var(--s-3) var(--s-4);
 }
@@ -109,20 +110,29 @@ a.trust-pill:hover {
   background: color-mix(in srgb, var(--success) 14%, var(--surface-1));
 }
 
+/* System Settings-style grouped card with hairline row dividers. */
 .setup-rows {
   display: flex;
   flex-direction: column;
-  gap: var(--s-3);
+  background: var(--surface-1);
+  border: var(--hairline);
+  border-radius: var(--r-md);
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
+  overflow: hidden;
 }
 
 .row {
   display: flex;
   align-items: center;
   gap: var(--s-3);
-  background: var(--surface-1);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  background: transparent;
   padding: var(--s-3) var(--s-4);
+}
+
+.row + .row {
+  border-top: var(--hairline);
 }
 
 .row-icon {
@@ -131,7 +141,7 @@ a.trust-pill:hover {
   width: 40px;
   height: 40px;
   flex: none;
-  border-radius: var(--r-full);
+  border-radius: var(--r-md);
   background: var(--accent-subtle);
   color: var(--accent-ink);
 }
@@ -209,6 +219,9 @@ a.trust-pill:hover {
   padding: var(--s-2) var(--s-4);
   background: var(--accent-ink);
   color: var(--on-accent);
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -261,8 +274,8 @@ a.trust-pill:hover {
 }
 .setup-header h1 {
   font-size: var(--fs-3xl);
-  font-weight: 400;
-  letter-spacing: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 .setup-intro {
@@ -274,16 +287,16 @@ a.trust-pill:hover {
   padding: var(--s-2) var(--s-3);
 }
 .setup-rows {
-  gap: var(--s-2);
+  gap: 0;
 }
 .row {
-  border-color: transparent;
-  padding: var(--s-5);
+  padding: var(--s-4) var(--s-5);
   gap: var(--s-4);
 }
 .row-head h2 {
   font-size: var(--fs-lg);
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 .row-icon {
   width: 48px;
@@ -343,7 +356,12 @@ a.trust-pill:hover {
  */
 @media (forced-colors: active) {
   .tag,
-  .banner {
+  .banner,
+  .setup-rows {
     border: 1px solid CanvasText;
+  }
+
+  .row + .row {
+    border-top: 1px solid CanvasText;
   }
 }

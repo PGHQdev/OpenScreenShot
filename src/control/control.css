@@ -1,7 +1,6 @@
-/*
- * Recording control tab. Tokens come from src/shared/tokens.css (shared with
- * the popup, setup page and editor); this file only holds the page's surface
- * styles.
+/* One Frame · recording control tab. Tokens come from src/shared/tokens.css
+ * (shared with the popup, setup page and editor); see
+ * docs/design/one-page-design-system.md. This file only holds surface styles.
  */
 
 @import '../shared/tokens.css';
@@ -50,7 +49,8 @@ p {
 
 .control-header h1 {
   font-size: var(--fs-xl);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .control-grid {
@@ -72,8 +72,11 @@ p {
   gap: var(--s-3);
   padding: var(--s-5);
   background: var(--surface-1);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  border: var(--hairline);
+  border-radius: var(--r-md);
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
 }
 
 .control-card h2 {
@@ -112,8 +115,9 @@ p {
   padding: var(--s-5);
   color: var(--text-2);
   background: var(--surface-1);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  border: var(--hairline);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-sm);
 }
 
 .control-alert {
@@ -239,32 +243,43 @@ p {
 
 /* ---- Toggles and buttons ---- */
 
+/* Recessed macOS segmented track with a raised, solid selected segment. */
 .chip-row {
   display: flex;
-  gap: var(--s-2);
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
 .chip-toggle {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   min-height: 32px;
   padding: 0 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-full);
-  background: var(--surface-1);
+  border: none;
+  border-radius: calc(var(--r-sm) - 2px);
+  background: transparent;
   color: var(--text-2);
   font: inherit;
   font-size: var(--fs-sm);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
 .chip-toggle:hover {
-  background: var(--surface-2);
+  color: var(--text-1);
 }
 
 .chip-toggle[aria-pressed='true'] {
-  background: var(--accent-subtle);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-weight: 600;
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
 }
 
 .chip-toggle:focus-visible,
@@ -285,6 +300,9 @@ p {
   padding: var(--s-2) var(--s-4);
   background: var(--accent-ink);
   color: var(--on-accent);
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -332,6 +350,17 @@ p {
   text-align: center;
   align-self: center;
   width: 100%;
+  border-radius: var(--r-lg);
+  box-shadow:
+    var(--sh-md),
+    inset 0 1px 0 var(--inner-highlight);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .control-live {
+    background: var(--material-popover);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
 }
 
 .control-live-status {
@@ -355,7 +384,8 @@ p {
 
 .control-timer {
   font-size: var(--fs-3xl);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 

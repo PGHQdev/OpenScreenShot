@@ -59,20 +59,25 @@ export async function updateCaptureOverlay(
     style.textContent = `
       :host { color-scheme: light; }
       * { box-sizing: border-box; }
-      .card { padding: 18px 20px; border: 1px solid #d7e3f6; border-radius: 20px;
-        background: #f5f8ff; color: #182b49; box-shadow: 0 6px 24px #16376a24;
-        font: 400 13px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      /* Static light-theme values from src/shared/tokens.css: this card lives
+         in a closed shadow root on an arbitrary page, so it cannot load the
+         extension's CSS variables or add backdrop-filter without polluting
+         the captured pixels. */
+      .card { padding: 18px 20px; border: 1px solid #d2d2d7; border-radius: 12px;
+        background: #ffffff; color: #1d1d1f;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.10);
+        font: 400 13px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; }
       .heading { display: flex; align-items: center; gap: 12px; }
-      .spinner { flex: 0 0 22px; width: 22px; height: 22px; border: 2px solid #c9daf5;
-        border-top-color: #1967d2; border-right-color: #1967d2; border-radius: 50%;
+      .spinner { flex: 0 0 22px; width: 22px; height: 22px; border: 2px solid #e8e8ed;
+        border-top-color: #0071e3; border-right-color: #0071e3; border-radius: 50%;
         animation: spin 1s linear infinite; }
       .title { font-size: 14px; font-weight: 600; }
-      .detail { margin-top: 8px; color: #475a76; }
+      .detail { margin-top: 8px; color: #48484a; }
       .row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
-      .track { height: 4px; flex: 1; overflow: hidden; background: #d8e5f8; border-radius: 4px; }
-      .fill { height: 100%; background: #1967d2; border-radius: inherit; }
+      .track { height: 4px; flex: 1; overflow: hidden; background: #e8e8ed; border-radius: 4px; }
+      .fill { height: 100%; background: #0071e3; border-radius: inherit; }
       .track.indeterminate .fill { width: 35%; animation: sweep 1.4s ease-in-out infinite; }
-      .percent { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: #1967d2; }
+      .percent { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: #0066cc; }
       @keyframes spin { to { transform: rotate(360deg); } }
       @keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(390%); } }
       @media (prefers-reduced-motion: reduce) { .spinner, .track.indeterminate .fill { animation: none; } }
