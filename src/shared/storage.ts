@@ -325,12 +325,20 @@ async function readEphemeralBag(): Promise<Record<string, LastCapture>> {
 
 async function writeEphemeral(capture: LastCapture): Promise<void> {
   const session = chrome.storage.session;
-  const bag = await readEphemeralBag();
-  bag[capture.id as string] = capture;
-  const newest = Object.values(bag).sort((a, b) => b.capturedAt - a.capturedAt);
-  const keep = new Set(newest.slice(0, EPHEMERAL_LIMIT).map((entry) => entry.id));
-  for (const id of Object.keys(bag)) if (!keep.has(id)) delete bag[id];
-  await session.set({ [EPHEMERAL_KEY]: bag });
+  const older = Object.values(await readEphemeralBag()).sort((a, b) => b.capturedAt - a.capturedAt);
+  const kept = [capture, ...older].slice(0, EPHEMERAL_LIMIT);
+  // Session storage holds 10 MB in all, so older captures make room for this one.
+  for (;;) {
+    try {
+      await session.set({
+        [EPHEMERAL_KEY]: Object.fromEntries(kept.map((entry) => [entry.id, entry])),
+      });
+      return;
+    } catch (err) {
+      if (kept.length <= 1) throw err;
+      kept.pop();
+    }
+  }
 }
 
 /**

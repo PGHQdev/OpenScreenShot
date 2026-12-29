@@ -421,6 +421,28 @@ describe('thumbnail fallback observability (R-28a Important #2)', () => {
     expect(sessionRef.size).toBe(0);
   });
 
+  it('drops the oldest temporary captures when session storage is full', async () => {
+    const storage = await import('../../src/shared/storage');
+    const area = chrome.storage.session;
+    const set = area.set.bind(area);
+    area.set = (async (items: Record<string, unknown>) => {
+      if (JSON.stringify(items).length > 1000) throw new Error('QUOTA_BYTES quota exceeded');
+      await set(items);
+    }) as typeof area.set;
+    const save = (size: number) =>
+      storage.setLastCapture(capture({ dataUrl: 'x'.repeat(size) }), 1, false);
+
+    const first = await save(300);
+    const second = await save(300);
+    const third = await save(300);
+    expect(await storage.openCapture(first)).toBeNull();
+    expect(await storage.openCapture(second)).not.toBeNull();
+    expect(await storage.openCapture(third)).not.toBeNull();
+
+    await expect(save(2000)).rejects.toThrow('QUOTA_BYTES');
+    expect(await storage.openCapture(third)).not.toBeNull();
+  });
+
   it('does not warn or bump the counter when the encode succeeds', async () => {
     const storage = await import('../../src/shared/storage');
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
