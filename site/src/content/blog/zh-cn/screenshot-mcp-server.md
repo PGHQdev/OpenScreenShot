@@ -88,4 +88,4 @@ Cloud 还在 `https://cloud.openscreenshot.app/mcp` 提供基于 Streamable HTTP
 
 默认情况下，截图在本地生成，并返回给 MCP 客户端。如果该客户端使用托管模型，它可能会按照自身设置把返回的图片发送给模型提供方。本地截图并不意味着整个智能体对话都留在设备上。对于不能发送给模型提供方的数据，请使用 `redact`。使用 `cloud: true` 时，URL 和选项会发送到 OpenScreenShot Cloud，页面在其服务器上渲染；请参阅 [Cloud 隐私政策](https://cloud.openscreenshot.app/privacy)。
 
-如需尺寸可预测的自动截图，请参阅 [CI 截图](/zh-cn/blog/screenshots-for-ci/)。[智能体截图技能](/skills/capture-screenshot.md)和[服务器源代码](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts)提供面向机器的说明和工具定义。该服务器也收录在 [Glama](https://glama.ai/mcp/servers/PGHQdev/OpenScreenShot) 上。
+如需尺寸可预测的自动截图，请参阅 [CI 截图](/zh-cn/blog/screenshots-for-ci/)。[智能体截图技能](/skills/capture-screenshot.md)和[服务器源代码](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts)提供面向机器的说明和工具定义。

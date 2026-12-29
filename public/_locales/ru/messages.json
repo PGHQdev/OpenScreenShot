@@ -111,26 +111,6 @@
     "message": "Клавиши",
     "description": "Short footer label for the link that opens Chrome's shortcut settings."
   },
-  "footerKofi": {
-    "message": "Ko-fi",
-    "description": "Short footer label for the Ko-fi donation link."
-  },
-  "supportKofiTitle": {
-    "message": "Угостить разработчика кофе на Ko-fi",
-    "description": "Tooltip for the Ko-fi donation footer link."
-  },
-  "footerCoolStuff": {
-    "message": "Полезное",
-    "description": "Accessible label for the gift icon footer link that opens the cool-stuff page."
-  },
-  "coolStuffTitle": {
-    "message": "Полезное — другие бесплатные инструменты того же автора",
-    "description": "Tooltip for the gift icon footer link."
-  },
-  "setupCoolStuff": {
-    "message": "Полезное",
-    "description": "Trust strip link on the setup page that opens the cool-stuff page."
-  },
   "settingsTitle": {
     "message": "Настройки",
     "description": "Settings panel heading."
@@ -2395,34 +2375,6 @@
     "message": "На вашем устройстве · Открытый код · Без слежки",
     "description": "Popup: the one-line local-only assurance shown beside a permission ask."
   },
-  "settingsSupport": {
-    "message": "Поддержка",
-    "description": "Popup settings: label for the row holding the Ko-fi and cool-stuff links."
-  },
-  "editorRateLabel": {
-    "message": "Оценить",
-    "description": "Editor topbar: label on the always-visible Rate star."
-  },
-  "editorRateTooltip": {
-    "message": "30 секунд. Так другие находят приватный инструмент для скриншотов.",
-    "description": "Editor topbar: tooltip on the Rate star."
-  },
-  "ratePromptHeadline": {
-    "message": "OpenScreenShot вам помог?",
-    "description": "One-time post-export rate prompt: headline."
-  },
-  "ratePromptBody": {
-    "message": "Короткий отзыв поможет другим узнать о расширении. Вы также можете поддержать разработку небольшим пожертвованием.",
-    "description": "One-time post-export rate prompt: body."
-  },
-  "ratePromptRate": {
-    "message": "Оценить",
-    "description": "One-time post-export rate prompt: button that opens the reviews tab."
-  },
-  "ratePromptLater": {
-    "message": "Напомнить позже",
-    "description": "Post-export rating prompt: snooze for 20 more successful exports or copies."
-  },
   "errNoTab": {
     "message": "Активная вкладка не найдена.",
     "description": "Capture error: no active tab."
@@ -2629,18 +2581,6 @@
   "restrictedHelp": {
     "message": "Помощь",
     "description": "Toolbar popup shown on browser-restricted pages."
-  },
-  "supportProject": {
-    "description": "Optional project support and rating message.",
-    "message": "Поддержать проект"
-  },
-  "supportHeadline": {
-    "description": "Optional project support and rating message.",
-    "message": "Открытый код. Бесплатно для всех."
-  },
-  "supportBody": {
-    "description": "Optional project support and rating message.",
-    "message": "OpenScreenShot — проект с полностью открытым исходным кодом. Если он вам полезен, пожертвование поддержит разработку, а короткий отзыв поможет другим узнать о нём."
   },
   "capturePasteHint": {
     "message": "Вставьте его куда угодно с помощью ⌘V / Ctrl+V.",

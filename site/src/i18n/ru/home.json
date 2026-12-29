@@ -9,9 +9,7 @@
     "title2": "Всё на вашем устройстве. Конфиденциально. Просто в использовании.",
     "sub": "Делайте скриншоты страниц в Chrome или Firefox. Добавляйте аннотации и сохраняйте изображение или PDF. Аккаунт не нужен.",
     "viewOnGithub": "Открыть на GitHub",
-    "tablistLabel": "Экраны расширения",
-    "credit": "На скриншотах показан OpenTechCheck — наш инструмент для определения технологий сайтов.",
-    "creditCta": "Перейти на OpenTechCheck"
+    "tablistLabel": "Экраны расширения"
   },
   "tabs": {
     "capture": {
@@ -40,16 +38,11 @@
     "commentServe": "# Запустите локальный MCP-сервер",
     "commentConfig": "# Настройте клиент с поддержкой локальных MCP-серверов"
   },
-  "review": {
-    "attribution": "{name}, отзыв в Chrome Web Store"
-  },
   "proof": {
     "ariaLabel": "В цифрах",
     "users": "{n} пользователей в Chrome Web Store",
     "firefoxUsers": "{n} пользователей в Firefox Add-ons",
-    "stars": "{n} звёзд на GitHub",
     "npm": "{n} загрузок в npm",
-    "rating": "Оценка {n} из 5 в Chrome Web Store",
     "mit": "Лицензия MIT",
     "offline": "Работает офлайн"
   },

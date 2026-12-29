@@ -17,7 +17,6 @@ import {
   IconCode,
   IconDisplay,
   IconEyeOff,
-  IconGift,
   IconGlobe,
   IconMic,
   IconShield,
@@ -181,14 +180,6 @@ export function App() {
         <span class="trust-pill">
           <SetupIcon id="eye-off" /> {t('setupTrustNoTracking')}
         </span>
-        <a
-          class="trust-pill"
-          href="https://openscreenshot.app/cool-stuff"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <SetupIcon id="gift" /> {t('setupCoolStuff')}
-        </a>
         <span class="trust-hint">{t('setupTrustHint')}</span>
       </div>
 
@@ -276,7 +267,7 @@ function Tag({ kind }: { kind: 'granted' | 'required' | 'optional' | 'denied' })
   return <span class={`tag tag-${kind}`}>{label}</span>;
 }
 
-type IconId = 'display' | 'camera' | 'mic' | 'globe' | 'code' | 'shield' | 'eye-off' | 'gift';
+type IconId = 'display' | 'camera' | 'mic' | 'globe' | 'code' | 'shield' | 'eye-off';
 
 // Same icon set as the popup's ModeIcon.
 function SetupIcon({ id }: { id: IconId }) {
@@ -295,8 +286,6 @@ function SetupIcon({ id }: { id: IconId }) {
       return <IconShield />;
     case 'eye-off':
       return <IconEyeOff />;
-    case 'gift':
-      return <IconGift />;
   }
 }
 

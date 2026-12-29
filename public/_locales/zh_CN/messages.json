@@ -111,26 +111,6 @@
     "message": "快捷键",
     "description": "Short footer label for the link that opens Chrome's shortcut settings."
   },
-  "footerKofi": {
-    "message": "Ko-fi",
-    "description": "Short footer label for the Ko-fi donation link."
-  },
-  "supportKofiTitle": {
-    "message": "在 Ko-fi 上请开发者喝杯咖啡",
-    "description": "Tooltip for the Ko-fi donation footer link."
-  },
-  "footerCoolStuff": {
-    "message": "好东西",
-    "description": "Accessible label for the gift icon footer link that opens the cool-stuff page."
-  },
-  "coolStuffTitle": {
-    "message": "好东西：同一作者的更多免费工具",
-    "description": "Tooltip for the gift icon footer link."
-  },
-  "setupCoolStuff": {
-    "message": "好东西",
-    "description": "Trust strip link on the setup page that opens the cool-stuff page."
-  },
   "settingsTitle": {
     "message": "设置",
     "description": "Settings panel heading."
@@ -2395,34 +2375,6 @@
     "message": "本地处理 · 开源 · 无跟踪",
     "description": "Popup: the one-line local-only assurance shown beside a permission ask."
   },
-  "settingsSupport": {
-    "message": "支持",
-    "description": "Popup settings: label for the row holding the Ko-fi and cool-stuff links."
-  },
-  "editorRateLabel": {
-    "message": "评分",
-    "description": "Editor topbar: label on the always-visible Rate star."
-  },
-  "editorRateTooltip": {
-    "message": "只需 30 秒。这是其他人发现私密截图工具的方式。",
-    "description": "Editor topbar: tooltip on the Rate star."
-  },
-  "ratePromptHeadline": {
-    "message": "OpenScreenShot 帮到你了吗？",
-    "description": "One-time post-export rate prompt: headline."
-  },
-  "ratePromptBody": {
-    "message": "简短的评价能帮助更多人发现它。如果你愿意支持开发，也可以小额捐赠。",
-    "description": "One-time post-export rate prompt: body."
-  },
-  "ratePromptRate": {
-    "message": "评分",
-    "description": "One-time post-export rate prompt: button that opens the reviews tab."
-  },
-  "ratePromptLater": {
-    "message": "稍后提醒我",
-    "description": "Post-export rating prompt: snooze for 20 more successful exports or copies."
-  },
   "errNoTab": {
     "message": "未找到活动标签页。",
     "description": "Capture error: no active tab."
@@ -2629,18 +2581,6 @@
   "restrictedHelp": {
     "message": "获取帮助",
     "description": "Toolbar popup shown on browser-restricted pages."
-  },
-  "supportProject": {
-    "description": "Optional project support and rating message.",
-    "message": "支持这个项目"
-  },
-  "supportHeadline": {
-    "description": "Optional project support and rating message.",
-    "message": "开源开发，人人免费。"
-  },
-  "supportBody": {
-    "description": "Optional project support and rating message.",
-    "message": "OpenScreenShot 完全开源。如果它对你有帮助，捐赠可以支持项目开发，简短的评价也能帮助更多人发现它。"
   },
   "capturePasteHint": {
     "message": "按 ⌘V / Ctrl+V 粘贴到任意位置。",

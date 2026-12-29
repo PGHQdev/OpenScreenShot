@@ -22,7 +22,6 @@
     "intro": "遇到 bug、有功能需求，或需要本页未涵盖的帮助：",
     "items": [
       "<strong>提交 GitHub issue</strong>——<a href=\"https://github.com/pghqdev/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/pghqdev/OpenScreenShot/issues</a>",
-      "<strong>留下评价</strong>——在 <a href=\"https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp\" target=\"_blank\" rel=\"noopener\">Chrome 应用商店</a>写下评价，帮助更多人发现这款扩展。",
       "<strong>参与贡献</strong>——扩展采用 MIT 许可。欢迎 Pull Request。参见 <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>。"
     ]
   },

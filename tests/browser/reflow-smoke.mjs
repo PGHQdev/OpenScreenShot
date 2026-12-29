@@ -348,15 +348,8 @@ async function testLongCapture(browser, base, messages) {
     'a horizontal drag leaves the annotation source Y unchanged',
   );
 
-  step('EDITOR — Rate is directly keyboard-accessible');
-  await page.focus('.topbar .rate-btn');
-  assert(
-    await page.$eval('.topbar .rate-btn', (el) => el === document.activeElement),
-    'Rate receives focus directly',
-  );
   assert((await page.$('.editor-more')) === null, 'No redundant More menu');
-  await page.keyboard.press('Space');
-  assert(crashes.length === 0, 'Rate activation has no page errors');
+  assert(crashes.length === 0, 'Editor interactions have no page errors');
   await page.close();
 }
 
@@ -568,12 +561,9 @@ async function testPopup(browser, base, messages) {
   );
 
   step('POPUP — the four footer entries share one row inside the 340px panel');
-  // The footer used to carry six entries, ~395px of min-content against the
-  // panel's 308px content box; they sat in a `flex-wrap: nowrap` row, so the
-  // last one ran through the panel edge and shipped that way in the store
-  // screenshot. Ko-fi and Cool stuff moved to a Support row in Settings, and
-  // the four that remain are at --fs-xs so they fit on one line — measured,
-  // because nothing here shrinks below min-content.
+  // The four footer entries are at --fs-xs so they fit on one line inside the
+  // 308px content box — measured, because nothing here shrinks below
+  // min-content.
   const footerFit = await page.evaluate(() => {
     const row = document.querySelector('.footer-row');
     if (!row) return null;
@@ -624,7 +614,7 @@ async function testPopup(browser, base, messages) {
   );
   assert(bodyScrolls, 'popup content is taller than the short viewport — the document scrolls');
   const footerReachable = await page.evaluate(() => {
-    const footer = document.querySelector('.footer-row, .kofi-link, .link-btn');
+    const footer = document.querySelector('.footer-row, .link-btn');
     if (!footer) return false;
     footer.scrollIntoView();
     const r = footer.getBoundingClientRect();

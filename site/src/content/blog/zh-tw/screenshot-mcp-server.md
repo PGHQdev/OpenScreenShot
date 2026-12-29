@@ -88,4 +88,4 @@ Cloud 也在 `https://cloud.openscreenshot.app/mcp` 提供透過 Streamable HTTP
 
 預設情況下，截圖在本機產生，並回傳給 MCP 用戶端。如果該用戶端使用託管模型，它可能會依自己的設定，把回傳的圖片傳送給模型供應商。在本機擷取不代表整段 AI 代理對話都留在裝置上。不能傳送給模型供應商的資料，請使用 `redact`。使用 `cloud: true` 時，網址和選項會傳送到 OpenScreenShot Cloud，頁面在它的伺服器上渲染；請參閱 [Cloud 隱私權政策](https://cloud.openscreenshot.app/privacy)。
 
-如需尺寸可預測的自動化擷取，請見 [CI 用的截圖](/zh-tw/blog/screenshots-for-ci/)。[代理擷取技能](/skills/capture-screenshot.md)和[伺服器原始碼](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts)提供給機器閱讀的說明和工具定義。這個伺服器也列在 [Glama](https://glama.ai/mcp/servers/PGHQdev/OpenScreenShot) 上。
+如需尺寸可預測的自動化擷取，請見 [CI 用的截圖](/zh-tw/blog/screenshots-for-ci/)。[代理擷取技能](/skills/capture-screenshot.md)和[伺服器原始碼](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts)提供給機器閱讀的說明和工具定義。

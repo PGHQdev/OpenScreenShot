@@ -22,7 +22,6 @@
     "intro": "Если вы нашли ошибку, хотите предложить функцию или вам нужна помощь с тем, что здесь не описано:",
     "items": [
       "<strong>Откройте GitHub issue</strong> — <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/pghqdev/OpenScreenShot/issues</a>",
-      "<strong>Оставьте отзыв</strong> в <a href=\"https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp\" target=\"_blank\" rel=\"noopener\">Chrome Web Store</a> — он помогает другим людям найти расширение.",
       "<strong>Внесите вклад</strong> — расширение распространяется по лицензии MIT. Пул-реквесты приветствуются. См. <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>."
     ]
   },

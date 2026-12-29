@@ -65,9 +65,8 @@ Add-ons Manager → gear menu → Manage Extension Shortcuts; the popup links to
    the page address in an error report. Screenshots and history stay local, and
    private windows are not saved. Firefox does not automatically open the hosted
    welcome or uninstall pages.
-   Support/donation links open only on user clicks. Rating buttons and post-export reminders open the Mozilla listing’s reviews page.
 5. The approved listing is [OpenScreenShot on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
-   Website install buttons and Firefox rating actions point to this listing.
+   Website install buttons point to this listing.
 6. Create [AMO API credentials](https://addons.mozilla.org/developers/addon/api/key/)
    and set GitHub secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`. Set repository
    variable `AMO_PUBLISH_ENABLED=true` to enable future tagged submissions.

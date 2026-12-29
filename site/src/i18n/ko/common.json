@@ -18,7 +18,6 @@
     "tagline": "Chrome과 Firefox용 무료 오픈 소스 스크린샷 도구.",
     "productHead": "제품",
     "projectHead": "프로젝트",
-    "moreHead": "@PGHQdev의 다른 도구",
     "docs": "문서",
     "roadmap": "로드맵",
     "supportFaq": "지원 및 FAQ",
@@ -26,7 +25,6 @@
     "cloud": "OpenScreenShot Cloud",
     "mitLicense": "MIT 라이선스",
     "privacy": "개인정보 처리방침",
-    "supportOpenSource": "오픈 소스 후원",
     "languageLabel": "언어",
     "compare": "비교"
   },

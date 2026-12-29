@@ -9,9 +9,7 @@
     "title2": "Vollständig lokal. Privat. Einfach zu bedienen.",
     "sub": "Nimm Seiten in Chrome oder Firefox auf. Füge Anmerkungen hinzu und speichere ein Bild oder PDF. Kein Konto erforderlich.",
     "viewOnGithub": "Auf GitHub ansehen",
-    "tablistLabel": "Die Ansichten der Erweiterung",
-    "credit": "Die Screenshots zeigen OpenTechCheck, unser Tool zum Erkennen der Technologien einer Website.",
-    "creditCta": "OpenTechCheck besuchen"
+    "tablistLabel": "Die Ansichten der Erweiterung"
   },
   "tabs": {
     "capture": {
@@ -40,16 +38,11 @@
     "commentServe": "# Den lokalen MCP-Server starten",
     "commentConfig": "# Einen Client konfigurieren, der lokale MCP-Server unterstützt"
   },
-  "review": {
-    "attribution": "{name}, Rezension im Chrome Web Store"
-  },
   "proof": {
     "ariaLabel": "In Zahlen",
     "users": "{n} Nutzer im Chrome Web Store",
     "firefoxUsers": "{n} Nutzer bei Firefox Add-ons",
-    "stars": "{n} Sterne auf GitHub",
     "npm": "{n} Downloads auf npm",
-    "rating": "{n}-Sterne-Bewertung im Chrome Web Store",
     "mit": "MIT-lizenziert",
     "offline": "Funktioniert offline"
   },

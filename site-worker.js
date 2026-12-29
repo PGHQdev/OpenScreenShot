@@ -5,52 +5,15 @@
 const HOMEPAGE_LINK =
   '</.well-known/api-catalog>; rel="api-catalog", </skills/capture-screenshot.md>; rel="service-doc"';
 
-// Same-origin proxy for the Ko-fi support widget. Some ad blockers filter
-// requests to ko-fi.com / storage.ko-fi.com, which would silently remove the
-// widget; serving it from our own origin avoids that. Only the two CDN image
-// assets the widget actually uses are proxied (no open proxy).
-const KOFI_CDN = 'https://storage.ko-fi.com/cdn';
-const KOFI_ASSETS = new Set(['cup-border.png', 'whitelogo.svg']);
-const KOFI_CACHE = { cf: { cacheEverything: true, cacheTtl: 86400 } };
-
-async function proxyKofiWidget() {
-  const upstream = await fetch(`${KOFI_CDN}/widget/Widget_2.js`, KOFI_CACHE);
-  if (!upstream.ok) return new Response('Ko-fi widget unavailable', { status: 502 });
-  const script = (await upstream.text()).replaceAll(`${KOFI_CDN}/`, '/kofi-cdn/');
-  return new Response(script, {
-    headers: {
-      'content-type': 'application/javascript; charset=utf-8',
-      'cache-control': 'public, max-age=86400',
-    },
-  });
-}
-
-async function proxyKofiAsset(pathname) {
-  const name = pathname.slice('/kofi-cdn/'.length);
-  if (!KOFI_ASSETS.has(name)) return new Response('Not found', { status: 404 });
-  const upstream = await fetch(`${KOFI_CDN}/${name}`, KOFI_CACHE);
-  if (!upstream.ok) return new Response('Ko-fi asset unavailable', { status: 502 });
-  return new Response(upstream.body, {
-    headers: {
-      'content-type': upstream.headers.get('content-type') ?? 'application/octet-stream',
-      'cache-control': 'public, max-age=604800',
-    },
-  });
-}
-
-// Live user, rating, star and version counts. Read from shields.io — the
-// same source as the README badges — and cached at the edge, so nothing but
-// this Worker ever talks to a third party. Two consumers share this: the
-// homepage (stars/users/firefoxUsers/rating in the proof strip, npm in the
+// Live user and version counts. Read from shields.io and cached at the edge,
+// so nothing but this Worker ever talks to a third party. Two consumers share
+// this: the homepage (users/firefoxUsers in the proof strip, npm in the
 // developer section, injected server-side with HTMLRewriter — the markup
 // ships each item hidden and empty, and an item stays hidden when its
-// source doesn't answer) and the public /api/stats.json endpoint, live
-// since 95a14dd.
+// source doesn't answer) and the public /api/stats.json endpoint.
 const STAT_SOURCES = {
   users: 'https://img.shields.io/chrome-web-store/users/hdabbojjccojlapnfjpdppcpfcnhgmdp.json',
-  rating: 'https://img.shields.io/chrome-web-store/rating/hdabbojjccojlapnfjpdppcpfcnhgmdp.json',
   firefoxUsers: 'https://img.shields.io/amo/users/openscreenshot.json',
-  stars: 'https://img.shields.io/github/stars/pghqdev/OpenScreenShot.json',
   version: 'https://img.shields.io/chrome-web-store/v/hdabbojjccojlapnfjpdppcpfcnhgmdp.json',
 };
 // npm downloads come from api.npmjs.org itself: no key, and the shields.io
@@ -66,9 +29,6 @@ const STAT_SHAPE = /^\d[\d,.kKmM+]*$/;
 // from the page's own /api/stats.json refresh, only later.
 const HOMEPAGE_PATH = /^\/(?:(?:de|es|fr|it|ja|ko|pt-br|ru|zh-cn|zh-tw)\/)?$/;
 const VERSION_SHAPE = /^v?\d+(\.\d+)*$/;
-// The rating badge reads "5/5" or "4.6/5". The page shows "{n}-star rated",
-// so it keeps only the number, the named group n.
-const RATING_BADGE = /^(?<n>[0-5](?:\.\d)?)\/5$/;
 const STATS_TTL = 21600;
 /*
  * The homepage's first byte waits on this: the stat lookups run alongside
@@ -131,15 +91,13 @@ async function shieldValue(url, shape) {
 }
 
 async function siteStats() {
-  const [users, firefoxUsers, rating, stars, version, npm] = await Promise.all([
+  const [users, firefoxUsers, version, npm] = await Promise.all([
     shieldValue(STAT_SOURCES.users, STAT_SHAPE),
     shieldValue(STAT_SOURCES.firefoxUsers, STAT_SHAPE),
-    shieldValue(STAT_SOURCES.rating, RATING_BADGE),
-    shieldValue(STAT_SOURCES.stars, STAT_SHAPE),
     shieldValue(STAT_SOURCES.version, VERSION_SHAPE),
     npmDownloads(),
   ]);
-  const stats = { users, firefoxUsers, rating, stars, version, npm };
+  const stats = { users, firefoxUsers, version, npm };
   // A null is a timed-out lookup, not a value: cache it for a minute, not six
   // hours, so the next visitor gets a fresh try.
   const ttl = Object.values(stats).includes(null) ? 60 : STATS_TTL;
@@ -181,38 +139,31 @@ class StatItemRewriter {
  * every lookup being null skips the rewriter entirely.
  */
 async function withInjectedStats(assetPromise) {
-  const [response, users, firefoxUsers, rating, stars, npm] = await Promise.all([
+  const [response, users, firefoxUsers, npm] = await Promise.all([
     assetPromise,
     shieldValue(STAT_SOURCES.users, STAT_SHAPE),
     shieldValue(STAT_SOURCES.firefoxUsers, STAT_SHAPE),
-    shieldValue(STAT_SOURCES.rating, RATING_BADGE),
-    shieldValue(STAT_SOURCES.stars, STAT_SHAPE),
     npmDownloads(),
   ]);
-  if ([users, firefoxUsers, rating, stars, npm].every((v) => v === null)) return response;
+  if ([users, firefoxUsers, npm].every((v) => v === null)) return response;
   // Safe by construction, not by a guard here: .transform() returns
   // synchronously and runs StatRewriter.element() later, lazily, as the body
   // streams to the client, so a try/catch around this call can never see
-  // that later work. The actual invariant is upstream — STAT_SHAPE and the
-  // rating pattern reject anything that isn't a bare digit-led value,
-  // so setInnerContent() here never receives a string that could break the
-  // surrounding markup. Don't loosen them without re-deriving this guarantee.
+  // that later work. The actual invariant is upstream — STAT_SHAPE rejects
+  // anything that isn't a bare digit-led value, so setInnerContent() here
+  // never receives a string that could break the surrounding markup.
   return new HTMLRewriter()
     .on('[data-stat="users"]', new StatRewriter(users))
     .on('[data-stat="firefoxUsers"]', new StatRewriter(firefoxUsers))
-    .on('[data-stat="rating"]', new StatRewriter(rating))
-    .on('[data-stat="stars"]', new StatRewriter(stars))
     .on('[data-stat="npm"]', new StatRewriter(npm))
     .on('[data-stat-item="users"]', new StatItemRewriter(users))
     .on('[data-stat-item="firefoxUsers"]', new StatItemRewriter(firefoxUsers))
-    .on('[data-stat-item="rating"]', new StatItemRewriter(rating))
-    .on('[data-stat-item="stars"]', new StatItemRewriter(stars))
     .on('[data-stat-item="npm"]', new StatItemRewriter(npm))
     .transform(response);
 }
 
 /*
- * Uninstall feedback (rating funnel Surface D).
+ * Uninstall feedback.
  *
  * This is the site's only write endpoint and the only place the project stores
  * anything a person typed. It takes what they wrote plus the two values the
@@ -436,8 +387,6 @@ async function route(url, request, env) {
   if (url.pathname === '/api/feedback') return submitFeedback(request, env);
   if (url.pathname === '/api/capture-errors') return submitCaptureError(request, env);
   if (url.pathname === '/api/stats.json') return siteStats();
-  if (url.pathname === '/kofi-widget.js') return proxyKofiWidget();
-  if (url.pathname.startsWith('/kofi-cdn/')) return proxyKofiAsset(url.pathname);
 
   if (url.pathname.endsWith('/') && accept.includes('text/markdown')) {
     const md = await env.ASSETS.fetch(new URL(`${url.pathname}index.md`, url));

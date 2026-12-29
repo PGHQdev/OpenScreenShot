@@ -18,7 +18,6 @@
     "tagline": "Бесплатный инструмент с открытым кодом для скриншотов в Chrome и Firefox.",
     "productHead": "Продукт",
     "projectHead": "Проект",
-    "moreHead": "Ещё от @PGHQdev",
     "docs": "Документация",
     "roadmap": "Дорожная карта",
     "supportFaq": "Поддержка и FAQ",
@@ -26,7 +25,6 @@
     "cloud": "OpenScreenShot Cloud",
     "mitLicense": "Лицензия MIT",
     "privacy": "Конфиденциальность",
-    "supportOpenSource": "Поддержать открытый код",
     "languageLabel": "Язык",
     "compare": "Сравнение"
   },

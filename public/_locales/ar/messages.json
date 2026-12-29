@@ -143,30 +143,6 @@
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
   },
-  "editorRateLabel": {
-    "message": "قيّم",
-    "description": "Editor topbar: label on the always-visible Rate star."
-  },
-  "editorRateTooltip": {
-    "message": "30 ثانية. هكذا يجد الآخرون أداة لقطات شاشة تحترم الخصوصية.",
-    "description": "Editor topbar: tooltip on the Rate star."
-  },
-  "ratePromptHeadline": {
-    "message": "هل توفر لك هذه الأداة الوقت؟",
-    "description": "One-time post-export rate prompt: headline."
-  },
-  "ratePromptBody": {
-    "message": "تقييم قصير في متجر Chrome الإلكتروني هو الطريقة الأساسية لاكتشاف أداة تحترم الخصوصية. يستغرق 30 ثانية.",
-    "description": "One-time post-export rate prompt: body."
-  },
-  "ratePromptRate": {
-    "message": "قيّم في متجر Chrome الإلكتروني",
-    "description": "One-time post-export rate prompt: button that opens the reviews tab."
-  },
-  "ratePromptLater": {
-    "message": "ليس الآن",
-    "description": "One-time post-export rate prompt: dismiss button."
-  },
   "errNoTab": {
     "message": "لم يتم العثور على علامة تبويب نشطة.",
     "description": "Capture error: no active tab."

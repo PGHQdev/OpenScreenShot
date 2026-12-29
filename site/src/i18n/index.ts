@@ -19,8 +19,8 @@
  *   the text, use double quotes on attributes, and write internal links
  *   locale-less (`href="/privacy/"`): `t()` rewrites them to the locale's
  *   prefix. `{n}`-style placeholders must survive translation.
- * - Never translated: "OpenScreenShot", "OpenScreenShot @PGHQdev", "@PGHQdev",
- *   product names (OpenTechCheck, ...), license names (MIT), permission
+ * - Never translated: "OpenScreenShot", product names (OpenTechCheck, ...),
+ *   license names (MIT), permission
  *   names, code, commands, and file names.
  *
  * Routing

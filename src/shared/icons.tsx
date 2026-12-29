@@ -216,14 +216,6 @@ export function IconHistory(props: IconProps) {
   );
 }
 
-export function IconStar(props: IconProps) {
-  return (
-    <SfIcon {...props}>
-      <path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8L12 3.5z" />
-    </SfIcon>
-  );
-}
-
 export function IconBolt(props: IconProps) {
   return (
     <SfIcon {...props}>
@@ -313,15 +305,6 @@ export function IconPage(props: IconProps) {
   );
 }
 
-export function IconGift(props: IconProps) {
-  return (
-    <SfIcon {...props}>
-      <rect x="3.5" y="9" width="17" height="11" rx="2" />
-      <path d="M3 9h18v3H3zM12 9v11M12 9S9 3.5 7 5.5 9 9 12 9zM12 9s3-5.5 5-3.5S15 9 12 9z" />
-    </SfIcon>
-  );
-}
-
 export function IconVisible(props: IconProps) {
   return (
     <SfIcon {...props}>
@@ -353,15 +336,6 @@ export function IconGear(props: IconProps) {
       <circle cx="12" cy="12" r="7.2" />
       <circle cx="12" cy="12" r="3" />
       <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
-    </SfIcon>
-  );
-}
-
-export function IconCoffee(props: IconProps) {
-  return (
-    <SfIcon {...props}>
-      <path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z" />
-      <path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17M7 4v1.5M11 3.5V5M15 4v1.5M3 21h16" />
     </SfIcon>
   );
 }

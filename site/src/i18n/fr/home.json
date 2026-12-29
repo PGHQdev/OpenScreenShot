@@ -9,9 +9,7 @@
     "title2": "Tout en local. Confidentiel. Simple à utiliser.",
     "sub": "Capturez des pages dans Chrome ou Firefox. Ajoutez des annotations, puis enregistrez une image ou un PDF. Aucun compte requis.",
     "viewOnGithub": "Voir sur GitHub",
-    "tablistLabel": "Les écrans de l’extension",
-    "credit": "Les captures présentent OpenTechCheck, notre outil d’identification des technologies utilisées par les sites web.",
-    "creditCta": "Visiter OpenTechCheck"
+    "tablistLabel": "Les écrans de l’extension"
   },
   "tabs": {
     "capture": {
@@ -40,16 +38,11 @@
     "commentServe": "# Démarrer le serveur MCP local",
     "commentConfig": "# Configurer un client compatible avec les serveurs MCP locaux"
   },
-  "review": {
-    "attribution": "{name}, avis sur le Chrome Web Store"
-  },
   "proof": {
     "ariaLabel": "En chiffres",
     "users": "{n} utilisateurs sur le Chrome Web Store",
     "firefoxUsers": "{n} utilisateurs sur Firefox Add-ons",
-    "stars": "{n} étoiles sur GitHub",
     "npm": "{n} téléchargements sur npm",
-    "rating": "Noté {n} étoiles sur le Chrome Web Store",
     "mit": "Licence MIT",
     "offline": "Fonctionne hors ligne"
   },

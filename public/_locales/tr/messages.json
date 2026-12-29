@@ -143,30 +143,6 @@
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
   },
-  "editorRateLabel": {
-    "message": "Değerlendir",
-    "description": "Editor topbar: label on the always-visible Rate star."
-  },
-  "editorRateTooltip": {
-    "message": "30 saniye. Başkaları gizli bir ekran görüntüsü aracını böyle buluyor.",
-    "description": "Editor topbar: tooltip on the Rate star."
-  },
-  "ratePromptHeadline": {
-    "message": "Zaman kazandırıyor mu?",
-    "description": "One-time post-export rate prompt: headline."
-  },
-  "ratePromptBody": {
-    "message": "Chrome Web Mağazası'nda kısa bir değerlendirme, gizli bir aracın bulunmasının ana yoludur. 30 saniye sürer.",
-    "description": "One-time post-export rate prompt: body."
-  },
-  "ratePromptRate": {
-    "message": "Chrome Web Mağazası'nda değerlendir",
-    "description": "One-time post-export rate prompt: button that opens the reviews tab."
-  },
-  "ratePromptLater": {
-    "message": "Şimdi değil",
-    "description": "One-time post-export rate prompt: dismiss button."
-  },
   "errNoTab": {
     "message": "Etkin sekme bulunamadı.",
     "description": "Capture error: no active tab."

@@ -598,11 +598,8 @@ label.settings-row .settings-label {
 
 /* ---- Footer ---- */
 /*
- * Six entries measured ~395px of min-content against the panel's 308px
- * content box, and sat in a `flex-wrap: nowrap` row, so the last one ran
- * through the panel edge — visible in the shipped store screenshot. Ko-fi
- * and Cool stuff moved to a Support row in Settings; the four that stay
- * measure 283px and share one line at the .link-btn's own --fs-sm. The wrap
+ * Four entries measure 283px of min-content against the panel's 308px
+ * content box and share one line at the .link-btn's own --fs-sm. The wrap
  * stays as the fallback for a locale that spells these longer than English
  * does — nothing shrinks below min-content, so it is the only thing that can.
  */
@@ -616,17 +613,6 @@ label.settings-row .settings-label {
 
 .footer-row .link-btn {
   padding-inline: var(--s-05);
-}
-
-.kofi-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  align-self: center;
-}
-
-.kofi-link svg {
-  flex: 0 0 auto;
 }
 
 /* ---- Shortcuts ---- */
@@ -700,13 +686,6 @@ label.settings-row .settings-label {
 /* The Settings row whose right-hand side is a destination, not an action. */
 .link-btn-accent {
   color: var(--accent-ink);
-}
-
-.support-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-2);
 }
 
 .link-btn:hover {
@@ -956,15 +935,6 @@ label.settings-row .settings-label {
 }
 .filename-preview > span:first-child {
   font-family: var(--font);
-}
-.settings .support-links {
-  flex-wrap: wrap;
-  gap: var(--s-2) var(--s-4);
-}
-.settings .support-links .link-btn {
-  min-height: 32px;
-  white-space: normal;
-  text-align: start;
 }
 .settings-footer {
   display: flex;
@@ -1371,13 +1341,6 @@ label.settings-row .settings-label {
   background: var(--accent-ink-hover);
 }
 
-.settings-nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-4);
-  margin-left: auto;
-}
 .app-settings .header {
   flex-wrap: wrap;
 }

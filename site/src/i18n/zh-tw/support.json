@@ -22,7 +22,6 @@
     "intro": "遇到錯誤、有功能建議，或需要這裡沒涵蓋的協助時：",
     "items": [
       "<strong>開一個 GitHub issue</strong>——<a href=\"https://github.com/pghqdev/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/pghqdev/OpenScreenShot/issues</a>",
-      "在 <a href=\"https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp\" target=\"_blank\" rel=\"noopener\">Chrome 線上應用程式商店</a><strong>留下評論</strong>——這能幫其他人找到這個擴充功能。",
       "<strong>參與貢獻</strong>——擴充功能採 MIT 授權，歡迎 pull request。請見 <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>。"
     ]
   },

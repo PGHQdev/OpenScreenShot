@@ -111,26 +111,6 @@
     "message": "Atalhos",
     "description": "Short footer label for the link that opens Chrome's shortcut settings."
   },
-  "footerKofi": {
-    "message": "Ko-fi",
-    "description": "Short footer label for the Ko-fi donation link."
-  },
-  "supportKofiTitle": {
-    "message": "Pague um café ao desenvolvedor no Ko-fi",
-    "description": "Tooltip for the Ko-fi donation footer link."
-  },
-  "footerCoolStuff": {
-    "message": "Coisas legais",
-    "description": "Accessible label for the gift icon footer link that opens the cool-stuff page."
-  },
-  "coolStuffTitle": {
-    "message": "Coisas legais — mais ferramentas grátis do mesmo autor",
-    "description": "Tooltip for the gift icon footer link."
-  },
-  "setupCoolStuff": {
-    "message": "Coisas legais",
-    "description": "Trust strip link on the setup page that opens the cool-stuff page."
-  },
   "settingsTitle": {
     "message": "Configurações",
     "description": "Settings panel heading."
@@ -2395,34 +2375,6 @@
     "message": "No seu dispositivo · Código aberto · Sem rastreamento",
     "description": "Popup: the one-line local-only assurance shown beside a permission ask."
   },
-  "settingsSupport": {
-    "message": "Apoio",
-    "description": "Popup settings: label for the row holding the Ko-fi and cool-stuff links."
-  },
-  "editorRateLabel": {
-    "message": "Avaliar",
-    "description": "Editor topbar: label on the always-visible Rate star."
-  },
-  "editorRateTooltip": {
-    "message": "30 segundos. É assim que outras pessoas encontram uma ferramenta privada de capturas.",
-    "description": "Editor topbar: tooltip on the Rate star."
-  },
-  "ratePromptHeadline": {
-    "message": "O OpenScreenShot ajudou você?",
-    "description": "One-time post-export rate prompt: headline."
-  },
-  "ratePromptBody": {
-    "message": "Uma avaliação ajuda mais pessoas a descobri-lo. Se quiser apoiar o desenvolvimento, você também pode fazer uma pequena doação.",
-    "description": "One-time post-export rate prompt: body."
-  },
-  "ratePromptRate": {
-    "message": "Avaliar",
-    "description": "One-time post-export rate prompt: button that opens the reviews tab."
-  },
-  "ratePromptLater": {
-    "message": "Lembrar mais tarde",
-    "description": "Post-export rating prompt: snooze for 20 more successful exports or copies."
-  },
   "errNoTab": {
     "message": "Nenhuma aba ativa encontrada.",
     "description": "Capture error: no active tab."
@@ -2629,18 +2581,6 @@
   "restrictedHelp": {
     "message": "Obter ajuda",
     "description": "Toolbar popup shown on browser-restricted pages."
-  },
-  "supportProject": {
-    "description": "Optional project support and rating message.",
-    "message": "Apoie este projeto"
-  },
-  "supportHeadline": {
-    "description": "Optional project support and rating message.",
-    "message": "Código aberto. Grátis para todos."
-  },
-  "supportBody": {
-    "description": "Optional project support and rating message.",
-    "message": "O OpenScreenShot é totalmente de código aberto. Se ele é útil para você, uma doação ajuda no desenvolvimento e uma avaliação ajuda outras pessoas a descobri-lo."
   },
   "capturePasteHint": {
     "message": "Cole onde quiser com ⌘V / Ctrl+V.",

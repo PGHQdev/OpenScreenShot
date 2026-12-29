@@ -15,7 +15,6 @@ vi.mock('../../src/shared/compose-capture', () => ({
     return 'data:image/png;base64,finished';
   },
 }));
-vi.mock('../../src/shared/rating', () => ({ recordExportSuccess: vi.fn() }));
 vi.mock('../../src/shared/storage', () => ({
   getSettings: async () => ({
     captureDelay: 0,

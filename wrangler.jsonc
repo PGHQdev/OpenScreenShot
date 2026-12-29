@@ -26,8 +26,6 @@
       "/zh-cn/",
       "/zh-tw/",
       "/api/*",
-      "/kofi-widget.js",
-      "/kofi-cdn/*",
       "/*index.md",
     ],
   },

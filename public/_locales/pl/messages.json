@@ -143,30 +143,6 @@
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
   },
-  "editorRateLabel": {
-    "message": "Oceń",
-    "description": "Editor topbar: label on the always-visible Rate star."
-  },
-  "editorRateTooltip": {
-    "message": "30 sekund. Tak inni znajdują prywatne narzędzie do zrzutów ekranu.",
-    "description": "Editor topbar: tooltip on the Rate star."
-  },
-  "ratePromptHeadline": {
-    "message": "Czy to oszczędza Twój czas?",
-    "description": "One-time post-export rate prompt: headline."
-  },
-  "ratePromptBody": {
-    "message": "Krótka ocena w Chrome Web Store to główny sposób, w jaki prywatne narzędzie zostaje znalezione. Zajmuje 30 sekund.",
-    "description": "One-time post-export rate prompt: body."
-  },
-  "ratePromptRate": {
-    "message": "Oceń w Chrome Web Store",
-    "description": "One-time post-export rate prompt: button that opens the reviews tab."
-  },
-  "ratePromptLater": {
-    "message": "Nie teraz",
-    "description": "One-time post-export rate prompt: dismiss button."
-  },
   "errNoTab": {
     "message": "Nie znaleziono aktywnej karty.",
     "description": "Capture error: no active tab."

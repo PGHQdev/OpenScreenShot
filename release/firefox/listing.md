@@ -29,5 +29,4 @@ Images, settings, and capture history stay in the browser. Private windows are n
 saved to history. If a capture fails, the user can send an optional error report.
 The page address and title are omitted unless the user checks a box and grants the
 optional browsing-activity and website-content permission; the query string and
-fragment are removed. User-initiated support and donation links open external
-websites subject to their own privacy policies.
+fragment are removed.

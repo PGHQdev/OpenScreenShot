@@ -18,7 +18,6 @@
     "tagline": "Chrome・Firefox 向けの無料・オープンソースのスクリーンショットツール。",
     "productHead": "プロダクト",
     "projectHead": "プロジェクト",
-    "moreHead": "@PGHQdev のその他のツール",
     "docs": "ドキュメント",
     "roadmap": "ロードマップ",
     "supportFaq": "サポート & FAQ",
@@ -26,7 +25,6 @@
     "cloud": "OpenScreenShot Cloud",
     "mitLicense": "MIT ライセンス",
     "privacy": "プライバシー",
-    "supportOpenSource": "オープンソースを支援",
     "languageLabel": "言語",
     "compare": "比較"
   },

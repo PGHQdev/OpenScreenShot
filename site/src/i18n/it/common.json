@@ -18,7 +18,6 @@
     "tagline": "Screenshot gratuiti e open source per Chrome e Firefox.",
     "productHead": "Prodotto",
     "projectHead": "Progetto",
-    "moreHead": "Altro di @PGHQdev",
     "docs": "Documentazione",
     "roadmap": "Roadmap",
     "supportFaq": "Supporto e FAQ",
@@ -26,7 +25,6 @@
     "cloud": "OpenScreenShot Cloud",
     "mitLicense": "Licenza MIT",
     "privacy": "Privacy",
-    "supportOpenSource": "Sostieni l'open source",
     "languageLabel": "Lingua",
     "compare": "Confronto"
   },

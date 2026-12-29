@@ -54,28 +54,12 @@ const quartet = quartetMeta.map((meta, i) => ({ ...meta, ...d.quartet[i] }));
 // The proof strip's live numbers sit inside translated sentences; each
 // sentence carries an {n} placeholder the <b data-stat> markup replaces.
 const [usersPre, usersPost] = d.proof.users.split('{n}');
-const [starsPre, starsPost] = d.proof.stars.split('{n}');
 const [firefoxUsersPre, firefoxUsersPost] = d.proof.firefoxUsers.split('{n}');
-const [ratingPre, ratingPost] = d.proof.rating.split('{n}');
 const [npmPre, npmPost] = d.proof.npm.split('{n}');
 // The Chrome Web Store stopped publishing the user count on 2026-10-24, so
 // the markup carries this count, set by hand on that date, until the live
 // value comes back and replaces it.
 const cwsUsers = new Intl.NumberFormat(locale).format(27967);
-
-// One review, quoted under the hero in its original English on every
-// locale. Only the attribution is translated. The visible quote and JSON-LD
-// share this source; the author's name and 5/5 rating were checked against
-// the linked review on 2026-10-25.
-const reviewLd = {
-  '@type': 'Review',
-  url: 'https://chromewebstore.google.com/reviews/46c0717b-13c1-49b0-b9fb-766ffd53e55c',
-  author: { '@type': 'Person', name: 'David Mackinnon' },
-  reviewBody:
-    'I was getting really tired of manually stitching screenshots together and then opening another tool just to annotate them. … OpenScreenShot does exactly what I need. I can capture the whole table, annotate it, and save it in one workflow.',
-  inLanguage: 'en',
-  reviewRating: { '@type': 'Rating', ratingValue: 5, bestRating: 5, worstRating: 1 },
-};
 
 const softwareLd = {
   '@context': 'https://schema.org',
@@ -91,8 +75,6 @@ const softwareLd = {
   isAccessibleForFree: true,
   inLanguage: LANG_TAGS[locale],
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  review: reviewLd,
-  author: { '@type': 'Organization', name: 'PGHQ.dev', url: 'https://github.com/pghqdev' },
 };
 
 const faqLd = {
@@ -129,12 +111,10 @@ if (faqLd.mainEntity.length !== homeFaq.length) {
        page never shows a stale one. -->
   <section class="proof-strip" aria-label={d.proof.ariaLabel}>
     <ul class="container-wide proof">
-      <li data-stat-item="stars" hidden>{starsPre}<b data-stat="stars"></b>{starsPost}</li>
       <li data-stat-item="users">{usersPre}<b data-stat="users">{cwsUsers}</b>{usersPost}</li>
       <li data-stat-item="firefoxUsers" hidden>
         {firefoxUsersPre}<b data-stat="firefoxUsers"></b>{firefoxUsersPost}
       </li>
-      <li data-stat-item="rating" hidden>{ratingPre}<b data-stat="rating"></b>{ratingPost}</li>
       <li>{d.proof.mit}</li>
       <li>{d.proof.offline}</li>
     </ul>
@@ -249,21 +229,6 @@ if (faqLd.mainEntity.length !== homeFaq.length) {
           ))
         }
       </div>
-      <p class="hero-credit">
-        {d.hero.credit}
-        <a href="https://opentechcheck.com" target="_blank" rel="noopener">{d.hero.creditCta}</a>
-      </p>
-      <figure class="hero-quote">
-        <blockquote lang="en" cite={reviewLd.url}>
-          <p>“{reviewLd.reviewBody}”</p>
-        </blockquote>
-        <figcaption>
-          <a href={reviewLd.url} target="_blank" rel="noopener"
-            >{d.review.attribution.replace('{name}', reviewLd.author.name)}</a
-          >
-          <span> · {reviewLd.reviewRating.ratingValue}/{reviewLd.reviewRating.bestRating}</span>
-        </figcaption>
-      </figure>
     </div>
   </section>
 
@@ -796,13 +761,6 @@ if (faqLd.mainEntity.length !== homeFaq.length) {
     color: var(--slab-ink-2);
   }
 
-  .hero-credit {
-    margin: var(--s-3) 0 0;
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
-    text-align: center;
-  }
-
   /* The narrow-screen short label ("CLI") swaps in below 620px. */
   .tab-short {
     display: none;
@@ -863,34 +821,6 @@ if (faqLd.mainEntity.length !== homeFaq.length) {
     .hero-panel {
       border-radius: 14px;
     }
-  }
-
-  /* One review under the hero frame, in the voice of the person who wrote
-   * it. */
-  .hero-quote {
-    max-width: 640px;
-    margin: var(--s-7) auto 0;
-    text-align: center;
-  }
-
-  .hero-quote blockquote {
-    margin: 0;
-  }
-
-  .hero-quote p {
-    margin: 0;
-    color: var(--ink);
-    font-size: var(--fs-lg);
-    line-height: 1.55;
-  }
-
-  .hero-quote figcaption {
-    margin-top: var(--s-3);
-    font-size: var(--fs-sm);
-  }
-
-  .hero-quote figcaption a {
-    color: var(--ink-3);
   }
 
   /* ---- Proof strip ---- */

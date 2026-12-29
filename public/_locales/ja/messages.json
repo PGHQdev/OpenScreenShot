@@ -111,26 +111,6 @@
     "message": "ショートカット",
     "description": "Short footer label for the link that opens Chrome's shortcut settings."
   },
-  "footerKofi": {
-    "message": "Ko-fi",
-    "description": "Short footer label for the Ko-fi donation link."
-  },
-  "supportKofiTitle": {
-    "message": "Ko-fi で開発者にコーヒーをおごる",
-    "description": "Tooltip for the Ko-fi donation footer link."
-  },
-  "footerCoolStuff": {
-    "message": "おすすめツール",
-    "description": "Accessible label for the gift icon footer link that opens the cool-stuff page."
-  },
-  "coolStuffTitle": {
-    "message": "おすすめツール：同じ作者の無料ツール",
-    "description": "Tooltip for the gift icon footer link."
-  },
-  "setupCoolStuff": {
-    "message": "おすすめツール",
-    "description": "Trust strip link on the setup page that opens the cool-stuff page."
-  },
   "settingsTitle": {
     "message": "設定",
     "description": "Settings panel heading."
@@ -2395,34 +2375,6 @@
     "message": "デバイス内で処理 · オープンソース · トラッキングなし",
     "description": "Popup: the one-line local-only assurance shown beside a permission ask."
   },
-  "settingsSupport": {
-    "message": "サポート",
-    "description": "Popup settings: label for the row holding the Ko-fi and cool-stuff links."
-  },
-  "editorRateLabel": {
-    "message": "評価",
-    "description": "Editor topbar: label on the always-visible Rate star."
-  },
-  "editorRateTooltip": {
-    "message": "30秒で完了。プライベートなスクリーンショットツールが見つかるきっかけになります。",
-    "description": "Editor topbar: tooltip on the Rate star."
-  },
-  "ratePromptHeadline": {
-    "message": "OpenScreenShotは役に立ちましたか？",
-    "description": "One-time post-export rate prompt: headline."
-  },
-  "ratePromptBody": {
-    "message": "評価を投稿すると、より多くの人に知ってもらえます。開発を支援したい場合は、少額の寄付もできます。",
-    "description": "One-time post-export rate prompt: body."
-  },
-  "ratePromptRate": {
-    "message": "評価",
-    "description": "One-time post-export rate prompt: button that opens the reviews tab."
-  },
-  "ratePromptLater": {
-    "message": "後で通知する",
-    "description": "Post-export rating prompt: snooze for 20 more successful exports or copies."
-  },
   "errNoTab": {
     "message": "アクティブなタブが見つかりません。",
     "description": "Capture error: no active tab."
@@ -2629,18 +2581,6 @@
   "restrictedHelp": {
     "message": "ヘルプ",
     "description": "Toolbar popup shown on browser-restricted pages."
-  },
-  "supportProject": {
-    "description": "Optional project support and rating message.",
-    "message": "このプロジェクトを支援"
-  },
-  "supportHeadline": {
-    "description": "Optional project support and rating message.",
-    "message": "オープンソース。誰でも無料。"
-  },
-  "supportBody": {
-    "description": "Optional project support and rating message.",
-    "message": "OpenScreenShotは完全にオープンソースです。役に立ったら、寄付で開発を支援できます。評価を投稿すると、より多くの人に知ってもらえます。"
   },
   "capturePasteHint": {
     "message": "⌘V / Ctrl+V で好きな場所に貼り付けられます。",

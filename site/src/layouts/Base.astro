@@ -200,24 +200,7 @@ const alternates = availableLocales.map((l) => ({
             OpenScreenShot
           </p>
           <p class="foot-tag">{c.footer.tagline}</p>
-          <p class="foot-bottom">
-            © {year} OpenScreenShot
-            <a href="https://x.com/PGHQdev" target="_blank" rel="noopener">@PGHQdev</a>
-          </p>
-          <a
-            class="foot-badge"
-            href="https://index.dodopayments.com/openscreenshot?utm_source=index&utm_medium=badge&utm_campaign=embed&utm_content=tool-openscreenshot"
-            target="_blank"
-            rel="noopener"
-          >
-            <img
-              src="https://index.dodopayments.com/openscreenshot/badge.svg?theme=dark&width=250&height=50"
-              width="250"
-              height="50"
-              alt="OpenScreenShot badge"
-              loading="lazy"
-            />
-          </a>
+          <p class="foot-bottom">© {year} OpenScreenShot</p>
         </div>
         <nav class="foot-col" aria-label={c.footer.productHead}>
           <p class="foot-head">{c.footer.productHead}</p>
@@ -238,37 +221,6 @@ const alternates = availableLocales.map((l) => ({
             {c.footer.mitLicense}
           </a>
           <a href={localizePath(locale, '/privacy/')}>{c.footer.privacy}</a>
-        </nav>
-        <nav class="foot-col" aria-label={c.footer.moreHead}>
-          <a class="foot-head" href={localizePath(locale, '/cool-stuff/')}>{c.footer.moreHead}</a>
-          {
-            [
-              { href: 'https://opentechcheck.com', icon: 'opentechcheck', label: 'OpenTechCheck' },
-              { href: 'https://hnterminal.com', icon: 'hnterminal', label: 'HN Terminal' },
-              {
-                href: 'https://minimalistnotes.com',
-                icon: 'minimalistnotes',
-                label: 'Minimalist Notes',
-              },
-              { href: 'https://musing.wiki', icon: 'musing', label: 'Musing' },
-              {
-                href: 'https://ko-fi.com/pghqdev',
-                icon: 'ko-fi',
-                label: c.footer.supportOpenSource,
-              },
-            ].map((link) => (
-              <a class="foot-site" href={link.href} target="_blank" rel="noopener">
-                <img
-                  src={`/assets/favicons/${link.icon}.png`}
-                  alt=""
-                  width="16"
-                  height="16"
-                  loading="lazy"
-                />
-                {link.label}
-              </a>
-            ))
-          }
         </nav>
       </div>
       <nav class="container-wide foot-lang" aria-label={c.footer.languageLabel}>
@@ -442,36 +394,6 @@ const alternates = availableLocales.map((l) => ({
     letter-spacing: 0.04em;
   }
 
-  .foot-bottom a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .foot-bottom a:hover {
-    color: var(--ink);
-  }
-
-  .foot-badge {
-    display: inline-block;
-    margin-top: var(--s-4);
-  }
-
-  .foot-badge img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-  }
-
-  .foot-site {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-2);
-  }
-
-  .foot-site img {
-    border-radius: 4px;
-  }
-
   .foot-col {
     display: flex;
     flex-direction: column;
@@ -532,7 +454,7 @@ const alternates = availableLocales.map((l) => ({
 
   @media (min-width: 760px) {
     .foot-grid {
-      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+      grid-template-columns: 1.6fr 1fr 1fr;
       gap: var(--s-6) var(--s-7);
     }
   }

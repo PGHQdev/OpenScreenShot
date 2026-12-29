@@ -5,9 +5,6 @@
   },
   "heading": "Merci d’avoir essayé OpenScreenShot.",
   "lead": "Votre avis aide d’autres personnes à le découvrir. Vos retours nous aident à l’améliorer.",
-  "happy": {
-    "cta": "Noter OpenScreenShot"
-  },
   "broken": {
     "heading": "Que pourrions-nous améliorer ?",
     "body": "Quelques mots suffisent. Nous lisons chaque message.",
@@ -17,10 +14,5 @@
     "failed": "L’envoi a échoué. Écrivez à",
     "thanks": "Merci pour votre retour. Il nous aide à améliorer OpenScreenShot.",
     "replyToggle": "Vous souhaitez une réponse ?"
-  },
-  "support": {
-    "cta": "Soutenir ce projet",
-    "heading": "Un code ouvert. Gratuit pour tous.",
-    "body": "OpenScreenShot est entièrement open source. Si cet outil vous est utile, un don soutient son développement et un avis aide d’autres personnes à le découvrir."
   }
 }

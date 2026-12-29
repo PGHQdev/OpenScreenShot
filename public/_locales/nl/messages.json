@@ -143,30 +143,6 @@
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
   },
-  "editorRateLabel": {
-    "message": "Beoordelen",
-    "description": "Editor topbar: label on the always-visible Rate star."
-  },
-  "editorRateTooltip": {
-    "message": "30 seconden. Zo vinden anderen een privé screenshot-tool.",
-    "description": "Editor topbar: tooltip on the Rate star."
-  },
-  "ratePromptHeadline": {
-    "message": "Bespaart dit je tijd?",
-    "description": "One-time post-export rate prompt: headline."
-  },
-  "ratePromptBody": {
-    "message": "Een korte beoordeling in de Chrome Web Store is de belangrijkste manier waarop een privé tool gevonden wordt. Het duurt 30 seconden.",
-    "description": "One-time post-export rate prompt: body."
-  },
-  "ratePromptRate": {
-    "message": "Beoordelen in de Chrome Web Store",
-    "description": "One-time post-export rate prompt: button that opens the reviews tab."
-  },
-  "ratePromptLater": {
-    "message": "Niet nu",
-    "description": "One-time post-export rate prompt: dismiss button."
-  },
   "errNoTab": {
     "message": "Geen actief tabblad gevonden.",
     "description": "Capture error: no active tab."

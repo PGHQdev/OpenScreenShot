@@ -18,7 +18,6 @@
     "tagline": "Capturas de tela grátis e de código aberto para Chrome e Firefox.",
     "productHead": "Produto",
     "projectHead": "Projeto",
-    "moreHead": "Mais de @PGHQdev",
     "docs": "Docs",
     "roadmap": "Roadmap",
     "supportFaq": "Suporte e FAQ",
@@ -26,7 +25,6 @@
     "cloud": "OpenScreenShot Cloud",
     "mitLicense": "Licença MIT",
     "privacy": "Privacidade",
-    "supportOpenSource": "Apoie o código aberto",
     "languageLabel": "Idioma",
     "compare": "Comparação"
   },

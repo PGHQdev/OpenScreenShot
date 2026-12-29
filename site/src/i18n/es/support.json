@@ -22,7 +22,6 @@
     "intro": "Si encuentras un error, tienes una petición de función o necesitas ayuda con algo que no está cubierto aquí:",
     "items": [
       "<strong>Abre una incidencia en GitHub</strong> — <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/pghqdev/OpenScreenShot/issues</a>",
-      "<strong>Deja una reseña</strong> en la <a href=\"https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp\" target=\"_blank\" rel=\"noopener\">Chrome Web Store</a>: ayuda a que otras personas encuentren la extensión.",
       "<strong>Contribuye</strong>: la extensión tiene licencia MIT. Los pull requests son bienvenidos. Consulta <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>."
     ]
   },

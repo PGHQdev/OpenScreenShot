@@ -49,7 +49,6 @@ import {
   MAX_CAPTURE_PARTS,
   splitHeight,
 } from '../shared/geometry';
-import { recordExportSuccess } from '../shared/rating';
 import { cropTile, stitchTiles } from '../shared/compose-capture';
 import { isExtensionSender } from './sender';
 import {
@@ -78,7 +77,7 @@ const POPUP_URL = 'src/popup/index.html';
  */
 const WELCOME_URL = 'https://openscreenshot.app/welcome';
 /**
- * Where an uninstall lands (Surface D of the rating funnel). Query carries
+ * Where an uninstall lands. Query carries
  * the extension version and UI locale only — never a page URL, title, or
  * capture.
  */
@@ -913,7 +912,6 @@ async function deliverCapture(
       return false;
     }
     await finishCaptureProgress('clipboard', windowId, captureId);
-    void recordExportSuccess();
     void flashDoneBadge();
     return true;
   }
@@ -932,7 +930,6 @@ async function deliverCapture(
     return false;
   }
   await finishCaptureProgress('download', windowId, captureId);
-  void recordExportSuccess();
   void flashDoneBadge();
   return true;
 }
@@ -962,7 +959,6 @@ async function deliverCaptureParts(captureIds: string[], windowId: number): Prom
       });
       return false;
     }
-    void recordExportSuccess();
     void flashDoneBadge();
     return true;
   }
@@ -993,7 +989,6 @@ async function handleCaptureQuickAction(message: unknown): Promise<{ ok: boolean
       height: capture.height,
     });
     await downloadDataUrl(capture.dataUrl, `${base}.png`);
-    void recordExportSuccess();
     return { ok: true };
   } catch {
     return { ok: false };

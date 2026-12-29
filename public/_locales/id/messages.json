@@ -143,30 +143,6 @@
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
   },
-  "editorRateLabel": {
-    "message": "Beri nilai",
-    "description": "Editor topbar: label on the always-visible Rate star."
-  },
-  "editorRateTooltip": {
-    "message": "30 detik. Begitulah orang lain menemukan alat screenshot yang privat.",
-    "description": "Editor topbar: tooltip on the Rate star."
-  },
-  "ratePromptHeadline": {
-    "message": "Apakah ini menghemat waktu Anda?",
-    "description": "One-time post-export rate prompt: headline."
-  },
-  "ratePromptBody": {
-    "message": "Penilaian singkat di Chrome Web Store adalah cara utama alat privat ditemukan. Hanya 30 detik.",
-    "description": "One-time post-export rate prompt: body."
-  },
-  "ratePromptRate": {
-    "message": "Beri nilai di Chrome Web Store",
-    "description": "One-time post-export rate prompt: button that opens the reviews tab."
-  },
-  "ratePromptLater": {
-    "message": "Nanti saja",
-    "description": "One-time post-export rate prompt: dismiss button."
-  },
   "errNoTab": {
     "message": "Tab aktif tidak ditemukan.",
     "description": "Capture error: no active tab."

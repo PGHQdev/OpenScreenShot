@@ -9,9 +9,7 @@
     "title2": "Todo en tu dispositivo. Privado. Fácil de usar.",
     "sub": "Captura páginas en Chrome o Firefox. Añade anotaciones y guarda una imagen o un PDF. No necesitas una cuenta.",
     "viewOnGithub": "Ver en GitHub",
-    "tablistLabel": "Las pantallas de la extensión",
-    "credit": "Las capturas muestran OpenTechCheck, nuestra herramienta para consultar las tecnologías de un sitio web.",
-    "creditCta": "Visita OpenTechCheck"
+    "tablistLabel": "Las pantallas de la extensión"
   },
   "tabs": {
     "capture": {
@@ -40,16 +38,11 @@
     "commentServe": "# Inicia el servidor MCP local",
     "commentConfig": "# Configura un cliente compatible con servidores MCP locales"
   },
-  "review": {
-    "attribution": "{name}, reseña en la Chrome Web Store"
-  },
   "proof": {
     "ariaLabel": "En cifras",
     "users": "{n} usuarios en la Chrome Web Store",
     "firefoxUsers": "{n} usuarios en Firefox Add-ons",
-    "stars": "{n} estrellas en GitHub",
     "npm": "{n} descargas en npm",
-    "rating": "Valoración de {n} estrellas en la Chrome Web Store",
     "mit": "Licencia MIT",
     "offline": "Funciona sin conexión"
   },

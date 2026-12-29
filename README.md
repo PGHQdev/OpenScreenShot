@@ -62,8 +62,6 @@ export as PNG, JPEG, WebP, or PDF, and record a tab. Everything runs on your dev
 
 [Website](https://openscreenshot.app) · [Docs](https://openscreenshot.app/docs/) · [Roadmap](./ROADMAP.md) · [Report a bug](https://github.com/PGHQdev/OpenScreenShot/issues)
 
-<a href="https://index.dodopayments.com/openscreenshot?utm_source=index&utm_medium=badge&utm_campaign=embed&utm_content=tool-openscreenshot" target="_blank"><img src="media/dodo-index-badge.svg" width="250" height="50" alt="OpenScreenShot badge" loading="lazy" /></a>
-
 <br />
 
 <img src="media/hero.jpg" alt="The OpenScreenShot popup open over a web page in Chrome, and beside it the full-page PNG of that page, from the header to the footer" width="860" />
@@ -231,8 +229,6 @@ openscreenshot/
 
 [![npm](https://img.shields.io/npm/v/openscreenshot?label=openscreenshot&color=E8503A)](https://www.npmjs.com/package/openscreenshot) [![npm downloads](https://img.shields.io/npm/dt/openscreenshot?label=downloads&color=1B1A17)](https://www.npmjs.com/package/openscreenshot)
 
-[![openscreenshot MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/PGHQdev/OpenScreenShot/badges/card.svg)](https://glama.ai/mcp/servers/PGHQdev/OpenScreenShot)
-
 `openscreenshot` (npm) is a separate, optional tool that drives the Chrome already on your
 machine. It is local by default and needs no account. Node.js 22.12 or newer and Chrome,
 Chromium, or Edge are required. The [package README](./mcp/README.md) has every option.
@@ -284,8 +280,7 @@ Built for the terminal-heavy parts of the job:
 Desktop and web apps are also in progress. Follow their development on the
 [roadmap](./ROADMAP.md).
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) and the [roadmap](./ROADMAP.md). If
-OpenScreenShot is useful to you, you can [buy me a coffee](https://ko-fi.com/pghqdev).
+See [CONTRIBUTING.md](./CONTRIBUTING.md) and the [roadmap](./ROADMAP.md).
 
 ## License
 

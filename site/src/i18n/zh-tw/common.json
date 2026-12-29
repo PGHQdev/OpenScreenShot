@@ -18,7 +18,6 @@
     "tagline": "適用於 Chrome 與 Firefox 的免費、開放原始碼截圖工具。",
     "productHead": "產品",
     "projectHead": "專案",
-    "moreHead": "@PGHQdev 的更多作品",
     "docs": "文件",
     "roadmap": "路線圖",
     "supportFaq": "支援與常見問題",
@@ -26,7 +25,6 @@
     "cloud": "OpenScreenShot Cloud",
     "mitLicense": "MIT 授權",
     "privacy": "隱私權",
-    "supportOpenSource": "支持開放原始碼",
     "languageLabel": "語言",
     "compare": "比較"
   },

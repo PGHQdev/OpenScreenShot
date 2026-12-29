@@ -172,7 +172,6 @@ remain browser-dependent.
 | Clickable filename tokens with a live preview              | v0.3.0  |
 | Two-click reset to defaults in settings                    | v0.3.0  |
 | One stable popup footer, and per-mode shortcut chips       | v0.3.0  |
-| Ko-fi donation links (README, site, popup footer)          | v0.2.7  |
 
 ---
 

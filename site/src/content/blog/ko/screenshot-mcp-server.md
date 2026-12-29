@@ -88,4 +88,4 @@ Cloud는 `https://cloud.openscreenshot.app/mcp`에서 Streamable HTTP 원격 MCP
 
 기본적으로 스크린샷은 로컬에서 생성되어 MCP 클라이언트로 반환됩니다. 그 클라이언트가 호스팅된 모델을 사용한다면, 클라이언트 자체 설정에 따라 반환된 이미지를 모델 제공업체로 전송할 수 있습니다. 로컬에서 캡처한다고 해서 에이전트와의 대화 전체가 기기에 머문다는 뜻은 아닙니다. 제공업체에 전달되면 안 되는 데이터에는 `redact`를 사용하세요. `cloud: true`를 사용하면 URL과 옵션이 OpenScreenShot Cloud로 전송되고, 페이지는 Cloud 서버에서 렌더링됩니다. [Cloud 개인정보 처리방침](https://cloud.openscreenshot.app/privacy)을 참고하세요.
 
-크기가 예측 가능한 자동 캡처는 [CI용 스크린샷](/ko/blog/screenshots-for-ci/)을 참고하세요. [에이전트 캡처 스킬](/skills/capture-screenshot.md)과 [서버 소스](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts)에 기계용 지침과 도구 정의가 있습니다. 이 서버는 [Glama](https://glama.ai/mcp/servers/PGHQdev/OpenScreenShot)에도 등록되어 있습니다.
+크기가 예측 가능한 자동 캡처는 [CI용 스크린샷](/ko/blog/screenshots-for-ci/)을 참고하세요. [에이전트 캡처 스킬](/skills/capture-screenshot.md)과 [서버 소스](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts)에 기계용 지침과 도구 정의가 있습니다.

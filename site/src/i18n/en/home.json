@@ -9,9 +9,7 @@
     "title2": "Fully local. Private. Easy to use.",
     "sub": "Capture pages in Chrome or Firefox. Add annotations, then save an image or PDF. No account required.",
     "viewOnGithub": "View on GitHub",
-    "tablistLabel": "The extension's screens",
-    "credit": "Screenshots feature OpenTechCheck, our website technology lookup tool.",
-    "creditCta": "Visit OpenTechCheck"
+    "tablistLabel": "The extension's screens"
   },
   "tabs": {
     "capture": {
@@ -40,16 +38,11 @@
     "commentServe": "# Start the local MCP server",
     "commentConfig": "# Configure a client that supports local MCP servers"
   },
-  "review": {
-    "attribution": "{name}, Chrome Web Store review"
-  },
   "proof": {
     "ariaLabel": "In numbers",
     "users": "{n} users on the Chrome Web Store",
     "firefoxUsers": "{n} users on Firefox Add-ons",
-    "stars": "{n} stars on GitHub",
     "npm": "{n} downloads on npm",
-    "rating": "{n}-star rated on the Chrome Web Store",
     "mit": "MIT licensed",
     "offline": "Works offline"
   },

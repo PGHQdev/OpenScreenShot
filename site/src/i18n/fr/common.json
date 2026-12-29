@@ -18,7 +18,6 @@
     "tagline": "Des captures gratuites et open source pour Chrome et Firefox.",
     "productHead": "Produit",
     "projectHead": "Projet",
-    "moreHead": "Aussi par @PGHQdev",
     "docs": "Docs",
     "roadmap": "Feuille de route",
     "supportFaq": "Support & FAQ",
@@ -26,7 +25,6 @@
     "cloud": "OpenScreenShot Cloud",
     "mitLicense": "Licence MIT",
     "privacy": "Confidentialité",
-    "supportOpenSource": "Soutenir l’open source",
     "languageLabel": "Langue",
     "compare": "Comparatif"
   },

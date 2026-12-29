@@ -143,30 +143,6 @@
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
   },
-  "editorRateLabel": {
-    "message": "Đánh giá",
-    "description": "Editor topbar: label on the always-visible Rate star."
-  },
-  "editorRateTooltip": {
-    "message": "30 giây. Đây là cách người khác tìm thấy một công cụ chụp màn hình riêng tư.",
-    "description": "Editor topbar: tooltip on the Rate star."
-  },
-  "ratePromptHeadline": {
-    "message": "Công cụ này có giúp bạn tiết kiệm thời gian không?",
-    "description": "One-time post-export rate prompt: headline."
-  },
-  "ratePromptBody": {
-    "message": "Một đánh giá ngắn trên Chrome Web Store là cách chính để một công cụ riêng tư được tìm thấy. Chỉ mất 30 giây.",
-    "description": "One-time post-export rate prompt: body."
-  },
-  "ratePromptRate": {
-    "message": "Đánh giá trên Chrome Web Store",
-    "description": "One-time post-export rate prompt: button that opens the reviews tab."
-  },
-  "ratePromptLater": {
-    "message": "Để sau",
-    "description": "One-time post-export rate prompt: dismiss button."
-  },
   "errNoTab": {
     "message": "Không tìm thấy thẻ đang hoạt động.",
     "description": "Capture error: no active tab."

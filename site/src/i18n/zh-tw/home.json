@@ -9,9 +9,7 @@
     "title2": "完全在本機處理。保護隱私。簡單易用。",
     "sub": "在 Chrome 或 Firefox 中擷取頁面，加入註記後儲存為圖片或 PDF。無需帳號。",
     "viewOnGithub": "在 GitHub 上查看",
-    "tablistLabel": "擴充功能的畫面",
-    "credit": "截圖展示的是我們的網站技術查詢工具 OpenTechCheck。",
-    "creditCta": "造訪 OpenTechCheck"
+    "tablistLabel": "擴充功能的畫面"
   },
   "tabs": {
     "capture": {
@@ -40,16 +38,11 @@
     "commentServe": "# 啟動本機 MCP 伺服器",
     "commentConfig": "# 設定支援本機 MCP 伺服器的用戶端"
   },
-  "review": {
-    "attribution": "{name}，Chrome 線上應用程式商店評論"
-  },
   "proof": {
     "ariaLabel": "數字會說話",
     "users": "Chrome 線上應用程式商店 {n} 位使用者",
     "firefoxUsers": "Firefox Add-ons {n} 位使用者",
-    "stars": "GitHub 上 {n} 顆星",
     "npm": "npm {n} 次下載",
-    "rating": "Chrome 線上應用程式商店 {n} 星評價",
     "mit": "MIT 授權",
     "offline": "可離線使用"
   },

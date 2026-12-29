@@ -1,4 +1,3 @@
-import { SUPPORT_PROJECT_URL, openReviewPage } from '../shared/rating';
 import { CaptureReturn } from './CaptureReturn';
 import { IS_FIREFOX, RECORDING_SUPPORTED } from '../shared/browser';
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -30,11 +29,9 @@ import {
   IconBolt,
   IconCamera,
   IconChevronRight,
-  IconCoffee,
   IconCopy,
   IconDownload,
   IconGear,
-  IconGift,
   IconGlobe,
   IconHistory,
   IconImage,
@@ -46,7 +43,6 @@ import {
   IconRegion,
   IconSelect,
   IconShield,
-  IconStar,
   IconTimer,
   IconVisible,
 } from '../shared/icons';
@@ -90,15 +86,6 @@ import { applyTheme, watchSystemTheme } from '../shared/theme';
 // i18n helper
 function t(id: string): string {
   return chrome.i18n.getMessage(id) ?? id;
-}
-
-// External link — open in a tab (a bare <a> would navigate the popup away).
-function openKofi() {
-  void chrome.tabs.create({ url: SUPPORT_PROJECT_URL });
-}
-
-function openCoolStuff() {
-  void chrome.tabs.create({ url: 'https://openscreenshot.app/cool-stuff' });
 }
 
 /**
@@ -712,7 +699,10 @@ export function App() {
           <p>{t('restrictedExplanation')}</p>
           <p>{t('restrictedInstructions')}</p>
         </div>
-        <button class="btn-secondary btn-primary" onClick={() => void openPage('https://pghq.dev')}>
+        <button
+          class="btn-secondary btn-primary"
+          onClick={() => void openPage('https://example.com')}
+        >
           {t('restrictedSample')}
         </button>
         <nav class="restricted-links">
@@ -800,28 +790,6 @@ export function App() {
             </div>
           </>
         )}
-        {showSettings && (
-          <nav class="settings-nav-links" aria-label={t('settingsSupport')}>
-            <button
-              class="link-btn kofi-link"
-              title={t('editorRateTooltip')}
-              onClick={() => {
-                void openReviewPage().catch(() => pushToast(t('popupOpenFailed'), 'error'));
-              }}
-            >
-              <IconStar size={16} />
-              {t('editorRateLabel')}
-            </button>
-            <button class="link-btn kofi-link" onClick={openKofi} title={t('supportKofiTitle')}>
-              <IconCoffee size={16} />
-              {t('supportProject')}
-            </button>
-            <button class="link-btn kofi-link" onClick={openCoolStuff} title={t('coolStuffTitle')}>
-              <IconGift size={16} />
-              {t('footerCoolStuff')}
-            </button>
-          </nav>
-        )}
       </header>
 
       {isSettingsPage && <CaptureReturn />}
@@ -906,12 +874,7 @@ export function App() {
       )}
 
       {showSettings ? (
-        <SettingsView
-          settings={settings}
-          onChange={updateSettings}
-          onSetup={() => goSetup()}
-          onRate={() => void openReviewPage().catch(() => pushToast(t('popupOpenFailed'), 'error'))}
-        />
+        <SettingsView settings={settings} onChange={updateSettings} onSetup={() => goSetup()} />
       ) : (
         <>
           {!IS_FIREFOX && <PinHint />}
@@ -1226,13 +1189,11 @@ function SettingsView({
   settings,
   onChange,
   onSetup,
-  onRate,
 }: {
   settings: Settings;
   onChange: (patch: Partial<Settings>) => void;
   /** Owned by App, which has the toast surface a failed handoff needs. */
   onSetup: () => void;
-  onRate: () => void;
 }) {
   const filenameRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -1293,7 +1254,6 @@ function SettingsView({
       label: t('settingsKeyboardShortcuts'),
       icon: <IconKeyboard size={18} />,
     },
-    { id: 'set-support', label: t('supportProject'), icon: <IconCoffee size={18} /> },
   ];
   const delayIndex = Math.max(
     0,
@@ -1612,24 +1572,6 @@ function SettingsView({
         </section>
 
         <ShortcutSettings {...panel('set-shortcuts')} />
-
-        <section {...panel('set-support')} class="settings-group project-support">
-          <div class="card-head">
-            <span class="card-icon" aria-hidden="true">
-              <IconCoffee size={20} />
-            </span>
-            <h2 id="project-support-heading">{t('supportHeadline')}</h2>
-          </div>
-          <p class="settings-hint">{t('supportBody')}</p>
-          <div class="support-links">
-            <button class="btn-secondary" onClick={openKofi}>
-              {t('supportProject')}
-            </button>
-            <button class="link-btn" onClick={onRate}>
-              {t('editorRateLabel')}
-            </button>
-          </div>
-        </section>
 
         <footer class="settings-footer">
           <button

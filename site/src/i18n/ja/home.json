@@ -9,9 +9,7 @@
     "title2": "すべてローカル。プライバシーを保護。使い方は簡単。",
     "sub": "Chrome や Firefox でページをキャプチャ。注釈を付けて画像や PDF として保存できます。アカウントは不要です。",
     "viewOnGithub": "GitHub で見る",
-    "tablistLabel": "拡張機能の画面",
-    "credit": "スクリーンショットには、ウェブサイトの使用技術を調べる私たちのツール OpenTechCheck を使用しています。",
-    "creditCta": "OpenTechCheck を開く"
+    "tablistLabel": "拡張機能の画面"
   },
   "tabs": {
     "capture": {
@@ -40,16 +38,11 @@
     "commentServe": "# ローカル MCP サーバーを起動",
     "commentConfig": "# ローカル MCP サーバーに対応したクライアントを設定"
   },
-  "review": {
-    "attribution": "{name}（Chrome ウェブストアのレビュー）"
-  },
   "proof": {
     "ariaLabel": "数字で見る",
     "users": "Chrome ウェブストアで {n} ユーザー",
     "firefoxUsers": "Firefox Add-ons で {n} ユーザー",
-    "stars": "GitHub で {n} スター",
     "npm": "npm で {n} ダウンロード",
-    "rating": "Chrome ウェブストアで星 {n} の評価",
     "mit": "MIT ライセンス",
     "offline": "オフラインで動作"
   },

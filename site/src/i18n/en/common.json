@@ -18,7 +18,6 @@
     "tagline": "Free, open-source screenshots for Chrome and Firefox.",
     "productHead": "Product",
     "projectHead": "Project",
-    "moreHead": "More by @PGHQdev",
     "docs": "Docs",
     "roadmap": "Roadmap",
     "supportFaq": "Support & FAQ",
@@ -26,7 +25,6 @@
     "cloud": "OpenScreenShot Cloud",
     "mitLicense": "MIT License",
     "privacy": "Privacy",
-    "supportOpenSource": "Support Open-Source",
     "languageLabel": "Language",
     "compare": "Compare"
   },

@@ -143,30 +143,6 @@
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
   },
-  "editorRateLabel": {
-    "message": "रेट करें",
-    "description": "Editor topbar: label on the always-visible Rate star."
-  },
-  "editorRateTooltip": {
-    "message": "30 सेकंड। इसी तरह दूसरे लोग एक निजी स्क्रीनशॉट टूल खोज पाते हैं।",
-    "description": "Editor topbar: tooltip on the Rate star."
-  },
-  "ratePromptHeadline": {
-    "message": "क्या इससे आपका समय बच रहा है?",
-    "description": "One-time post-export rate prompt: headline."
-  },
-  "ratePromptBody": {
-    "message": "Chrome वेब स्टोर पर एक छोटी रेटिंग ही वह मुख्य तरीका है जिससे एक निजी टूल लोगों तक पहुँचता है। इसमें 30 सेकंड लगते हैं।",
-    "description": "One-time post-export rate prompt: body."
-  },
-  "ratePromptRate": {
-    "message": "Chrome वेब स्टोर पर रेट करें",
-    "description": "One-time post-export rate prompt: button that opens the reviews tab."
-  },
-  "ratePromptLater": {
-    "message": "अभी नहीं",
-    "description": "One-time post-export rate prompt: dismiss button."
-  },
   "errNoTab": {
     "message": "कोई सक्रिय टैब नहीं मिला।",
     "description": "Capture error: no active tab."
