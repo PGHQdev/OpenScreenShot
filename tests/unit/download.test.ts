@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { downloadFile } from '../../src/shared/download';
 
 const png = 'data:image/png;base64,iVBORw0KGgo=';
-type Listener = (item: { url: string }) => void;
+type Listener = (item: { url: string; id: number }) => void;
 let listeners: Set<Listener>;
 let clicked: { href: string; download: string }[];
 let savedAs: string;
@@ -30,7 +30,7 @@ beforeEach(() => {
       download: '',
       click() {
         clicked.push({ href: this.href, download: this.download });
-        if (clickStarts) for (const l of listeners) l({ url: this.href });
+        if (clickStarts) for (const l of listeners) l({ url: this.href, id: 5 });
       },
     }),
   });
@@ -75,5 +75,48 @@ describe('downloadFile in Chrome', () => {
       saveAs: false,
     });
     expect(clicked).toEqual([]);
+  });
+});
+
+describe('downloadFile in the Chrome worker', () => {
+  const erase = vi.fn(async () => [5]);
+  const save = async (item: { state: string; error?: string; filename: string }) => {
+    erase.mockClear();
+    Object.assign(chrome.downloads, { erase, search: async () => [item] });
+    vi.stubGlobal('document', undefined);
+    let open = false;
+    Object.assign(chrome, {
+      runtime: { getContexts: async () => (open ? [{}] : []) },
+      offscreen: {
+        createDocument: async () => (open = true),
+        closeDocument: async () => (open = false),
+      },
+    });
+    // Stands in for the offscreen page at the other end of the channel.
+    vi.stubGlobal(
+      'BroadcastChannel',
+      class {
+        onmessage: ((event: { data: { url: string } }) => void) | null = null;
+        postMessage() {
+          for (const l of listeners) l({ url: 'blob:x', id: 5 });
+          this.onmessage?.({ data: { url: 'blob:x' } });
+        }
+        close() {}
+      },
+    );
+    return downloadFile(png, 'Shot.png');
+  };
+
+  it('uses the API when Chrome cancels a download that needs a Save dialog', async () => {
+    const canceled = { state: 'interrupted', error: 'USER_CANCELED', filename: '' };
+    await expect(save(canceled)).resolves.toBe(true);
+    expect(erase).toHaveBeenCalledWith({ id: 5 });
+    expect(apiDownload).toHaveBeenCalledWith({ url: png, filename: 'Shot.png', saveAs: false });
+  });
+
+  it('saves once when the link download works', async () => {
+    await expect(save({ state: 'in_progress', filename: '/d/Shot.png' })).resolves.toBe(true);
+    expect(apiDownload).not.toHaveBeenCalled();
+    expect(erase).not.toHaveBeenCalled();
   });
 });

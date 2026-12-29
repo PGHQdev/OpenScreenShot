@@ -28,14 +28,24 @@ export async function downloadFile(source: string | Blob, name: string): Promise
 
   const blob = await toBlob(source);
   const downloads = watchDownloads();
+  let offscreenId: number | undefined;
   try {
     if (typeof document === 'undefined') {
-      await withOffscreen(async () => downloads.started(await clickInOffscreen(blob, filename)));
+      offscreenId = await withOffscreen(async () =>
+        downloads.started(await clickInOffscreen(blob, filename)),
+      );
     } else {
       await downloads.started(clickDownloadLink(blob, filename));
     }
   } finally {
     downloads.stop();
+  }
+  // "Ask where to save each file" needs a window for its dialog. Chrome cancels
+  // a link download from a page without one, but opens the dialog for the API.
+  // The name can still be lost here, but the user sees it in the dialog.
+  if (offscreenId !== undefined && (await wasCanceled(offscreenId))) {
+    await chrome.downloads.erase({ id: offscreenId }).catch(() => {});
+    await downloadWithApi(source, filename);
   }
   return true;
 }
@@ -89,29 +99,41 @@ function clickInOffscreen(blob: Blob, filename: string): Promise<string> {
 
 /** A link click reports nothing, so the download itself is the only proof that it began. */
 function watchDownloads() {
-  const seen = new Set<string>();
+  const seen = new Map<string, number>();
   let check = () => {};
   const onCreated = (item: chrome.downloads.DownloadItem) => {
-    seen.add(item.url);
+    seen.set(item.url, item.id);
     check();
   };
   chrome.downloads.onCreated.addListener(onCreated);
   return {
     started: (url: string) =>
-      new Promise<void>((resolve, reject) => {
+      new Promise<number>((resolve, reject) => {
         const timer = setTimeout(
           () => reject(new Error('The download did not start')),
           START_TIMEOUT_MS,
         );
         check = () => {
-          if (!seen.has(url)) return;
+          const id = seen.get(url);
+          if (id === undefined) return;
           clearTimeout(timer);
-          resolve();
+          resolve(id);
         };
         check();
       }),
     stop: () => chrome.downloads.onCreated.removeListener(onCreated),
   };
+}
+
+/** Settles as soon as Chrome has chosen a path or given up. */
+async function wasCanceled(id: number): Promise<boolean> {
+  for (let i = 0; i < NAME_CHECK_TRIES; i++) {
+    const [item] = await chrome.downloads.search({ id });
+    if (item?.state === 'interrupted') return item.error === 'USER_CANCELED';
+    if (item?.filename) return false;
+    await new Promise((resolve) => setTimeout(resolve, NAME_CHECK_INTERVAL_MS));
+  }
+  return false;
 }
 
 /** Letters and digits only: Chrome can shorten a name, replace symbols or add " (1)". */
