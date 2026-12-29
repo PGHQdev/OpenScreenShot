@@ -429,14 +429,13 @@ async function testEditor(browser, base, messages) {
     y: Math.round(rangeBox.top + rangeBox.height / 2),
   };
   const trackPoint = { x: Math.round(rangeBox.right - 4), y: thumbPoint.y };
-  const accentHex = await rootVar(page, '--accent');
   const surface3Hex = await rootVar(page, '--surface-3');
   const thumbPixel = await pixelAt(page, thumbPoint.x, thumbPoint.y);
   // Sample the 2px track interior without averaging its 1px control border.
   const trackPixel = await pixelAt(page, trackPoint.x, trackPoint.y, 1);
   assert(
-    closeRGB(thumbPixel, hexToRGB(accentHex)),
-    `slider thumb pixel (${thumbPixel}) renders --accent (${accentHex}), matching the themed thumb`,
+    closeRGB(thumbPixel, [255, 255, 255]),
+    `slider thumb pixel (${thumbPixel}) renders the macOS white knob (255,255,255), matching the themed macOS knob`,
   );
   assert(
     closeRGB(trackPixel, hexToRGB(surface3Hex)),
@@ -1044,13 +1043,12 @@ async function testRecorder(browser, base, messages) {
     y: Math.round(recRangeBox.top + recRangeBox.height / 2),
   };
   const recTrackPoint = { x: Math.round(recRangeBox.right - 4), y: recThumbPoint.y };
-  const recAccentHex = await rootVar(page, '--accent');
   const recSurface3Hex = await rootVar(page, '--surface-3');
   const recThumbPixel = await pixelAt(page, recThumbPoint.x, recThumbPoint.y);
   const recTrackPixel = await pixelAt(page, recTrackPoint.x, recTrackPoint.y, 1);
   assert(
-    closeRGB(recThumbPixel, hexToRGB(recAccentHex)),
-    `bubble-size slider thumb pixel (${recThumbPixel}) renders --accent (${recAccentHex}), matching the themed thumb`,
+    closeRGB(recThumbPixel, [255, 255, 255]),
+    `bubble-size slider thumb pixel (${recThumbPixel}) renders the macOS white knob (255,255,255), matching the themed macOS knob`,
   );
   assert(
     closeRGB(recTrackPixel, hexToRGB(recSurface3Hex)),
@@ -1323,13 +1321,12 @@ async function testPopup(browser, base, messages) {
     y: Math.round(popupRangeBox.top + popupRangeBox.height / 2),
   };
   const popupTrackPoint = { x: Math.round(popupRangeBox.right - 4), y: popupThumbPoint.y };
-  const popupAccentHex = await rootVar(page, '--accent');
   const popupSurface3Hex = await rootVar(page, '--surface-3');
   const popupThumbPixel = await pixelAt(page, popupThumbPoint.x, popupThumbPoint.y);
   const popupTrackPixel = await pixelAt(page, popupTrackPoint.x, popupTrackPoint.y, 1);
   assert(
-    closeRGB(popupThumbPixel, hexToRGB(popupAccentHex)),
-    `quality slider thumb pixel (${popupThumbPixel}) renders --accent (${popupAccentHex}), matching the themed thumb`,
+    closeRGB(popupThumbPixel, [255, 255, 255]),
+    `quality slider thumb pixel (${popupThumbPixel}) renders the macOS white knob (255,255,255), matching the themed macOS knob`,
   );
   assert(
     closeRGB(popupTrackPixel, hexToRGB(popupSurface3Hex)),

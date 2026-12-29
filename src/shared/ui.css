@@ -284,19 +284,20 @@ svg {
  */
 
 /*
- * Raise --border and --text-2 to their --*-strong values (tokens.css) when
- * the user asks for more contrast. The switch lives here, not in tokens.css:
- * the token generator (scripts/gen-design-tokens.mjs) throws on a custom
- * property re-declared with a different value inside an @tokens group, so it
- * cannot host a conditional override — see --border-strong's doc comment in
- * tokens.css. :is() gives this rule the same specificity as tokens.css's own
- * highest-specificity :root rule (:root[data-theme='dark']), and every
- * surface's stylesheet imports ui.css after tokens.css, so this wins in
- * light, dark and OS-followed theming alike without an !important.
+ * Raise --border to --text-2 when the user asks for more contrast. macOS
+ * secondary ink (--text-2) already clears 9:1 on every neutral surface in
+ * both themes, so it needs no further lift of its own. The switch lives here,
+ * not in tokens.css: the token generator (scripts/gen-design-tokens.mjs)
+ * throws on a custom property re-declared with a different value inside an
+ * @tokens group, so it cannot host a conditional override — see
+ * --border-strong's doc comment in tokens.css. :is() gives this rule the same
+ * specificity as tokens.css's own highest-specificity :root rule
+ * (:root[data-theme='dark']), and every surface's stylesheet imports ui.css
+ * after tokens.css, so this wins in light, dark and OS-followed theming
+ * alike without an !important.
  */
 @media (prefers-contrast: more) {
   :is(:root, :root[data-theme='light'], :root[data-theme='dark']) {
-    --border: var(--border-strong);
-    --text-2: var(--text-2-strong);
+    --border: var(--text-2);
   }
 }
