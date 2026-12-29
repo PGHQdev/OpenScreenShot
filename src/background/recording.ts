@@ -21,6 +21,7 @@ import {
   listSessions,
   updateSession,
 } from '../shared/recording-db';
+import { closeOffscreenSafe, ensureOffscreen, hasOffscreenDocument } from '../shared/offscreen';
 import {
   applyCapturedTracks,
   CONTROL_TARGET_KEY,
@@ -404,35 +405,8 @@ async function getActiveTab(): Promise<chrome.tabs.Tab | null> {
   return tab ?? null;
 }
 
-async function ensureOffscreen(): Promise<void> {
-  const contexts = await chrome.runtime.getContexts({
-    contextTypes: ['OFFSCREEN_DOCUMENT' as chrome.runtime.ContextType],
-  });
-  if (contexts.length > 0) return;
-  await chrome.offscreen.createDocument({
-    url: 'src/offscreen/index.html',
-    reasons: ['USER_MEDIA' as chrome.offscreen.Reason],
-    justification: 'Record the current tab with MediaRecorder.',
-  });
-}
-
-async function hasOffscreenDocument(): Promise<boolean> {
-  const contexts = await chrome.runtime.getContexts({
-    contextTypes: ['OFFSCREEN_DOCUMENT' as chrome.runtime.ContextType],
-  });
-  return contexts.length > 0;
-}
-
 function readViewport(): { w: number; h: number; dpr: number } {
   return { w: innerWidth, h: innerHeight, dpr: devicePixelRatio };
-}
-
-async function closeOffscreenSafe(): Promise<void> {
-  try {
-    await chrome.offscreen.closeDocument();
-  } catch {
-    // No offscreen document open — nothing to close.
-  }
 }
 
 // --- REC_* handlers ------------------------------------------------------

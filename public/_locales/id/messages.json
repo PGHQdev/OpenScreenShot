@@ -205,6 +205,10 @@
     "message": "Tidak dapat menyimpan screenshot ke disk.",
     "description": "Quick-action error: disk save failed."
   },
+  "errFileRenamed": {
+    "message": "Screenshot tersimpan, tetapi ekstensi lain mengubah nama filenya.",
+    "description": "Notice after a save into a folder: the file is on disk, but another installed extension replaced its name."
+  },
   "errUnknown": {
     "message": "Penangkapan gagal secara tak terduga.",
     "description": "Capture error: unexpected failure."

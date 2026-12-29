@@ -97,37 +97,51 @@ function installChromeStub(messages, seed) {
 
   const store = new Map(Object.entries(seed));
   globalThis.__smoke = { downloads: [] };
+  // An export clicks a download link and waits for `downloads.onCreated`, so
+  // the link click is the sink.
+  const downloadListeners = new Set();
+  const anchorClick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function click() {
+    if (!this.download) return anchorClick.call(this);
+    // Step 10a below flips this on to drive the export dialog's failure
+    // path (role="alert") without a pointing device or a real download
+    // error — it self-resets so the smoke's real export later still lands.
+    if (globalThis.__smoke.failNextDownload) {
+      globalThis.__smoke.failNextDownload = false;
+      throw new Error('smoke-forced export failure');
+    }
+    const { href, download } = this;
+    void (async () => {
+      // task 23's width-floor check: holds the export "in flight" (the
+      // button showing "Exporting…") until the smoke explicitly releases
+      // it, so the button's geometry can be measured mid-export instead of
+      // guessing at timing.
+      if (globalThis.__smoke.holdNextDownload) {
+        globalThis.__smoke.holdNextDownload = false;
+        await new Promise((resolve) => {
+          globalThis.__smoke.releaseHold = resolve;
+        });
+      }
+      // `url` is kept as a data: URL (not just its length) for task 22's
+      // export-purity check, which decodes the exported PNG's real pixels.
+      const blob = await (await fetch(href)).blob();
+      const url = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(blob);
+      });
+      globalThis.__smoke.downloads.push({ filename: download, bytes: url.length, url });
+      for (const fn of [...downloadListeners]) fn({ url: href });
+    })();
+  };
   globalThis.chrome = {
     i18n: { getMessage },
     runtime: { id: 'smoke', getURL: (p) => '/' + String(p).replace(/^\//, '') },
     action: { setBadgeText() {}, setBadgeBackgroundColor() {} },
     downloads: {
-      download: async (opts) => {
-        // Step 10a below flips this on to drive the export dialog's failure
-        // path (role="alert") without a pointing device or a real download
-        // error — it self-resets so the smoke's real export later still lands.
-        if (globalThis.__smoke.failNextDownload) {
-          globalThis.__smoke.failNextDownload = false;
-          throw new Error('smoke-forced export failure');
-        }
-        // task 23's width-floor check: holds the export "in flight" (the
-        // button showing "Exporting…") until the smoke explicitly releases
-        // it, so the button's geometry can be measured mid-export instead of
-        // guessing at timing.
-        if (globalThis.__smoke.holdNextDownload) {
-          globalThis.__smoke.holdNextDownload = false;
-          await new Promise((resolve) => {
-            globalThis.__smoke.releaseHold = resolve;
-          });
-        }
-        // `url` is kept (not just its length) for task 22's export-purity
-        // check, which decodes the exported PNG's real pixels.
-        globalThis.__smoke.downloads.push({
-          filename: opts.filename,
-          bytes: opts.url.length,
-          url: opts.url,
-        });
-        return 1;
+      onCreated: {
+        addListener: (fn) => downloadListeners.add(fn),
+        removeListener: (fn) => downloadListeners.delete(fn),
       },
     },
     storage: {
@@ -381,7 +395,9 @@ async function testExportButtonWidthFloor(browser, base, messages) {
   );
   await page.$eval(btn, (el) => el.classList.add('btn-fixed-export'));
 
-  await page.evaluate(() => globalThis.__smoke.releaseHold?.());
+  // The label changes before the export reaches the held download.
+  await page.waitForFunction(() => globalThis.__smoke.releaseHold);
+  await page.evaluate(() => globalThis.__smoke.releaseHold());
   await page.waitForFunction(() => !document.querySelector('.modal'), { timeout: 5000 });
   const downloaded = await page.evaluate(() => globalThis.__smoke.downloads.at(-1));
   assert(
@@ -3182,9 +3198,7 @@ async function testCutInPdfExport(browser, base, messages) {
 
   /**
    * Export a PDF and read the page count out of its own /Pages object. The PDF
-   * path hands chrome.downloads a blob: URL rather than a data: one, so the
-   * bytes are fetched back inside the page (pdf.ts keeps the blob alive for
-   * ten seconds) instead of being decoded from what the stub recorded.
+   * bytes are read back inside the page from the data: URL the stub recorded.
    */
   const pdfPages = async () => {
     await page.click('header .btn-primary[title^="Save image"]');

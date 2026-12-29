@@ -205,6 +205,10 @@
     "message": "No se pudo guardar la captura en el disco.",
     "description": "Quick-action error: disk save failed."
   },
+  "errFileRenamed": {
+    "message": "La captura se guardó, pero otra extensión cambió el nombre del archivo.",
+    "description": "Notice after a save into a folder: the file is on disk, but another installed extension replaced its name."
+  },
   "errUnknown": {
     "message": "La captura falló de forma inesperada.",
     "description": "Capture error: unexpected failure."

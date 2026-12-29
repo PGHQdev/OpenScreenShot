@@ -6,7 +6,7 @@ import {
   getCaptureProgress,
   finishCaptureProgress,
 } from './capture-progress';
-import { downloadDataUrl } from '../shared/download';
+import { downloadFile } from '../shared/download';
 import { IS_FIREFOX } from '../shared/browser';
 /**
  * OpenScreenShot background service worker.
@@ -928,8 +928,9 @@ async function deliverCapture(
   // Quick save writes PNG: the capture already is one, and the export dialog
   // owns the format choice.
   const base = formatFilename(settings.filenameTemplate, { title, url, width, height });
+  let keptName: boolean;
   try {
-    await downloadDataUrl(dataUrl, `${base}.png`);
+    keptName = await downloadFile(dataUrl, `${base}.png`);
   } catch {
     broadcast({
       type: 'CAPTURE_ERROR',
@@ -940,6 +941,10 @@ async function deliverCapture(
   }
   await finishCaptureProgress('download', windowId, captureId);
   void recordExportSuccess();
+  if (!keptName) {
+    reportFileRenamed();
+    return false;
+  }
   void flashDoneBadge();
   return true;
 }
@@ -954,12 +959,14 @@ async function deliverCaptureParts(captureIds: string[], windowId: number): Prom
   await closeCaptureProgress();
   const settings = await getSettings();
   if (normalizeCaptureAction(settings.captureAction) === 'download') {
+    let keptNames = true;
     try {
       for (const [i, id] of captureIds.entries()) {
         const capture = await openCapture(id);
         if (!capture) throw new Error('capture part missing');
         const base = formatFilename(settings.filenameTemplate, capture);
-        await downloadDataUrl(capture.dataUrl, `${base}_part${i + 1}of${captureIds.length}.png`);
+        const part = `${base}_part${i + 1}of${captureIds.length}.png`;
+        if (!(await downloadFile(capture.dataUrl, part))) keptNames = false;
       }
     } catch {
       broadcast({
@@ -970,6 +977,10 @@ async function deliverCaptureParts(captureIds: string[], windowId: number): Prom
       return false;
     }
     void recordExportSuccess();
+    if (!keptNames) {
+      reportFileRenamed();
+      return false;
+    }
     void flashDoneBadge();
     return true;
   }
@@ -999,12 +1010,22 @@ async function handleCaptureQuickAction(message: unknown): Promise<{ ok: boolean
       width: capture.width,
       height: capture.height,
     });
-    await downloadDataUrl(capture.dataUrl, `${base}.png`);
+    if (!(await downloadFile(capture.dataUrl, `${base}.png`))) reportFileRenamed();
     void recordExportSuccess();
     return { ok: true };
   } catch {
     return { ok: false };
   }
+}
+
+/** The file is saved, but the user has to know to look for a different name. */
+function reportFileRenamed(): void {
+  broadcast({
+    type: 'CAPTURE_ERROR',
+    code: 'quick-action',
+    message: chrome.i18n.getMessage('errFileRenamed'),
+    detail: 'filename replaced by another extension',
+  });
 }
 
 function commandToMode(command: string): CaptureMode | null {

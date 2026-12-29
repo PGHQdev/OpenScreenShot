@@ -39,8 +39,6 @@ export function canvasToDataUrl(
   return canvas.toDataURL('image/webp', quality);
 }
 
-export { downloadDataUrl } from '../shared/download';
-
 /** Append the right extension for a format. */
 export function withExtension(base: string, format: ImageFormat): string {
   const ext = format === 'jpeg' ? 'jpg' : format;

@@ -4,8 +4,8 @@
  * destructive (`Rail.tsx`'s "delete after export"). The recorder page owns
  * the blob it renders, so it downloads directly rather than routing a blob
  * URL through the service worker — which cannot itself call
- * `URL.createObjectURL`, the reason `editor/export.ts`'s `downloadDataUrl`
- * takes a `data:` URL instead. A 150 MB export makes a `data:` URL the wrong
+ * `URL.createObjectURL`, the reason `shared/download.ts` hands the worker's
+ * files to the offscreen document. A 150 MB export makes a `data:` URL the wrong
  * shape here regardless.
  *
  * `saveAs: true` shows the native Save dialog, so completion is not

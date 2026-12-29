@@ -26,8 +26,8 @@ it('downloads a Firefox image through an accessible blob URL', async () => {
       },
     },
   });
-  const { downloadDataUrl } = await import('../../src/editor/export');
-  await downloadDataUrl(png, 'capture.png');
+  const { downloadFile } = await import('../../src/shared/download');
+  await downloadFile(png, 'capture.png');
   expect(downloaded?.type).toBe('image/png');
   expect(Array.from(new Uint8Array(await downloaded!.arrayBuffer()))).toEqual([
     137, 80, 78, 71, 13, 10, 26, 10,

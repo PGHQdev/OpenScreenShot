@@ -11,7 +11,7 @@
  *    instead of embedding the full image on every page).
  */
 import { buildPdf, type PdfPage } from './pdf-writer';
-import { toDownloadPath } from '../shared/utils';
+import { downloadFile } from '../shared/download';
 
 export interface PdfOptions {
   pageSize: 'a4' | 'letter' | 'full';
@@ -59,7 +59,7 @@ export async function exportPdf(
   opts: PdfOptions,
   filename: string,
   onProgress?: (progress: PdfExportProgress) => void,
-): Promise<void> {
+): Promise<boolean> {
   const imgW = canvas.width;
   const imgH = canvas.height;
   const imgWmm = imgW * PX_TO_MM;
@@ -72,8 +72,7 @@ export async function exportPdf(
       heightPt: pt(imgHmm),
       image: { canvas, xPt: 0, yPt: 0, wPt: pt(imgWmm), hPt: pt(imgHmm) },
     });
-    await savePdf(pages, filename);
-    return;
+    return savePdf(pages, filename);
   }
 
   const [pw, ph] = PAGE_SIZES_MM[opts.pageSize];
@@ -103,8 +102,7 @@ export async function exportPdf(
         hPt: pt(h),
       },
     });
-    await savePdf(pages, filename);
-    return;
+    return savePdf(pages, filename);
   }
 
   // Multi-page: slice into page-height tiles with overlap.
@@ -153,7 +151,7 @@ export async function exportPdf(
       timerId = window.setTimeout(done, 50);
     });
   }
-  await savePdf(pages, filename);
+  return savePdf(pages, filename);
 }
 
 function sliceCanvas(
@@ -172,13 +170,6 @@ function sliceCanvas(
   return c;
 }
 
-async function savePdf(pages: PdfPage[], filename: string): Promise<void> {
-  const blob = await buildPdf(pages);
-  const url = URL.createObjectURL(blob);
-  try {
-    await chrome.downloads.download({ url, filename: toDownloadPath(filename), saveAs: false });
-  } finally {
-    // Give the download time to start before revoking the blob URL.
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-  }
+async function savePdf(pages: PdfPage[], filename: string): Promise<boolean> {
+  return downloadFile(await buildPdf(pages), filename);
 }

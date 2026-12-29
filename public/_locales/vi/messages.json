@@ -205,6 +205,10 @@
     "message": "Không thể lưu ảnh chụp vào ổ đĩa.",
     "description": "Quick-action error: disk save failed."
   },
+  "errFileRenamed": {
+    "message": "Ảnh chụp đã được lưu, nhưng một tiện ích khác đã đổi tên tệp.",
+    "description": "Notice after a save into a folder: the file is on disk, but another installed extension replaced its name."
+  },
   "errUnknown": {
     "message": "Chụp thất bại ngoài dự kiến.",
     "description": "Capture error: unexpected failure."

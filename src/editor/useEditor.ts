@@ -134,7 +134,7 @@ import {
   parseDraft,
   type Draft,
 } from './draft';
-import { canvasToDataUrl, downloadDataUrl, withExtension, type ImageFormat } from './export';
+import { canvasToDataUrl, withExtension, type ImageFormat } from './export';
 import {
   coalesceUpdates,
   hasPinWindow,
@@ -153,6 +153,7 @@ import {
 } from './history';
 import { agreed } from './stylebar';
 import { decodeDataUrl, importSizeError, readImageFile, titleFromFilename } from './import-image';
+import { downloadFile } from '../shared/download';
 import { exportPdf as exportPdfFile, type PdfExportProgress, type PdfOptions } from './pdf';
 import { resampleToWidth } from './scale';
 import { t } from './i18n';
@@ -2533,7 +2534,8 @@ export function useEditor() {
             ? resampleToWidth(composed, targetWidth)
             : composed;
         const dataUrl = canvasToDataUrl(canvas, format, quality);
-        await downloadDataUrl(dataUrl, withExtension(filenameBase, format));
+        const kept = await downloadFile(dataUrl, withExtension(filenameBase, format));
+        if (!kept) setStageNotice(t('errFileRenamed'));
       } finally {
         setExporting(false);
       }
@@ -2624,7 +2626,10 @@ export function useEditor() {
       // (R-23a). Single-page/full-page PDFs and every image format stay
       // null here, which is what tells the dialog to show the indeterminate
       // spinner instead of a bar with nothing real to plot.
-      await exportPdfFile(canvas, opts, `${filenameBase}.pdf`, (p) => setExportProgress(p));
+      const kept = await exportPdfFile(canvas, opts, `${filenameBase}.pdf`, (p) =>
+        setExportProgress(p),
+      );
+      if (!kept) setStageNotice(t('errFileRenamed'));
     } finally {
       setExporting(false);
       setExportProgress(null);

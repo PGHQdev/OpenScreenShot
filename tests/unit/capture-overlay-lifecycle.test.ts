@@ -1,3 +1,4 @@
+import { downloadFile } from '../../src/shared/download';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLastCapture, setLastRegion } from '../../src/shared/storage';
 
@@ -15,6 +16,7 @@ vi.mock('../../src/shared/compose-capture', () => ({
     return 'data:image/png;base64,finished';
   },
 }));
+vi.mock('../../src/shared/download', () => ({ downloadFile: vi.fn(async () => true) }));
 vi.mock('../../src/shared/rating', () => ({ recordExportSuccess: vi.fn() }));
 vi.mock('../../src/shared/storage', () => ({
   getSettings: async () => ({
@@ -116,7 +118,6 @@ function makeChrome() {
         return 'data:image/png;base64,tile';
       },
     },
-    downloads: { download: vi.fn(async () => 1) },
     scripting: {
       executeScript: async ({
         func,
@@ -390,13 +391,19 @@ describe('screenshot capture overlay lifecycle', () => {
   it('downloads element captures as PNG without opening the editor when configured', async () => {
     captureAction = 'download';
     await capture('element');
-    expect(fakeChrome.downloads.download).toHaveBeenCalledWith({
-      url: 'data:image/png;base64,finished',
-      filename: 'shot.png',
-      saveAs: false,
-    });
+    expect(downloadFile).toHaveBeenCalledWith('data:image/png;base64,finished', 'shot.png');
     expect(events).not.toContain('deliver');
     expect(messages.some((m) => m.type === 'CAPTURE_COMPLETE')).toBe(true);
+  });
+
+  it('tells the user when another extension replaced the file name', async () => {
+    captureAction = 'download';
+    vi.mocked(downloadFile).mockResolvedValueOnce(false);
+    await capture('element');
+    expect(messages).toContainEqual(
+      expect.objectContaining({ type: 'CAPTURE_ERROR', message: 'errFileRenamed' }),
+    );
+    expect(messages.some((m) => m.type === 'CAPTURE_COMPLETE')).toBe(false);
   });
 
   it('uses full-page capture only when the user selects that fallback', async () => {

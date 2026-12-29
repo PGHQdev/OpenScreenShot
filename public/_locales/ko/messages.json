@@ -2461,6 +2461,10 @@
     "message": "스크린샷을 디스크에 저장하지 못했습니다.",
     "description": "Quick-action error: disk save failed."
   },
+  "errFileRenamed": {
+    "message": "스크린샷은 저장되었지만 다른 확장 프로그램이 파일 이름을 변경했습니다.",
+    "description": "Notice after a save into a folder: the file is on disk, but another installed extension replaced its name."
+  },
   "errUnknown": {
     "message": "캡처가 예기치 않게 실패했습니다.",
     "description": "Capture error: unexpected failure."

@@ -205,6 +205,10 @@
     "message": "स्क्रीनशॉट डिस्क पर सहेजा नहीं जा सका।",
     "description": "Quick-action error: disk save failed."
   },
+  "errFileRenamed": {
+    "message": "स्क्रीनशॉट सहेजा गया, लेकिन किसी दूसरे एक्सटेंशन ने फ़ाइल का नाम बदल दिया।",
+    "description": "Notice after a save into a folder: the file is on disk, but another installed extension replaced its name."
+  },
   "errUnknown": {
     "message": "कैप्चर अप्रत्याशित रूप से विफल रहा।",
     "description": "Capture error: unexpected failure."

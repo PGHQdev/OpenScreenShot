@@ -70,6 +70,7 @@ const MINIMUM_KEYS = [
   'errNoRegion',
   'errClipboard',
   'errSave',
+  'errFileRenamed',
   'errUnknown',
   'errSiteBlocked',
   'errPolicyBlocked',
