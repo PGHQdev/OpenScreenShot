@@ -130,8 +130,8 @@ function installChromeStub(messages, seed) {
         reader.onload = () => resolve(reader.result);
         reader.readAsDataURL(blob);
       });
-      globalThis.__smoke.downloads.push({ filename: download, bytes: url.length, url });
-      for (const fn of [...downloadListeners]) fn({ url: href });
+      const id = globalThis.__smoke.downloads.push({ filename: download, bytes: url.length, url });
+      for (const fn of [...downloadListeners]) fn({ id, url: href });
     })();
   };
   globalThis.chrome = {
@@ -5266,7 +5266,9 @@ async function main() {
     await settle();
     await page.$eval('.modal .btn-primary', (el) => el.focus());
     await page.keyboard.press('Enter');
-    await settle(800);
+    // The dialog closes only after the browser confirms the download, and it
+    // covers the controls that the next steps click.
+    await page.waitForFunction(() => !document.querySelector('.modal'), { timeout: 20000 });
     const downloads = await page.evaluate(() => globalThis.__smoke.downloads);
     assert(
       downloads.length === 1 && downloads[0].filename.endsWith('.png') && downloads[0].bytes > 1000,
