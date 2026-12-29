@@ -10,13 +10,14 @@ input[type='checkbox'].switch {
   appearance: none;
   -webkit-appearance: none;
   position: relative;
-  width: 40px;
-  height: 24px;
+  width: 38px;
+  height: 22px;
   margin: 0;
   flex: 0 0 auto;
   border: 1px solid var(--border);
   border-radius: var(--r-full);
   background: var(--surface-3);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
   cursor: pointer;
   transition:
     background var(--dur-mid) var(--ease-out),
@@ -27,23 +28,25 @@ input[type='checkbox'].switch {
 input[type='checkbox'].switch::before {
   content: '';
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 16px;
-  height: 16px;
+  top: 1px;
+  left: 1px;
+  width: 18px;
+  height: 18px;
   border-radius: var(--r-full);
-  background: var(--text-2);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  background: #ffffff;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    0 0 0 0.5px rgba(0, 0, 0, 0.06);
   transition: transform var(--dur-mid) var(--ease-out);
 }
 
 input[type='checkbox'].switch:checked {
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
 }
 
 input[type='checkbox'].switch:checked::before {
-  background: var(--on-accent);
+  background: #ffffff;
   transform: translateX(16px);
 }
 
@@ -136,47 +139,46 @@ input[type='checkbox'].switch:focus-visible {
   height: 4px;
   border-radius: var(--r-full);
   background: var(--surface-3);
-  border: 1px solid var(--border);
+  border: none;
 }
 .range::-moz-range-track {
   height: 4px;
   border-radius: var(--r-full);
   background: var(--surface-3);
-  border: 1px solid var(--border);
+  border: none;
 }
-/* Centres a 16px (border included) thumb on the 6px (border included)
-   track: (6 - 20) / 2 — Firefox's ::-moz-range-thumb needs no margin, it
-   centres on the track by default. */
+/* Centres an 18px thumb on the 4px track: (4 - 18) / 2 = -7px. Firefox's
+   ::-moz-range-thumb centres on the track by default, needing no margin. */
 .range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   margin-top: -7px;
   border-radius: var(--r-full);
-  background: var(--accent);
-  border: 2px solid var(--surface-1);
-  box-shadow: 0 0 0 1px var(--border);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
   transition:
-    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
 }
 .range::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: var(--r-full);
-  background: var(--accent);
-  border: 2px solid var(--surface-1);
-  box-shadow: 0 0 0 1px var(--border);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
   transition:
-    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
 }
 .range:hover::-webkit-slider-thumb {
-  background: var(--accent-ink-hover);
+  border-color: var(--accent-fill);
 }
 .range:hover::-moz-range-thumb {
-  background: var(--accent-ink-hover);
+  border-color: var(--accent-fill);
 }
 /* The UA's own focus ring would draw on the host input's box, which is
    transparent and the wrong size — moved to the thumb, the part a sighted

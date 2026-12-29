@@ -25,17 +25,17 @@
 | `--text-3`        | `#59595D` | `#C7C7CC` | 提示文字（6.97 / 10.10；仅用于 surface-1）                     |
 | `--accent`        | `#0071E3` | `#0A84FF` | 非文本强调：焦点环、选中描边、图标                             |
 | `--accent-ink`    | `#0066CC` | `#66B2FF` | 正文链接（5.57 / 7.60 on surface-1；surface-3 上 4.56 / 5.07） |
-| `--accent-fill`   | `#0071E3` | `#0A6ED1` | 主按钮填充；配 `--on-accent: #FFFFFF`（4.70 / 5.04）           |
-| `--accent-subtle` | `#E5F1FF` | `#1B3A5C` | 柔和选中 tint                                                  |
+| `--accent-fill`   | `#0071E3` | `#0A6ED1` | 主开关/控件填充；配 `#FFFFFF` 旋钮（4.70 / 5.04）              |
+| `--accent-subtle` | `#E5F1FF` | `#1B3A5C` | 柔和选中 tint；`--accent-ink` 在其上 4.87 / 5.19               |
 | `--border`        | `#86868B` | `#8E8E93` | 控件描边（≈3:1）                                               |
 | `--border-strong` | `#6E6E73` | `#A1A1A6` | 强调描边                                                       |
 | `--rule`          | `#D2D2D7` | `#3F3F44` | 装饰分隔线，不可用于 border/outline                            |
-| `--danger`        | `#FF3B30` | `#FF453A` | 危险色块 / 描边                                                |
+| `--danger`        | `#C9251E` | `#FF6961` | 危险文字与色块（亮色 5.57/5.12 on s1/s2；暗色 6.03/4.94）      |
 | `--danger-ink`    | `#98201C` | `#FFD6D0` | 危险文字，含 14–32% 染色底，最低 5.33:1                        |
-| `--success`       | `#1E7E34` | `#30D158` | 成功状态                                                       |
+| `--success`       | `#1A6E2E` | `#30D158` | 成功状态与文字（亮色 5.17 on 14% 染色底）                      |
 | `--warning`       | `#FF9F0A` | `#FFD60A` | 警告色块 / 染色底                                              |
 
-亮/暗两套都在 `@tokens light` / `@tokens dark` 与 `prefers-color-scheme: dark` 重复块中保持一致（生成器会校验重复块不可漂移）。`--canvas-*`、`--swatch-*`、`--frame-*` 与 `src/editor/palette.ts` 色名固定，不随主题变化。
+亮/暗两套都在 `@tokens light` / `@tokens dark` 与 `prefers-color-scheme: dark` 重复块中保持一致（生成器会校验重复块不可漂移）。按钮文字配对使用 `--accent-ink` / `--accent-ink-hover` / `--accent-ink-pressed` + `--on-accent`（亮 `#FFFFFF`，暗 `#062E6F`）；`--accent-fill` 专供开关/滑块等白色旋钮控件。`--canvas-*`、`--swatch-*`、`--frame-*` 与 `src/editor/palette.ts` 色名固定，不随主题变化。
 
 ## 3. 字体、图标、圆角、材质、动效
 

@@ -1,9 +1,7 @@
-@font-face {
-  font-family: 'Roboto';
-  src: url('/fonts/roboto-variable.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
+/* macOS-native chrome: system font stack from tokens.css (no bundled webfont). */
+:root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 button,
@@ -42,7 +40,7 @@ svg {
   width: 32px;
   height: 32px;
   border: 1px solid transparent;
-  border-radius: var(--r-full);
+  border-radius: var(--r-sm);
   background: transparent;
   color: var(--text-1);
   cursor: pointer;
@@ -71,7 +69,7 @@ svg {
 
 .icon-btn:focus-visible {
   outline: 2px solid var(--border-focus);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 /* ---- Screen-reader-only ---- */
@@ -92,12 +90,15 @@ svg {
 
 /* ---- Secondary button ---- */
 .btn-secondary {
-  height: 36px;
+  height: 32px;
   padding: 0 var(--s-4);
   border: 1px solid var(--border);
-  border-radius: var(--r-full);
-  background: transparent;
-  color: var(--accent-ink);
+  border-radius: var(--r-sm);
+  background: var(--surface-1);
+  box-shadow:
+    var(--sh-sm),
+    inset 0 0.5px 0 var(--inner-highlight);
+  color: var(--text-1);
   font-weight: 500;
   font-size: var(--fs-base);
   cursor: pointer;

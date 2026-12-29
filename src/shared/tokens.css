@@ -19,22 +19,25 @@
   --s-5: 24px;
   --s-6: 32px;
 
-  /* radius */
-  --r-sm: 8px;
+  /* radius — continuous curvature: 10px controls, 12px groups, 20/22px panels */
+  --r-sm: 10px;
   --r-md: 12px;
-  --r-lg: 24px;
+  --r-lg: 20px;
+  --r-xl: 22px;
   --r-full: 9999px;
 
-  --r-xl: 28px;
-
-  /* shadows */
-  --sh-sm: 0 1px 2px rgba(60, 64, 67, 0.16);
-  --sh-md: 0 2px 6px rgba(60, 64, 67, 0.16), 0 8px 24px rgba(60, 64, 67, 0.08);
-  --sh-lg: 0 8px 32px rgba(32, 33, 36, 0.2);
+  /* shadows — macOS two-layer soft elevation */
+  --sh-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --sh-md: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.1);
+  --sh-lg: 0 2px 8px rgba(0, 0, 0, 0.1), 0 16px 40px rgba(0, 0, 0, 0.16);
 
   /* families */
-  --font: 'Roboto', 'Arial', system-ui, sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* lightweight material: surfaces keep a solid --surface-* fallback */
+  --hairline: 0.5px solid var(--rule);
+  --material-blur: blur(20px) saturate(180%);
 
   /*
    * Type scale: 11px, x1.125 a step, rounded to the px grid (11, 12.375, 13.92,
@@ -127,68 +130,77 @@
 :root,
 :root[data-theme='light'] {
   --surface-1: #ffffff;
-  --surface-2: #f8fafd;
-  --surface-3: #e9eef6;
-  --stage-bg: #f0f4f9;
-  --text-1: #202124;
-  --text-2: #535861;
+  --surface-2: #f5f5f7;
+  --surface-3: #e8e8ed;
+  --stage-bg: #efeff4;
+  --text-1: #1d1d1f;
+  --text-2: #48484a;
   --text-2-strong: var(--text-1);
-  --text-3: #60656d;
-  --accent: #1a73e8;
-  --accent-ink: #0b57d0;
-  --accent-ink-hover: #084bb5;
-  --accent-ink-pressed: #06429f;
-  --accent-subtle: #d3e3fd;
+  --text-3: #59595d;
+  --accent: #0071e3;
+  --accent-fill: #0071e3;
+  --accent-ink: #0066cc;
+  --accent-ink-hover: #0059b3;
+  --accent-ink-pressed: #004b99;
+  --accent-subtle: #e5f1ff;
   --on-accent: #ffffff;
-  --border: #7c838d;
-  --border-strong: #535861;
-  --rule: #dce1e8;
-  --border-focus: #0b57d0;
-  --ring-selected: #0b57d0;
-  --danger: #c5221f;
+  --border: #86868b;
+  --border-strong: #6e6e73;
+  --rule: #d2d2d7;
+  --border-focus: #0071e3;
+  --ring-selected: #0066cc;
+  --danger: #c9251e;
   --danger-ink: #98201c;
-  --success: #188038;
-  --warning: #fbbc04;
+  --success: #1a6e2e;
+  --warning: #ff9f0a;
   /* translucent hover for ghost (transparent-background) buttons */
   --hover-overlay: rgba(0, 0, 0, 0.05);
+  /* translucent materials — always paired with a solid --surface-* fallback */
+  --material-popover: rgba(255, 255, 255, 0.82);
+  --material-sidebar: rgba(245, 245, 247, 0.86);
+  --inner-highlight: rgba(255, 255, 255, 0.72);
 
-  --brand-blue: #4285f4;
-  --brand-red: #ea4335;
-  --brand-yellow: #fbbc04;
-  --brand-green: #34a853;
+  --brand-blue: #007aff;
+  --brand-red: #ff3b30;
+  --brand-yellow: #ff9f0a;
+  --brand-green: #34c759;
 }
 
 /* @tokens dark */
 :root[data-theme='dark'] {
-  --surface-1: #202124;
-  --surface-2: #282a2e;
-  --surface-3: #34383e;
-  --stage-bg: #17191d;
-  --text-1: #e8eaed;
-  --text-2: #bdc1c6;
+  --surface-1: #1c1c1e;
+  --surface-2: #2c2c2e;
+  --surface-3: #3a3a3c;
+  --stage-bg: #141416;
+  --text-1: #f5f5f7;
+  --text-2: #d1d1d6;
   --text-2-strong: var(--text-1);
-  --text-3: #a8adb5;
-  --accent: #8ab4f8;
-  --accent-ink: #a8c7fa;
-  --accent-ink-hover: #c2d7fc;
-  --accent-ink-pressed: #8ab4f8;
-  --accent-subtle: #23395b;
+  --text-3: #c7c7cc;
+  --accent: #0a84ff;
+  --accent-fill: #0a6ed1;
+  --accent-ink: #66b2ff;
+  --accent-ink-hover: #85c4ff;
+  --accent-ink-pressed: #a3d4ff;
+  --accent-subtle: #1b3a5c;
   --on-accent: #062e6f;
-  --border: #9299a3;
-  --border-strong: #bdc1c6;
-  --rule: #454951;
-  --border-focus: #a8c7fa;
-  --ring-selected: #a8c7fa;
-  --danger: #f28b82;
+  --border: #8e8e93;
+  --border-strong: #a1a1a6;
+  --rule: #3f3f44;
+  --border-focus: #0a84ff;
+  --ring-selected: #66b2ff;
+  --danger: #ff6961;
   --danger-ink: #ffd6d0;
-  --success: #81c995;
-  --warning: #fdd663;
+  --success: #30d158;
+  --warning: #ffd60a;
   --hover-overlay: rgba(255, 255, 255, 0.09);
+  --material-popover: rgba(28, 28, 30, 0.84);
+  --material-sidebar: rgba(44, 44, 46, 0.86);
+  --inner-highlight: rgba(255, 255, 255, 0.08);
 
-  --brand-blue: #8ab4f8;
-  --brand-red: #f28b82;
-  --brand-yellow: #fdd663;
-  --brand-green: #81c995;
+  --brand-blue: #0a84ff;
+  --brand-red: #ff453a;
+  --brand-yellow: #ffd60a;
+  --brand-green: #30d158;
 }
 
 /*
@@ -204,34 +216,38 @@
   /* @tokens dark */
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --surface-1: #202124;
-    --surface-2: #282a2e;
-    --surface-3: #34383e;
-    --stage-bg: #17191d;
-    --text-1: #e8eaed;
-    --text-2: #bdc1c6;
+    --surface-1: #1c1c1e;
+    --surface-2: #2c2c2e;
+    --surface-3: #3a3a3c;
+    --stage-bg: #141416;
+    --text-1: #f5f5f7;
+    --text-2: #d1d1d6;
     --text-2-strong: var(--text-1);
-    --text-3: #a8adb5;
-    --accent: #8ab4f8;
-    --accent-ink: #a8c7fa;
-    --accent-ink-hover: #c2d7fc;
-    --accent-ink-pressed: #8ab4f8;
-    --accent-subtle: #23395b;
+    --text-3: #c7c7cc;
+    --accent: #0a84ff;
+    --accent-fill: #0a6ed1;
+    --accent-ink: #66b2ff;
+    --accent-ink-hover: #85c4ff;
+    --accent-ink-pressed: #a3d4ff;
+    --accent-subtle: #1b3a5c;
     --on-accent: #062e6f;
-    --border: #9299a3;
-    --border-strong: #bdc1c6;
-    --rule: #454951;
-    --border-focus: #a8c7fa;
-    --ring-selected: #a8c7fa;
-    --danger: #f28b82;
+    --border: #8e8e93;
+    --border-strong: #a1a1a6;
+    --rule: #3f3f44;
+    --border-focus: #0a84ff;
+    --ring-selected: #66b2ff;
+    --danger: #ff6961;
     --danger-ink: #ffd6d0;
-    --success: #81c995;
-    --warning: #fdd663;
+    --success: #30d158;
+    --warning: #ffd60a;
     --hover-overlay: rgba(255, 255, 255, 0.09);
+    --material-popover: rgba(28, 28, 30, 0.84);
+    --material-sidebar: rgba(44, 44, 46, 0.86);
+    --inner-highlight: rgba(255, 255, 255, 0.08);
 
-    --brand-blue: #8ab4f8;
-    --brand-red: #f28b82;
-    --brand-yellow: #fdd663;
-    --brand-green: #81c995;
+    --brand-blue: #0a84ff;
+    --brand-red: #ff453a;
+    --brand-yellow: #ffd60a;
+    --brand-green: #30d158;
   }
 }

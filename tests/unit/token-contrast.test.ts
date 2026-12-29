@@ -69,13 +69,18 @@ const BODY_TEXT_FLOOR = 4.5;
 const CASES: Array<{
   theme: 'light' | 'dark';
   fg: 'text1' | 'text2' | 'text3' | 'accentInk';
-  bg: 'surface1' | 'surface2' | 'surface3';
+  bg: 'surface1' | 'surface2' | 'surface3' | 'stageBg' | 'accentSubtle';
 }> = [
-  // --text-3: every real call site sits on --surface-1 (.status-hint,
-  // .zoom-item kbd, .settings-section, .token-label, .settings-hint,
-  // .rec-tl-tick — task-45-report.md).
+  // --text-3: macOS tertiary inks are deep enough to clear 4.5:1 on every
+  // neutral surface, including grouped rows and the editor stage.
   { theme: 'light', fg: 'text3', bg: 'surface1' },
   { theme: 'dark', fg: 'text3', bg: 'surface1' },
+  { theme: 'light', fg: 'text3', bg: 'surface2' },
+  { theme: 'dark', fg: 'text3', bg: 'surface2' },
+  { theme: 'light', fg: 'text3', bg: 'surface3' },
+  { theme: 'dark', fg: 'text3', bg: 'surface3' },
+  { theme: 'light', fg: 'text3', bg: 'stageBg' },
+  { theme: 'dark', fg: 'text3', bg: 'stageBg' },
   // --text-2: clears --surface-1 and --surface-2 with room to spare; the
   // narrow miss was always --surface-3 (.tag-optional, .mode-card kbd).
   { theme: 'light', fg: 'text2', bg: 'surface1' },
@@ -97,6 +102,9 @@ const CASES: Array<{
   { theme: 'dark', fg: 'accentInk', bg: 'surface1' },
   { theme: 'light', fg: 'accentInk', bg: 'surface2' },
   { theme: 'dark', fg: 'accentInk', bg: 'surface2' },
+  // Selected segmented control paints --accent-ink on --accent-subtle.
+  { theme: 'light', fg: 'accentInk', bg: 'accentSubtle' },
+  { theme: 'dark', fg: 'accentInk', bg: 'accentSubtle' },
 ];
 
 const TOKEN_NAME: Record<(typeof CASES)[number]['fg'], string> = {
