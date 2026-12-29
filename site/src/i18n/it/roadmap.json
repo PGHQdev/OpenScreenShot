@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "Cosa è stato rilasciato, cosa è in valutazione e cosa resta fuori dagli obiettivi."
   },
-  "callout": "<strong>La promessa:</strong> l’estensione resta 100% locale. Nessun server, nessun account, nessuna nuova raccolta di dati, mai. La CLI e il server MCP funzionano in locale per impostazione predefinita e usano OpenScreenShot Cloud solo su richiesta. Le voci della roadmap non hanno date. Feedback e pull request decidono cosa viene rilasciato. Versione corrente: <strong>v2.5.2</strong>.",
+  "callout": "<strong>La promessa:</strong> l’estensione resta 100% locale. Nessun server, nessun account, nessuna nuova raccolta di dati, mai. La CLI e il server MCP funzionano in locale per impostazione predefinita e usano OpenScreenShot Cloud solo su richiesta. Le voci della roadmap non hanno date. Feedback e pull request decidono cosa viene rilasciato. Versione corrente: <strong>v3.0.0</strong>.",
   "legend": {
     "srLabel": "Legenda degli stati:",
     "exploring": "In valutazione",
@@ -139,8 +139,17 @@
     "currentTag": "versione corrente",
     "releases": [
       {
-        "version": "v2.5.2",
+        "version": "v3.0.0",
         "current": true,
+        "items": [
+          "<strong>Le catture dicono che cosa non ha funzionato</strong> — i siti in cui hai disattivato le estensioni, le pagine bloccate da un criterio del browser e la perdita di accesso alla pagina mostrano ciascuno un proprio messaggio. Le catture grandi non terminano più con un falso errore. Se cambi scheda durante una cattura, questa si ferma e non salva la scheda sbagliata.",
+          "<strong>I nomi dei file restano come li imposti</strong> — un’altra estensione, come un gestore di download, non trasforma più lo screenshot in <code>download.png</code>. Un modello di nome con una cartella può ancora perdere il nome; in quel caso vedi un messaggio.",
+          "<strong>Più controllo su ciò che viene conservato e inviato</strong> — disattiva la cronologia delle catture nelle impostazioni. Una segnalazione di errore non include l’indirizzo e il titolo della pagina, a meno che tu non li aggiunga.",
+          "<strong>Catture più sicure con CLI e MCP</strong> — il server MCP rifiuta gli indirizzi di rete privati, a meno che tu non li consenta, e la sandbox di Chrome resta attiva per impostazione predefinita. È richiesto Node.js 24.24 o successivo."
+        ]
+      },
+      {
+        "version": "v2.5.2",
         "items": [
           "<strong>OpenScreenShot Cloud opzionale per CLI e MCP</strong> — <code>openscreenshot auth login</code> accede con un codice da approvare nel browser. Poi <code>--cloud</code> nella CLI, o <code>cloud: true</code> nello strumento MCP, esegue il rendering della cattura su OpenScreenShot Cloud, oscuramento incluso. La modalità locale resta quella predefinita."
         ]

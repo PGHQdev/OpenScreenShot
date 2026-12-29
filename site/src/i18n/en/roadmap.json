@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "What has shipped, what is being explored, and what stays out of scope."
   },
-  "callout": "<strong>The promise:</strong> the extension stays 100% local. No servers, no accounts, no new data collection — ever. The CLI and MCP server run locally by default and use OpenScreenShot Cloud only when you ask. Roadmap items carry no dates. Feedback and pull requests shape what ships. Current release: <strong>v2.5.2</strong>.",
+  "callout": "<strong>The promise:</strong> the extension stays 100% local. No servers, no accounts, no new data collection — ever. The CLI and MCP server run locally by default and use OpenScreenShot Cloud only when you ask. Roadmap items carry no dates. Feedback and pull requests shape what ships. Current release: <strong>v3.0.0</strong>.",
   "legend": {
     "srLabel": "Status legend:",
     "exploring": "Exploring",
@@ -139,8 +139,17 @@
     "currentTag": "current release",
     "releases": [
       {
-        "version": "v2.5.2",
+        "version": "v3.0.0",
         "current": true,
+        "items": [
+          "<strong>Captures say what went wrong</strong> — sites where you turned extensions off, pages that a browser policy blocks, and lost page access each show their own message. Large captures no longer end in a false error. If you switch tabs during a capture, it stops and does not save the wrong tab.",
+          "<strong>File names stay as you set them</strong> — another extension, such as a download manager, can no longer turn your screenshot into <code>download.png</code>. A filename template with a folder can still lose its name, and then you see a message.",
+          "<strong>More control over what is kept and sent</strong> — turn off the capture history in settings. An error report leaves out the page address and title unless you add them.",
+          "<strong>Safer CLI and MCP captures</strong> — the MCP server refuses private network addresses unless you allow them, and Chrome's sandbox stays on by default. Node.js 24.24 or newer is required."
+        ]
+      },
+      {
+        "version": "v2.5.2",
         "items": [
           "<strong>Optional OpenScreenShot Cloud for the CLI and MCP</strong> — <code>openscreenshot auth login</code> signs in with a code that you approve in the browser. Then <code>--cloud</code> on the CLI, or <code>cloud: true</code> on the MCP tool, renders the capture on OpenScreenShot Cloud, redaction included. Local mode stays the default."
         ]

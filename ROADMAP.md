@@ -115,6 +115,10 @@ remain browser-dependent.
 
 | Feature                                                    | Version |
 | ---------------------------------------------------------- | ------- |
+| Specific messages for captures that fail                   | v3.0.0  |
+| File names that other extensions cannot erase              | v3.0.0  |
+| Setting to turn off the capture history                    | v3.0.0  |
+| Private addresses refused in MCP captures by default       | v3.0.0  |
 | Optional OpenScreenShot Cloud mode for the CLI and MCP     | v2.5.2  |
 | `npx -y openscreenshot` starts the MCP server              | v2.5.1  |
 | Redaction for CLI and MCP captures                         | v2.5.0  |

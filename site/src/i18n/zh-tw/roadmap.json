@@ -8,7 +8,7 @@
     "heading": "路線圖",
     "lead": "已經推出什麼、正在探索什麼，以及什麼不在範圍內。"
   },
-  "callout": "<strong>我們的承諾：</strong>擴充功能保持 100% 本機。沒有伺服器、沒有帳號、沒有新的資料收集——永遠如此。CLI 和 MCP 伺服器預設在本機執行，只有在你要求時才使用 OpenScreenShot Cloud。路線圖項目不標日期。回饋和 pull request 決定什麼會推出。目前版本：<strong>v2.5.2</strong>。",
+  "callout": "<strong>我們的承諾：</strong>擴充功能保持 100% 本機。沒有伺服器、沒有帳號、沒有新的資料收集——永遠如此。CLI 和 MCP 伺服器預設在本機執行，只有在你要求時才使用 OpenScreenShot Cloud。路線圖項目不標日期。回饋和 pull request 決定什麼會推出。目前版本：<strong>v3.0.0</strong>。",
   "legend": {
     "srLabel": "狀態圖例：",
     "exploring": "探索中",
@@ -139,8 +139,17 @@
     "currentTag": "目前版本",
     "releases": [
       {
-        "version": "v2.5.2",
+        "version": "v3.0.0",
         "current": true,
+        "items": [
+          "<strong>截圖失敗時會說明原因</strong> — 你關閉了擴充功能的網站、被瀏覽器政策封鎖的頁面，以及失去頁面存取權時，都會顯示各自的訊息。大型截圖不再以錯誤的報錯結束。如果在截圖過程中切換分頁，截圖會停止，不會儲存錯誤的分頁。",
+          "<strong>檔案名稱維持你的設定</strong> — 其他擴充功能（例如下載管理工具）不會再把你的截圖變成 <code>download.png</code>。包含資料夾的檔案名稱範本仍可能失去名稱，這時你會看到訊息。",
+          "<strong>更能掌控保留與傳送的內容</strong> — 可以在設定中關閉截圖記錄。除非你主動加入，錯誤回報不包含頁面網址和標題。",
+          "<strong>更安全的 CLI 和 MCP 截圖</strong> — 除非你允許，MCP 伺服器會拒絕私有網路位址；Chrome 沙箱預設保持開啟。需要 Node.js 24.24 或更新版本。"
+        ]
+      },
+      {
+        "version": "v2.5.2",
         "items": [
           "<strong>CLI 和 MCP 可選用 OpenScreenShot Cloud</strong> — <code>openscreenshot auth login</code> 使用你在瀏覽器中核准的代碼登入。之後，CLI 的 <code>--cloud</code> 或 MCP 工具的 <code>cloud: true</code> 會在 OpenScreenShot Cloud 上算繪擷取畫面，並支援遮蓋功能。預設仍為本機模式。"
         ]

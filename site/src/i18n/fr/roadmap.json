@@ -8,7 +8,7 @@
     "heading": "Feuille de route",
     "lead": "Ce qui est livré, ce qui est à l’étude, et ce qui reste hors périmètre."
   },
-  "callout": "<strong>La promesse :</strong> l’extension reste 100 % locale. Ni serveurs, ni comptes, ni nouvelle collecte de données — jamais. La CLI et le serveur MCP fonctionnent en local par défaut et n’utilisent OpenScreenShot Cloud que si vous le demandez. Les éléments de la feuille de route ne portent pas de date. Les retours et les pull requests décident de ce qui sort. Version actuelle : <strong>v2.5.2</strong>.",
+  "callout": "<strong>La promesse :</strong> l’extension reste 100 % locale. Ni serveurs, ni comptes, ni nouvelle collecte de données — jamais. La CLI et le serveur MCP fonctionnent en local par défaut et n’utilisent OpenScreenShot Cloud que si vous le demandez. Les éléments de la feuille de route ne portent pas de date. Les retours et les pull requests décident de ce qui sort. Version actuelle : <strong>v3.0.0</strong>.",
   "legend": {
     "srLabel": "Légende des statuts :",
     "exploring": "À l’étude",
@@ -139,8 +139,17 @@
     "currentTag": "version actuelle",
     "releases": [
       {
-        "version": "v2.5.2",
+        "version": "v3.0.0",
         "current": true,
+        "items": [
+          "<strong>Les captures indiquent ce qui n’a pas fonctionné</strong> — les sites où vous avez désactivé les extensions, les pages bloquées par une règle du navigateur et la perte d’accès à la page affichent chacun leur propre message. Les grandes captures ne se terminent plus par une fausse erreur. Si vous changez d’onglet pendant une capture, elle s’arrête et n’enregistre pas le mauvais onglet.",
+          "<strong>Les noms de fichiers restent ceux que vous avez choisis</strong> — une autre extension, comme un gestionnaire de téléchargements, ne transforme plus votre capture en <code>download.png</code>. Un modèle de nom avec un dossier peut encore perdre son nom ; un message vous le signale alors.",
+          "<strong>Plus de contrôle sur ce qui est conservé et envoyé</strong> — désactivez l’historique des captures dans les paramètres. Un rapport d’erreur n’inclut pas l’adresse ni le titre de la page, sauf si vous les ajoutez.",
+          "<strong>Des captures CLI et MCP plus sûres</strong> — le serveur MCP refuse les adresses de réseau privé, sauf si vous les autorisez, et le bac à sable de Chrome reste actif par défaut. Node.js 24.24 ou version ultérieure est requis."
+        ]
+      },
+      {
+        "version": "v2.5.2",
         "items": [
           "<strong>OpenScreenShot Cloud en option pour la CLI et MCP</strong> — <code>openscreenshot auth login</code> se connecte avec un code que vous approuvez dans le navigateur. Ensuite, <code>--cloud</code> dans la CLI, ou <code>cloud: true</code> dans l’outil MCP, effectue le rendu de la capture sur OpenScreenShot Cloud, masquage compris. Le mode local reste le mode par défaut."
         ]

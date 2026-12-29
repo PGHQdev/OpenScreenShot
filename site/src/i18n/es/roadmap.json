@@ -8,7 +8,7 @@
     "heading": "Hoja de ruta",
     "lead": "Qué se ha publicado, qué está en estudio y qué queda fuera del alcance."
   },
-  "callout": "<strong>La promesa:</strong> la extensión sigue 100 % local. Sin servidores, sin cuentas, sin nueva recopilación de datos, nunca. La CLI y el servidor MCP funcionan en local por defecto y usan OpenScreenShot Cloud solo cuando se pide. Los elementos de la hoja de ruta no llevan fechas. Los comentarios y los pull requests deciden qué se publica. Versión actual: <strong>v2.5.2</strong>.",
+  "callout": "<strong>La promesa:</strong> la extensión sigue 100 % local. Sin servidores, sin cuentas, sin nueva recopilación de datos, nunca. La CLI y el servidor MCP funcionan en local por defecto y usan OpenScreenShot Cloud solo cuando se pide. Los elementos de la hoja de ruta no llevan fechas. Los comentarios y los pull requests deciden qué se publica. Versión actual: <strong>v3.0.0</strong>.",
   "legend": {
     "srLabel": "Leyenda de estados:",
     "exploring": "En estudio",
@@ -139,8 +139,17 @@
     "currentTag": "versión actual",
     "releases": [
       {
-        "version": "v2.5.2",
+        "version": "v3.0.0",
         "current": true,
+        "items": [
+          "<strong>Las capturas explican qué falló</strong> — los sitios donde desactivaste las extensiones, las páginas bloqueadas por una política del navegador y la pérdida de acceso a la página muestran cada uno su propio mensaje. Las capturas grandes ya no terminan con un error falso. Si cambias de pestaña durante una captura, se detiene y no guarda la pestaña equivocada.",
+          "<strong>Los nombres de archivo se quedan como los defines</strong> — otra extensión, como un gestor de descargas, ya no convierte tu captura en <code>download.png</code>. Una plantilla de nombre con carpeta todavía puede perder su nombre; en ese caso ves un mensaje.",
+          "<strong>Más control sobre lo que se guarda y se envía</strong> — desactiva el historial de capturas en los ajustes. Un informe de error no incluye la dirección ni el título de la página, salvo que los añadas.",
+          "<strong>Capturas más seguras con la CLI y MCP</strong> — el servidor MCP rechaza direcciones de red privadas si no las permites, y el sandbox de Chrome sigue activo de forma predeterminada. Se requiere Node.js 24.24 o posterior."
+        ]
+      },
+      {
+        "version": "v2.5.2",
         "items": [
           "<strong>OpenScreenShot Cloud opcional para la CLI y el servidor MCP</strong> — <code>openscreenshot auth login</code> inicia sesión con un código que se aprueba en el navegador. Después, <code>--cloud</code> en la CLI, o <code>cloud: true</code> en la herramienta MCP, renderiza la captura en OpenScreenShot Cloud, con la ocultación de datos incluida. El modo local sigue siendo el predeterminado."
         ]
