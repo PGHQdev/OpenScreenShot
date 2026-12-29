@@ -8,7 +8,7 @@
     "heading": "Feuille de route",
     "lead": "Ce qui est livré, ce qui est à l’étude, et ce qui reste hors périmètre."
   },
-  "callout": "<strong>La promesse :</strong> l’extension reste 100 % locale. Ni serveurs, ni comptes, ni nouvelle collecte de données — jamais. La CLI et le serveur MCP fonctionnent en local par défaut et n’utilisent OpenScreenShot Cloud que si vous le demandez. Les éléments de la feuille de route ne portent pas de date. Les retours et les pull requests décident de ce qui sort. Version actuelle : <strong>v2.5.2</strong>.",
+  "callout": "<strong>La promesse :</strong> l’extension reste 100 % locale. Ni serveurs, ni comptes, ni nouvelle collecte de données — jamais. La CLI et le serveur MCP fonctionnent en local par défaut et n’utilisent OpenScreenShot Cloud que si vous le demandez. Les éléments de la feuille de route ne portent pas de date. Les retours et les pull requests décident de ce qui sort. Version actuelle : <strong>v1.0.0</strong>.",
   "legend": {
     "srLabel": "Légende des statuts :",
     "exploring": "À l’étude",
@@ -139,8 +139,14 @@
     "currentTag": "version actuelle",
     "releases": [
       {
-        "version": "v2.5.2",
+        "version": "v1.0.0",
         "current": true,
+        "items": [
+          "<strong>One Frame 1.0.0</strong> — Refonte inspirée de macOS sur toutes les surfaces, nouvelle identité One Frame et suppression des demandes de parrainage ou d’évaluation. Les réglages, l’historique et l’identifiant de l’extension sont conservés."
+        ]
+      },
+      {
+        "version": "v2.5.2",
         "items": [
           "<strong>OpenScreenShot Cloud en option pour la CLI et MCP</strong> — <code>openscreenshot auth login</code> se connecte avec un code que vous approuvez dans le navigateur. Ensuite, <code>--cloud</code> dans la CLI, ou <code>cloud: true</code> dans l’outil MCP, effectue le rendu de la capture sur OpenScreenShot Cloud, masquage compris. Le mode local reste le mode par défaut."
         ]

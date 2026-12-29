@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "Was ausgeliefert ist, was geprüft wird und was außerhalb des Rahmens bleibt."
   },
-  "callout": "<strong>Das Versprechen:</strong> Die Erweiterung bleibt 100 % lokal. Keine Server, keine Konten, keine neue Datensammlung — niemals. CLI und MCP-Server laufen standardmäßig lokal und nutzen OpenScreenShot Cloud nur auf ausdrücklichen Wunsch. Roadmap-Einträge tragen keine Termine. Feedback und Pull Requests bestimmen, was ausgeliefert wird. Aktuelle Version: <strong>v2.5.2</strong>.",
+  "callout": "<strong>Das Versprechen:</strong> Die Erweiterung bleibt 100 % lokal. Keine Server, keine Konten, keine neue Datensammlung — niemals. CLI und MCP-Server laufen standardmäßig lokal und nutzen OpenScreenShot Cloud nur auf ausdrücklichen Wunsch. Roadmap-Einträge tragen keine Termine. Feedback und Pull Requests bestimmen, was ausgeliefert wird. Aktuelle Version: <strong>v1.0.0</strong>.",
   "legend": {
     "srLabel": "Status-Legende:",
     "exploring": "In Prüfung",
@@ -139,8 +139,14 @@
     "currentTag": "aktuelle Version",
     "releases": [
       {
-        "version": "v2.5.2",
+        "version": "v1.0.0",
         "current": true,
+        "items": [
+          "<strong>One Frame 1.0.0</strong> — Ein Neudesign im macOS-Stil für alle Oberflächen, eine neue One Frame-Identität und keine Sponsor- oder Bewertungsaufforderungen. Einstellungen, Aufnahmeverlauf und die Erweiterungs-ID bleiben erhalten."
+        ]
+      },
+      {
+        "version": "v2.5.2",
         "items": [
           "<strong>Optionale OpenScreenShot Cloud für CLI und MCP</strong> — <code>openscreenshot auth login</code> meldet sich mit einem Code an, der im Browser bestätigt wird. Danach rendert <code>--cloud</code> in der CLI oder <code>cloud: true</code> im MCP-Tool die Aufnahme in OpenScreenShot Cloud, Schwärzung inklusive. Der lokale Modus bleibt der Standard."
         ]

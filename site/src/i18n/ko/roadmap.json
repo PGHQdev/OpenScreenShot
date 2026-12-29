@@ -8,7 +8,7 @@
     "heading": "로드맵",
     "lead": "무엇이 출시됐고, 무엇을 검토 중이고, 무엇이 범위 밖에 머무는지 정리했어요."
   },
-  "callout": "<strong>약속:</strong> 확장 프로그램은 100% 로컬로 남아요. 서버도, 계정도, 새로운 데이터 수집도 — 앞으로도 없어요. CLI와 MCP 서버는 기본적으로 로컬에서 실행되고, 요청할 때만 OpenScreenShot Cloud를 사용해요. 로드맵 항목에는 날짜가 없어요. 피드백과 풀 리퀘스트가 무엇을 출시할지 정해요. 현재 릴리스: <strong>v2.5.2</strong>.",
+  "callout": "<strong>약속:</strong> 확장 프로그램은 100% 로컬로 남아요. 서버도, 계정도, 새로운 데이터 수집도 — 앞으로도 없어요. CLI와 MCP 서버는 기본적으로 로컬에서 실행되고, 요청할 때만 OpenScreenShot Cloud를 사용해요. 로드맵 항목에는 날짜가 없어요. 피드백과 풀 리퀘스트가 무엇을 출시할지 정해요. 현재 릴리스: <strong>v1.0.0</strong>.",
   "legend": {
     "srLabel": "상태 범례:",
     "exploring": "검토 중",
@@ -139,8 +139,14 @@
     "currentTag": "현재 릴리스",
     "releases": [
       {
-        "version": "v2.5.2",
+        "version": "v1.0.0",
         "current": true,
+        "items": [
+          "<strong>One Frame 1.0.0</strong> — macOS에서 영감을 받은 모든 화면 재설계, 새로운 One Frame 브랜드, 후원·평가 요청 제거. 설정, 캡처 기록, 확장 프로그램 ID는 그대로 유지됩니다."
+        ]
+      },
+      {
+        "version": "v2.5.2",
         "items": [
           "<strong>CLI와 MCP에서 선택해 쓰는 OpenScreenShot Cloud</strong> — <code>openscreenshot auth login</code>은 브라우저에서 승인하는 코드로 로그인합니다. 그다음 CLI의 <code>--cloud</code>나 MCP 도구의 <code>cloud: true</code>로 OpenScreenShot Cloud에서 캡처를 렌더링합니다. 가리기도 지원합니다. 기본값은 여전히 로컬 모드입니다."
         ]

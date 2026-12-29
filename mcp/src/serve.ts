@@ -7,7 +7,7 @@ import { HttpCaptureUrl, mcpPolicy } from './policy.js';
 import { Redact } from './redact.js';
 
 export function buildServer(): McpServer {
-  const server = new McpServer({ name: 'openscreenshot', version: '2.5.2' });
+  const server = new McpServer({ name: 'openscreenshot', version: '1.0.0' });
   server.registerTool(
     'capture_screenshot',
     {

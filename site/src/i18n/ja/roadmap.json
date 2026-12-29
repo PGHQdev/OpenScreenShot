@@ -8,7 +8,7 @@
     "heading": "ロードマップ",
     "lead": "提供済みの機能、検討中の機能、そして対象外とするもの。"
   },
-  "callout": "<strong>約束:</strong> 拡張機能は 100% ローカルのままです。サーバーなし、アカウントなし、新たなデータ収集なし — これからもずっと。CLI と MCP サーバーは既定でローカルで動作し、指示したときだけ OpenScreenShot Cloud を使います。ロードマップの項目に日付はありません。何を提供するかは、フィードバックとプル リクエストが形作ります。現在のリリース: <strong>v2.5.2</strong>。",
+  "callout": "<strong>約束:</strong> 拡張機能は 100% ローカルのままです。サーバーなし、アカウントなし、新たなデータ収集なし — これからもずっと。CLI と MCP サーバーは既定でローカルで動作し、指示したときだけ OpenScreenShot Cloud を使います。ロードマップの項目に日付はありません。何を提供するかは、フィードバックとプル リクエストが形作ります。現在のリリース: <strong>v1.0.0</strong>。",
   "legend": {
     "srLabel": "ステータスの凡例:",
     "exploring": "検討中",
@@ -139,8 +139,14 @@
     "currentTag": "現在のリリース",
     "releases": [
       {
-        "version": "v2.5.2",
+        "version": "v1.0.0",
         "current": true,
+        "items": [
+          "<strong>One Frame 1.0.0</strong> — macOS を参考にした全画面の再設計、新しい One Frame のブランド、スポンサー・評価の案内を削除。設定、キャプチャ履歴、拡張機能 ID はそのまま維持されます。"
+        ]
+      },
+      {
+        "version": "v2.5.2",
         "items": [
           "<strong>CLI と MCP で OpenScreenShot Cloud を選択可能に</strong> — <code>openscreenshot auth login</code> は、ブラウザーで承認するコードでサインインします。その後、CLI の <code>--cloud</code> または MCP ツールの <code>cloud: true</code> で、キャプチャを OpenScreenShot Cloud でレンダリングします。墨消しにも対応します。既定は引き続きローカル モードです。"
         ]

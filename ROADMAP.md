@@ -115,6 +115,7 @@ remain browser-dependent.
 
 | Feature                                                    | Version |
 | ---------------------------------------------------------- | ------- |
+| macOS-inspired One Frame redesign and brand                | v1.0.0  |
 | Optional OpenScreenShot Cloud mode for the CLI and MCP     | v2.5.2  |
 | `npx -y openscreenshot` starts the MCP server              | v2.5.1  |
 | Redaction for CLI and MCP captures                         | v2.5.0  |

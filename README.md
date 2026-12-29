@@ -237,10 +237,10 @@ Chrome, Chromium, or Edge. Every option is documented in the
 [package README](./mcp/README.md).
 
 ```bash
-npx -y openscreenshot@2.5.2 shot https://example.com --out shot.png --full
+npx -y openscreenshot@1.0.0 shot https://example.com --out shot.png --full
 ```
 
-Pin the version (for example `npm i -D openscreenshot@2.5.2`) in CI so renders stay
+Pin the version (for example `npm i -D openscreenshot@1.0.0`) in CI so renders stay
 reproducible.
 
 Cover secrets before the pixels are written: `--redact "<css selector>"`,
@@ -253,12 +253,12 @@ with `{ "url": "https://example.com", "fullPage": true }`:
 ```json
 {
   "mcpServers": {
-    "openscreenshot": { "command": "npx", "args": ["-y", "openscreenshot@2.5.2"] }
+    "openscreenshot": { "command": "npx", "args": ["-y", "openscreenshot@1.0.0"] }
   }
 }
 ```
 
-Claude Code: `claude mcp add openscreenshot -- npx -y openscreenshot@2.5.2`.
+Claude Code: `claude mcp add openscreenshot -- npx -y openscreenshot@1.0.0`.
 
 The server runs locally over **stdio**; your client must support launching a local MCP
 process. For clients that accept only remote MCP URLs, the separate, proprietary
