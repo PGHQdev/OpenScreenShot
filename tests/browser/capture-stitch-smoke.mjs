@@ -72,7 +72,7 @@ try {
     }
     assert.equal(scrollbarPixels, 0, 'captured viewport must not contain scrollbar paint');
     tiles.push({
-      dataUrl: `data:image/png;base64,${data.toString('base64')}`,
+      dataUrl: `data:image/png;base64,${Buffer.from(data).toString('base64')}`,
       y: Math.round(actual.scrollY * 2),
     });
   }
@@ -199,6 +199,27 @@ try {
   assert.equal(expansion.metrics.scrollHeight, 600 + 2000 + 400 + 300 + 300 + 1500);
   assert(expansion.restored, 'restore puts back the inline style');
   assert.equal(expansion.scrollTop, 120, 'restore puts back the inner scroll position');
+
+  // Text after the last element counts as content, so these boxes are not virtual lists.
+  const words = 'word '.repeat(400);
+  for (const [name, content] of Object.entries({
+    'a link before the text': `<p><a href="#">link</a> ${words}</p>`,
+    'bold text in the middle': `<p>${words}<b>bold</b> ${words}</p>`,
+    'line breaks': 'message<br>'.repeat(60),
+    'a tall card at the end': '<div style="height:900px">Card</div>',
+    'a tall text field at the end': '<textarea style="height:400px">note</textarea>',
+  })) {
+    await page.setContent(
+      `<!doctype html><style>body{margin:0}#box{height:150px;overflow:auto}</style><div id="box">${content}</div><div style="height:700px"></div>`,
+    );
+    await page.addScriptTag({ content: script.code });
+    const box = await page.evaluate(() => {
+      window.captureModule.getMetrics(true);
+      const el = document.querySelector('#box');
+      return { expanded: el.dataset.ossExpanded, hidden: el.scrollHeight - el.clientHeight };
+    });
+    assert.deepEqual(box, { expanded: '0', hidden: 0 }, `a box with ${name} grows`);
+  }
 
   // A pinned shell cannot grow, so a panel that overflows by a little is scrolled instead.
   await page.setContent(

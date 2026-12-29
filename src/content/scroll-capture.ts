@@ -101,9 +101,12 @@ export function getMetrics(excludeScrollbars = false): Metrics {
       if (el.childElementCount) {
         const top = el.getBoundingClientRect().top + el.clientTop - el.scrollTop;
         let contentBottom = 0;
-        for (const leaf of el.querySelectorAll('*')) {
-          if (leaf.childElementCount) continue;
-          const r = leaf.getBoundingClientRect();
+        const range = document.createRange();
+        const nodes = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        for (let n = nodes.nextNode(); n; n = nodes.nextNode()) {
+          if (n instanceof Element && n.childElementCount) continue;
+          if (!(n instanceof Element)) range.selectNodeContents(n);
+          const r = (n instanceof Element ? n : range).getBoundingClientRect();
           if (r.width && r.height) contentBottom = Math.max(contentBottom, r.bottom - top);
         }
         if (el.scrollHeight - contentBottom > el.clientHeight / 2) continue;
