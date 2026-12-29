@@ -1,5 +1,5 @@
-/* Hallmark · genre: modern-minimal · macrostructure: Workbench · design-system: design.md · designed-as-app */
-/* OpenScreenShot editor styles. Tokens come from src/shared/tokens.css. */
+/* One Frame · macrostructure: macOS-native Tool Window · tone: Quiet · anchor hue: system blue
+ * Editor chrome; see docs/design/one-page-design-system.md. Tokens come from src/shared/tokens.css. */
 
 @import '../shared/tokens.css';
 @import '../shared/controls.css';
@@ -83,28 +83,44 @@ body {
   flex-direction: column;
 }
 
-/* ---- Style bar ---- */
+/* ---- Style bar (floating inspector) ---- */
 .stylebar {
   display: flex;
   align-items: center;
   /* Wraps rather than clipping: 13 swatches plus the stroke, shape and size
      groups run wider than a 320px viewport can hold on one line. */
   flex-wrap: wrap;
-  gap: var(--s-4);
-  padding: 6px var(--s-4);
-  border-bottom: 1px solid var(--border);
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-1) var(--s-4);
   background: var(--surface-1);
+  box-shadow:
+    inset 0 -1px 0 var(--rule),
+    inset 0 1px 0 var(--inner-highlight);
   flex: 0 0 auto;
   min-height: 40px;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .stylebar {
+    background: var(--material-popover);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
 }
 .stylebar-group {
   display: flex;
   align-items: center;
   gap: var(--s-2);
 }
+/* Hairline group divider: inset shadow rather than a border, so --rule never
+   lands on a control edge (rule-guard.test.ts) and wrapping at 320px does not
+   leave a stray vertical line on a new row. */
+.stylebar-group + .stylebar-group {
+  padding-left: var(--s-4);
+  box-shadow: inset 1px 0 0 var(--rule);
+}
 .stylebar-label {
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-2);
   user-select: none;
   white-space: nowrap;
@@ -154,7 +170,8 @@ body {
 .width-btn[aria-pressed='true'],
 .shape-btn[aria-pressed='true'] {
   background: var(--accent-subtle);
-  border-color: var(--accent);
+  border-color: var(--border);
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
 }
 .width-btn:focus-visible,
 .shape-btn:focus-visible {
@@ -204,38 +221,51 @@ body {
   height: 24px;
 }
 
-/* ---- Top bar ---- */
+/* ---- Top bar (unified titlebar + toolbar) ---- */
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   /* Wraps rather than clipping: the brand, undo/redo and the beautify/zoom/
      copy/export cluster together run wider than a 320px viewport can hold on
      one line. min-height (not height) lets a wrapped second or third line
      grow the bar instead of being clipped by a fixed box. */
   flex-wrap: wrap;
   row-gap: var(--s-1);
-  gap: var(--s-3);
+  gap: var(--s-2) var(--s-3);
   min-height: 52px;
   padding: var(--s-2) var(--s-4);
-  border-bottom: 1px solid var(--border);
   background: var(--surface-1);
+  box-shadow:
+    inset 0 -1px 0 var(--rule),
+    inset 0 1px 0 var(--inner-highlight);
   flex: 0 0 auto;
 }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .topbar {
+    background: var(--material-sidebar);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
+}
 
+/* Undo/Redo/Delete on the leading edge, document title centred in the
+   titlebar row, and the full action cluster on its own trailing toolbar row. */
 .topbar-brand {
+  order: 0;
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--s-2);
   font-weight: 600;
 }
 
 .topbar-actions {
+  order: -1;
   display: flex;
   align-items: center;
   gap: var(--s-05);
-  margin-right: auto;
-  padding-left: var(--s-3);
 }
 
 .brand-mark {
@@ -250,21 +280,23 @@ body {
   font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--text-2);
-  background: var(--surface-2);
+  background: var(--surface-3);
   border: 1px solid var(--border);
-  border-radius: var(--r-full);
+  border-radius: var(--r-sm);
   padding: 1px 8px;
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
 }
 
 .topbar-controls {
+  order: 1;
+  flex: 1 0 100%;
   display: flex;
   align-items: center;
   /* The beautify/zoom/copy/export cluster is wider than 320px on its own;
      wraps to a right-aligned second line instead of overflowing. */
   flex-wrap: wrap;
   justify-content: flex-end;
-  row-gap: var(--s-1);
-  gap: var(--s-3);
+  gap: var(--s-1) var(--s-2);
 }
 
 .zoom-menu {
@@ -323,7 +355,7 @@ body {
   flex-direction: column;
   min-width: 190px;
   padding: 4px;
-  border: 1px solid var(--border);
+  border: var(--hairline);
   border-radius: var(--r-md);
   background: var(--surface-1);
   box-shadow: var(--sh-md);
@@ -629,7 +661,7 @@ body {
   flex-direction: column;
   min-width: 190px;
   padding: 4px;
-  border: 1px solid var(--border);
+  border: var(--hairline);
   border-radius: var(--r-md);
   background: var(--surface-1);
   box-shadow: var(--sh-md);
@@ -732,8 +764,8 @@ body {
   gap: var(--s-2);
   padding: 6px 10px 6px 14px;
   background: var(--surface-1);
-  border: 1px solid var(--border);
-  border-radius: var(--r-full);
+  border: var(--hairline);
+  border-radius: var(--r-md);
   box-shadow: var(--sh-md);
   font-size: var(--fs-base);
   z-index: 5;
@@ -760,8 +792,8 @@ body {
   gap: var(--s-2);
   max-width: 90%;
   padding: 6px 10px 6px 14px;
-  border: 1px solid var(--accent);
-  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
   background: var(--surface-1);
   box-shadow: var(--sh-md);
   font-size: var(--fs-base);
@@ -796,11 +828,11 @@ body {
   animation: oss-fade-in var(--dur-fast) var(--ease-out);
 }
 
-/* ---- Export modal ---- */
+/* ---- Export modal / macOS sheet ---- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.32);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -823,7 +855,7 @@ body {
   max-height: calc(100vh - var(--s-6) * 2);
   overflow-y: auto;
   background: var(--surface-1);
-  border: 1px solid var(--border);
+  border: var(--hairline);
   border-radius: var(--r-lg);
   box-shadow: var(--sh-lg);
   padding: var(--s-5);
@@ -832,6 +864,19 @@ body {
     opacity var(--dur-mid) var(--ease-out),
     transform var(--dur-mid) var(--ease-out);
 }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .modal,
+  .zoom-popover,
+  .more-popover,
+  .beautify-popover,
+  .crop-confirm,
+  .draft-restore,
+  .stage-notice {
+    background: var(--material-popover);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
+}
 .modal.is-closing {
   opacity: 0;
   transform: scale(0.96);
@@ -839,6 +884,8 @@ body {
 .modal-title {
   margin: 0 0 var(--s-4);
   font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 .field-label {
   display: block;
@@ -860,10 +907,11 @@ body {
   padding: var(--s-3);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  background: var(--surface-2);
+  background: var(--surface-1);
   color: var(--text-1);
   text-align: left;
   cursor: pointer;
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
   transition:
     border-color var(--dur-fast) var(--ease-out),
     background var(--dur-fast) var(--ease-out),
@@ -878,6 +926,7 @@ body {
 .format-card.is-selected {
   border-color: var(--accent);
   background: var(--accent-subtle);
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
 }
 .format-card:focus-visible {
   outline: 2px solid var(--border-focus);
@@ -934,20 +983,23 @@ body {
   flex: 1 1 auto;
 }
 
-/* ---- Segmented control (PDF options) ---- */
+/* ---- Segmented control (PDF options & style bar) ---- */
 .segmented {
   display: inline-flex;
+  gap: 2px;
+  padding: 2px;
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 .segmented-btn {
-  height: 32px;
+  height: 28px;
   padding: 0 12px;
   border: none;
-  border-right: 1px solid var(--border);
-  background: var(--surface-1);
-  color: var(--text-1);
+  border-radius: calc(var(--r-sm) - 2px);
+  background: transparent;
+  color: var(--text-2);
   font-size: var(--fs-base);
   cursor: pointer;
   transition:
@@ -955,18 +1007,20 @@ body {
     color var(--dur-fast) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
 }
-.segmented-btn:last-child {
-  border-right: none;
-}
-.segmented-btn:hover:not(:disabled) {
-  background: var(--surface-2);
+.segmented-btn:hover:not(:disabled):not(.is-selected) {
+  color: var(--text-1);
+  background: var(--hover-overlay);
 }
 .segmented-btn:active:not(:disabled) {
   transform: scale(0.98);
 }
 .segmented-btn.is-selected {
-  background: var(--accent-subtle);
-  color: var(--accent-ink);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-weight: 500;
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
 }
 .segmented-btn:disabled {
   opacity: 0.45;
@@ -1081,18 +1135,18 @@ body {
 :root[data-theme='dark'] .export-progress-bar {
   color-scheme: dark;
 }
-/* Tonal workspace, spacious app bar, and a floating tool rail. */
+/* macOS tool window: unified toolbar, floating inspector, quiet tool rail. */
 .editor {
-  background: var(--surface-2);
+  background: var(--surface-1);
 }
 .topbar {
-  min-height: 56px;
+  min-height: 52px;
   border-bottom: none;
-  background: var(--surface-2);
 }
 .brand-name {
-  font-size: var(--fs-lg);
-  font-weight: 500;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 .brand-mode {
   border-color: transparent;
@@ -1100,10 +1154,10 @@ body {
 }
 .stylebar {
   margin: 0 var(--s-2) var(--s-2);
-  border: none;
-  border-radius: var(--r-full);
-  background: var(--surface-3);
-  padding: var(--s-2) var(--s-4);
+  border: var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  padding: var(--s-1) var(--s-3);
   min-height: 44px;
 }
 .workspace {
@@ -1112,58 +1166,64 @@ body {
   min-height: 0;
 }
 .toolbar {
-  width: 96px;
+  width: 84px;
   border: none;
   border-radius: var(--r-md);
   background: var(--surface-1);
-  padding: var(--s-2) var(--s-1);
+  box-shadow:
+    var(--sh-sm),
+    inset 0 0 0 1px var(--rule);
+  padding: var(--s-1);
 }
+/* Note: no backdrop-filter on the rail — it would create a containing block
+   for the fixed, viewport-clamped .more-popover child (App.tsx). */
 .tool-btn {
-  width: 80px;
+  width: 72px;
   height: auto;
   min-height: 56px;
   flex: 0 0 auto;
   flex-direction: column;
-  gap: var(--s-1);
-  padding: var(--s-2) var(--s-1);
-  border-radius: var(--r-md);
+  gap: var(--s-05);
+  padding: var(--s-1);
+  border-radius: var(--r-sm);
 }
 .tool-btn.is-active {
   background: var(--accent-subtle);
-  border-color: var(--ring-selected);
+  color: var(--accent-ink);
+  border-color: var(--border);
 }
 .stage {
   border-radius: var(--r-md);
 }
 .btn-primary {
-  height: 36px;
-  padding: 0 var(--s-5);
-  border-radius: var(--r-full);
+  height: 32px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-sm);
   font-weight: 500;
 }
 .zoom-trigger {
-  height: 36px;
-  border-color: transparent;
-  border-radius: var(--r-full);
-  background: transparent;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-1);
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
 }
 .modal {
   border-color: transparent;
-  border-radius: var(--r-xl);
+  border-radius: var(--r-lg);
 }
 .modal-title {
-  font-size: var(--fs-2xl);
-  font-weight: 400;
+  font-size: var(--fs-xl);
+  font-weight: 600;
 }
 .zoom-popover {
   border-color: transparent;
-  padding: var(--s-2);
+  padding: var(--s-1);
 }
 .zoom-item {
-  height: 36px;
-}
-.segmented {
-  border-radius: var(--r-full);
+  height: 30px;
 }
 
 /* Labels stay visible at every viewport; the action row wraps as needed. */
@@ -1174,7 +1234,7 @@ body {
   flex-wrap: wrap;
 }
 .topbar-controls {
-  flex: 1 1 auto;
+  flex: 1 0 100%;
   justify-content: flex-end;
   gap: var(--s-2);
 }
@@ -1183,10 +1243,11 @@ body {
   align-items: center;
   justify-content: center;
   width: auto;
-  min-height: 36px;
+  min-height: 32px;
   height: auto;
   gap: 6px;
-  padding: var(--s-2) 10px;
+  padding: var(--s-1) 10px;
+  border-radius: var(--r-sm);
   font-size: var(--fs-sm);
   line-height: 1.2;
 }
@@ -1399,9 +1460,10 @@ body {
   align-items: center;
   gap: var(--s-3);
   padding: var(--s-2) var(--s-3);
-  border: 1px solid var(--border);
+  border: var(--hairline);
   border-radius: var(--r-md);
   background: var(--surface-2);
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
 }
 
 .history-thumb {
@@ -1463,9 +1525,9 @@ body {
   width: 248px;
   flex-direction: column;
   gap: 12px;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  padding: var(--s-3);
+  border: var(--hairline);
+  border-radius: var(--r-lg);
   background: var(--surface-1);
   box-shadow: var(--sh-md);
   animation: oss-pop-in var(--dur-mid) var(--ease-out);
@@ -1571,7 +1633,7 @@ body {
   max-width: 80%;
   padding: 6px 10px 6px 14px;
   border: 1px solid var(--danger);
-  border-radius: var(--r-full);
+  border-radius: var(--r-md);
   background: var(--surface-1);
   box-shadow: var(--sh-md);
   font-size: var(--fs-base);
@@ -1753,12 +1815,45 @@ body {
 }
 
 @media (max-width: 768px) {
-  .topbar-controls {
-    flex-basis: 100%;
-    justify-content: flex-start;
-  }
+  /* Compact macOS toolbar at narrow / 200%-zoom viewports: keep every action
+     reachable by icon (with its accessible name intact), drop the redundant
+     title row, and give the tool rail room to scroll instead of collapsing. */
   .topbar {
-    gap: var(--s-2);
+    min-height: 44px;
+    padding: var(--s-1) var(--s-2);
+    gap: var(--s-1);
+  }
+  .topbar-brand {
+    display: none;
+  }
+  .topbar-actions {
+    order: 0;
+    flex: 0 0 auto;
+  }
+  .topbar-controls {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--s-05);
+  }
+  .labeled-action {
+    min-height: 28px;
+    padding: var(--s-1);
+  }
+  /* Visually hidden, not display:none — the button's accessible name stays
+     available to screen readers even when its label is compacted away. */
+  .labeled-action > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 }
 
@@ -1767,14 +1862,14 @@ body {
   flex: 0 0 auto;
   align-items: center;
   gap: var(--s-3);
-  padding: var(--s-2) var(--s-3);
+  padding: var(--s-2) var(--s-4);
   background: var(--surface-2);
-  border-bottom: 1px solid var(--border);
+  box-shadow: inset 0 -1px 0 var(--rule);
   color: var(--text-2);
   font-size: var(--fs-base);
 }
 .express-bar.is-on {
-  background: var(--accent-subtle);
+  background: var(--surface-2);
   color: var(--text-1);
 }
 .express-bar-icon {
@@ -1784,13 +1879,15 @@ body {
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: var(--r-full);
-  background: var(--surface-1);
-  color: var(--text-3);
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  color: var(--text-2);
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
 }
 .express-bar.is-on .express-bar-icon {
-  background: var(--accent-ink);
-  color: var(--on-accent);
+  background: var(--accent-subtle);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 .express-bar-copy {
   flex: 1 1 auto;
