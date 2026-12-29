@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "Was ausgeliefert ist, was geprüft wird und was außerhalb des Rahmens bleibt."
   },
-  "callout": "<strong>Das Versprechen:</strong> Die Erweiterung bleibt 100 % lokal. Keine Server, keine Konten, keine neue Datensammlung — niemals. CLI und MCP-Server laufen standardmäßig lokal und nutzen OpenScreenShot Cloud nur auf ausdrücklichen Wunsch. Roadmap-Einträge tragen keine Termine. Feedback und Pull Requests bestimmen, was ausgeliefert wird. Aktuelle Version: <strong>v3.0.0</strong>.",
+  "callout": "<strong>Das Versprechen:</strong> Die Erweiterung bleibt 100 % lokal. Keine Server, keine Konten, keine neue Datensammlung — niemals. CLI und MCP-Server laufen standardmäßig lokal und nutzen OpenScreenShot Cloud nur auf ausdrücklichen Wunsch. Roadmap-Einträge tragen keine Termine. Feedback und Pull Requests bestimmen, was ausgeliefert wird. Aktuelle Version: <strong>v3.0.1</strong>.",
   "legend": {
     "srLabel": "Status-Legende:",
     "exploring": "In Prüfung",
@@ -139,8 +139,15 @@
     "currentTag": "aktuelle Version",
     "releases": [
       {
-        "version": "v3.0.0",
+        "version": "v3.0.1",
         "current": true,
+        "items": [
+          "<strong>Ganzseitige CLI- und MCP-Aufnahmen enthalten die ganze Seite</strong> — die Aufnahme wartet auf spät geladene Inhalte, öffnet innere Scrollbereiche und scrollt einmal durch die Seite, damit verzögert geladene Bilder erscheinen. Lokale Aufnahmen ohne Schwärzung können bis zu 65.536 Pixel hoch sein.",
+          "<strong>Scrollboxen werden vollständig aufgenommen</strong> — die Erweiterung schneidet eine kleine Scrollbox nicht mehr ab, wenn nach einem Link, fettem Text oder einem Zeilenumbruch einfacher Text folgt."
+        ]
+      },
+      {
+        "version": "v3.0.0",
         "items": [
           "<strong>Aufnahmen melden, was schiefging</strong> — Websites, auf denen Sie Erweiterungen ausgeschaltet haben, durch eine Browserrichtlinie gesperrte Seiten und verlorener Seitenzugriff zeigen jeweils eine eigene Meldung. Große Aufnahmen enden nicht mehr mit einem falschen Fehler. Wenn Sie während einer Aufnahme den Tab wechseln, stoppt sie und speichert nicht den falschen Tab.",
           "<strong>Dateinamen bleiben, wie Sie sie festlegen</strong> — eine andere Erweiterung, etwa ein Download-Manager, macht aus Ihrem Screenshot nicht mehr <code>download.png</code>. Eine Dateinamenvorlage mit Ordner kann ihren Namen weiterhin verlieren; dann sehen Sie eine Meldung.",

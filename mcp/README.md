@@ -25,7 +25,7 @@ Local by default, with no account and no API key. [OpenScreenShot Cloud](#opensc
 - MCP captures refuse private, loopback, and link-local addresses, including a public name that resolves to one, unless `OPENSCREENSHOT_ALLOW_PRIVATE=1`. The CLI still captures those dev servers. Both modes refuse `file:` and `data:` URLs, and cloud metadata addresses (`169.254.0.0/16` and `fd00:ec2::254`).
 - MCP no longer turns the Chrome sandbox off when `CI` is set. Set `OPENSCREENSHOT_NO_SANDBOX=1` in the server environment to turn it off. The CLI still turns it off when `CI` is set.
 - The fixed Chrome 131 user agent is gone. Chrome sends its own.
-- A full-page capture taller than 16384px fails. Later versions raise this limit. See [Full-page captures](#full-page-captures).
+- A full-page capture taller than 16384px fails. 3.0.1 raises this limit. See [Full-page captures](#full-page-captures).
 - A custom Cloud base URL must be `https`, except `http` on localhost.
 - A name is resolved once, and Chrome connects to that address through a local proxy. In MCP mode the name is refused if any address in that answer is disallowed. If the first address cannot be reached, the next address from that answer is tried.
 - When `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` is set, that connection is sent through the proxy after the address check. A scheme-less `host:port` is treated as `http`. Any other value, such as `socks5://`, fails the capture instead of connecting directly. `NO_PROXY` still connects directly. A configured proxy used to be ignored.
@@ -141,13 +141,13 @@ Clients that use an `mcpServers` object (Claude Desktop, Cursor, Windsurf, and o
 `npx -y openscreenshot` installs the current release. To stay on the release you have reviewed, pin it:
 
 ```json
-"args": ["-y", "openscreenshot@3.0.0"]
+"args": ["-y", "openscreenshot@3.0.1"]
 ```
 
 Claude Code:
 
 ```sh
-claude mcp add openscreenshot -- npx -y openscreenshot@3.0.0
+claude mcp add openscreenshot -- npx -y openscreenshot@3.0.1
 ```
 
 Restart or reload the client after you save the config. The client must find `npx` (or

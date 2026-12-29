@@ -8,7 +8,7 @@
     "heading": "Feuille de route",
     "lead": "Ce qui est livré, ce qui est à l’étude, et ce qui reste hors périmètre."
   },
-  "callout": "<strong>La promesse :</strong> l’extension reste 100 % locale. Ni serveurs, ni comptes, ni nouvelle collecte de données — jamais. La CLI et le serveur MCP fonctionnent en local par défaut et n’utilisent OpenScreenShot Cloud que si vous le demandez. Les éléments de la feuille de route ne portent pas de date. Les retours et les pull requests décident de ce qui sort. Version actuelle : <strong>v3.0.0</strong>.",
+  "callout": "<strong>La promesse :</strong> l’extension reste 100 % locale. Ni serveurs, ni comptes, ni nouvelle collecte de données — jamais. La CLI et le serveur MCP fonctionnent en local par défaut et n’utilisent OpenScreenShot Cloud que si vous le demandez. Les éléments de la feuille de route ne portent pas de date. Les retours et les pull requests décident de ce qui sort. Version actuelle : <strong>v3.0.1</strong>.",
   "legend": {
     "srLabel": "Légende des statuts :",
     "exploring": "À l’étude",
@@ -139,8 +139,15 @@
     "currentTag": "version actuelle",
     "releases": [
       {
-        "version": "v3.0.0",
+        "version": "v3.0.1",
         "current": true,
+        "items": [
+          "<strong>Les captures pleine page de la CLI et de MCP contiennent toute la page</strong> — la capture attend le contenu tardif, ouvre les zones de défilement internes et fait défiler la page une fois pour charger les images différées. Les captures locales sans masquage peuvent atteindre 65 536 pixels de haut.",
+          "<strong>Les zones de défilement sont capturées en entier</strong> — l’extension ne coupe plus une petite zone de défilement quand du texte brut suit un lien, du texte en gras ou un saut de ligne."
+        ]
+      },
+      {
+        "version": "v3.0.0",
         "items": [
           "<strong>Les captures indiquent ce qui n’a pas fonctionné</strong> — les sites où vous avez désactivé les extensions, les pages bloquées par une règle du navigateur et la perte d’accès à la page affichent chacun leur propre message. Les grandes captures ne se terminent plus par une fausse erreur. Si vous changez d’onglet pendant une capture, elle s’arrête et n’enregistre pas le mauvais onglet.",
           "<strong>Les noms de fichiers restent ceux que vous avez choisis</strong> — une autre extension, comme un gestionnaire de téléchargements, ne transforme plus votre capture en <code>download.png</code>. Un modèle de nom avec un dossier peut encore perdre son nom ; un message vous le signale alors.",

@@ -1,6 +1,6 @@
 {
   "name": "openscreenshot",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Open-source screenshot tool for Chrome and Firefox — full-page, region, and visible-area capture with annotation and PDF export.",
   "license": "MIT",
   "type": "module",

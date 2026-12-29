@@ -115,6 +115,8 @@ remain browser-dependent.
 
 | Feature                                                    | Version |
 | ---------------------------------------------------------- | ------- |
+| Full-page CLI and MCP captures load the whole page first   | v3.0.1  |
+| Scroll boxes that end in plain text captured whole         | v3.0.1  |
 | Specific messages for captures that fail                   | v3.0.0  |
 | File names that other extensions cannot erase              | v3.0.0  |
 | Setting to turn off the capture history                    | v3.0.0  |

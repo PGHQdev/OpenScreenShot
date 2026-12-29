@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "Cosa è stato rilasciato, cosa è in valutazione e cosa resta fuori dagli obiettivi."
   },
-  "callout": "<strong>La promessa:</strong> l’estensione resta 100% locale. Nessun server, nessun account, nessuna nuova raccolta di dati, mai. La CLI e il server MCP funzionano in locale per impostazione predefinita e usano OpenScreenShot Cloud solo su richiesta. Le voci della roadmap non hanno date. Feedback e pull request decidono cosa viene rilasciato. Versione corrente: <strong>v3.0.0</strong>.",
+  "callout": "<strong>La promessa:</strong> l’estensione resta 100% locale. Nessun server, nessun account, nessuna nuova raccolta di dati, mai. La CLI e il server MCP funzionano in locale per impostazione predefinita e usano OpenScreenShot Cloud solo su richiesta. Le voci della roadmap non hanno date. Feedback e pull request decidono cosa viene rilasciato. Versione corrente: <strong>v3.0.1</strong>.",
   "legend": {
     "srLabel": "Legenda degli stati:",
     "exploring": "In valutazione",
@@ -139,8 +139,15 @@
     "currentTag": "versione corrente",
     "releases": [
       {
-        "version": "v3.0.0",
+        "version": "v3.0.1",
         "current": true,
+        "items": [
+          "<strong>Le catture a pagina intera di CLI e MCP contengono tutta la pagina</strong> — la cattura attende i contenuti che arrivano in ritardo, apre le aree di scorrimento interne e scorre la pagina una volta per caricare le immagini differite. Le catture locali senza oscuramento possono essere alte fino a 65.536 pixel.",
+          "<strong>I riquadri scorrevoli vengono catturati per intero</strong> — l’estensione non taglia più un piccolo riquadro scorrevole quando c’è testo semplice dopo un link, un testo in grassetto o un’interruzione di riga."
+        ]
+      },
+      {
+        "version": "v3.0.0",
         "items": [
           "<strong>Le catture dicono che cosa non ha funzionato</strong> — i siti in cui hai disattivato le estensioni, le pagine bloccate da un criterio del browser e la perdita di accesso alla pagina mostrano ciascuno un proprio messaggio. Le catture grandi non terminano più con un falso errore. Se cambi scheda durante una cattura, questa si ferma e non salva la scheda sbagliata.",
           "<strong>I nomi dei file restano come li imposti</strong> — un’altra estensione, come un gestore di download, non trasforma più lo screenshot in <code>download.png</code>. Un modello di nome con una cartella può ancora perdere il nome; in quel caso vedi un messaggio.",

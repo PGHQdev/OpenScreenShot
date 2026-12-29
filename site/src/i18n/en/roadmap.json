@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "What has shipped, what is being explored, and what stays out of scope."
   },
-  "callout": "<strong>The promise:</strong> the extension stays 100% local. No servers, no accounts, no new data collection — ever. The CLI and MCP server run locally by default and use OpenScreenShot Cloud only when you ask. Roadmap items carry no dates. Feedback and pull requests shape what ships. Current release: <strong>v3.0.0</strong>.",
+  "callout": "<strong>The promise:</strong> the extension stays 100% local. No servers, no accounts, no new data collection — ever. The CLI and MCP server run locally by default and use OpenScreenShot Cloud only when you ask. Roadmap items carry no dates. Feedback and pull requests shape what ships. Current release: <strong>v3.0.1</strong>.",
   "legend": {
     "srLabel": "Status legend:",
     "exploring": "Exploring",
@@ -139,8 +139,15 @@
     "currentTag": "current release",
     "releases": [
       {
-        "version": "v3.0.0",
+        "version": "v3.0.1",
         "current": true,
+        "items": [
+          "<strong>Full-page CLI and MCP captures hold the whole page</strong> — the capture waits for late content, opens inner scroll areas, and scrolls the page once so lazy images load. Local captures without redaction can be up to 65,536 pixels tall.",
+          "<strong>Scroll boxes are captured whole</strong> — the extension no longer cuts off a small scroll box when plain text follows a link, bold text, or a line break."
+        ]
+      },
+      {
+        "version": "v3.0.0",
         "items": [
           "<strong>Captures say what went wrong</strong> — sites where you turned extensions off, pages that a browser policy blocks, and lost page access each show their own message. Large captures no longer end in a false error. If you switch tabs during a capture, it stops and does not save the wrong tab.",
           "<strong>File names stay as you set them</strong> — another extension, such as a download manager, can no longer turn your screenshot into <code>download.png</code>. A filename template with a folder can still lose its name, and then you see a message.",
