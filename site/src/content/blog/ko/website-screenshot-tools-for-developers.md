@@ -41,7 +41,7 @@ npx openscreenshot shot https://example.com --out example.png --full
 - 페이지 이동은 최대 30초 동안 `networkidle2`를 기다리며, 추가 대기 옵션은 없습니다. 네트워크가 잠잠해진 뒤에 렌더링되는 페이지는 절반만 로드된 상태로 찍힐 수 있습니다.
 - 로컬 출력은 PNG뿐입니다. 다른 형식에는 `--cloud`가 필요하며, 동영상은 없습니다.
 - 패키지의 MCP 서버는 로컬 stdio로 동작합니다. HTTP 원격 MCP URL에는 OpenScreenShot Cloud와 API 키가 필요합니다. 도구는 이미지를 반환할 뿐 파일을 기록하지 않습니다.
-- 컨테이너에서 동작하도록 브라우저를 `--no-sandbox`로 실행합니다. 신뢰하는 URL만 캡처하세요.
+- Chrome 샌드박스는 켜져 있습니다. `--no-sandbox`나 `OPENSCREENSHOT_NO_SANDBOX=1`로 끄거나 root로 실행하면 꺼집니다. CLI는 `CI`가 설정된 경우에도 샌드박스를 끕니다. 신뢰하는 URL만 캡처하세요.
 - Windows에서는 Edge와 사용자별 Chrome 설치를 감지하지 못하므로 `CHROME_PATH`를 설정하세요.
 
 로그인된 페이지, 주석, 직접 하는 PDF 내보내기에는 [브라우저 확장 프로그램](/ko/docs/)을 사용하세요.

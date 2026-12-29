@@ -23,7 +23,7 @@ Local by default, with no account and no API key. [OpenScreenShot Cloud](#opensc
 
 - Node.js 24.24 or newer is required. 2.x ran on 22.12.
 - MCP captures refuse private, loopback, and link-local addresses, including a public name that resolves to one, unless `OPENSCREENSHOT_ALLOW_PRIVATE=1`. The CLI still captures those dev servers. Both modes refuse `file:` and `data:` URLs, and cloud metadata addresses (`169.254.0.0/16` and `fd00:ec2::254`).
-- MCP no longer turns the Chrome sandbox off when `CI` is set. Pass `--no-sandbox` or set `OPENSCREENSHOT_NO_SANDBOX=1`. The CLI still turns it off when `CI` is set.
+- MCP no longer turns the Chrome sandbox off when `CI` is set. Set `OPENSCREENSHOT_NO_SANDBOX=1` in the server environment to turn it off. The CLI still turns it off when `CI` is set.
 - The fixed Chrome 131 user agent is gone. Chrome sends its own.
 - A full-page capture taller than 16384px fails.
 - A custom Cloud base URL must be `https`, except `http` on localhost.
@@ -358,9 +358,9 @@ has no extra wait option yet.
 - In MCP mode, your client receives the image. If the client uses a hosted model, it may
   send the image to that model's provider. Use `redact` to cover data before the image
   leaves the tool.
-- Chrome's renderer sandbox stays on. It is turned off when you pass `--no-sandbox`
-  or set `OPENSCREENSHOT_NO_SANDBOX=1`, or when the process is root. The CLI also
-  turns it off when `CI` is set. MCP mode does not, so an agent in CI still renders
+- Chrome's renderer sandbox stays on. It is turned off when you set
+  `OPENSCREENSHOT_NO_SANDBOX=1`, or when the process is root. The CLI also turns it
+  off when you pass `--no-sandbox` or when `CI` is set. MCP mode does not, so an agent in CI still renders
   with the sandbox unless you opt out explicitly. A warning is printed whenever the
   sandbox is off. If Chrome cannot start with the sandbox, the error names that opt-out.
 - Names are resolved once on this machine, then Chrome connects through a local proxy

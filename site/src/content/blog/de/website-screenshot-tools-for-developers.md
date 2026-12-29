@@ -41,7 +41,7 @@ Wo es die schwächere Wahl ist:
 - Die Navigation wartet bis zu 30 Sekunden auf `networkidle2`, ohne Option für zusätzliches Warten. Seiten, die rendern, nachdem das Netzwerk ruhig geworden ist, können halb geladen herauskommen.
 - Die lokale Ausgabe ist nur PNG. Andere Formate brauchen `--cloud`, und Video gibt es nicht.
 - Der MCP-Server im Paket läuft lokal über stdio. Eine entfernte MCP-URL über HTTP braucht OpenScreenShot Cloud und einen API-Schlüssel. Das Tool gibt ein Bild zurück und schreibt keine Datei.
-- Der Browser läuft mit `--no-sandbox`, damit er in Containern funktioniert. Nimm nur URLs auf, denen du vertraust.
+- Die Sandbox von Chrome bleibt aktiv, außer du schaltest sie mit `--no-sandbox` oder `OPENSCREENSHOT_NO_SANDBOX=1` aus oder arbeitest als root. Die CLI schaltet sie auch aus, wenn `CI` gesetzt ist. Nimm nur URLs auf, denen du vertraust.
 - Unter Windows werden Edge und Chrome-Installationen pro Benutzer nicht erkannt; setze `CHROME_PATH`.
 
 Für angemeldete Seiten, Anmerkungen oder PDF-Export von Hand nutze die [Browsererweiterung](/de/docs/).

@@ -41,7 +41,7 @@ npx openscreenshot shot https://example.com --out example.png --full
 - ページ移動は `networkidle2` を最大 30 秒待ち、追加の待機オプションはありません。ネットワークが落ち着いた後に描画されるページは、読み込みが途中の状態で写ることがあります。
 - ローカルの出力は PNG のみです。ほかの形式には `--cloud` が必要で、動画はありません。
 - パッケージの MCP サーバーはローカルの stdio で動きます。HTTP のリモート MCP URL を使うには、OpenScreenShot Cloud と API キーが必要です。ツールは画像を返し、ファイルは書き込みません。
-- コンテナーで動作するよう、ブラウザは `--no-sandbox` で実行されます。信頼できる URL だけをキャプチャしてください。
+- Chrome のサンドボックスは有効のままです。`--no-sandbox` または `OPENSCREENSHOT_NO_SANDBOX=1` で無効にした場合と、root で実行した場合は無効になります。CLI は `CI` が設定されている場合にも無効にします。信頼できる URL だけをキャプチャしてください。
 - Windows では、Edge とユーザー単位でインストールした Chrome は検出されません。`CHROME_PATH` を設定してください。
 
 ログインが必要なページ、注釈、手動での PDF 書き出しには、[ブラウザ拡張機能](/ja/docs/)を使ってください。

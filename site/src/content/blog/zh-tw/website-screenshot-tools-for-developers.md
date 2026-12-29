@@ -41,7 +41,7 @@ npx openscreenshot shot https://example.com --out example.png --full
 - 導覽會等待 `networkidle2` 最多 30 秒，沒有額外的等待選項。在網路靜止後才算繪的頁面，可能只載入一半就被擷取。
 - 本機輸出只有 PNG。其他格式需要 `--cloud`，也沒有影片。
 - 套件中的 MCP 伺服器透過本機 stdio 執行。透過 HTTP 使用遠端 MCP 網址需要 OpenScreenShot Cloud 和 API 金鑰。工具會回傳圖片，不會寫出檔案。
-- 瀏覽器以 `--no-sandbox` 執行，以便在容器中運作。請只擷取你信任的網址。
+- Chrome 沙箱預設保持開啟，除非你用 `--no-sandbox` 或 `OPENSCREENSHOT_NO_SANDBOX=1` 關閉它，或以 root 身分執行。設定了 `CI` 時，CLI 也會關閉沙箱。請只擷取你信任的網址。
 - 在 Windows 上，偵測不到 Edge 和以個別使用者安裝的 Chrome；請設定 `CHROME_PATH`。
 
 如果要手動處理已登入的頁面、註解或 PDF 匯出，請使用[瀏覽器擴充功能](/zh-tw/docs/)。
