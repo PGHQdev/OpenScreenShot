@@ -1,6 +1,7 @@
 node_modules
 dist
 *.zip
+*.crx
 *.log
 .DS_Store
 .env
