@@ -43,7 +43,7 @@ One Frame 沒有日期或網址戳記。請改用**設定**中的檔名範本搭
 
 ## 如何轉換
 
-1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安裝 One Frame。
+1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安裝 One Frame。
 2. 把圖示固定到工具列。如果 GoFullPage 固定在同一個位置，請取消固定它，以免點錯圖示。
 3. 開啟長網頁並點 One Frame 圖示。在**編輯器**中檢查頂端、底部和任何黏性頁首。
 4. 在**設定**中設定**擷取後**。**編輯器**會開啟每次擷取供你加註解。**下載**會把 PNG 存到你的下載資料夾而不開啟分頁，接近「擷取後直接儲存」的習慣。**剪貼簿**會複製圖片。

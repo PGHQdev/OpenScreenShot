@@ -10,7 +10,7 @@ updated: 2026-10-21
 One Frame CLI снимает веб-страницу в PNG с помощью локально установленного браузера, совместимого с Chrome. Это отдельный пакет, не связанный с расширением для браузера. Если установлены Node.js, pnpm и Chrome, выполните:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
+pnpm dlx one-frame shot https://example.com --out screenshot.png --full
 ```
 
 Команда запускает отдельный браузер без интерфейса, переходит по URL, записывает изображение и закрывает браузер. Она не подключается к вкладкам или профилю с выполненным входом в вашем обычном браузере.
@@ -20,8 +20,8 @@ pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
 Для снимка окна не указывайте `--full`. Ширина по умолчанию — 1280 пикселей, высота — 800 пикселей. Задайте оба значения, если макету нужен определённый размер:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out desktop.png --width 1440 --height 900
-pnpm dlx openscreenshot shot https://example.com --out narrow.png --width 390 --height 844
+pnpm dlx one-frame shot https://example.com --out desktop.png --width 1440 --height 900
+pnpm dlx one-frame shot https://example.com --out narrow.png --width 390 --height 844
 ```
 
 Ширина принимает целые числа от 200 до 3840, высота — от 200 до 2160. Узкое окно проверяет адаптивный макет на этой ширине. Оно не эмулирует сенсорный ввод телефона, плотность пикселей устройства или мобильный браузер: CLI использует десктопный user agent.
@@ -35,7 +35,7 @@ pnpm dlx openscreenshot shot https://example.com --out narrow.png --width 390 --
 `--out -` выводит байты PNG в stdout:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out - > screenshot.png
+pnpm dlx one-frame shot https://example.com --out - > screenshot.png
 ```
 
 Используйте перенаправление, безопасное для двоичных данных. Локальная съёмка всегда создаёт PNG; если назвать вывод `capture.jpg` или `capture.pdf`, он не будет преобразован. Для изображений с аннотациями или вывода в PDF используйте [редактор расширения](/ru/docs/#export). Чтобы получить другие форматы из CLI, используйте `--cloud` с `--format`, как описано ниже.
@@ -45,7 +45,7 @@ pnpm dlx openscreenshot shot https://example.com --out - > screenshot.png
 Три флага закрывают данные чёрными прямоугольниками на странице до съёмки, поэтому нескрытые пиксели никогда не попадают в PNG. Чтобы указать больше целей, повторите флаг:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out safe.png \
+pnpm dlx one-frame shot https://example.com --out safe.png \
   --redact "#account-menu" --redact-pattern email,secret --redact-rect 0,0,200,40
 ```
 
@@ -60,19 +60,19 @@ pnpm dlx openscreenshot shot https://example.com --out safe.png \
 Войдите один раз:
 
 ```sh
-pnpm dlx openscreenshot auth login
+pnpm dlx one-frame auth login
 ```
 
-Команда показывает код, например `ABCD-EFGH`, и открывает `https://cloud.openscreenshot.app/device` в браузере. Войдите с кодом, который Cloud присылает на вашу почту, затем подтвердите код. CLI сохраняет API-ключ в `~/.openscreenshot.json`.
+Команда показывает код, например `ABCD-EFGH`, и открывает `https://cloud.openscreenshot.app/device` в браузере. Войдите с кодом, который Cloud присылает на вашу почту, затем подтвердите код. CLI сохраняет API-ключ в `~/.one-frame.json`.
 
 Затем добавьте `--cloud` к съёмке:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out page.png --full --cloud
-pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format pdf
+pnpm dlx one-frame shot https://example.com --out page.png --full --cloud
+pnpm dlx one-frame shot https://example.com --out page.pdf --cloud --format pdf
 ```
 
-С `--cloud` флаг `--format` принимает `png`, `jpeg`, `webp`, `pdf`, `html` и `markdown`. `--full`, `--width` и `--height` работают так же, как в локальном режиме. CLI берёт API-ключ сначала из `--key osc_live_…`, затем из переменной окружения `OPENSCREENSHOT_API_KEY`, затем из ключа, который сохранил `auth login`. `--cloud <url>` или `OPENSCREENSHOT_CLOUD_URL` задаёт другой базовый URL.
+С `--cloud` флаг `--format` принимает `png`, `jpeg`, `webp`, `pdf`, `html` и `markdown`. `--full`, `--width` и `--height` работают так же, как в локальном режиме. CLI берёт API-ключ сначала из `--key osc_live_…`, затем из переменной окружения `ONE_FRAME_API_KEY`, затем из ключа, который сохранил `auth login`. `--cloud <url>` или `ONE_FRAME_CLOUD_URL` задаёт другой базовый URL.
 
 Флаги для скрытия данных тоже работают с `--cloud`. Сервер Cloud рисует чёрные прямоугольники до того, как вернуть изображение. Для скрытия нужен вывод в PNG, а селектор, который ничего не находит, приводит к сбою съёмки без изображения.
 
@@ -83,11 +83,11 @@ pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format
 Если Chrome не найден, установите его или задайте в `CHROME_PATH` путь к исполняемому файлу браузера. Например, в системе Linux, где Chromium установлен по этому пути:
 
 ```sh
-CHROME_PATH=/usr/bin/chromium pnpm dlx openscreenshot shot https://example.com --out screenshot.png
+CHROME_PATH=/usr/bin/chromium pnpm dlx one-frame shot https://example.com --out screenshot.png
 ```
 
 Переход по адресу ждёт `networkidle2` с таймаутом 30 секунд. У текущей команды нет параметров для своего ожидания, ожидания селектора, cookie или входа в аккаунт. Успешная съёмка также не доказывает, что приложение загрузилось правильно: проверьте PNG на страницы ошибок, состояния загрузки и отсутствующие ресурсы.
 
 Код выхода 0 означает, что команда съёмки завершилась, 1 — ошибку съёмки, 2 — неверное использование или ошибку проверки аргументов. Используйте эти коды при объединении команд в цепочку, а затем проверьте само изображение.
 
-Для воспроизводимых артефактов прочитайте [руководство по съёмке в CI](/ru/blog/screenshots-for-ci/). Для процесса с агентом см. [руководство по настройке MCP](/ru/blog/screenshot-mcp-server/). Справочник по доступным флагам — [исходный код CLI](https://github.com/pghqdev/OpenScreenShot/tree/main/mcp/src).
+Для воспроизводимых артефактов прочитайте [руководство по съёмке в CI](/ru/blog/screenshots-for-ci/). Для процесса с агентом см. [руководство по настройке MCP](/ru/blog/screenshot-mcp-server/). Справочник по доступным флагам — [исходный код CLI](https://github.com/sqhome-jin/OpenScreenShot/tree/main/mcp/src).

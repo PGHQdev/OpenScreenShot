@@ -42,7 +42,7 @@ One Frame nimmt auch Screenshots auf. Ein Klick auf das Symbol in der Symbolleis
 
 ## So wechselst du
 
-1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Die [Firefox-Version](https://addons.mozilla.org/firefox/addon/openscreenshot/) nimmt nur Screenshots auf.
+1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). Die [Firefox-Version](https://addons.mozilla.org/firefox/addon/one-frame/) nimmt nur Screenshots auf.
 2. Hefte das Symbol an die Symbolleiste an.
 3. Klicke im Popup auf **Aufnehmen** und bestätige die Chrome-Abfrage zur Tab-Aufnahme. Nimm einen kurzen Test auf und klicke dann auf **Exportieren**.
 4. Drücke `Alt+Shift+X`, um eine Aufnahme von jedem Tab aus zu stoppen.

@@ -38,7 +38,7 @@ Apple은 `<html>` 캡처에 페이지의 보이는 부분 아래 콘텐츠가 �
 
 ## One Frame으로 캡처하기
 
-One Frame은 Safari용으로 제공되지 않아요. 같은 Mac에 Chrome, Firefox, Edge, Brave, Opera, Vivaldi, Arc가 있다면 그 브라우저에서 페이지를 열고 확장 프로그램을 쓰세요. Chrome과 다른 Chromium 브라우저는 [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)에서 설치해요. Firefox는 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에서 설치해요.
+One Frame은 Safari용으로 제공되지 않아요. 같은 Mac에 Chrome, Firefox, Edge, Brave, Opera, Vivaldi, Arc가 있다면 그 브라우저에서 페이지를 열고 확장 프로그램을 쓰세요. Chrome과 다른 Chromium 브라우저는 [Chrome 웹 스토어](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)에서 설치해요. Firefox는 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/)에서 설치해요.
 
 1. 다른 브라우저에 One Frame을 설치하고 아이콘을 툴바에 고정하세요.
 2. 페이지를 열고 아이콘을 클릭하세요. Chrome에서는 `⌘⇧S`로도 전체 페이지 캡처가 시작돼요.

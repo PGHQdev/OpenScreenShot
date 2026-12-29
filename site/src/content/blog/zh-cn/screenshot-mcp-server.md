@@ -16,9 +16,9 @@ One Frame 提供一个本地 MCP 服务器，它只有一个工具：`capture_sc
 ```json
 {
   "mcpServers": {
-    "openscreenshot": {
+    "one-frame": {
       "command": "pnpm",
-      "args": ["dlx", "openscreenshot"]
+      "args": ["dlx", "one-frame"]
     }
   }
 }
@@ -74,7 +74,7 @@ One Frame 提供一个本地 MCP 服务器，它只有一个工具：`capture_sc
 { "url": "https://example.com", "fullPage": true, "cloud": true }
 ```
 
-Cloud 模式需要 API 密钥。运行一次 `pnpm dlx openscreenshot auth login` 保存密钥，或在客户端中为该服务器的环境配置设置 `OPENSCREENSHOT_API_KEY`。`redact` 在两种模式下都可用。在 Cloud 模式下，Cloud 服务器会在返回图片之前绘制黑色方块。
+Cloud 模式需要 API 密钥。运行一次 `pnpm dlx one-frame auth login` 保存密钥，或在客户端中为该服务器的环境配置设置 `ONE_FRAME_API_KEY`。`redact` 在两种模式下都可用。在 Cloud 模式下，Cloud 服务器会在返回图片之前绘制黑色方块。
 
 Cloud 还在 `https://cloud.openscreenshot.app/mcp` 提供基于 Streamable HTTP 的远程 MCP 端点，工具同样是 `capture_screenshot`。请在 `Authorization: Bearer <key>` 请求头中发送 API 密钥。只接受远程 MCP URL 的客户端可以使用它。免费套餐每月提供 100 次截图，无需绑卡；其他套餐见[价格页面](https://cloud.openscreenshot.app/pricing)。
 
@@ -88,4 +88,4 @@ Cloud 还在 `https://cloud.openscreenshot.app/mcp` 提供基于 Streamable HTTP
 
 默认情况下，截图在本地生成，并返回给 MCP 客户端。如果该客户端使用托管模型，它可能会按照自身设置把返回的图片发送给模型提供方。本地截图并不意味着整个智能体对话都留在设备上。对于不能发送给模型提供方的数据，请使用 `redact`。使用 `cloud: true` 时，URL 和选项会发送到 OpenScreenShot Cloud，页面在其服务器上渲染；请参阅 [Cloud 隐私政策](https://cloud.openscreenshot.app/privacy)。
 
-如需尺寸可预测的自动截图，请参阅 [CI 截图](/zh-cn/blog/screenshots-for-ci/)。[智能体截图技能](/skills/capture-screenshot.md)和[服务器源代码](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts)提供面向机器的说明和工具定义。
+如需尺寸可预测的自动截图，请参阅 [CI 截图](/zh-cn/blog/screenshots-for-ci/)。[智能体截图技能](/skills/capture-screenshot.md)和[服务器源代码](https://github.com/sqhome-jin/OpenScreenShot/blob/main/mcp/src/serve.ts)提供面向机器的说明和工具定义。

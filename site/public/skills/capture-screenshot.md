@@ -9,16 +9,16 @@ Capture a screenshot of a URL on your own machine. Local mode is the default and
 
 ## Install
 
-`npx openscreenshot` (uses the Chrome already on your machine — no browser download; set `CHROME_PATH` if it can't be found).
+`npx one-frame` (uses the Chrome already on your machine — no browser download; set `CHROME_PATH` if it can't be found).
 
 ## CLI
 
-`openscreenshot shot https://example.com --out shot.png --full`
+`one-frame shot https://example.com --out shot.png --full`
 
 ## MCP (for agents)
 
 Add to your MCP client config:
-`{ "command": "npx", "args": ["openscreenshot"] }`
+`{ "command": "npx", "args": ["one-frame"] }`
 Then call the `capture_screenshot` tool with `{ "url": "https://example.com" }`.
 
 ## Redaction
@@ -34,10 +34,10 @@ The capture fails with no image if a selector matches nothing or the page moves 
 
 Render the page on OpenScreenShot Cloud instead of the local Chrome. The URL and the options go to Cloud.
 
-1. Sign in once: `openscreenshot auth login` (approve the code in the browser; the API key is stored in `~/.openscreenshot.json`). Or set `OPENSCREENSHOT_API_KEY`.
-2. CLI: `openscreenshot shot https://example.com --out shot.png --full --cloud`. With `--cloud`, `--format` accepts `png`, `jpeg`, `webp`, `pdf`, `html`, or `markdown`.
+1. Sign in once: `one-frame auth login` (approve the code in the browser; the API key is stored in `~/.one-frame.json`). Or set `ONE_FRAME_API_KEY`.
+2. CLI: `one-frame shot https://example.com --out shot.png --full --cloud`. With `--cloud`, `--format` accepts `png`, `jpeg`, `webp`, `pdf`, `html`, or `markdown`.
 3. MCP: call `capture_screenshot` with `{ "url": "https://example.com", "cloud": true }`.
 
 Redaction works in Cloud mode and needs PNG output. Docs: https://cloud.openscreenshot.app/docs
 
-Source: https://github.com/pghqdev/OpenScreenShot
+Source: https://github.com/sqhome-jin/OpenScreenShot

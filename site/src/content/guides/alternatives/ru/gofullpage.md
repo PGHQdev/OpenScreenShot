@@ -43,7 +43,7 @@ One Frame — наш продукт. Сведения о GoFullPage на это�
 
 ## Как перейти
 
-1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Закрепите значок на панели инструментов. Если GoFullPage закреплён на том же месте, открепите его, чтобы нажимать на нужный значок.
 3. Откройте длинную страницу и нажмите на значок One Frame. Проверьте верх, низ и закреплённую шапку в **Редактор**.
 4. Задайте **После съёмки** в **Настройки**. **Редактор** открывает каждый снимок для аннотаций. **Скачать** сохраняет PNG в папку загрузок без открытия вкладки, что близко к привычке «снял и сохранил». **Буфер обмена** копирует изображение.

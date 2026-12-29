@@ -42,7 +42,7 @@ One Frame — наш продукт. Сведения о FuseBase Pro на эт�
 
 ## Как перейти
 
-1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). Версия для Firefox делает только скриншоты.
+1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/). Версия для Firefox делает только скриншоты.
 2. Закрепите значок на панели инструментов.
 3. Нажмите значок на странице. В режиме по умолчанию **Режим Express в один клик** это запускает снимок **Вся страница** и открывает **Редактор**. Правый клик по странице открывает **Видимая часть**, **Выделенная область** и **Снимок элемента**.
 4. Задайте **После съёмки** в **Настройки**: **Редактор**, **Буфер обмена** или **Скачать**.

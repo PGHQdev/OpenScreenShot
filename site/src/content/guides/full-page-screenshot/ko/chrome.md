@@ -31,7 +31,7 @@ Chrome은 확장 프로그램 없이도 전체 페이지 스크린샷을 찍을 
 
 One Frame은 페이지를 뷰포트 단위로 스크롤하면서 각 부분을 캡처하고, 부분들을 하나의 이미지로 이어 붙여요. 고정 헤더는 첫 부분에서 캡처해 맨 위에 한 번만 넣어요. 창 대신 내부 요소가 스크롤되는 페이지도 동작해요. 높이가 32,000 기기 픽셀을 넘는 페이지는 최대 여섯 개의 이미지로 저장돼요.
 
-1. [Chrome 웹 스토어에서 One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)을 설치하고 아이콘을 툴바에 고정하세요.
+1. [Chrome 웹 스토어에서 One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)을 설치하고 아이콘을 툴바에 고정하세요.
 2. 페이지를 열고 아이콘을 클릭하거나 `Ctrl+Shift+S`(macOS에서는 `⌘⇧S`)를 누르세요.
 3. 편집기에서 결과를 확인하세요. 특히 맨 위, 맨 아래, 고정 내비게이션을 보세요.
 4. **이미지 저장**을 클릭하고 PNG, JPEG, WebP, PDF 중에서 고르세요. 옆의 **복사**와 **PDF**는 한 번의 클릭으로 끝나요.

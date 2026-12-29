@@ -41,7 +41,7 @@ Aufnahmen bleiben auf deinem Gerät, und es gibt kein Konto und keine Cloud-Bibl
 
 ## So wechselst du
 
-1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Hefte das Symbol an die Symbolleiste an.
 3. Klicke auf einer langen Seite auf das Symbol. Mit dem standardmäßigen **Ein-Klick-Express-Modus** startet das eine Aufnahme mit **Ganze Seite** und öffnet den **Editor**.
 4. Lege **Nach Screenshot** in den **Einstellungen** fest: **Editor** zum Anmerken, **Kopieren** zum sofortigen Einfügen oder **Speichern**, um ein PNG zu speichern.

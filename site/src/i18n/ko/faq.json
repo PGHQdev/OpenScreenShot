@@ -17,7 +17,7 @@
     },
     {
       "q": "전체 페이지 스크린샷에서 사이트 헤더가 왜 빠져 있나요?",
-      "a": "<p>고정 헤더는 정상적으로 <em>포함돼요</em> — 첫 타일에서 캡처해 맨 위에 한 번만 합성해요. 다만 드물게 일부 <code>position: sticky</code> 구성이 이 처리를 빠져나가요. 그런 페이지를 만나면 페이지 URL과 함께 <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\">GitHub 이슈</a>를 열어 주세요.</p>"
+      "a": "<p>고정 헤더는 정상적으로 <em>포함돼요</em> — 첫 타일에서 캡처해 맨 위에 한 번만 합성해요. 다만 드물게 일부 <code>position: sticky</code> 구성이 이 처리를 빠져나가요. 그런 페이지를 만나면 페이지 URL과 함께 <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\">GitHub 이슈</a>를 열어 주세요.</p>"
     },
     {
       "q": "영역을 선택하는 동안 스크롤할 수 있나요?",

@@ -44,7 +44,7 @@ Pour le masquage, utilisez **Flou** (`B`) avec le remplissage **Uni**, qui couvr
 
 ## Comment passer à One Frame
 
-1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) ou depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Épinglez l’icône dans la barre d’outils.
 3. Cliquez sur l’icône sur une longue page. Avec le **Mode Express en un clic** par défaut, cela lance une capture **Page entière** et ouvre l’**Éditeur**. Faites un clic droit sur la page et ouvrez le sous-menu **One Frame** pour **Zone visible**, **Zone sélectionnée** ou **Capturer un élément**.
 4. Réglez **Après capture** dans les **Paramètres** : **Éditeur**, **Presse-papiers** ou **Télécharger**.

@@ -17,7 +17,7 @@
     },
     {
       "q": "為什麼整頁截圖裡少了網站的頁首？",
-      "a": "<p>固定式頁首<em>會</em>出現——它在第一個圖塊被擷取，並且只在頂端合成一次。少數罕見的 <code>position: sticky</code> 寫法仍可能漏掉。如果你遇到了，請帶著頁面網址開一個 <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\">GitHub issue</a>。</p>"
+      "a": "<p>固定式頁首<em>會</em>出現——它在第一個圖塊被擷取，並且只在頂端合成一次。少數罕見的 <code>position: sticky</code> 寫法仍可能漏掉。如果你遇到了，請帶著頁面網址開一個 <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\">GitHub issue</a>。</p>"
     },
     {
       "q": "選取區域時可以捲動頁面嗎？",

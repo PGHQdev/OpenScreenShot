@@ -37,7 +37,7 @@ Firefox DevTools has a second route. Open the Web Console and type `:screenshot 
 
 The Firefox build of One Frame takes screenshots only. Tab recording is in the Chrome build. Its full-page mode scrolls the page, captures it in parts, and stitches the parts into one image, with fixed headers placed once at the top. Pages that scroll an inner element instead of the window work too.
 
-1. Install [One Frame from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) and pin its icon to the toolbar.
+1. Install [One Frame from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) and pin its icon to the toolbar.
 2. Open the page and scroll through it once so lazy-loaded images load, then return to the top.
 3. Click the One Frame icon and choose **Full Page** if the mode menu opens.
 4. Check the result in the editor, especially the top, the bottom, and any sticky navigation.

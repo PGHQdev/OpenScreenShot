@@ -28,7 +28,7 @@ One Frame is our product, and we list the cases where another tool fits better. 
 
 ## One Frame
 
-[One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) is free, has no paid tier, and publishes its [source on GitHub](https://github.com/pghqdev/OpenScreenShot) under the MIT license. It is in the Chrome Web Store and [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). One click on the toolbar icon starts a full-page capture; visible area, selected region, and element modes are on the right-click menu and keyboard shortcuts. See the [capture modes](/docs/#modes).
+[One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) is free, has no paid tier, and publishes its [source on GitHub](https://github.com/sqhome-jin/OpenScreenShot) under the MIT license. It is in the Chrome Web Store and [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/). One click on the toolbar icon starts a full-page capture; visible area, selected region, and element modes are on the right-click menu and keyboard shortcuts. See the [capture modes](/docs/#modes).
 
 The editor includes shapes, arrows, text, step numbers, blur with an opaque fill, spotlight, crop, and cut. Export is PNG, JPEG, WebP, or PDF as one page, fit to A4 or Letter, or split across pages. It asks for no host access at install. The Chrome build can [record a tab](/docs/#record) to MP4 or WebM; Chrome asks for tab capture the first time you record. The Firefox build takes screenshots only.
 

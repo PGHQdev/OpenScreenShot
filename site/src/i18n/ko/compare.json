@@ -70,7 +70,7 @@
     },
     {
       "feature": "읽을 수 있는 소스",
-      "oss": "github.com/pghqdev/OpenScreenShot",
+      "oss": "github.com/sqhome-jin/OpenScreenShot",
       "fpc": "없음",
       "gfp": "예전 GitHub 저장소, 배포 중인 바이너리와 다름"
     }

@@ -28,7 +28,7 @@ O One Frame é nosso produto, e listamos os casos em que outra ferramenta serve 
 
 ## One Frame
 
-O [One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) é grátis, não tem plano pago e publica o [código-fonte no GitHub](https://github.com/pghqdev/OpenScreenShot) sob a licença MIT. Ele está na Chrome Web Store e no [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). Um clique no ícone da barra de ferramentas inicia uma captura de página inteira; os modos de área visível, região selecionada e elemento ficam no menu do botão direito e nos atalhos de teclado. Veja os [modos de captura](/pt-br/docs/#modes).
+O [One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) é grátis, não tem plano pago e publica o [código-fonte no GitHub](https://github.com/sqhome-jin/OpenScreenShot) sob a licença MIT. Ele está na Chrome Web Store e no [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/). Um clique no ícone da barra de ferramentas inicia uma captura de página inteira; os modos de área visível, região selecionada e elemento ficam no menu do botão direito e nos atalhos de teclado. Veja os [modos de captura](/pt-br/docs/#modes).
 
 O editor inclui formas, setas, texto, números de passo, desfoque com preenchimento opaco, spotlight, recorte e corte. A exportação é em PNG, JPEG, WebP ou PDF em uma página, ajustado a A4 ou Letter, ou dividido em várias páginas. Ele não pede acesso de host na instalação. A versão para Chrome pode [gravar uma aba](/pt-br/docs/#record) em MP4 ou WebM; o Chrome pede permissão para capturar a aba na primeira gravação. A versão para Firefox só faz capturas de tela.
 

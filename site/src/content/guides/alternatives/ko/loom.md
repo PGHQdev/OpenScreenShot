@@ -42,7 +42,7 @@ One Frame은 스크린샷도 찍어요. 기본값인 **원클릭 Express 모드*
 
 ## 바꾸는 방법
 
-1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)에서 One Frame을 설치하세요. [Firefox 버전](https://addons.mozilla.org/firefox/addon/openscreenshot/)은 스크린샷만 캡처해요.
+1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)에서 One Frame을 설치하세요. [Firefox 버전](https://addons.mozilla.org/firefox/addon/one-frame/)은 스크린샷만 캡처해요.
 2. 아이콘을 툴바에 고정하세요.
 3. 팝업에서 **녹화**를 클릭하고 Chrome의 탭 캡처 요청을 수락하세요. 짧은 테이크를 녹화한 뒤 **내보내기**를 클릭하세요.
 4. 어느 탭에서든 `Alt+Shift+X`를 누르면 녹화가 중지돼요.

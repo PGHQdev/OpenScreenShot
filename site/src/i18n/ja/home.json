@@ -104,7 +104,7 @@
     "eyebrow": "開発者向け",
     "heading": "スクリプトや AI エージェントから",
     "headingMuted": "スクリーンショットを撮影。",
-    "name": "npm の <code>openscreenshot</code>",
+    "name": "npm の <code>one-frame</code>",
     "bullets": [
       "スクリプトと AI エージェント向けの独立した任意のツール",
       "ローカルにインストールされた Chrome を使用",

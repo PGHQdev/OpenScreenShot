@@ -42,7 +42,7 @@ L’enregistrement couvre un seul onglet. Cliquez sur **Enregistrer** dans le po
 
 ## Comment passer à One Frame
 
-1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). La version Firefox prend seulement des captures d’écran.
+1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) ou depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/). La version Firefox prend seulement des captures d’écran.
 2. Épinglez l’icône dans la barre d’outils.
 3. Cliquez sur l’icône sur une page. Avec le **Mode Express en un clic** par défaut, cela lance une capture **Page entière** et ouvre l’**Éditeur**. Faites un clic droit sur la page pour **Zone visible**, **Zone sélectionnée** et **Capturer un élément**.
 4. Réglez **Après capture** dans les **Paramètres** : **Éditeur**, **Presse-papiers** ou **Télécharger**.

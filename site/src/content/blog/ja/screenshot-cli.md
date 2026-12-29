@@ -10,7 +10,7 @@ updated: 2026-10-21
 One Frame CLI は、ローカルにインストールされた Chrome 互換ブラウザを使って、ウェブページを PNG としてキャプチャします。ブラウザ拡張機能とは別のパッケージです。Node.js、pnpm、Chrome がインストールされていれば、次を実行します。
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
+pnpm dlx one-frame shot https://example.com --out screenshot.png --full
 ```
 
 このコマンドは別のヘッドレス ブラウザを起動し、URL に移動して画像を書き込み、ブラウザを閉じます。普段使っているブラウザのタブやログイン済みのプロファイルには接続しません。
@@ -20,8 +20,8 @@ pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
 ビューポートのスクリーンショットでは、`--full` を省きます。幅のデフォルトは 1280 ピクセル、高さのデフォルトは 800 ピクセルです。レイアウトに特定のサイズが必要な場合は、両方を設定します。
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out desktop.png --width 1440 --height 900
-pnpm dlx openscreenshot shot https://example.com --out narrow.png --width 390 --height 844
+pnpm dlx one-frame shot https://example.com --out desktop.png --width 1440 --height 900
+pnpm dlx one-frame shot https://example.com --out narrow.png --width 390 --height 844
 ```
 
 幅には 200～3840、高さには 200～2160 の整数を指定できます。狭いビューポートでは、その幅でのレスポンシブ レイアウトを確認できます。ただし、スマートフォンのタッチ入力、デバイス ピクセル比、モバイル ブラウザはエミュレートしません。CLI はデスクトップのユーザー エージェントを使います。
@@ -35,7 +35,7 @@ pnpm dlx openscreenshot shot https://example.com --out narrow.png --width 390 --
 `--out -` は PNG のバイトを stdout に書き出します。
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out - > screenshot.png
+pnpm dlx one-frame shot https://example.com --out - > screenshot.png
 ```
 
 バイナリを壊さないリダイレクトを使ってください。ローカルでのキャプチャは常に PNG を出力します。出力に `capture.jpg` や `capture.pdf` という名前を付けても変換はされません。注釈付きの画像や PDF の出力には、[拡張機能のエディタ](/ja/docs/#export)を使ってください。CLI でほかの形式が必要な場合は、後述のとおり `--cloud` と `--format` を使ってください。
@@ -45,7 +45,7 @@ pnpm dlx openscreenshot shot https://example.com --out - > screenshot.png
 3 つのフラグで、スクリーンショットを撮る前にページ内のデータを黒い四角で覆います。そのため、墨消し前のピクセルが PNG に入ることはありません。対象を増やすには、各フラグを繰り返します。
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out safe.png \
+pnpm dlx one-frame shot https://example.com --out safe.png \
   --redact "#account-menu" --redact-pattern email,secret --redact-rect 0,0,200,40
 ```
 
@@ -60,19 +60,19 @@ pnpm dlx openscreenshot shot https://example.com --out safe.png \
 最初に一度サインインします。
 
 ```sh
-pnpm dlx openscreenshot auth login
+pnpm dlx one-frame auth login
 ```
 
-このコマンドは `ABCD-EFGH` のようなコードを表示し、ブラウザで `https://cloud.openscreenshot.app/device` を開きます。Cloud からメールで届くコードでサインインし、表示されたコードを承認してください。CLI は API キーを `~/.openscreenshot.json` に保存します。
+このコマンドは `ABCD-EFGH` のようなコードを表示し、ブラウザで `https://cloud.openscreenshot.app/device` を開きます。Cloud からメールで届くコードでサインインし、表示されたコードを承認してください。CLI は API キーを `~/.one-frame.json` に保存します。
 
 あとはキャプチャに `--cloud` を付けます。
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out page.png --full --cloud
-pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format pdf
+pnpm dlx one-frame shot https://example.com --out page.png --full --cloud
+pnpm dlx one-frame shot https://example.com --out page.pdf --cloud --format pdf
 ```
 
-`--cloud` を付けた場合、`--format` には `png`、`jpeg`、`webp`、`pdf`、`html`、`markdown` を指定できます。`--full`、`--width`、`--height` はローカル モードと同じように使えます。CLI は API キーを、まず `--key osc_live_…`、次に環境変数 `OPENSCREENSHOT_API_KEY`、最後に `auth login` が保存したキーの順で探します。別のベース URL を使うには、`--cloud <url>` または `OPENSCREENSHOT_CLOUD_URL` を指定します。
+`--cloud` を付けた場合、`--format` には `png`、`jpeg`、`webp`、`pdf`、`html`、`markdown` を指定できます。`--full`、`--width`、`--height` はローカル モードと同じように使えます。CLI は API キーを、まず `--key osc_live_…`、次に環境変数 `ONE_FRAME_API_KEY`、最後に `auth login` が保存したキーの順で探します。別のベース URL を使うには、`--cloud <url>` または `ONE_FRAME_CLOUD_URL` を指定します。
 
 墨消しのフラグも `--cloud` と一緒に使えます。Cloud のサーバーは、画像を返す前に黒い四角を描きます。墨消しには PNG 出力が必要です。どの要素にも一致しないセレクターがあると、キャプチャは失敗し、画像は返りません。
 
@@ -83,11 +83,11 @@ Cloud モードでは、URL とオプションが OpenScreenShot Cloud に送ら
 Chrome が見つからない場合は、インストールするか、`CHROME_PATH` にブラウザの実行ファイルを設定します。たとえば、Chromium が次のパスにインストールされている Linux システムでは、次のようにします。
 
 ```sh
-CHROME_PATH=/usr/bin/chromium pnpm dlx openscreenshot shot https://example.com --out screenshot.png
+CHROME_PATH=/usr/bin/chromium pnpm dlx one-frame shot https://example.com --out screenshot.png
 ```
 
 ページ移動は `networkidle2` を待ち、タイムアウトは 30 秒です。現在のコマンドには、独自の待機、セレクターの待機、Cookie、ログインのオプションはありません。また、キャプチャが成功しても、アプリケーションが正しく読み込まれたことの証明にはなりません。PNG を開いて、エラー ページ、読み込み中の状態、欠けているアセットがないか確認してください。
 
 終了コード 0 はキャプチャ コマンドが完了したこと、1 はキャプチャの失敗、2 は使い方の誤りまたは引数の検証エラーを示します。コマンドをつなげるときはこれらのコードを使い、そのうえで画像そのものを確認してください。
 
-繰り返し再現できる成果物については、[CI でのキャプチャ ガイド](/ja/blog/screenshots-for-ci/)をご覧ください。エージェントを使う手順については、[MCP のセットアップ ガイド](/ja/blog/screenshot-mcp-server/)をご覧ください。使えるフラグは [CLI のソース](https://github.com/pghqdev/OpenScreenShot/tree/main/mcp/src)を参照してください。
+繰り返し再現できる成果物については、[CI でのキャプチャ ガイド](/ja/blog/screenshots-for-ci/)をご覧ください。エージェントを使う手順については、[MCP のセットアップ ガイド](/ja/blog/screenshot-mcp-server/)をご覧ください。使えるフラグは [CLI のソース](https://github.com/sqhome-jin/OpenScreenShot/tree/main/mcp/src)を参照してください。

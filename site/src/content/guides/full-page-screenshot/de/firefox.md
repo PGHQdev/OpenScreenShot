@@ -33,7 +33,7 @@ Die Firefox-DevTools bieten einen zweiten Weg. Öffne die Web-Konsole und tippe 
 
 Die Firefox-Version von One Frame nimmt nur Screenshots auf. Tab-Aufnahmen gibt es in der Chrome-Version. Ihr Ganzseiten-Modus scrollt die Seite, nimmt sie in Teilen auf und setzt die Teile zu einem Bild zusammen, mit fixierten Kopfzeilen einmal oben. Seiten, die ein inneres Element statt des Fensters scrollen, funktionieren auch.
 
-1. Installiere [One Frame aus Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) und hefte das Symbol an die Symbolleiste an.
+1. Installiere [One Frame aus Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) und hefte das Symbol an die Symbolleiste an.
 2. Öffne die Seite und scrolle einmal durch, damit Bilder mit Lazy Loading laden, und kehre dann zum Anfang zurück.
 3. Klicke auf das One Frame-Symbol und wähle **Ganze Seite**, falls sich das Modusmenü öffnet.
 4. Prüfe das Ergebnis im Editor, besonders den Anfang, das Ende und jede fixierte Navigation.

@@ -42,7 +42,7 @@ La registrazione copre una scheda. Clicca **Registra** nel popup, scegli **Mic**
 
 ## Come passare a One Frame
 
-1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) o da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). La versione per Firefox cattura solo screenshot.
+1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) o da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/). La versione per Firefox cattura solo screenshot.
 2. Fissa l’icona alla barra degli strumenti.
 3. Clicca l’icona su una pagina. Con la **Modalità Express con un clic** predefinita, questo avvia una cattura **Pagina intera** e apre l’**Editor**. Fai clic con il tasto destro sulla pagina per **Area visibile**, **Regione selezionata** e **Cattura elemento**.
 4. Imposta **Dopo la cattura** nelle **Impostazioni**: **Editor**, **Appunti** o **Scarica**.

@@ -11,7 +11,7 @@ updated: 2026-10-09
 
 ## 逐步擷取頁面
 
-1. 從 [Chrome 線上應用程式商店安裝 One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)，並把它的圖示釘選到工具列。
+1. 從 [Chrome 線上應用程式商店安裝 One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)，並把它的圖示釘選到工具列。
 2. 開啟要擷取的頁面。關掉你不想出現在圖片裡的橫幅或對話框。
 3. 等你需要的內容載入完成。如果頁面的圖片是延遲載入的，請在開始前先把相關內容捲動瀏覽一遍。
 4. 點 One Frame 圖示。擷取完成前，請讓分頁保持原樣。

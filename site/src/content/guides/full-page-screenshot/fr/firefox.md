@@ -33,7 +33,7 @@ Les DevTools de Firefox offrent une deuxième méthode. Ouvrez la Console web et
 
 La version Firefox d’One Frame prend seulement des captures d’écran. L’enregistrement d’onglet est dans la version Chrome. Son mode pleine page fait défiler la page, la capture en plusieurs parties et assemble les parties en une seule image, avec les en-têtes fixes placés une seule fois en haut. Les pages qui font défiler un élément interne plutôt que la fenêtre fonctionnent aussi.
 
-1. Installez [One Frame depuis Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) et épinglez son icône dans la barre d’outils.
+1. Installez [One Frame depuis Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) et épinglez son icône dans la barre d’outils.
 2. Ouvrez la page et faites-la défiler une fois pour charger les images en chargement différé, puis revenez en haut.
 3. Cliquez sur l’icône One Frame et choisissez **Page entière** si le menu des modes s’ouvre.
 4. Vérifiez le résultat dans l’éditeur, en particulier le haut, le bas et toute navigation collante.

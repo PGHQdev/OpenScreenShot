@@ -10,7 +10,7 @@ updated: 2026-10-21
 One Frame CLI는 로컬에 설치된 Chrome 호환 브라우저를 사용해 웹페이지를 PNG로 캡처합니다. 브라우저 확장 프로그램과는 별개의 패키지입니다. Node.js, pnpm, Chrome이 설치되어 있다면 다음을 실행하세요.
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
+pnpm dlx one-frame shot https://example.com --out screenshot.png --full
 ```
 
 이 명령은 별도의 헤드리스 브라우저를 시작해 URL로 이동하고, 이미지를 기록한 뒤 브라우저를 닫습니다. 평소 사용하는 브라우저의 탭이나 로그인된 프로필에는 연결하지 않습니다.
@@ -20,8 +20,8 @@ pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
 뷰포트 스크린샷을 찍으려면 `--full`을 빼세요. 너비 기본값은 1280픽셀, 높이 기본값은 800픽셀입니다. 레이아웃에 특정 크기가 필요하다면 둘 다 지정하세요.
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out desktop.png --width 1440 --height 900
-pnpm dlx openscreenshot shot https://example.com --out narrow.png --width 390 --height 844
+pnpm dlx one-frame shot https://example.com --out desktop.png --width 1440 --height 900
+pnpm dlx one-frame shot https://example.com --out narrow.png --width 390 --height 844
 ```
 
 너비는 200부터 3840까지, 높이는 200부터 2160까지의 정수를 받습니다. 좁은 뷰포트는 해당 너비에서 반응형 레이아웃을 테스트합니다. 휴대폰의 터치 입력, 기기 픽셀 비율, 모바일 브라우저를 에뮬레이션하지는 않습니다. CLI는 데스크톱 사용자 에이전트를 사용합니다.
@@ -35,7 +35,7 @@ pnpm dlx openscreenshot shot https://example.com --out narrow.png --width 390 --
 `--out -`는 PNG 바이트를 stdout으로 출력합니다.
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out - > screenshot.png
+pnpm dlx one-frame shot https://example.com --out - > screenshot.png
 ```
 
 바이너리를 안전하게 다루는 리디렉션을 사용하세요. 로컬 캡처는 항상 PNG를 만듭니다. 출력 이름을 `capture.jpg`나 `capture.pdf`로 지정해도 형식이 변환되지 않습니다. 주석이 달린 이미지나 PDF 출력이 필요하다면 [확장 프로그램 편집기](/ko/docs/#export)를 사용하세요. CLI에서 다른 형식이 필요하면 아래 설명처럼 `--cloud`와 `--format`을 사용하세요.
@@ -45,7 +45,7 @@ pnpm dlx openscreenshot shot https://example.com --out - > screenshot.png
 세 가지 플래그는 스크린샷을 찍기 전에 페이지 안의 데이터를 검은 상자로 덮습니다. 따라서 가리기 전의 픽셀은 PNG에 담기지 않습니다. 대상을 더 추가하려면 각 플래그를 반복하세요.
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out safe.png \
+pnpm dlx one-frame shot https://example.com --out safe.png \
   --redact "#account-menu" --redact-pattern email,secret --redact-rect 0,0,200,40
 ```
 
@@ -60,19 +60,19 @@ pnpm dlx openscreenshot shot https://example.com --out safe.png \
 먼저 한 번 로그인하세요.
 
 ```sh
-pnpm dlx openscreenshot auth login
+pnpm dlx one-frame auth login
 ```
 
-명령은 `ABCD-EFGH` 같은 코드를 보여 주고 브라우저에서 `https://cloud.openscreenshot.app/device`를 엽니다. Cloud가 이메일로 보낸 코드로 로그인한 다음 코드를 승인하세요. CLI는 API 키를 `~/.openscreenshot.json`에 저장합니다.
+명령은 `ABCD-EFGH` 같은 코드를 보여 주고 브라우저에서 `https://cloud.openscreenshot.app/device`를 엽니다. Cloud가 이메일로 보낸 코드로 로그인한 다음 코드를 승인하세요. CLI는 API 키를 `~/.one-frame.json`에 저장합니다.
 
 그다음 캡처에 `--cloud`를 추가하세요.
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out page.png --full --cloud
-pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format pdf
+pnpm dlx one-frame shot https://example.com --out page.png --full --cloud
+pnpm dlx one-frame shot https://example.com --out page.pdf --cloud --format pdf
 ```
 
-`--cloud`를 사용하면 `--format`에 `png`, `jpeg`, `webp`, `pdf`, `html`, `markdown`을 지정할 수 있습니다. `--full`, `--width`, `--height`는 로컬 모드와 같이 동작합니다. CLI는 API 키를 `--key osc_live_…`, 환경 변수 `OPENSCREENSHOT_API_KEY`, `auth login`이 저장한 키 순서로 찾습니다. 다른 기본 URL을 쓰려면 `--cloud <url>` 또는 `OPENSCREENSHOT_CLOUD_URL`을 지정하세요.
+`--cloud`를 사용하면 `--format`에 `png`, `jpeg`, `webp`, `pdf`, `html`, `markdown`을 지정할 수 있습니다. `--full`, `--width`, `--height`는 로컬 모드와 같이 동작합니다. CLI는 API 키를 `--key osc_live_…`, 환경 변수 `ONE_FRAME_API_KEY`, `auth login`이 저장한 키 순서로 찾습니다. 다른 기본 URL을 쓰려면 `--cloud <url>` 또는 `ONE_FRAME_CLOUD_URL`을 지정하세요.
 
 가리기 플래그도 `--cloud`와 함께 동작합니다. Cloud 서버는 이미지를 반환하기 전에 검은 상자를 그립니다. 가리기에는 PNG 출력이 필요하며, 아무 요소와도 일치하지 않는 선택자가 있으면 캡처가 실패하고 이미지가 나오지 않습니다.
 
@@ -83,11 +83,11 @@ Cloud 모드에서는 URL과 옵션이 OpenScreenShot Cloud로 전송되고, 페
 Chrome을 찾을 수 없다면 Chrome을 설치하거나 `CHROME_PATH`를 브라우저 실행 파일로 설정하세요. 예를 들어 Chromium이 다음 경로에 설치된 Linux 시스템에서는 이렇게 실행합니다.
 
 ```sh
-CHROME_PATH=/usr/bin/chromium pnpm dlx openscreenshot shot https://example.com --out screenshot.png
+CHROME_PATH=/usr/bin/chromium pnpm dlx one-frame shot https://example.com --out screenshot.png
 ```
 
 페이지 이동은 30초 제한 시간으로 `networkidle2`를 기다립니다. 현재 명령에는 사용자 지정 대기, 선택자 대기, 쿠키, 로그인 옵션이 없습니다. 캡처에 성공했다고 해서 애플리케이션이 제대로 로드되었다는 뜻도 아닙니다. PNG에 오류 페이지, 로딩 상태, 누락된 리소스가 없는지 확인하세요.
 
 종료 코드 0은 캡처 명령이 완료되었음을, 1은 캡처 실패를, 2는 잘못된 사용법이나 유효성 검사에 걸린 인수를 뜻합니다. 명령을 연결할 때 이 코드를 사용하고, 그다음 이미지 자체를 검토하세요.
 
-반복 가능한 결과물이 필요하다면 [CI 캡처 가이드](/ko/blog/screenshots-for-ci/)를 읽어 보세요. 에이전트가 주도하는 작업 흐름은 [MCP 설정 가이드](/ko/blog/screenshot-mcp-server/)를 참고하세요. 사용 가능한 플래그는 [CLI 소스](https://github.com/pghqdev/OpenScreenShot/tree/main/mcp/src)가 기준입니다.
+반복 가능한 결과물이 필요하다면 [CI 캡처 가이드](/ko/blog/screenshots-for-ci/)를 읽어 보세요. 에이전트가 주도하는 작업 흐름은 [MCP 설정 가이드](/ko/blog/screenshot-mcp-server/)를 참고하세요. 사용 가능한 플래그는 [CLI 소스](https://github.com/sqhome-jin/OpenScreenShot/tree/main/mcp/src)가 기준입니다.

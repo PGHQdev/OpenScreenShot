@@ -104,7 +104,7 @@
     "eyebrow": "Für Entwickler",
     "heading": "Screenshots aufnehmen mit",
     "headingMuted": "Skripten und KI-Agenten.",
-    "name": "<code>openscreenshot</code> auf npm",
+    "name": "<code>one-frame</code> auf npm",
     "bullets": [
       "Ein separates, optionales Tool für Skripte und KI-Agenten",
       "Nutzt deine lokale Chrome-Installation",

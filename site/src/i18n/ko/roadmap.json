@@ -148,19 +148,19 @@
       {
         "version": "v2.5.2",
         "items": [
-          "<strong>CLI와 MCP에서 선택해 쓰는 OpenScreenShot Cloud</strong> — <code>openscreenshot auth login</code>은 브라우저에서 승인하는 코드로 로그인합니다. 그다음 CLI의 <code>--cloud</code>나 MCP 도구의 <code>cloud: true</code>로 OpenScreenShot Cloud에서 캡처를 렌더링합니다. 가리기도 지원합니다. 기본값은 여전히 로컬 모드입니다."
+          "<strong>CLI와 MCP에서 선택해 쓰는 OpenScreenShot Cloud</strong> — <code>one-frame auth login</code>은 브라우저에서 승인하는 코드로 로그인합니다. 그다음 CLI의 <code>--cloud</code>나 MCP 도구의 <code>cloud: true</code>로 OpenScreenShot Cloud에서 캡처를 렌더링합니다. 가리기도 지원합니다. 기본값은 여전히 로컬 모드입니다."
         ]
       },
       {
         "version": "v2.5.1",
         "items": [
-          "<strong><code>npx -y openscreenshot</code>이 MCP 서버를 시작</strong> — 인수 없이 stdin이 파이프로 연결되어 있으면, <code>openscreenshot</code> 패키지는 MCP 클라이언트와 카탈로그가 기대하는 대로 MCP 서버를 시작합니다. <code>openscreenshot serve</code>도 그대로 작동하고, 터미널에서는 여전히 CLI 사용법이 표시됩니다."
+          "<strong><code>npx -y one-frame</code>이 MCP 서버를 시작</strong> — 인수 없이 stdin이 파이프로 연결되어 있으면, <code>one-frame</code> 패키지는 MCP 클라이언트와 카탈로그가 기대하는 대로 MCP 서버를 시작합니다. <code>one-frame serve</code>도 그대로 작동하고, 터미널에서는 여전히 CLI 사용법이 표시됩니다."
         ]
       },
       {
         "version": "v2.5.0",
         "items": [
-          "<strong>CLI와 MCP 캡처의 가리기</strong> — <code>openscreenshot</code> CLI와 MCP 서버는 스크린샷을 찍기 전에 CSS 선택자, 이메일 주소, 전화번호, API 키, 픽셀 사각형을 검은 상자로 덮습니다. 선택자와 일치하는 요소가 없거나 캡처 중에 페이지가 대상을 움직이면 캡처는 이미지 없이 실패합니다."
+          "<strong>CLI와 MCP 캡처의 가리기</strong> — <code>one-frame</code> CLI와 MCP 서버는 스크린샷을 찍기 전에 CSS 선택자, 이메일 주소, 전화번호, API 키, 픽셀 사각형을 검은 상자로 덮습니다. 선택자와 일치하는 요소가 없거나 캡처 중에 페이지가 대상을 움직이면 캡처는 이미지 없이 실패합니다."
         ]
       },
       {
@@ -304,7 +304,7 @@
     "heading": "다음에 나올 기능을 정해 주세요.",
     "body": "사람들이 요청하는 것이 곧 만들어져요.",
     "button": "기능 제안하기",
-    "fine": "직접 만들어 보고 싶나요? 풀 리퀘스트를 환영해요. <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">기여 가이드</a>를 확인하세요."
+    "fine": "직접 만들어 보고 싶나요? 풀 리퀘스트를 환영해요. <a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">기여 가이드</a>를 확인하세요."
   },
   "priorities": {
     "heading": "다음 우선순위 제안",

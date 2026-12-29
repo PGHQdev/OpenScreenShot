@@ -16,9 +16,9 @@ Installa prima Node.js, pnpm e un browser compatibile con Chrome. Aggiungi una v
 ```json
 {
   "mcpServers": {
-    "openscreenshot": {
+    "one-frame": {
       "command": "pnpm",
-      "args": ["dlx", "openscreenshot"]
+      "args": ["dlx", "one-frame"]
     }
   }
 }
@@ -74,7 +74,7 @@ Aggiungi `cloud: true` per renderizzare la pagina su [OpenScreenShot Cloud](http
 { "url": "https://example.com", "fullPage": true, "cloud": true }
 ```
 
-La modalità Cloud richiede una chiave API. Esegui una volta `pnpm dlx openscreenshot auth login` per salvarne una, oppure imposta `OPENSCREENSHOT_API_KEY` nella configurazione dell’ambiente del server, nel client. `redact` funziona in entrambe le modalità. In modalità Cloud, il server di Cloud disegna i riquadri neri prima di restituire l’immagine.
+La modalità Cloud richiede una chiave API. Esegui una volta `pnpm dlx one-frame auth login` per salvarne una, oppure imposta `ONE_FRAME_API_KEY` nella configurazione dell’ambiente del server, nel client. `redact` funziona in entrambe le modalità. In modalità Cloud, il server di Cloud disegna i riquadri neri prima di restituire l’immagine.
 
 Cloud offre anche un endpoint MCP remoto via Streamable HTTP all’indirizzo `https://cloud.openscreenshot.app/mcp`, con lo stesso strumento `capture_screenshot`. Invia la chiave API in un header `Authorization: Bearer <key>`. Usalo con i client che accettano solo URL MCP remoti. Il piano gratuito offre 100 catture al mese senza carta; la [pagina dei prezzi](https://cloud.openscreenshot.app/pricing) elenca gli altri piani.
 
@@ -88,4 +88,4 @@ Chiedi all’agente di identificare cosa è visibile davvero nell’immagine res
 
 Per impostazione predefinita, lo screenshot viene generato in locale e restituito al client MCP. Se quel client usa un modello ospitato, può trasmettere l’immagine restituita al fornitore del modello secondo le proprie impostazioni. La cattura locale non implica che l’intera conversazione con l’agente resti sul dispositivo. Usa `redact` per i dati che non devono arrivare al fornitore. Con `cloud: true`, l’URL e le opzioni vanno a OpenScreenShot Cloud, e la pagina viene renderizzata sui suoi server; vedi l’[informativa sulla privacy di Cloud](https://cloud.openscreenshot.app/privacy).
 
-Per catture automatiche con dimensioni prevedibili, vedi [screenshot per la CI](/it/blog/screenshots-for-ci/). La [skill di cattura per agenti](/skills/capture-screenshot.md) e il [sorgente del server](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts) forniscono le istruzioni pensate per le macchine e la definizione dello strumento.
+Per catture automatiche con dimensioni prevedibili, vedi [screenshot per la CI](/it/blog/screenshots-for-ci/). La [skill di cattura per agenti](/skills/capture-screenshot.md) e il [sorgente del server](https://github.com/sqhome-jin/OpenScreenShot/blob/main/mcp/src/serve.ts) forniscono le istruzioni pensate per le macchine e la definizione dello strumento.

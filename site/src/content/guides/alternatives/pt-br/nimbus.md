@@ -42,7 +42,7 @@ A gravação cobre uma aba. Clique em **Gravar** no popup, escolha **Mic**, **So
 
 ## Como mudar
 
-1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). A versão para Firefox só faz capturas de tela.
+1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) ou pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/). A versão para Firefox só faz capturas de tela.
 2. Fixe o ícone na barra de ferramentas.
 3. Clique no ícone em uma página. Com o **Modo Express de um clique** padrão, isso inicia uma captura de **Página inteira** e abre o **Editor**. Clique com o botão direito na página para **Área visível**, **Região selecionada** e **Capturar elemento**.
 4. Defina **Após capturar** em **Configurações**: **Editor**, **Copiar** ou **Baixar**.

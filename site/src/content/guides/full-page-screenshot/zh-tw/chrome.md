@@ -31,7 +31,7 @@ Chrome 不用擴充功能也能擷取整頁截圖，但只能從 DevTools 進行
 
 One Frame 會逐個可視區域捲動網頁，擷取每個部分，再把各部分拼接成一張圖片。它會在第一個部分擷取固定式頁首，並只在頂端放置一次。捲動的是內部元素而非視窗的網頁也可以。高度超過 32,000 裝置像素的網頁會儲存成最多六張圖片。
 
-1. [從 Chrome 線上應用程式商店安裝 One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)，並把它的圖示固定到工具列。
+1. [從 Chrome 線上應用程式商店安裝 One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)，並把它的圖示固定到工具列。
 2. 開啟網頁並點圖示，或按 `Ctrl+Shift+S`（macOS 上是 `⌘⇧S`）。
 3. 在編輯器中檢查結果，特別是頂端、底部和任何黏性導覽列。
 4. 點**儲存圖片**，然後選擇 PNG、JPEG、WebP 或 PDF。旁邊的**複製**和 **PDF** 一鍵即可完成。

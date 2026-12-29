@@ -19,7 +19,7 @@ The full page screenshot you can actually audit.
 
 Click the icon. Get the entire scrolling page. Annotate, export PNG or PDF, done.
 
-One Frame is MIT-licensed, 100 percent private, and asks for no standing access to the sites you visit. No account, no watermark, no uploads, no telemetry. It works with Wi-Fi off. Read the source: https://github.com/pghqdev/OpenScreenShot
+One Frame is MIT-licensed, 100 percent private, and asks for no standing access to the sites you visit. No account, no watermark, no uploads, no telemetry. It works with Wi-Fi off. Read the source: https://github.com/sqhome-jin/OpenScreenShot
 
 HOW IT WORKS
 - Click the One Frame icon. The page scrolls and stitches itself into one image.
@@ -42,7 +42,7 @@ MORE (when you need it)
 
 One Frame is free and open source.
 Website: https://openscreenshot.app
-Source: https://github.com/pghqdev/OpenScreenShot
+Source: https://github.com/sqhome-jin/OpenScreenShot
 Privacy: https://openscreenshot.app/privacy/
 ```
 

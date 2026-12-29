@@ -47,7 +47,7 @@ L’accès demandé à l’installation est plus restreint. One Frame utilise `a
 
 ## Comment passer à One Frame
 
-1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) ou depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Épinglez l’icône dans la barre d’outils.
 3. Faites une première capture. Un clic sur l’icône lance une capture **Page entière** avec le **Mode Express en un clic** par défaut. Pour une zone, utilisez `Ctrl+Shift+E` ou le menu du clic droit.
 4. Réglez **Après capture** dans les **Paramètres** : **Presse-papiers** pour coller tout de suite, **Éditeur** pour annoter, ou **Télécharger** pour enregistrer un PNG.

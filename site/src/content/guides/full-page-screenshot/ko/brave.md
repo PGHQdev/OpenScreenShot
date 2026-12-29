@@ -33,7 +33,7 @@ Brave 1.75 이상에서는 `Ctrl+Shift+S`(macOS에서는 `Shift+Cmd+S`)가 Brave
 
 One Frame은 페이지를 뷰포트 단위로 스크롤하면서 부분들을 하나의 이미지로 이어 붙여요. 고정 헤더는 맨 위에 한 번만 캡처되고, 내부 요소가 스크롤되는 페이지도 동작해요. 높이가 32,000 기기 픽셀을 넘는 페이지는 최대 여섯 개의 이미지로 저장돼요.
 
-1. Brave에서 [One Frame 페이지](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)를 열고 확장 프로그램을 추가하세요. Brave는 [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/)에서 Chrome 웹 스토어 설치를 설명해요.
+1. Brave에서 [One Frame 페이지](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)를 열고 확장 프로그램을 추가하세요. Brave는 [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/)에서 Chrome 웹 스토어 설치를 설명해요.
 2. One Frame 아이콘을 툴바에 고정하세요.
 3. 페이지를 열고 아이콘을 클릭하세요. 기본 설정에서는 전체 페이지 캡처가 시작되고 결과가 편집기에서 열려요.
 4. 맨 위, 맨 아래, 고정 내비게이션을 확인하세요.

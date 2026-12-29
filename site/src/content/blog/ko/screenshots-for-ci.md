@@ -14,10 +14,10 @@ CI에서 One Frame CLI를 사용해 실행 중인 애플리케이션의 PNG를 �
 이미 pnpm을 사용하는 프로젝트라면 CLI를 개발 의존성으로 추가하고, 그에 따른 매니페스트와 lockfile 변경 사항을 커밋하세요.
 
 ```sh
-pnpm add -D -E openscreenshot
+pnpm add -D -E one-frame
 ```
 
-CI에서는 프로젝트의 고정된 lockfile로 의존성을 설치하세요. 이 패키지는 `puppeteer-core`를 사용하며 브라우저를 다운로드하지 않으므로, 러너에 Chrome이나 Chromium도 있어야 합니다. 실행 파일이 지원되는 기본 위치에 없다면 `CHROME_PATH`를 설정하세요. 브라우저가 없는 러너에서는 `--cloud`로 OpenScreenShot Cloud에서 페이지를 렌더링할 수 있으며, API 키는 `OPENSCREENSHOT_API_KEY`에 넣습니다. Cloud 서버는 러너의 `127.0.0.1` 주소에 접근할 수 없으므로, 배포된 URL에 사용하세요.
+CI에서는 프로젝트의 고정된 lockfile로 의존성을 설치하세요. 이 패키지는 `puppeteer-core`를 사용하며 브라우저를 다운로드하지 않으므로, 러너에 Chrome이나 Chromium도 있어야 합니다. 실행 파일이 지원되는 기본 위치에 없다면 `CHROME_PATH`를 설정하세요. 브라우저가 없는 러너에서는 `--cloud`로 OpenScreenShot Cloud에서 페이지를 렌더링할 수 있으며, API 키는 `ONE_FRAME_API_KEY`에 넣습니다. Cloud 서버는 러너의 `127.0.0.1` 주소에 접근할 수 없으므로, 배포된 URL에 사용하세요.
 
 캡처를 비교할 때는 브라우저 버전, 글꼴, 뷰포트, 애플리케이션 데이터, 패키지 버전을 일정하게 유지하세요. 애플리케이션 코드가 바뀌지 않았더라도 글꼴이나 브라우저 렌더러가 바뀌면 이미지가 달라질 수 있습니다.
 
@@ -27,8 +27,8 @@ CI에서는 프로젝트의 고정된 lockfile로 의존성을 설치하세요. 
 
 ```sh
 mkdir -p artifacts
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
 ```
 
 이 명령은 뷰포트 캡처를 만듭니다. 페이지 전체를 검토하려면 `--full`을 추가하세요. CI 아티팩트 업로드 단계에 `artifacts/` 디렉터리를 지정하면, 검토자가 풀 리퀘스트나 릴리스와 함께 파일을 열어 볼 수 있습니다.

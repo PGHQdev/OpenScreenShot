@@ -148,19 +148,19 @@
       {
         "version": "v2.5.2",
         "items": [
-          "<strong>CLI 和 MCP 可选用 OpenScreenShot Cloud</strong> — <code>openscreenshot auth login</code> 使用你在浏览器中批准的代码登录。之后，CLI 的 <code>--cloud</code> 或 MCP 工具的 <code>cloud: true</code> 会在 OpenScreenShot Cloud 上渲染截图，并支持遮盖功能。默认仍为本地模式。"
+          "<strong>CLI 和 MCP 可选用 OpenScreenShot Cloud</strong> — <code>one-frame auth login</code> 使用你在浏览器中批准的代码登录。之后，CLI 的 <code>--cloud</code> 或 MCP 工具的 <code>cloud: true</code> 会在 OpenScreenShot Cloud 上渲染截图，并支持遮盖功能。默认仍为本地模式。"
         ]
       },
       {
         "version": "v2.5.1",
         "items": [
-          "<strong><code>npx -y openscreenshot</code> 启动 MCP 服务器</strong> — 在不带参数且标准输入（stdin）来自管道时，<code>openscreenshot</code> 包会按 MCP 客户端和服务器目录的预期启动 MCP 服务器。<code>openscreenshot serve</code> 仍然可用，终端也仍然会显示 CLI 用法。"
+          "<strong><code>npx -y one-frame</code> 启动 MCP 服务器</strong> — 在不带参数且标准输入（stdin）来自管道时，<code>one-frame</code> 包会按 MCP 客户端和服务器目录的预期启动 MCP 服务器。<code>one-frame serve</code> 仍然可用，终端也仍然会显示 CLI 用法。"
         ]
       },
       {
         "version": "v2.5.0",
         "items": [
-          "<strong>CLI 和 MCP 截图的遮盖功能</strong> — <code>openscreenshot</code> CLI 和 MCP 服务器会在截图前用黑色方块遮盖 CSS 选择器、电子邮件地址、电话号码、API 密钥和像素矩形。如果选择器没有匹配任何内容，或页面在截图过程中移动了目标，截图会失败，且不生成图片。"
+          "<strong>CLI 和 MCP 截图的遮盖功能</strong> — <code>one-frame</code> CLI 和 MCP 服务器会在截图前用黑色方块遮盖 CSS 选择器、电子邮件地址、电话号码、API 密钥和像素矩形。如果选择器没有匹配任何内容，或页面在截图过程中移动了目标，截图会失败，且不生成图片。"
         ]
       },
       {
@@ -304,7 +304,7 @@
     "heading": "决定下一个发布什么。",
     "body": "大家要什么，就做什么。",
     "button": "提出功能建议",
-    "fine": "想亲手实现其中一个？欢迎 Pull Request。参见<a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">贡献指南</a>。"
+    "fine": "想亲手实现其中一个？欢迎 Pull Request。参见<a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">贡献指南</a>。"
   },
   "priorities": {
     "heading": "建议的下一步优先事项",

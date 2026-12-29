@@ -21,8 +21,8 @@
     "heading": "Obtenir de l’aide",
     "intro": "Si vous rencontrez un bug, avez une idée de fonctionnalité ou besoin d’aide sur un point non couvert ici :",
     "items": [
-      "<strong>Ouvrez un ticket GitHub</strong> — <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/pghqdev/OpenScreenShot/issues</a>",
-      "<strong>Contribuez</strong> — l’extension est sous licence MIT. Les pull requests sont bienvenues. Voir <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>."
+      "<strong>Ouvrez un ticket GitHub</strong> — <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/sqhome-jin/OpenScreenShot/issues</a>",
+      "<strong>Contribuez</strong> — l’extension est sous licence MIT. Les pull requests sont bienvenues. Voir <a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>."
     ]
   },
   "cta": {

@@ -44,7 +44,7 @@ Para ocultar datos, usa **Desenfocar** (`B`) con el relleno **Sólido**, que cub
 
 ## Cómo cambiar
 
-1. Instala One Frame desde la [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) o desde [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Instala One Frame desde la [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) o desde [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Fija el icono en la barra de herramientas.
 3. Haz clic en el icono en una página larga. Con el **Modo Express de un clic** por defecto, esto inicia una captura de **Página completa** y abre el **Editor**. Haz clic derecho en la página y abre el submenú **One Frame** para **Área visible**, **Región** o **Capturar elemento**.
 4. Configura **Tras capturar** en **Ajustes**: **Editor**, **Portapapeles** o **Descargar**.

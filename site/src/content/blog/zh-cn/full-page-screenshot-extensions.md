@@ -28,7 +28,7 @@ One Frame 是我们的产品，我们也列出了其他工具更合适的情况�
 
 ## One Frame
 
-[One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 免费，没有付费层级，并以 MIT 许可证在 [GitHub 上公开源代码](https://github.com/pghqdev/OpenScreenShot)。它已上架 Chrome 应用商店 和 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)。点击一次工具栏图标即可开始整页截图；可见区域、选定区域和元素模式在右键菜单和键盘快捷键中。见[截图模式](/zh-cn/docs/#modes)。
+[One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) 免费，没有付费层级，并以 MIT 许可证在 [GitHub 上公开源代码](https://github.com/sqhome-jin/OpenScreenShot)。它已上架 Chrome 应用商店 和 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/)。点击一次工具栏图标即可开始整页截图；可见区域、选定区域和元素模式在右键菜单和键盘快捷键中。见[截图模式](/zh-cn/docs/#modes)。
 
 编辑器包含形状、箭头、文字、步骤编号、带不透明填充的模糊、Spotlight（聚光）、裁剪和 Cut（裁切）。导出格式为 PNG、JPEG、WebP 或 PDF，PDF 可为单页、适配 A4 或 Letter，或拆分为多页。它在安装时不请求任何主机权限。Chrome 版可以[录制标签页](/zh-cn/docs/#record)并导出为 MP4 或 WebM；第一次录制时，Chrome 会请求标签页捕获权限。Firefox 版只能截图。
 

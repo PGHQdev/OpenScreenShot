@@ -14,10 +14,10 @@ CI で One Frame CLI を使うと、実行中のアプリケーションの PNG 
 すでに pnpm を使っているプロジェクトでは、CLI を開発用の依存関係として追加し、マニフェストとロックファイルの変更をコミットします。
 
 ```sh
-pnpm add -D -E openscreenshot
+pnpm add -D -E one-frame
 ```
 
-CI では、プロジェクトのロックファイルを固定したまま (frozen lockfile) 依存関係をインストールします。このパッケージは `puppeteer-core` を使い、ブラウザをダウンロードしないため、ランナーには Chrome または Chromium も必要です。実行ファイルが対応するデフォルトの場所にない場合は、`CHROME_PATH` を設定します。ブラウザのないランナーでは、`--cloud` を付けると OpenScreenShot Cloud でページをレンダリングできます。API キーは `OPENSCREENSHOT_API_KEY` に設定します。Cloud のサーバーはランナー上の `127.0.0.1` のアドレスには接続できないため、デプロイ済みの URL に使ってください。
+CI では、プロジェクトのロックファイルを固定したまま (frozen lockfile) 依存関係をインストールします。このパッケージは `puppeteer-core` を使い、ブラウザをダウンロードしないため、ランナーには Chrome または Chromium も必要です。実行ファイルが対応するデフォルトの場所にない場合は、`CHROME_PATH` を設定します。ブラウザのないランナーでは、`--cloud` を付けると OpenScreenShot Cloud でページをレンダリングできます。API キーは `ONE_FRAME_API_KEY` に設定します。Cloud のサーバーはランナー上の `127.0.0.1` のアドレスには接続できないため、デプロイ済みの URL に使ってください。
 
 キャプチャを比較するときは、ブラウザのバージョン、フォント、ビューポート、アプリケーションのデータ、パッケージのバージョンを固定してください。アプリケーションのコードが変わっていなくても、フォントやブラウザのレンダラーが変わると画像が変わることがあります。
 
@@ -27,8 +27,8 @@ CI では、プロジェクトのロックファイルを固定したまま (fro
 
 ```sh
 mkdir -p artifacts
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
 ```
 
 これらのコマンドはビューポートをキャプチャします。ページ全体をレビューするには `--full` を追加します。CI の成果物アップロードのステップに `artifacts/` ディレクトリを渡すと、レビュー担当者はプル リクエストやリリースと並べてファイルを開けます。

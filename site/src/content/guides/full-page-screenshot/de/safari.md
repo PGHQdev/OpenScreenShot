@@ -38,7 +38,7 @@ Apple dokumentiert nicht, ob eine Aufnahme von `<html>` den Inhalt unterhalb des
 
 ## Mit One Frame
 
-One Frame ist für Safari nicht verfügbar. Hast du Chrome, Firefox, Edge, Brave, Opera, Vivaldi oder Arc auf demselben Mac, öffne die Seite dort und nutze die Erweiterung. Chrome und die anderen Chromium-Browser installieren sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox installiert sie von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+One Frame ist für Safari nicht verfügbar. Hast du Chrome, Firefox, Edge, Brave, Opera, Vivaldi oder Arc auf demselben Mac, öffne die Seite dort und nutze die Erweiterung. Chrome und die anderen Chromium-Browser installieren sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). Firefox installiert sie von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 
 1. Installiere One Frame im anderen Browser und hefte das Symbol an die Symbolleiste an.
 2. Öffne die Seite und klicke auf das Symbol. In Chrome startet auch `⌘⇧S` eine Ganzseiten-Aufnahme.

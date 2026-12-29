@@ -41,7 +41,7 @@ One Frame — наш продукт. Сведения о Snagit на этой с
 
 ## Как перейти
 
-1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Закрепите значок на панели инструментов.
 3. Нажмите значок на длинной странице. В режиме по умолчанию **Режим Express в один клик** это запускает снимок **Вся страница** и открывает **Редактор**.
 4. Задайте **После съёмки** в **Настройки**: **Редактор** для аннотаций, **Буфер обмена** для немедленной вставки или **Скачать** для сохранения PNG.

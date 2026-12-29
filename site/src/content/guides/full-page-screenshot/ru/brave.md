@@ -33,7 +33,7 @@ published: 2026-10-09
 
 One Frame прокручивает страницу экран за экраном и склеивает части в одно изображение. Фиксированные шапки снимаются один раз сверху, а страницы, где прокручивается внутренний элемент, тоже работают. Страница выше 32 000 физических пикселей сохраняется в виде не более чем шести изображений.
 
-1. Откройте [страницу One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) в Brave и добавьте расширение. Brave объясняет установку из Chrome Web Store в статье [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
+1. Откройте [страницу One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) в Brave и добавьте расширение. Brave объясняет установку из Chrome Web Store в статье [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
 2. Закрепите значок One Frame на панели инструментов.
 3. Откройте страницу и нажмите на значок. С настройками по умолчанию начнётся съёмка всей страницы, и результат откроется в редакторе.
 4. Проверьте верх, низ и закреплённую навигацию.

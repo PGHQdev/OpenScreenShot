@@ -31,7 +31,7 @@ Non esiste una singola scorciatoia per l’intera sequenza. Google non documenta
 
 One Frame scorre la pagina una schermata alla volta, cattura ogni parte e unisce le parti in un’unica immagine. Cattura le intestazioni fisse nella prima parte e le inserisce una sola volta in cima. Funzionano anche le pagine che fanno scorrere un elemento interno invece della finestra. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
 
-1. Installa [One Frame dal Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) e fissa la sua icona alla barra degli strumenti.
+1. Installa [One Frame dal Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) e fissa la sua icona alla barra degli strumenti.
 2. Apri la pagina e clicca l’icona, oppure premi `Ctrl+Shift+S` (`⌘⇧S` su macOS).
 3. Controlla il risultato nell’editor, soprattutto la parte iniziale, la parte finale e ogni barra di navigazione fissa.
 4. Clicca **Salva immagine** e scegli PNG, JPEG, WebP o PDF. **Copia** e **PDF** accanto completano l’operazione con un clic.

@@ -6,7 +6,7 @@ import { z } from 'zod';
  * Capture destinations.
  *
  * CLI mode still captures localhost and private networks, which the README
- * advertises. MCP mode does not, unless OPENSCREENSHOT_ALLOW_PRIVATE is set,
+ * advertises. MCP mode does not, unless ONE_FRAME_ALLOW_PRIVATE is set,
  * because an agent can be talked into fetching them. Cloud metadata ranges
  * are refused in both modes.
  */
@@ -20,7 +20,7 @@ export const CLI_POLICY: CapturePolicy = { mode: 'cli', allowPrivate: true };
 export function mcpPolicy(env: NodeJS.ProcessEnv = process.env): CapturePolicy {
   return {
     mode: 'mcp',
-    allowPrivate: /^(1|true|yes)$/i.test(env.OPENSCREENSHOT_ALLOW_PRIVATE ?? ''),
+    allowPrivate: /^(1|true|yes)$/i.test(env.ONE_FRAME_ALLOW_PRIVATE ?? ''),
   };
 }
 
@@ -223,8 +223,8 @@ export function chromeSandboxOff(
   explicit = false,
   mode: 'cli' | 'mcp' = 'cli',
 ): string | undefined {
-  if (explicit || /^(1|true|yes)$/i.test(env.OPENSCREENSHOT_NO_SANDBOX ?? '')) {
-    return 'requested with --no-sandbox or OPENSCREENSHOT_NO_SANDBOX';
+  if (explicit || /^(1|true|yes)$/i.test(env.ONE_FRAME_NO_SANDBOX ?? '')) {
+    return 'requested with --no-sandbox or ONE_FRAME_NO_SANDBOX';
   }
   if (typeof process.getuid === 'function' && process.getuid() === 0) return 'running as root';
   if (mode === 'cli' && env.CI && env.CI !== '0' && env.CI !== 'false') return 'CI environment';
@@ -265,7 +265,7 @@ export function explainChromeLaunchError(err: unknown, sandboxDisabled: boolean)
   const message = err instanceof Error ? err.message : String(err);
   if (!sandboxDisabled && /sandbox/i.test(message)) {
     return new Error(
-      `${message}\nThe renderer sandbox is on. If this machine cannot use it, pass --no-sandbox or set OPENSCREENSHOT_NO_SANDBOX=1.`,
+      `${message}\nThe renderer sandbox is on. If this machine cannot use it, pass --no-sandbox or set ONE_FRAME_NO_SANDBOX=1.`,
       err instanceof Error ? { cause: err } : undefined,
     );
   }

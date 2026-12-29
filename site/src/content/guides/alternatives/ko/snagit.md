@@ -41,7 +41,7 @@ One Frame에서는 개인 정보 항목을 하나씩 직접 덮어야 해요. **
 
 ## 바꾸는 방법
 
-1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에서 One Frame을 설치하세요.
+1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/)에서 One Frame을 설치하세요.
 2. 아이콘을 툴바에 고정하세요.
 3. 긴 페이지에서 아이콘을 클릭하세요. 기본값인 **원클릭 Express 모드**에서는 **전체 페이지** 캡처가 시작되고 **편집기**가 열려요.
 4. **설정**에서 **캡처 후**를 정하세요. 주석을 달려면 **편집기**, 바로 붙여넣으려면 **클립보드**, PNG를 저장하려면 **다운로드**를 고르세요.

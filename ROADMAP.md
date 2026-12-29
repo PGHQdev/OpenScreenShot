@@ -5,7 +5,7 @@ core promise: **100% local, no servers, no accounts, no new data collection.** T
 and MCP server run locally by default and use OpenScreenShot Cloud only when you ask.
 Roadmap items are not commitments or dated promises — votes, feedback, and pull
 requests are all welcome (see [CONTRIBUTING.md](./CONTRIBUTING.md)), and
-[open an issue](https://github.com/pghqdev/OpenScreenShot/issues) to champion an idea.
+[open an issue](https://github.com/sqhome-jin/OpenScreenShot/issues) to champion an idea.
 
 **Status legend:** 🧭 exploring · 📋 planned · 🚧 in progress · ✅ shipped
 
@@ -117,7 +117,7 @@ remain browser-dependent.
 | ---------------------------------------------------------- | ------- |
 | macOS-inspired One Frame redesign and brand                | v1.0.0  |
 | Optional OpenScreenShot Cloud mode for the CLI and MCP     | v2.5.2  |
-| `npx -y openscreenshot` starts the MCP server              | v2.5.1  |
+| `npx -y one-frame` starts the MCP server                   | v2.5.1  |
 | Redaction for CLI and MCP captures                         | v2.5.0  |
 | Split very long pages into several images                  | v2.4.0  |
 | Clear error for local files without file access            | v2.4.0  |

@@ -16,9 +16,9 @@ One Frame은 `capture_screenshot`이라는 도구 하나를 제공하는 로컬 
 ```json
 {
   "mcpServers": {
-    "openscreenshot": {
+    "one-frame": {
       "command": "pnpm",
-      "args": ["dlx", "openscreenshot"]
+      "args": ["dlx", "one-frame"]
     }
   }
 }
@@ -74,7 +74,7 @@ Chrome이 일반적이지 않은 위치에 설치되어 있다면 클라이언�
 { "url": "https://example.com", "fullPage": true, "cloud": true }
 ```
 
-Cloud 모드에는 API 키가 필요합니다. `pnpm dlx openscreenshot auth login`을 한 번 실행해 키를 저장하거나, 클라이언트의 서버 환경 설정에 `OPENSCREENSHOT_API_KEY`를 지정하세요. `redact`는 두 모드에서 모두 동작합니다. Cloud 모드에서는 Cloud 서버가 이미지를 반환하기 전에 검은 상자를 그립니다.
+Cloud 모드에는 API 키가 필요합니다. `pnpm dlx one-frame auth login`을 한 번 실행해 키를 저장하거나, 클라이언트의 서버 환경 설정에 `ONE_FRAME_API_KEY`를 지정하세요. `redact`는 두 모드에서 모두 동작합니다. Cloud 모드에서는 Cloud 서버가 이미지를 반환하기 전에 검은 상자를 그립니다.
 
 Cloud는 `https://cloud.openscreenshot.app/mcp`에서 Streamable HTTP 원격 MCP 엔드포인트도 제공하며, 도구는 같은 `capture_screenshot`입니다. API 키는 `Authorization: Bearer <key>` 헤더로 보내세요. 원격 MCP URL만 받는 클라이언트에서 이 엔드포인트를 사용하세요. 무료 플랜은 카드 없이 월 100회 캡처를 제공하며, 다른 플랜은 [요금 페이지](https://cloud.openscreenshot.app/pricing)에 있습니다.
 
@@ -88,4 +88,4 @@ Cloud는 `https://cloud.openscreenshot.app/mcp`에서 Streamable HTTP 원격 MCP
 
 기본적으로 스크린샷은 로컬에서 생성되어 MCP 클라이언트로 반환됩니다. 그 클라이언트가 호스팅된 모델을 사용한다면, 클라이언트 자체 설정에 따라 반환된 이미지를 모델 제공업체로 전송할 수 있습니다. 로컬에서 캡처한다고 해서 에이전트와의 대화 전체가 기기에 머문다는 뜻은 아닙니다. 제공업체에 전달되면 안 되는 데이터에는 `redact`를 사용하세요. `cloud: true`를 사용하면 URL과 옵션이 OpenScreenShot Cloud로 전송되고, 페이지는 Cloud 서버에서 렌더링됩니다. [Cloud 개인정보 처리방침](https://cloud.openscreenshot.app/privacy)을 참고하세요.
 
-크기가 예측 가능한 자동 캡처는 [CI용 스크린샷](/ko/blog/screenshots-for-ci/)을 참고하세요. [에이전트 캡처 스킬](/skills/capture-screenshot.md)과 [서버 소스](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts)에 기계용 지침과 도구 정의가 있습니다.
+크기가 예측 가능한 자동 캡처는 [CI용 스크린샷](/ko/blog/screenshots-for-ci/)을 참고하세요. [에이전트 캡처 스킬](/skills/capture-screenshot.md)과 [서버 소스](https://github.com/sqhome-jin/OpenScreenShot/blob/main/mcp/src/serve.ts)에 기계용 지침과 도구 정의가 있습니다.

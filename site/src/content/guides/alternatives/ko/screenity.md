@@ -37,7 +37,7 @@ One Frame은 저희 제품이에요. 이 페이지의 Screenity 관련 사실은
 
 ## 바꾸는 방법
 
-1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)에서 One Frame을 설치하세요. [Firefox 버전](https://addons.mozilla.org/firefox/addon/openscreenshot/)은 스크린샷만 캡처해요.
+1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)에서 One Frame을 설치하세요. [Firefox 버전](https://addons.mozilla.org/firefox/addon/one-frame/)은 스크린샷만 캡처해요.
 2. 아이콘을 툴바에 고정하세요.
 3. 첫 스크린샷을 찍어 보세요. 페이지에서 아이콘을 클릭하고 **편집기**에서 결과를 확인하세요.
 4. 팝업에서 **녹화**를 클릭하고 Chrome의 탭 캡처 요청을 수락하세요. 짧은 테이크를 녹화하고 내보내세요.

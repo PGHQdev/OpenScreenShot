@@ -29,7 +29,7 @@ jobs:
           CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
           PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
-          EXTENSION_ID: hdabbojjccojlapnfjpdppcpfcnhgmdp
+          EXTENSION_ID: jdobfadlejgpnkmmfhldkkkdmmnakaic
         run: |
           if [ -z "$PUBLISHER_ID" ]; then
             echo "::warning::CWS_PUBLISHER_ID secret is not set; skipping the review-status check."
@@ -106,8 +106,11 @@ jobs:
       - name: Publish to Chrome Web Store
         uses: mnao305/chrome-extension-upload@fdfe79400af990f5145a319e834aee64907ccff4 # v6.0.0
         with:
-          file-path: openscreenshot-v${{ env.VERSION }}.zip
-          extension-id: hdabbojjccojlapnfjpdppcpfcnhgmdp
+          file-path: one-frame-v${{ env.VERSION }}.zip
+          # Leave vars.CWS_EXTENSION_ID empty on the first tag so the upload
+          # creates a new CWS item with ID jdobfadlejgpnkmmfhldkkkdmmnakaic
+          # derived from manifest.json's key. Set the variable afterwards.
+          extension-id: ${{ vars.CWS_EXTENSION_ID }}
           client-id: ${{ secrets.CWS_CLIENT_ID }}
           client-secret: ${{ secrets.CWS_CLIENT_SECRET }}
           refresh-token: ${{ secrets.CWS_REFRESH_TOKEN }}
@@ -120,9 +123,9 @@ jobs:
           body: |
             **One Frame ${{ github.ref_name }}**
 
-            [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)
+            [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)
 
             ### Changelog
             See the commit log for details.
-          files: openscreenshot-*.zip
+          files: one-frame-*.zip
           generate_release_notes: true

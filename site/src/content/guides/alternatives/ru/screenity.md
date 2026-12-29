@@ -37,7 +37,7 @@ One Frame — наш продукт. Сведения о Screenity на этой
 
 ## Как перейти
 
-1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). [Версия для Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) делает только скриншоты.
+1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). [Версия для Firefox](https://addons.mozilla.org/firefox/addon/one-frame/) делает только скриншоты.
 2. Закрепите значок на панели инструментов.
 3. Сделайте первый скриншот: нажмите значок на странице и проверьте результат в **Редактор**.
 4. Нажмите **Запись** в окне расширения и примите запрос Chrome на захват вкладки. Запишите короткий дубль и экспортируйте его.

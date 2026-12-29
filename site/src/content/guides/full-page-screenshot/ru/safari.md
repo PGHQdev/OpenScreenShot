@@ -38,7 +38,7 @@ Apple не описывает, включает ли снимок `<html>` со�
 
 ## С One Frame
 
-One Frame недоступен для Safari. Если на том же Mac есть Chrome, Firefox, Edge, Brave, Opera, Vivaldi или Arc, откройте страницу там и используйте расширение. Chrome и другие браузеры на Chromium устанавливают его из [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox устанавливает его из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+One Frame недоступен для Safari. Если на том же Mac есть Chrome, Firefox, Edge, Brave, Opera, Vivaldi или Arc, откройте страницу там и используйте расширение. Chrome и другие браузеры на Chromium устанавливают его из [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). Firefox устанавливает его из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 
 1. Установите One Frame в другом браузере и закрепите его значок на панели инструментов.
 2. Откройте страницу и нажмите на значок. В Chrome съёмку всей страницы также запускает `⌘⇧S`.

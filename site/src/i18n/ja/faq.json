@@ -17,7 +17,7 @@
     },
     {
       "q": "フルページ スクリーンショットからサイトのヘッダーが消えるのはなぜですか？",
-      "a": "<p>固定ヘッダーは<em>表示されます</em>。最初のタイルでキャプチャされ、最上部に 1 回だけ合成されます。ごくまれに、一部の <code>position: sticky</code> の構成がこの処理をすり抜けることがあります。遭遇した場合は、ページの URL を添えて <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\">GitHub issue</a> を開いてください。</p>"
+      "a": "<p>固定ヘッダーは<em>表示されます</em>。最初のタイルでキャプチャされ、最上部に 1 回だけ合成されます。ごくまれに、一部の <code>position: sticky</code> の構成がこの処理をすり抜けることがあります。遭遇した場合は、ページの URL を添えて <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\">GitHub issue</a> を開いてください。</p>"
     },
     {
       "q": "範囲を選択しながらスクロールできますか？",

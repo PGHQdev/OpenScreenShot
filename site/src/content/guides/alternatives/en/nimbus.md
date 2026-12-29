@@ -42,7 +42,7 @@ Recording covers one tab. Click **Record** in the popup, choose **Mic**, **Tab a
 
 ## How to switch
 
-1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). The Firefox build captures screenshots only.
+1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/). The Firefox build captures screenshots only.
 2. Pin the icon to the toolbar.
 3. Click the icon on a page. With the default **One-click Express mode**, this starts a **Full Page** capture and opens the **Editor**. Right-click the page for **Visible Area**, **Selected Region**, and **Capture element**.
 4. Set **After capture** in **Settings**: **Editor**, **Clipboard**, or **Download**.

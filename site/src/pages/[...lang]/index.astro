@@ -21,7 +21,7 @@ const locale = localeFromParams(Astro.params.lang);
 const d = t(locale, 'home');
 const homeFaq = getHomeFaq(locale);
 
-const REPO_URL = 'https://github.com/pghqdev/OpenScreenShot';
+const REPO_URL = 'https://github.com/sqhome-jin/OpenScreenShot';
 
 // The homepage nav is the reference's minimal pair: brand left, install pill
 // right, nothing between. Cross-page links live in the footer, which also
@@ -203,23 +203,23 @@ if (faqLd.mainEntity.length !== homeFaq.length) {
                       <span class="term-dot" />
                       <span class="term-dot" />
                       <span class="term-dot" />
-                      <p class="term-title">openscreenshot — zsh</p>
+                      <p class="term-title">one-frame — zsh</p>
                     </div>
                     <div class="term-body">
                       <p class="term-comment">{d.term.commentShot}</p>
                       <p class="term-cmd">
-                        <span class="term-prompt">$</span> npx openscreenshot shot
+                        <span class="term-prompt">$</span> npx one-frame shot
                         https://example.com --out shot.png --full
                       </p>
                       <p class="term-out">Saved shot.png · full page · 1440×3120</p>
                       <p class="term-comment">{d.term.commentServe}</p>
                       <p class="term-cmd">
-                        <span class="term-prompt">$</span> npx openscreenshot serve
+                        <span class="term-prompt">$</span> npx one-frame serve
                       </p>
                       <p class="term-out">MCP server ready · tool: capture_screenshot</p>
                       <p class="term-comment">{d.term.commentConfig}</p>
                       <p class="term-cmd">
-                        {'{ "command": "npx", "args": ["openscreenshot"] }'}
+                        {'{ "command": "npx", "args": ["one-frame"] }'}
                       </p>
                     </div>
                   </div>
@@ -324,9 +324,9 @@ if (faqLd.mainEntity.length !== homeFaq.length) {
         </div>
         <div class="cli-code">
           <p class="cli-label">{d.cli.labelShot}</p>
-          <pre class="code"><code>npx openscreenshot shot https://example.com --out shot.png --full</code></pre>
+          <pre class="code"><code>npx one-frame shot https://example.com --out shot.png --full</code></pre>
           <p class="cli-label">{d.cli.labelConfig}</p>
-          <pre class="code"><code>{'{ "command": "npx", "args": ["openscreenshot"] }'}</code></pre>
+          <pre class="code"><code>{'{ "command": "npx", "args": ["one-frame"] }'}</code></pre>
         </div>
       </div>
       <p class="use-cases-heading">{d.cli.useCasesHeading}</p>

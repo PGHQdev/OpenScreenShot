@@ -31,7 +31,7 @@ No hay un único atajo para toda la secuencia. Google no documenta herramientas 
 
 One Frame desplaza la página de pantalla en pantalla, captura cada parte y une las partes en una imagen. Captura las cabeceras fijas en la primera parte y las coloca una vez arriba. Las páginas que desplazan un elemento interno en lugar de la ventana también funcionan. Una página de más de 32.000 píxeles de dispositivo de alto se guarda en hasta seis imágenes.
 
-1. Instala [One Frame desde la Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) y fija su icono en la barra de herramientas.
+1. Instala [One Frame desde la Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) y fija su icono en la barra de herramientas.
 2. Abre la página y haz clic en el icono, o pulsa `Ctrl+Shift+S` (`⌘⇧S` en macOS).
 3. Revisa el resultado en el editor, sobre todo la parte superior, la parte inferior y cualquier navegación fija.
 4. Haz clic en **Guardar imagen** y elige PNG, JPEG, WebP o PDF. **Copiar** y **PDF**, a su lado, terminan con un clic.

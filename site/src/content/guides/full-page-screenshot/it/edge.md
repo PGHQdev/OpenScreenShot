@@ -34,7 +34,7 @@ Edge ha anche la cattura dei DevTools di Chromium. Apri i DevTools, attiva l’e
 
 One Frame scorre la pagina, la cattura in parti e unisce le parti in un’unica immagine. Le intestazioni fisse vengono catturate una sola volta in cima, e funzionano anche le pagine che fanno scorrere un elemento interno. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
 
-1. Apri la [scheda di One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Edge. Quando Edge lo chiede, seleziona **Allow extensions from other stores** (consenti estensioni da altri store), poi aggiungi l’estensione. Microsoft spiega questo passaggio nella sua [guida alle estensioni](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
+1. Apri la [scheda di One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) in Edge. Quando Edge lo chiede, seleziona **Allow extensions from other stores** (consenti estensioni da altri store), poi aggiungi l’estensione. Microsoft spiega questo passaggio nella sua [guida alle estensioni](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
 2. Fissa l’icona di One Frame alla barra degli strumenti.
 3. Apri la pagina e clicca l’icona. Con le impostazioni predefinite parte una cattura a pagina intera e il risultato si apre nell’editor.
 4. Controlla la parte iniziale, la parte finale e ogni sezione che si carica durante lo scorrimento.

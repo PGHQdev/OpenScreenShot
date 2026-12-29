@@ -1,21 +1,21 @@
 ---
 title: Ferramentas de captura de sites para desenvolvedores, CI e agentes de IA
-description: 'openscreenshot, shot-scraper, capture-website-cli, pageres-cli, Playwright, Puppeteer, Playwright MCP: runtime, página inteira, CLI, MCP, vídeo, licença.'
+description: 'one-frame, shot-scraper, capture-website-cli, pageres-cli, Playwright, Puppeteer, Playwright MCP: runtime, página inteira, CLI, MCP, vídeo, licença.'
 audience: developers
 order: 9
 published: 2026-10-09
 updated: 2026-10-21
 ---
 
-Para um PNG de uma página pública a partir de um script de shell ou de um job de CI, uma ferramenta de linha de comando basta: openscreenshot, shot-scraper, capture-website-cli ou pageres-cli. Quando a captura precisa de login, cliques, asserções ou vídeo, escreva-a com Playwright ou Puppeteer. Para um agente de IA, um servidor MCP local retorna capturas de tela ao modelo: `openscreenshot serve` faz uma captura por chamada, e o Playwright MCP controla uma sessão inteira do navegador.
+Para um PNG de uma página pública a partir de um script de shell ou de um job de CI, uma ferramenta de linha de comando basta: one-frame, shot-scraper, capture-website-cli ou pageres-cli. Quando a captura precisa de login, cliques, asserções ou vídeo, escreva-a com Playwright ou Puppeteer. Para um agente de IA, um servidor MCP local retorna capturas de tela ao modelo: `one-frame serve` faz uma captura por chamada, e o Playwright MCP controla uma sessão inteira do navegador.
 
-O pacote `openscreenshot` é nosso produto, e esta página diz onde ele é a opção mais fraca. Ela compara recursos e não classifica as ferramentas. Os fatos sobre o openscreenshot são de 21 de outubro de 2026, e os das outras ferramentas, de 17 de outubro de 2026. Eles vêm do repositório, do registro de pacotes ou da documentação oficial de cada projeto, com links abaixo.
+O pacote `one-frame` é nosso produto, e esta página diz onde ele é a opção mais fraca. Ela compara recursos e não classifica as ferramentas. Os fatos sobre o one-frame são de 21 de outubro de 2026, e os das outras ferramentas, de 17 de outubro de 2026. Eles vêm do repositório, do registro de pacotes ou da documentação oficial de cada projeto, com links abaixo.
 
 ## As ferramentas em resumo
 
 | Ferramenta          | Linguagem / runtime                                | Página inteira       | CLI                                  | MCP                       | Vídeo              | Licença    |
 | ------------------- | -------------------------------------------------- | -------------------- | ------------------------------------ | ------------------------- | ------------------ | ---------- |
-| openscreenshot      | Node.js 22.12+, Chrome, Chromium ou Edge instalado | `--full`             | Sim                                  | Sim, stdio; HTTP no Cloud | Não                | MIT        |
+| one-frame           | Node.js 22.12+, Chrome, Chromium ou Edge instalado | `--full`             | Sim                                  | Sim, stdio; HTTP no Cloud | Não                | MIT        |
 | shot-scraper        | Python 3.10+, navegadores do Playwright            | Padrão               | Sim                                  | Não listado               | Sim, WebM ou MP4   | Apache-2.0 |
 | capture-website-cli | Node.js 20+, Chrome do Puppeteer                   | `--full-page`        | Sim                                  | Não listado               | Não                | MIT        |
 | pageres-cli         | Node.js 20+, Chrome do Puppeteer                   | Padrão               | Sim                                  | Não listado               | Não                | MIT        |
@@ -25,15 +25,15 @@ O pacote `openscreenshot` é nosso produto, e esta página diz onde ele é a op�
 
 “Não listado” significa que a documentação do próprio projeto que consultamos não descreve o recurso.
 
-## openscreenshot (CLI e servidor MCP)
+## one-frame (CLI e servidor MCP)
 
-O [openscreenshot](https://www.npmjs.com/package/openscreenshot) controla o Chrome, Chromium ou Edge que já está no seu computador por meio do `puppeteer-core`, então ele não baixa nenhum navegador. Um comando salva um PNG de página inteira:
+O [one-frame](https://www.npmjs.com/package/one-frame) controla o Chrome, Chromium ou Edge que já está no seu computador por meio do `puppeteer-core`, então ele não baixa nenhum navegador. Um comando salva um PNG de página inteira:
 
 ```sh
-npx openscreenshot shot https://example.com --out example.png --full
+npx one-frame shot https://example.com --out example.png --full
 ```
 
-As flags são `--out` (um arquivo, ou `-` para stdout), `--full`, `--width` (de 200 a 3840, padrão 1280), `--height` (de 200 a 2160, padrão 800) e três flags de ocultação: `--redact` (um seletor CSS), `--redact-pattern` (`email`, `phone` ou `secret`) e `--redact-rect` (um retângulo em pixels). A ocultação desenha tarjas pretas na página antes da captura. O código de saída 0 significa que o arquivo foi gravado, 1 significa que a captura falhou e 2 significa uso incorreto. `openscreenshot serve` inicia um servidor MCP via stdio com uma ferramenta, `capture_screenshot`, que recebe `url`, `fullPage`, `width`, `height`, `redact` e `cloud` e retorna o conteúdo de uma imagem PNG. O [guia da CLI](/pt-br/blog/screenshot-cli/), o [guia do MCP](/pt-br/blog/screenshot-mcp-server/) e o [guia de CI](/pt-br/blog/screenshots-for-ci/) explicam a configuração, e o [código-fonte](https://github.com/pghqdev/OpenScreenShot/tree/main/mcp/src) é a referência. Com `--cloud` ou `cloud: true`, a página é renderizada no [OpenScreenShot Cloud](https://cloud.openscreenshot.app), uma API hospedada com plano gratuito, e a CLI também pode gravar JPEG, WebP, PDF, HTML ou Markdown.
+As flags são `--out` (um arquivo, ou `-` para stdout), `--full`, `--width` (de 200 a 3840, padrão 1280), `--height` (de 200 a 2160, padrão 800) e três flags de ocultação: `--redact` (um seletor CSS), `--redact-pattern` (`email`, `phone` ou `secret`) e `--redact-rect` (um retângulo em pixels). A ocultação desenha tarjas pretas na página antes da captura. O código de saída 0 significa que o arquivo foi gravado, 1 significa que a captura falhou e 2 significa uso incorreto. `one-frame serve` inicia um servidor MCP via stdio com uma ferramenta, `capture_screenshot`, que recebe `url`, `fullPage`, `width`, `height`, `redact` e `cloud` e retorna o conteúdo de uma imagem PNG. O [guia da CLI](/pt-br/blog/screenshot-cli/), o [guia do MCP](/pt-br/blog/screenshot-mcp-server/) e o [guia de CI](/pt-br/blog/screenshots-for-ci/) explicam a configuração, e o [código-fonte](https://github.com/sqhome-jin/OpenScreenShot/tree/main/mcp/src) é a referência. Com `--cloud` ou `cloud: true`, a página é renderizada no [OpenScreenShot Cloud](https://cloud.openscreenshot.app), uma API hospedada com plano gratuito, e a CLI também pode gravar JPEG, WebP, PDF, HTML ou Markdown.
 
 Onde ele é a opção mais fraca:
 
@@ -67,7 +67,7 @@ npm install --global capture-website-cli
 capture-website https://example.com --output=screenshot.png --full-page
 ```
 
-Sem `--output`, ele grava a imagem no stdout. Ele gera PNG, JPEG ou WebP. Flags como `--element`, `--hide-elements`, `--remove-elements`, `--click-element`, `--dark-mode`, `--style` e `--script` preparam a página antes da captura, o que o openscreenshot não faz. Escolha-o quando você precisa ocultar banners de cookies ou injetar CSS antes de uma captura.
+Sem `--output`, ele grava a imagem no stdout. Ele gera PNG, JPEG ou WebP. Flags como `--element`, `--hide-elements`, `--remove-elements`, `--click-element`, `--dark-mode`, `--style` e `--script` preparam a página antes da captura, o que o one-frame não faz. Escolha-o quando você precisa ocultar banners de cookies ou injetar CSS antes de uma captura.
 
 ## pageres-cli
 
@@ -97,7 +97,7 @@ O [Puppeteer](https://github.com/puppeteer/puppeteer) é a biblioteca Node.js do
 await page.screenshot({ path: 'page.png', fullPage: true });
 ```
 
-[`page.pdf()`](https://pptr.dev/api/puppeteer.page.pdf) gera um PDF com CSS de impressão. [`page.record()`](https://pptr.dev/api/puppeteer.page.record), adicionado no puppeteer-core 25.10.0, grava MP4 no Chrome. O Firefox é executado via WebDriver BiDi, onde alguns recursos não são compatíveis. Para agentes, o README do Puppeteer indica o [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp), um servidor MCP baseado no Puppeteer. O openscreenshot é uma camada fina sobre o `puppeteer-core`, então use o Puppeteer diretamente quando você precisar de mais do que as opções de captura dele.
+[`page.pdf()`](https://pptr.dev/api/puppeteer.page.pdf) gera um PDF com CSS de impressão. [`page.record()`](https://pptr.dev/api/puppeteer.page.record), adicionado no puppeteer-core 25.10.0, grava MP4 no Chrome. O Firefox é executado via WebDriver BiDi, onde alguns recursos não são compatíveis. Para agentes, o README do Puppeteer indica o [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp), um servidor MCP baseado no Puppeteer. O one-frame é uma camada fina sobre o `puppeteer-core`, então use o Puppeteer diretamente quando você precisar de mais do que as opções de captura dele.
 
 ## Playwright MCP
 
@@ -114,15 +114,15 @@ O [Playwright MCP](https://github.com/microsoft/playwright-mcp) permite que um a
 }
 ```
 
-A ferramenta `browser_take_screenshot` recebe um parâmetro `fullPage` e retorna PNG, JPEG ou WebP. As ferramentas de PDF e vídeo são opcionais e ativadas por `--caps`. O navegador é executado com interface visível por padrão e mantém um perfil persistente, então os logins podem continuar ativos; `--isolated`, `--storage-state` e `--extension` (para se conectar a um Chrome ou Edge em execução) mudam isso. `--port` serve HTTP em vez de stdio. Ele ainda está em uma versão 0.0.x (v0.0.83). Escolha-o em vez de `openscreenshot serve` quando o agente precisa fazer login, clicar ou preencher formulários.
+A ferramenta `browser_take_screenshot` recebe um parâmetro `fullPage` e retorna PNG, JPEG ou WebP. As ferramentas de PDF e vídeo são opcionais e ativadas por `--caps`. O navegador é executado com interface visível por padrão e mantém um perfil persistente, então os logins podem continuar ativos; `--isolated`, `--storage-state` e `--extension` (para se conectar a um Chrome ou Edge em execução) mudam isso. `--port` serve HTTP em vez de stdio. Ele ainda está em uma versão 0.0.x (v0.0.83). Escolha-o em vez de `one-frame serve` quando o agente precisa fazer login, clicar ou preencher formulários.
 
 ## Qual escolher
 
-- **Um PNG de uma página pública em um script ou artefato de CI:** openscreenshot, shot-scraper ou capture-website-cli.
+- **Um PNG de uma página pública em um script ou artefato de CI:** one-frame, shot-scraper ou capture-website-cli.
 - **A mesma página em várias larguras:** pageres-cli.
 - **Ocultar elementos ou injetar CSS antes:** capture-website-cli ou shot-scraper.
 - **PDF ou um vídeo de demonstração roteirizado pela linha de comando:** shot-scraper.
 - **Login, cliques e asserções em uma suíte de testes:** Playwright ou Puppeteer.
-- **Um agente que só precisa olhar uma página:** `openscreenshot serve`.
+- **Um agente que só precisa olhar uma página:** `one-frame serve`.
 - **Um agente que precisa interagir com a página ou fazer login:** Playwright MCP.
 - **Uma pessoa que captura e anota páginas com sessão iniciada:** uma extensão; veja a [comparação de extensões de página inteira](/pt-br/blog/full-page-screenshot-extensions/).

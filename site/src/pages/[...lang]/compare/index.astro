@@ -13,7 +13,7 @@ export const getStaticPaths = localePaths;
 const locale = localeFromParams(Astro.params.lang);
 const d = t(locale, 'compare');
 
-const REPO_URL = 'https://github.com/pghqdev/OpenScreenShot';
+const REPO_URL = 'https://github.com/sqhome-jin/OpenScreenShot';
 
 type Row = { feature: string; oss: string; fpc: string; gfp: string };
 const rows: Row[] = d.rows;

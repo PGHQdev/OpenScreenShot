@@ -33,7 +33,7 @@ L’aperçu propose **Download** (Télécharger) et **Copy to clipboard** (Copie
 
 One Frame fait défiler la page un écran à la fois et assemble les parties en une seule image. Les en-têtes fixes sont capturés une seule fois en haut, et les pages qui font défiler un élément interne fonctionnent aussi. Une page de plus de 32 000 pixels physiques de haut est enregistrée en six images au maximum.
 
-1. Ouvrez la [fiche One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) dans Brave et ajoutez l’extension. Brave explique les installations depuis le Chrome Web Store dans [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
+1. Ouvrez la [fiche One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) dans Brave et ajoutez l’extension. Brave explique les installations depuis le Chrome Web Store dans [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
 2. Épinglez l’icône One Frame dans la barre d’outils.
 3. Ouvrez la page et cliquez sur l’icône. Avec les paramètres par défaut, une capture pleine page démarre et le résultat s’ouvre dans l’éditeur.
 4. Vérifiez le haut, le bas et toute navigation collante.

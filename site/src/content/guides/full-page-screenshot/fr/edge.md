@@ -34,7 +34,7 @@ Edge a aussi la capture des DevTools de Chromium. Ouvrez les DevTools, activez l
 
 One Frame fait défiler la page, la capture en plusieurs parties et assemble les parties en une seule image. Les en-têtes fixes sont capturés une seule fois en haut, et les pages qui font défiler un élément interne fonctionnent aussi. Une page de plus de 32 000 pixels physiques de haut est enregistrée en six images au maximum.
 
-1. Ouvrez la [fiche One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) dans Edge. Quand Edge le demande, sélectionnez **Allow extensions from other stores** (Autoriser les extensions provenant d’autres magasins), puis ajoutez l’extension. Microsoft explique cette étape dans son [aide sur les extensions](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
+1. Ouvrez la [fiche One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) dans Edge. Quand Edge le demande, sélectionnez **Allow extensions from other stores** (Autoriser les extensions provenant d’autres magasins), puis ajoutez l’extension. Microsoft explique cette étape dans son [aide sur les extensions](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
 2. Épinglez l’icône One Frame dans la barre d’outils.
 3. Ouvrez la page et cliquez sur l’icône. Avec les paramètres par défaut, une capture pleine page démarre et le résultat s’ouvre dans l’éditeur.
 4. Vérifiez le haut, le bas et chaque section qui se charge pendant le défilement.

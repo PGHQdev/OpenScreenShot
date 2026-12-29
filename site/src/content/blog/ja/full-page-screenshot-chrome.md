@@ -11,7 +11,7 @@ One Frame でページ全体のスクリーンショットを撮るには、ウ�
 
 ## ページをキャプチャする手順
 
-1. [Chrome ウェブストア から One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) をインストールし、アイコンをツールバーに固定します。
+1. [Chrome ウェブストア から One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) をインストールし、アイコンをツールバーに固定します。
 2. キャプチャしたいページを開きます。画像に入れたくないバナーやダイアログは閉じておきます。
 3. 必要なコンテンツが読み込まれるまで待ちます。画像を遅延読み込みするページでは、開始前に該当するコンテンツまでスクロールしておきます。
 4. One Frame のアイコンをクリックします。キャプチャが終わるまで、タブはそのままにしておきます。

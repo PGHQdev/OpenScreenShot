@@ -35,7 +35,7 @@ There is no single shortcut for the whole sequence. Google documents no markup t
 
 One Frame scrolls the page one viewport at a time, captures each part, and stitches the parts into one image. It captures fixed headers on the first part and places them once at the top. Pages that scroll an inner element instead of the window work too. A page taller than 32,000 device pixels is saved as up to six images.
 
-1. Install [One Frame from the Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) and pin its icon to the toolbar.
+1. Install [One Frame from the Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) and pin its icon to the toolbar.
 2. Open the page and click the icon, or press `Ctrl+Shift+S` (`⌘⇧S` on macOS).
 3. Check the result in the editor, especially the top, the bottom, and any sticky navigation.
 4. Click **Save image** and choose PNG, JPEG, WebP, or PDF. **Copy** and **PDF** beside it finish in one click.

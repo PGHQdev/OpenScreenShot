@@ -34,7 +34,7 @@ Snapshot has two image options. **Capture Full Screen** captures only the visibl
 One Frame scrolls the page, captures it in parts, and stitches the parts into one image. Fixed headers are captured once at the top, and pages that scroll an inner element work too. A page taller than 32,000 device pixels is saved as up to six images.
 
 1. Add the **Install Chrome Extensions** add-on from Opera add-ons. Opera explains this in [Using add-ons from Chrome in Opera](https://blogs.opera.com/tips-and-tricks/2021/10/using-addons-from-chrome-in-opera/).
-2. Open the [One Frame listing](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) and add the extension.
+2. Open the [One Frame listing](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) and add the extension.
 3. Pin the One Frame icon to the toolbar.
 4. Open the page and click the icon, or press `Ctrl+Shift+S` (`⌘⇧S` on macOS). With the default settings, a full-page capture starts and the result opens in the editor.
 5. Check the top, the bottom, and any sticky navigation.

@@ -32,7 +32,7 @@ Pour une capture mise en forme, activez le [Developer Mode](https://resources.ar
 
 One Frame fait défiler la page un écran à la fois et assemble les parties en une seule image. Les en-têtes fixes sont capturés une seule fois en haut, et les pages qui font défiler un élément interne fonctionnent aussi. Une page de plus de 32 000 pixels physiques de haut est enregistrée en six images au maximum.
 
-1. Ouvrez la [fiche One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) dans Arc et ajoutez l’extension. Arc explique les installations depuis le Chrome Web Store dans [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
+1. Ouvrez la [fiche One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) dans Arc et ajoutez l’extension. Arc explique les installations depuis le Chrome Web Store dans [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
 2. Épinglez l’icône One Frame.
 3. Ouvrez la page et cliquez sur l’icône, ou appuyez sur `⌘⇧S`. Avec les paramètres par défaut, une capture pleine page démarre et le résultat s’ouvre dans l’éditeur.
 4. Vérifiez le haut, le bas et toute navigation collante.

@@ -47,7 +47,7 @@ Lightshot может загрузить скриншот на prnt.sc и дат�
 
 ## Как перейти
 
-1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Закрепите значок на панели инструментов.
 3. Сделайте первый снимок. С включённым по умолчанию **Режим Express в один клик** клик по значку запускает съёмку **Вся страница**. Для области используйте `Ctrl+Shift+E` или меню правой кнопки.
 4. Задайте **После съёмки** в **Настройки**: **Буфер обмена**, чтобы сразу вставлять, **Редактор** для аннотаций или **Скачать**, чтобы сохранить PNG.

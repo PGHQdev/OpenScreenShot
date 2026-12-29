@@ -44,7 +44,7 @@ One Frame non ha cattura in batch né caricamento nel cloud. Aggiunge **Cattura 
 
 ## Come passare a One Frame
 
-1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) o da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) o da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Fissa l’icona alla barra degli strumenti, e sgancia FullPage Capture se si trova nello stesso punto.
 3. Apri una pagina lunga e clicca l’icona. Controlla il risultato nell’**Editor**.
 4. Imposta **Dopo la cattura** nelle **Impostazioni**: **Editor** per annotare, **Appunti** per incollare subito l’immagine, oppure **Scarica** per salvare un PNG senza aprire schede.

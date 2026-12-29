@@ -27,7 +27,7 @@ One Frame은 저희 제품입니다. 이 페이지는 One Frame이 맞지 않는
 
 ## 브라우저: One Frame
 
-[One Frame](https://github.com/pghqdev/OpenScreenShot)은 [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)과 [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/)용 MIT 라이선스 확장 프로그램입니다. 전체 페이지, 보이는 영역, 선택 영역, 또는 요소 하나를 캡처합니다. 그다음 화살표, 도형, 텍스트, 단계 번호, 블러, 자르기가 있는 편집기를 열고 PNG, JPEG, WebP, PDF로 내보냅니다. 캡처와 편집은 브라우저 안에서 실행되며, 확장 프로그램은 스크린샷이나 녹화를 업로드하지 않습니다. 각 모드는 [문서](/ko/docs/)에서 다룹니다.
+[One Frame](https://github.com/sqhome-jin/OpenScreenShot)은 [Chrome](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)과 [Firefox](https://addons.mozilla.org/firefox/addon/one-frame/)용 MIT 라이선스 확장 프로그램입니다. 전체 페이지, 보이는 영역, 선택 영역, 또는 요소 하나를 캡처합니다. 그다음 화살표, 도형, 텍스트, 단계 번호, 블러, 자르기가 있는 편집기를 열고 PNG, JPEG, WebP, PDF로 내보냅니다. 캡처와 편집은 브라우저 안에서 실행되며, 확장 프로그램은 스크린샷이나 녹화를 업로드하지 않습니다. 각 모드는 [문서](/ko/docs/)에서 다룹니다.
 
 Chrome 버전은 선택적으로 마이크, 탭 오디오, 웹캠과 함께 [탭을 녹화](/ko/docs/#record)하고 MP4 또는 WebM으로 내보낼 수도 있습니다. Firefox 버전은 스크린샷만 찍습니다.
 
@@ -71,7 +71,7 @@ Firefox는 오픈 소스이며, Screenshots 도구는 설치가 필요 없습니
 - [Playwright](https://github.com/microsoft/playwright)는 Chromium, Firefox, WebKit용 Microsoft의 브라우저 자동화 및 테스트 프레임워크이며, 스크린샷, PDF, 동영상 API를 제공합니다.
 - [Puppeteer](https://github.com/puppeteer/puppeteer)는 Chrome과 Firefox용 Google의 Node.js 라이브러리이며, 스크린샷, PDF, MP4 녹화 API를 제공합니다.
 
-저희의 MIT 라이선스 `openscreenshot` 패키지는 명령줄 도구와 AI 에이전트용 MCP 서버를 제공합니다. 이 도구들을 모두 명령과 함께 다룬 내용은 [개발자용 비교](/ko/blog/website-screenshot-tools-for-developers/)를 참고하세요.
+저희의 MIT 라이선스 `one-frame` 패키지는 명령줄 도구와 AI 에이전트용 MCP 서버를 제공합니다. 이 도구들을 모두 명령과 함께 다룬 내용은 [개발자용 비교](/ko/blog/website-screenshot-tools-for-developers/)를 참고하세요.
 
 ## 무엇을 고를까요
 

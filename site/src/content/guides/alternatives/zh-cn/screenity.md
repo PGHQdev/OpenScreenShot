@@ -37,7 +37,7 @@ One Frame 是我们的产品。本页有关 Screenity 的信息截至 2026 年 1
 
 ## 如何切换
 
-1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)安装 One Frame。[Firefox 版](https://addons.mozilla.org/firefox/addon/openscreenshot/)只能截图。
+1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)安装 One Frame。[Firefox 版](https://addons.mozilla.org/firefox/addon/one-frame/)只能截图。
 2. 把图标固定到工具栏。
 3. 截取第一张截图：在页面上点击图标，在**编辑器**中查看结果。
 4. 在弹出窗口中点击**录屏**，接受 Chrome 的标签页截取提示。录一段短视频并导出。

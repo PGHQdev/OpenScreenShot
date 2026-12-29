@@ -1,21 +1,21 @@
 ---
 title: 面向开发者、CI 和 AI 智能体的网站截图工具
-description: 从运行环境、整页、CLI、MCP、视频和许可证对比 openscreenshot CLI 和 MCP 服务器、shot-scraper、Playwright 等工具。
+description: 从运行环境、整页、CLI、MCP、视频和许可证对比 one-frame CLI 和 MCP 服务器、shot-scraper、Playwright 等工具。
 audience: developers
 order: 9
 published: 2026-10-09
 updated: 2026-10-21
 ---
 
-如果只是在 shell 脚本或 CI 任务中截取公开页面的 PNG，命令行工具就够了：openscreenshot、shot-scraper、capture-website-cli 或 pageres-cli。如果截图需要登录、点击、断言或视频，请用 Playwright 或 Puppeteer 编写。对于 AI 智能体，本地 MCP 服务器会把截图返回给模型：`openscreenshot serve` 每次调用截取一张截图，而 Playwright MCP 驱动整个浏览器会话。
+如果只是在 shell 脚本或 CI 任务中截取公开页面的 PNG，命令行工具就够了：one-frame、shot-scraper、capture-website-cli 或 pageres-cli。如果截图需要登录、点击、断言或视频，请用 Playwright 或 Puppeteer 编写。对于 AI 智能体，本地 MCP 服务器会把截图返回给模型：`one-frame serve` 每次调用截取一张截图，而 Playwright MCP 驱动整个浏览器会话。
 
-`openscreenshot` 软件包是我们的产品，本页会说明它在哪些情况下较弱。本页比较功能，不对工具排名。关于 openscreenshot 的事实截至 2026 年 10 月 21 日，关于其他工具的事实截至 2026 年 10 月 17 日，均来自各项目的代码仓库、软件包注册表或官方文档，链接见下文。
+`one-frame` 软件包是我们的产品，本页会说明它在哪些情况下较弱。本页比较功能，不对工具排名。关于 one-frame 的事实截至 2026 年 10 月 21 日，关于其他工具的事实截至 2026 年 10 月 17 日，均来自各项目的代码仓库、软件包注册表或官方文档，链接见下文。
 
 ## 工具一览
 
 | 工具                | 语言 / 运行环境                                   | 整页             | CLI                          | MCP                        | 视频                  | 许可证     |
 | ------------------- | ------------------------------------------------- | ---------------- | ---------------------------- | -------------------------- | --------------------- | ---------- |
-| openscreenshot      | Node.js 22.12+，已安装的 Chrome、Chromium 或 Edge | `--full`         | 是                           | 是，stdio；Cloud 上为 HTTP | 否                    | MIT        |
+| one-frame           | Node.js 22.12+，已安装的 Chrome、Chromium 或 Edge | `--full`         | 是                           | 是，stdio；Cloud 上为 HTTP | 否                    | MIT        |
 | shot-scraper        | Python 3.10+，Playwright 浏览器                   | 默认             | 是                           | 未列出                     | 是，WebM 或 MP4       | Apache-2.0 |
 | capture-website-cli | Node.js 20+，Puppeteer Chrome                     | `--full-page`    | 是                           | 未列出                     | 否                    | MIT        |
 | pageres-cli         | Node.js 20+，Puppeteer Chrome                     | 默认             | 是                           | 未列出                     | 否                    | MIT        |
@@ -25,15 +25,15 @@ updated: 2026-10-21
 
 “未列出”是指我们查阅的项目自身文档中没有介绍该功能。
 
-## openscreenshot（CLI 和 MCP 服务器）
+## one-frame（CLI 和 MCP 服务器）
 
-[openscreenshot](https://www.npmjs.com/package/openscreenshot) 通过 `puppeteer-core` 驱动你机器上已有的 Chrome、Chromium 或 Edge，因此不会下载浏览器。一条命令即可保存整页 PNG：
+[one-frame](https://www.npmjs.com/package/one-frame) 通过 `puppeteer-core` 驱动你机器上已有的 Chrome、Chromium 或 Edge，因此不会下载浏览器。一条命令即可保存整页 PNG：
 
 ```sh
-npx openscreenshot shot https://example.com --out example.png --full
+npx one-frame shot https://example.com --out example.png --full
 ```
 
-参数有 `--out`（文件，或用 `-` 表示 stdout）、`--full`、`--width`（200 到 3840，默认 1280）、`--height`（200 到 2160，默认 800），以及三个遮盖参数：`--redact`（CSS 选择器）、`--redact-pattern`（`email`、`phone` 或 `secret`）和 `--redact-rect`（像素矩形）。遮盖会在截图前在页面中绘制黑色方块。退出码 0 表示已写入文件，1 表示截图失败，2 表示用法错误。`openscreenshot serve` 通过 stdio 启动一个 MCP 服务器，它只有一个工具 `capture_screenshot`，接受 `url`、`fullPage`、`width`、`height`、`redact` 和 `cloud`，并返回 PNG 图像内容。[CLI 指南](/zh-cn/blog/screenshot-cli/)、[MCP 指南](/zh-cn/blog/screenshot-mcp-server/)和 [CI 指南](/zh-cn/blog/screenshots-for-ci/)介绍了设置方法，具体以[源代码](https://github.com/pghqdev/OpenScreenShot/tree/main/mcp/src)为准。使用 `--cloud` 或 `cloud: true` 时，页面在 [OpenScreenShot Cloud](https://cloud.openscreenshot.app)（一个提供免费套餐的托管 API）上渲染，CLI 还可以写出 JPEG、WebP、PDF、HTML 或 Markdown。
+参数有 `--out`（文件，或用 `-` 表示 stdout）、`--full`、`--width`（200 到 3840，默认 1280）、`--height`（200 到 2160，默认 800），以及三个遮盖参数：`--redact`（CSS 选择器）、`--redact-pattern`（`email`、`phone` 或 `secret`）和 `--redact-rect`（像素矩形）。遮盖会在截图前在页面中绘制黑色方块。退出码 0 表示已写入文件，1 表示截图失败，2 表示用法错误。`one-frame serve` 通过 stdio 启动一个 MCP 服务器，它只有一个工具 `capture_screenshot`，接受 `url`、`fullPage`、`width`、`height`、`redact` 和 `cloud`，并返回 PNG 图像内容。[CLI 指南](/zh-cn/blog/screenshot-cli/)、[MCP 指南](/zh-cn/blog/screenshot-mcp-server/)和 [CI 指南](/zh-cn/blog/screenshots-for-ci/)介绍了设置方法，具体以[源代码](https://github.com/sqhome-jin/OpenScreenShot/tree/main/mcp/src)为准。使用 `--cloud` 或 `cloud: true` 时，页面在 [OpenScreenShot Cloud](https://cloud.openscreenshot.app)（一个提供免费套餐的托管 API）上渲染，CLI 还可以写出 JPEG、WebP、PDF、HTML 或 Markdown。
 
 它较弱的地方：
 
@@ -67,7 +67,7 @@ npm install --global capture-website-cli
 capture-website https://example.com --output=screenshot.png --full-page
 ```
 
-不带 `--output` 时，它会把图片写入 stdout。它可输出 PNG、JPEG 或 WebP。`--element`、`--hide-elements`、`--remove-elements`、`--click-element`、`--dark-mode`、`--style` 和 `--script` 等参数会在截图前预处理页面，这是 openscreenshot 做不到的。如果你需要在截图前隐藏 Cookie 横幅或注入 CSS，请选择它。
+不带 `--output` 时，它会把图片写入 stdout。它可输出 PNG、JPEG 或 WebP。`--element`、`--hide-elements`、`--remove-elements`、`--click-element`、`--dark-mode`、`--style` 和 `--script` 等参数会在截图前预处理页面，这是 one-frame 做不到的。如果你需要在截图前隐藏 Cookie 横幅或注入 CSS，请选择它。
 
 ## pageres-cli
 
@@ -97,7 +97,7 @@ await page.screenshot({ path: 'page.png', fullPage: true });
 await page.screenshot({ path: 'page.png', fullPage: true });
 ```
 
-[`page.pdf()`](https://pptr.dev/api/puppeteer.page.pdf) 会使用打印 CSS 生成 PDF。puppeteer-core 25.10.0 中加入的 [`page.record()`](https://pptr.dev/api/puppeteer.page.record) 可在 Chrome 中录制 MP4。Firefox 通过 WebDriver BiDi 运行，部分功能不受支持。对于智能体，Puppeteer README 指向 [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)，这是一个基于 Puppeteer 的 MCP 服务器。openscreenshot 是 `puppeteer-core` 的一层薄封装，因此当你需要的不止它的截图选项时，请直接使用 Puppeteer。
+[`page.pdf()`](https://pptr.dev/api/puppeteer.page.pdf) 会使用打印 CSS 生成 PDF。puppeteer-core 25.10.0 中加入的 [`page.record()`](https://pptr.dev/api/puppeteer.page.record) 可在 Chrome 中录制 MP4。Firefox 通过 WebDriver BiDi 运行，部分功能不受支持。对于智能体，Puppeteer README 指向 [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)，这是一个基于 Puppeteer 的 MCP 服务器。one-frame 是 `puppeteer-core` 的一层薄封装，因此当你需要的不止它的截图选项时，请直接使用 Puppeteer。
 
 ## Playwright MCP
 
@@ -114,15 +114,15 @@ await page.screenshot({ path: 'page.png', fullPage: true });
 }
 ```
 
-`browser_take_screenshot` 工具接受 `fullPage` 参数，并返回 PNG、JPEG 或 WebP。PDF 和视频工具需通过 `--caps` 手动开启。浏览器默认以有界面模式运行，并保留持久的配置文件，因此登录状态可以延续；`--isolated`、`--storage-state` 和 `--extension`（用于连接正在运行的 Chrome 或 Edge）会改变这一行为。`--port` 会改用 HTTP 而不是 stdio 提供服务。它仍是 0.0.x 版本（v0.0.83）。当智能体必须登录、点击或填写表单时，请选择它而不是 `openscreenshot serve`。
+`browser_take_screenshot` 工具接受 `fullPage` 参数，并返回 PNG、JPEG 或 WebP。PDF 和视频工具需通过 `--caps` 手动开启。浏览器默认以有界面模式运行，并保留持久的配置文件，因此登录状态可以延续；`--isolated`、`--storage-state` 和 `--extension`（用于连接正在运行的 Chrome 或 Edge）会改变这一行为。`--port` 会改用 HTTP 而不是 stdio 提供服务。它仍是 0.0.x 版本（v0.0.83）。当智能体必须登录、点击或填写表单时，请选择它而不是 `one-frame serve`。
 
 ## 该选哪一个
 
-- **在脚本或 CI 产物中截取公开页面的 PNG：** openscreenshot、shot-scraper 或 capture-website-cli。
+- **在脚本或 CI 产物中截取公开页面的 PNG：** one-frame、shot-scraper 或 capture-website-cli。
 - **以多种宽度截取同一页面：** pageres-cli。
 - **先隐藏元素或注入 CSS：** capture-website-cli 或 shot-scraper。
 - **通过命令行生成 PDF 或脚本化演示视频：** shot-scraper。
 - **在测试套件中登录、点击和断言：** Playwright 或 Puppeteer。
-- **只需要查看页面的智能体：** `openscreenshot serve`。
+- **只需要查看页面的智能体：** `one-frame serve`。
 - **必须与页面交互或登录的智能体：** Playwright MCP。
 - **截取并标注已登录页面的人：** 使用扩展；见[整页截图扩展对比](/zh-cn/blog/full-page-screenshot-extensions/)。

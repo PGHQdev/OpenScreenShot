@@ -41,7 +41,7 @@ One Frame では、非公開の項目を自分で 1 つずつ覆います。**�
 
 ## 切り替え方
 
-1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) から One Frame をインストールします。
+1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) から One Frame をインストールします。
 2. アイコンをツールバーに固定します。
 3. 長いページでアイコンをクリックします。初期設定の**ワンクリック Express モード**では、これで**ページ全体**のキャプチャが始まり、**エディタ**が開きます。
 4. **設定**で**キャプチャ後**を設定します。注釈を付けるなら**エディタ**、すぐに貼り付けるなら**クリップボード**、PNG を保存するなら**ダウンロード**です。

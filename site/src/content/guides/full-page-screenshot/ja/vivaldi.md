@@ -33,7 +33,7 @@ Vivaldi では、キャプチャ日時とページの URL を付けて、キャ�
 
 One Frame はページをビューポート単位でスクロールし、各部分を 1 枚の画像につなぎ合わせます。固定ヘッダーは最上部に 1 回だけキャプチャされ、内側の要素がスクロールするページにも対応しています。高さが 32,000 デバイス ピクセルを超えるページは、最大 6 枚の画像として保存されます。
 
-1. Vivaldi で [One Frame の掲載ページ](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)を開き、拡張機能を追加します。Chrome ウェブストア からのインストールについては、Vivaldi の[拡張機能のヘルプ](https://help.vivaldi.com/desktop/appearance-customization/extensions/)で説明されています。
+1. Vivaldi で [One Frame の掲載ページ](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)を開き、拡張機能を追加します。Chrome ウェブストア からのインストールについては、Vivaldi の[拡張機能のヘルプ](https://help.vivaldi.com/desktop/appearance-customization/extensions/)で説明されています。
 2. One Frame のアイコンをツールバーに固定します。
 3. ページを開いてアイコンをクリックするか、`Ctrl+Shift+S`（macOS では `⌘⇧S`）を押します。初期設定では、ページ全体のキャプチャが始まり、結果がエディタで開きます。
 4. 先頭、末尾、固定されたナビゲーションを確認します。

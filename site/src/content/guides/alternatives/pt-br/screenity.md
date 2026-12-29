@@ -37,7 +37,7 @@ O acesso na instalação é menor. O manifesto do Screenity exige `<all_urls>`, 
 
 ## Como mudar
 
-1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). A [versão para Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) só faz capturas de tela.
+1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). A [versão para Firefox](https://addons.mozilla.org/firefox/addon/one-frame/) só faz capturas de tela.
 2. Fixe o ícone na barra de ferramentas.
 3. Faça uma primeira captura de tela: clique no ícone em uma página e confira o resultado no **Editor**.
 4. Clique em **Gravar** no popup e aceite o pedido de captura de aba do Chrome. Grave um trecho curto e exporte.

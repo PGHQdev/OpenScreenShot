@@ -30,7 +30,7 @@ Snapshot a deux options d’image. **Capture Full Screen** (Capturer tout l’é
 One Frame fait défiler la page, la capture en plusieurs parties et assemble les parties en une seule image. Les en-têtes fixes sont capturés une seule fois en haut, et les pages qui font défiler un élément interne fonctionnent aussi. Une page de plus de 32 000 pixels physiques de haut est enregistrée en six images au maximum.
 
 1. Ajoutez le module **Install Chrome Extensions** depuis les modules Opera. Opera l’explique dans [Using add-ons from Chrome in Opera](https://blogs.opera.com/tips-and-tricks/2021/10/using-addons-from-chrome-in-opera/).
-2. Ouvrez la [fiche One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) et ajoutez l’extension.
+2. Ouvrez la [fiche One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) et ajoutez l’extension.
 3. Épinglez l’icône One Frame dans la barre d’outils.
 4. Ouvrez la page et cliquez sur l’icône, ou appuyez sur `Ctrl+Shift+S` (`⌘⇧S` sur macOS). Avec les paramètres par défaut, une capture pleine page démarre et le résultat s’ouvre dans l’éditeur.
 5. Vérifiez le haut, le bas et toute navigation collante.

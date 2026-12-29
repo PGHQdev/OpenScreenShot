@@ -21,8 +21,8 @@
     "heading": "도움받기",
     "intro": "버그를 만났거나, 기능을 제안하고 싶거나, 여기서 다루지 않은 도움이 필요하다면:",
     "items": [
-      "<strong>GitHub 이슈 열기</strong> — <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/pghqdev/OpenScreenShot/issues</a>",
-      "<strong>기여하기</strong> — 이 확장 프로그램은 MIT 라이선스예요. 풀 리퀘스트를 환영해요. <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>를 확인하세요."
+      "<strong>GitHub 이슈 열기</strong> — <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/sqhome-jin/OpenScreenShot/issues</a>",
+      "<strong>기여하기</strong> — 이 확장 프로그램은 MIT 라이선스예요. 풀 리퀘스트를 환영해요. <a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>를 확인하세요."
     ]
   },
   "cta": {

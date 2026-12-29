@@ -33,7 +33,7 @@ Edge에는 Chromium DevTools 캡처도 있어요. DevTools를 열고, 기기 에
 
 One Frame은 페이지를 스크롤하면서 부분별로 캡처하고, 부분들을 하나의 이미지로 이어 붙여요. 고정 헤더는 맨 위에 한 번만 캡처되고, 내부 요소가 스크롤되는 페이지도 동작해요. 높이가 32,000 기기 픽셀을 넘는 페이지는 최대 여섯 개의 이미지로 저장돼요.
 
-1. Edge에서 [One Frame 페이지](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)를 여세요. Edge가 물어보면 **Allow extensions from other stores**(다른 스토어의 확장 허용)를 선택한 뒤 확장 프로그램을 추가하세요. Microsoft는 [확장 프로그램 도움말](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)에서 이 단계를 설명해요.
+1. Edge에서 [One Frame 페이지](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)를 여세요. Edge가 물어보면 **Allow extensions from other stores**(다른 스토어의 확장 허용)를 선택한 뒤 확장 프로그램을 추가하세요. Microsoft는 [확장 프로그램 도움말](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)에서 이 단계를 설명해요.
 2. One Frame 아이콘을 툴바에 고정하세요.
 3. 페이지를 열고 아이콘을 클릭하세요. 기본 설정에서는 전체 페이지 캡처가 시작되고 결과가 편집기에서 열려요.
 4. 맨 위, 맨 아래, 그리고 스크롤할 때 불러와지는 구역을 확인하세요.

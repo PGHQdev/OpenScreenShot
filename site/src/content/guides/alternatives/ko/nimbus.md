@@ -42,7 +42,7 @@ FuseBase 스크린샷 페이지에는 캡처 Pro 요금제의 가격이 나와 �
 
 ## 바꾸는 방법
 
-1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에서 One Frame을 설치하세요. Firefox 버전은 스크린샷만 캡처해요.
+1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/)에서 One Frame을 설치하세요. Firefox 버전은 스크린샷만 캡처해요.
 2. 아이콘을 툴바에 고정하세요.
 3. 페이지에서 아이콘을 클릭하세요. 기본값인 **원클릭 Express 모드**에서는 **전체 페이지** 캡처가 시작되고 **편집기**가 열려요. **보이는 영역**, **선택 영역**, **요소 캡처**는 페이지를 마우스 오른쪽 버튼으로 클릭해 쓰세요.
 4. **설정**에서 **캡처 후**를 **편집기**, **클립보드**, **다운로드** 중 하나로 정하세요.

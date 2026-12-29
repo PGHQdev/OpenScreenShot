@@ -17,7 +17,7 @@
     },
     {
       "q": "Why is my site header missing from the full-page screenshot?",
-      "a": "<p>Fixed headers <em>do</em> appear — they are captured on the first tile and composited once at the top. A few rare <code>position: sticky</code> setups still slip past that. If you hit one, open a <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\">GitHub issue</a> with the page URL.</p>"
+      "a": "<p>Fixed headers <em>do</em> appear — they are captured on the first tile and composited once at the top. A few rare <code>position: sticky</code> setups still slip past that. If you hit one, open a <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\">GitHub issue</a> with the page URL.</p>"
     },
     {
       "q": "Can I scroll while selecting a region?",

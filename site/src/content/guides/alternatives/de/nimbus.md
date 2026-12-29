@@ -42,7 +42,7 @@ Die Aufnahme umfasst einen Tab. Klicke im Popup auf **Aufnehmen**, wähle **Mikr
 
 ## So wechselst du
 
-1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). Die Firefox-Version nimmt nur Screenshots auf.
+1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/). Die Firefox-Version nimmt nur Screenshots auf.
 2. Hefte das Symbol an die Symbolleiste an.
 3. Klicke auf einer Seite auf das Symbol. Mit dem standardmäßigen **Ein-Klick-Express-Modus** startet das eine Aufnahme mit **Ganze Seite** und öffnet den **Editor**. Klicke mit der rechten Maustaste auf die Seite für **Sichtbarer Bereich**, **Ausschnitt** und **Element erfassen**.
 4. Lege **Nach Screenshot** in den **Einstellungen** fest: **Editor**, **Kopieren** oder **Speichern**.

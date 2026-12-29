@@ -38,7 +38,7 @@ Edge also has the Chromium DevTools capture. Open DevTools, turn on Device Emula
 
 One Frame scrolls the page, captures it in parts, and stitches the parts into one image. Fixed headers are captured once at the top, and pages that scroll an inner element work too. A page taller than 32,000 device pixels is saved as up to six images.
 
-1. Open the [One Frame listing](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Edge. When Edge asks, select **Allow extensions from other stores**, then add the extension. Microsoft explains this step in its [extensions help](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
+1. Open the [One Frame listing](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) in Edge. When Edge asks, select **Allow extensions from other stores**, then add the extension. Microsoft explains this step in its [extensions help](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
 2. Pin the One Frame icon to the toolbar.
 3. Open the page and click the icon. With the default settings, a full-page capture starts and the result opens in the editor.
 4. Check the top, the bottom, and any section that loads as you scroll.

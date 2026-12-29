@@ -43,7 +43,7 @@ One Frame hat keinen Datums- oder URL-Stempel. Nutze stattdessen die Dateinamen-
 
 ## So wechselst du
 
-1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Hefte das Symbol an die Symbolleiste an. Ist GoFullPage an derselben Stelle angeheftet, löse es, damit du auf das richtige Symbol klickst.
 3. Öffne eine lange Seite und klicke auf das One Frame-Symbol. Prüfe im **Editor** den Anfang, das Ende und jede fixierte Kopfzeile.
 4. Lege **Nach Screenshot** in den **Einstellungen** fest. **Editor** öffnet jede Aufnahme zum Anmerken. **Speichern** speichert ohne Tab ein PNG in deinen Download-Ordner, was einer Gewohnheit aus Aufnehmen und Speichern nahekommt. **Kopieren** kopiert das Bild.

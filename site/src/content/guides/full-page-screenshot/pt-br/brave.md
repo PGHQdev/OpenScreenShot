@@ -33,7 +33,7 @@ A prévia oferece **Download** e **Copy to clipboard**. Para adicionar setas ou 
 
 O One Frame rola a página uma janela de cada vez e costura as partes em uma única imagem. Os cabeçalhos fixos são capturados uma vez no topo, e páginas que rolam um elemento interno também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
 
-1. Abra a [página do One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) no Brave e adicione a extensão. O Brave explica instalações pela Chrome Web Store em [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
+1. Abra a [página do One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) no Brave e adicione a extensão. O Brave explica instalações pela Chrome Web Store em [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
 2. Fixe o ícone do One Frame na barra de ferramentas.
 3. Abra a página e clique no ícone. Com as configurações padrão, uma captura de página inteira começa e o resultado abre no editor.
 4. Confira o topo, o fim e qualquer navegação fixa.

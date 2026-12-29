@@ -60,8 +60,8 @@
 3. 正文对比度 ≥4.5:1（`token-contrast.test.ts`，含 `color-mix()` 染色底），不得放宽测试。
 4. `--canvas-*`、`--swatch-*`、`--frame-*`、`src/editor/palette.ts` 色名固定。
 5. 文案全走 `chrome.i18n`；19 个 locale 键集一致；删键需同步全部 locale 与 `tests/unit/locales.test.ts`。
-6. **法律规定保留**：`LICENSE` 的 MIT 原版权声明；`PRIVACY.md` 权威政策 URL `https://openscreenshot.app/privacy/` 与 `support@openscreenshot.app`；错误报告端点 `https://openscreenshot.app/api/capture-errors`；Chrome 扩展 ID `hdabbojjccojlapnfjpdppcpfcnhgmdp` 与 Firefox add-on ID `openscreenshot@pghq.dev`。
-7. **数据兼容**：保留 `openscreenshot:*` 存储键前缀、IndexedDB 名称、`oss-` CSS 类名前缀与仓库 URL 历史引用；只改用户可见品牌名与视觉资产。
+6. **法律规定保留**：`LICENSE` 的 MIT 原版权声明；`PRIVACY.md` 权威政策 URL `https://openscreenshot.app/privacy/` 与 `support@openscreenshot.app`；错误报告端点 `https://openscreenshot.app/api/capture-errors`；Chrome 扩展 ID `jdobfadlejgpnkmmfhldkkkdmmnakaic` 与 Firefox add-on ID `one-frame@sqhome-jin.github.io`。
+7. **数据兼容**：保留 `openscreenshot:*` 存储键前缀、IndexedDB 名称、`oss-` CSS 类名前缀与历史报告中的仓库 URL 引用；新独立条目只改用户可见品牌名、商店/npm 标识与视觉资产。
 8. 注入脚本为序列化自包含函数，禁止 `backdrop-filter`、禁止引用共享 CSS 变量。
 
 ## 6. 环境与阶段锚点

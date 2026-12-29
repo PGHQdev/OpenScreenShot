@@ -33,7 +33,7 @@ O Edge também tem a captura do DevTools do Chromium. Abra o DevTools, ative a D
 
 O One Frame rola a página, captura-a em partes e costura as partes em uma única imagem. Os cabeçalhos fixos são capturados uma vez no topo, e páginas que rolam um elemento interno também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
 
-1. Abra a [página do One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) no Edge. Quando o Edge perguntar, selecione **Allow extensions from other stores** (permitir extensões de outras lojas) e depois adicione a extensão. A Microsoft explica esse passo na [ajuda sobre extensões](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
+1. Abra a [página do One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) no Edge. Quando o Edge perguntar, selecione **Allow extensions from other stores** (permitir extensões de outras lojas) e depois adicione a extensão. A Microsoft explica esse passo na [ajuda sobre extensões](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
 2. Fixe o ícone do One Frame na barra de ferramentas.
 3. Abra a página e clique no ícone. Com as configurações padrão, uma captura de página inteira começa e o resultado abre no editor.
 4. Confira o topo, o fim e qualquer seção que carrega conforme você rola.

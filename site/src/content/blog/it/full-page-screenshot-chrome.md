@@ -11,7 +11,7 @@ Per fare uno screenshot a pagina intera con One Frame, apri la pagina web e clic
 
 ## Cattura la pagina passo per passo
 
-1. Installa [One Frame dal Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) e fissa la sua icona nella barra degli strumenti.
+1. Installa [One Frame dal Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) e fissa la sua icona nella barra degli strumenti.
 2. Apri la pagina che vuoi catturare. Chiudi i banner o le finestre di dialogo che non vuoi nell’immagine.
 3. Aspetta che il contenuto che ti serve venga caricato. Per le pagine con immagini a caricamento differito, scorri il contenuto rilevante prima di iniziare.
 4. Clicca l’icona di One Frame. Lascia la scheda dov’è mentre la cattura si completa.

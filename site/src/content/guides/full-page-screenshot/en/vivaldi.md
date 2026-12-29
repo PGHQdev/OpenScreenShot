@@ -37,7 +37,7 @@ Vivaldi can also turn a capture into a new note in the Notes panel, with the cap
 
 One Frame scrolls the page one viewport at a time and stitches the parts into one image. Fixed headers are captured once at the top, and pages that scroll an inner element work too. A page taller than 32,000 device pixels is saved as up to six images.
 
-1. Open the [One Frame listing](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Vivaldi and add the extension. Vivaldi covers Chrome Web Store installs in its [extensions help](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
+1. Open the [One Frame listing](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) in Vivaldi and add the extension. Vivaldi covers Chrome Web Store installs in its [extensions help](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
 2. Pin the One Frame icon to the toolbar.
 3. Open the page and click the icon, or press `Ctrl+Shift+S` (`⌘⇧S` on macOS). With the default settings, a full-page capture starts and the result opens in the editor.
 4. Check the top, the bottom, and any sticky navigation.

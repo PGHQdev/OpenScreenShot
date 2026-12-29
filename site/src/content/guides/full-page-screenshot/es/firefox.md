@@ -33,7 +33,7 @@ Las DevTools de Firefox ofrecen una segunda vía. Abre la consola web y escribe 
 
 La versión de One Frame para Firefox solo hace capturas de pantalla. La grabación de pestañas está en la versión para Chrome. Su modo de página completa desplaza la página, la captura por partes y une las partes en una imagen, con las cabeceras fijas colocadas una vez arriba. Las páginas que desplazan un elemento interno en lugar de la ventana también funcionan.
 
-1. Instala [One Frame desde Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) y fija su icono en la barra de herramientas.
+1. Instala [One Frame desde Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) y fija su icono en la barra de herramientas.
 2. Abre la página y desplázate por ella una vez para que se carguen las imágenes con carga diferida, y vuelve arriba.
 3. Haz clic en el icono de One Frame y elige **Página completa** si se abre el menú de modos.
 4. Revisa el resultado en el editor, sobre todo la parte superior, la parte inferior y cualquier navegación fija.

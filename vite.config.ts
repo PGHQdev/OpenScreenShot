@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
       background: { scripts: ['src/background/index.ts'], type: 'module' },
       browser_specific_settings: {
         gecko: {
-          id: 'openscreenshot@pghq.dev',
+          id: 'one-frame@sqhome-jin.github.io',
           strict_min_version: '140.0',
           data_collection_permissions: {
             required: ['none'],

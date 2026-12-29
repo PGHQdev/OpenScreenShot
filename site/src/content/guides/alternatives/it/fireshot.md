@@ -42,7 +42,7 @@ Il componente aggiuntivo FireShot per Firefox è stato aggiornato l’ultima vol
 
 ## Come passare a One Frame
 
-1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) o da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) o da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Fissa l’icona alla barra degli strumenti.
 3. Clicca l’icona su una pagina lunga. Con la **Modalità Express con un clic** predefinita, questo avvia una cattura **Pagina intera** e apre l’**Editor**.
 4. Imposta **Dopo la cattura** nelle **Impostazioni**. Scegli **Scarica** per salvare ogni cattura direttamente nella cartella dei download come PNG, oppure **Appunti** per incollarla subito.

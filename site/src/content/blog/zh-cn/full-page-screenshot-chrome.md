@@ -11,7 +11,7 @@ updated: 2026-10-09
 
 ## 逐步截取页面
 
-1. 从 [Chrome 应用商店 安装 One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)，并把它的图标固定到工具栏。
+1. 从 [Chrome 应用商店 安装 One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)，并把它的图标固定到工具栏。
 2. 打开要截取的页面。关闭你不想出现在图片里的横幅或对话框。
 3. 等待你需要的内容加载完成。对于延迟加载图片的页面，请在开始前先滚动浏览相关内容。
 4. 点击 One Frame 图标。截图完成前，请让标签页保持原样。

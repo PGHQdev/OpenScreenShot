@@ -44,7 +44,7 @@ One Frame 只有一个版本。每种截图模式、编辑器工具和导出格�
 
 ## 如何切换
 
-1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安装 One Frame。
+1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) 或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安装 One Frame。
 2. 把图标固定到工具栏。
 3. 在长页面上点击图标。在默认的**一键 Express 模式**下，这会开始**整页**截图并打开**编辑器**。右键点击页面，打开 **One Frame** 子菜单，可选择**可见区域**、**选定区域**或**截取元素**。
 4. 在**设置**中设置**截图后**：**编辑器**、**剪贴板**或**下载**。

@@ -43,7 +43,7 @@ One Frame non ha un timbro con data o URL. Usa invece il modello del nome file n
 
 ## Come passare a One Frame
 
-1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) o da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) o da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Fissa l’icona alla barra degli strumenti. Se GoFullPage è fissato nello stesso punto, sgancialo per cliccare l’icona giusta.
 3. Apri una pagina lunga e clicca l’icona di One Frame. Controlla nell’**Editor** la parte iniziale, la parte finale e ogni intestazione fissa.
 4. Imposta **Dopo la cattura** nelle **Impostazioni**. **Editor** apre ogni cattura per l’annotazione. **Scarica** salva un PNG nella cartella dei download senza aprire schede, un comportamento vicino all’abitudine di catturare e salvare. **Appunti** copia l’immagine.

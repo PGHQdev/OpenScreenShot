@@ -33,7 +33,7 @@ Edge には Chromium の DevTools によるキャプチャもあります。DevT
 
 One Frame はページをスクロールし、部分ごとにキャプチャして 1 枚の画像につなぎ合わせます。固定ヘッダーは最上部に 1 回だけキャプチャされ、内側の要素がスクロールするページにも対応しています。高さが 32,000 デバイス ピクセルを超えるページは、最大 6 枚の画像として保存されます。
 
-1. Edge で [One Frame の掲載ページ](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)を開きます。Edge で確認が表示されたら **Allow extensions from other stores**（他のストアからの拡張機能を許可する）を選び、拡張機能を追加します。この手順は Microsoft の[拡張機能のヘルプ](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)で説明されています。
+1. Edge で [One Frame の掲載ページ](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)を開きます。Edge で確認が表示されたら **Allow extensions from other stores**（他のストアからの拡張機能を許可する）を選び、拡張機能を追加します。この手順は Microsoft の[拡張機能のヘルプ](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)で説明されています。
 2. One Frame のアイコンをツールバーに固定します。
 3. ページを開いてアイコンをクリックします。初期設定では、ページ全体のキャプチャが始まり、結果がエディタで開きます。
 4. 先頭、末尾、スクロールに合わせて読み込まれるセクションを確認します。

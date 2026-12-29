@@ -2,16 +2,16 @@
 
 <img src="https://openscreenshot.app/icon-192.png" alt="" width="72" height="72" />
 
-# openscreenshot
+# one-frame
 
 **Website screenshots from your terminal, your CI, or your AI agent.**
 
 A local CLI and MCP server. It drives the Chrome already on your machine.<br />
 Local by default, with no account and no API key. [OpenScreenShot Cloud](#openscreenshot-cloud-optional) is optional.
 
-[![npm](https://img.shields.io/npm/v/openscreenshot?color=E8503A)](https://www.npmjs.com/package/openscreenshot) [![npm downloads](https://img.shields.io/npm/dt/openscreenshot?label=downloads&color=1B1A17)](https://www.npmjs.com/package/openscreenshot) [![License](https://img.shields.io/badge/license-MIT-1B1A17)](https://github.com/PGHQdev/OpenScreenShot/blob/main/LICENSE) [![Node](https://img.shields.io/node/v/openscreenshot?color=1B1A17)](https://nodejs.org)
+[![npm](https://img.shields.io/npm/v/one-frame?color=E8503A)](https://www.npmjs.com/package/one-frame) [![npm downloads](https://img.shields.io/npm/dt/one-frame?label=downloads&color=1B1A17)](https://www.npmjs.com/package/one-frame) [![License](https://img.shields.io/badge/license-MIT-1B1A17)](https://github.com/sqhome-jin/OpenScreenShot/blob/main/LICENSE) [![Node](https://img.shields.io/node/v/one-frame?color=1B1A17)](https://nodejs.org)
 
-[Website](https://openscreenshot.app) · [CLI guide](https://openscreenshot.app/blog/screenshot-cli/) · [MCP guide](https://openscreenshot.app/blog/screenshot-mcp-server/) · [Report a bug](https://github.com/PGHQdev/OpenScreenShot/issues)
+[Website](https://openscreenshot.app) · [CLI guide](https://openscreenshot.app/blog/screenshot-cli/) · [MCP guide](https://openscreenshot.app/blog/screenshot-mcp-server/) · [Report a bug](https://github.com/sqhome-jin/OpenScreenShot/issues)
 
 </div>
 
@@ -19,8 +19,8 @@ Local by default, with no account and no API key. [OpenScreenShot Cloud](#opensc
 
 ## Breaking changes in 3.0.0
 
-- MCP captures refuse private, loopback, and link-local addresses, including a public name that resolves to one, unless `OPENSCREENSHOT_ALLOW_PRIVATE=1`. The CLI still captures those dev servers. Both modes refuse `file:` and `data:` URLs, and cloud metadata addresses (`169.254.0.0/16` and `fd00:ec2::254`).
-- MCP no longer turns the Chrome sandbox off when `CI` is set. Pass `--no-sandbox` or set `OPENSCREENSHOT_NO_SANDBOX=1`. The CLI still turns it off when `CI` is set.
+- MCP captures refuse private, loopback, and link-local addresses, including a public name that resolves to one, unless `ONE_FRAME_ALLOW_PRIVATE=1`. The CLI still captures those dev servers. Both modes refuse `file:` and `data:` URLs, and cloud metadata addresses (`169.254.0.0/16` and `fd00:ec2::254`).
+- MCP no longer turns the Chrome sandbox off when `CI` is set. Pass `--no-sandbox` or set `ONE_FRAME_NO_SANDBOX=1`. The CLI still turns it off when `CI` is set.
 - The fixed Chrome 131 user agent is gone. Chrome sends its own.
 - A full-page capture taller than 16384px fails.
 - A custom Cloud base URL must be `https`, except `http` on localhost.
@@ -33,7 +33,7 @@ Local by default, with no account and no API key. [OpenScreenShot Cloud](#opensc
 ## Quick start
 
 ```sh
-npx openscreenshot shot https://example.com --out example.png --full
+npx one-frame shot https://example.com --out example.png --full
 ```
 
 That opens a headless Chrome, loads the page, saves a full-page PNG, and closes the browser.
@@ -41,24 +41,24 @@ That opens a headless Chrome, loads the page, saves a full-page PNG, and closes 
 **You need:** Node.js 22.12 or newer, and Google Chrome, Chromium, or Microsoft Edge.
 The package ships no browser of its own, so the install stays small.
 
-| Package manager | Run once                             | Install globally             |
-| --------------- | ------------------------------------ | ---------------------------- |
-| npm             | `npx openscreenshot shot <url>`      | `npm i -g openscreenshot`    |
-| pnpm            | `pnpm dlx openscreenshot shot <url>` | `pnpm add -g openscreenshot` |
-| Bun             | `bunx openscreenshot shot <url>`     | `bun add -g openscreenshot`  |
+| Package manager | Run once                        | Install globally        |
+| --------------- | ------------------------------- | ----------------------- |
+| npm             | `npx one-frame shot <url>`      | `npm i -g one-frame`    |
+| pnpm            | `pnpm dlx one-frame shot <url>` | `pnpm add -g one-frame` |
+| Bun             | `bunx one-frame shot <url>`     | `bun add -g one-frame`  |
 
-Install globally to use the `openscreenshot` command everywhere. For CI, add it to the
-project instead (`npm i -D openscreenshot`), so each run uses the version in your lockfile.
+Install globally to use the `one-frame` command everywhere. For CI, add it to the
+project instead (`npm i -D one-frame`), so each run uses the version in your lockfile.
 
 ## CLI
 
 ```
-openscreenshot shot <url> [--out <file>|-] [--full] [--width <n>] [--height <n>]
+one-frame shot <url> [--out <file>|-] [--full] [--width <n>] [--height <n>]
                     [--redact <selector>]... [--redact-pattern <name>]... [--redact-rect <x,y,w,h>]...
                     [--cloud [<base-url>]] [--key <api-key>] [--format <format>]
-openscreenshot auth login [--cloud <base-url>]
-openscreenshot auth logout
-openscreenshot serve
+one-frame auth login [--cloud <base-url>]
+one-frame auth logout
+one-frame serve
 ```
 
 | Option                    | Default          | What it does                                                                        |
@@ -79,19 +79,19 @@ openscreenshot serve
 
 ```sh
 # Full page
-openscreenshot shot https://example.com --out page.png --full
+one-frame shot https://example.com --out page.png --full
 
 # Fixed desktop viewport
-openscreenshot shot https://example.com --out desktop.png --width 1440 --height 900
+one-frame shot https://example.com --out desktop.png --width 1440 --height 900
 
 # Narrow viewport to check a responsive layout
-openscreenshot shot https://example.com --out narrow.png --width 390 --height 844
+one-frame shot https://example.com --out narrow.png --width 390 --height 844
 
 # Pipe the PNG to another tool
-openscreenshot shot https://example.com --out - > shot.png
+one-frame shot https://example.com --out - > shot.png
 
 # Cover the account menu, every email address, and a 200x40 area at the top left
-openscreenshot shot https://example.com --out safe.png --redact "#account-menu" --redact-pattern email --redact-rect 0,0,200,40
+one-frame shot https://example.com --out safe.png --redact "#account-menu" --redact-pattern email --redact-rect 0,0,200,40
 ```
 
 See [Redaction](#redaction) for how it works and what it can miss.
@@ -115,9 +115,9 @@ correctly, so look at the image for error pages or loading spinners.
 
 ## MCP server
 
-`openscreenshot` with no arguments on a piped stdin starts a
+`one-frame` with no arguments on a piped stdin starts a
 [Model Context Protocol](https://modelcontextprotocol.io) server over stdio, which is how an MCP
-client runs it. `openscreenshot serve` does the same and stays for existing configs. Your AI
+client runs it. `one-frame serve` does the same and stays for existing configs. Your AI
 client starts it as a local process; there is no URL to enter.
 
 ### Add it to your client
@@ -127,24 +127,24 @@ Clients that use an `mcpServers` object (Claude Desktop, Cursor, Windsurf, and o
 ```json
 {
   "mcpServers": {
-    "openscreenshot": {
+    "one-frame": {
       "command": "npx",
-      "args": ["-y", "openscreenshot"]
+      "args": ["-y", "one-frame"]
     }
   }
 }
 ```
 
-`npx -y openscreenshot` installs the current release. To stay on the release you have reviewed, pin it:
+`npx -y one-frame` installs the current release. To stay on the release you have reviewed, pin it:
 
 ```json
-"args": ["-y", "openscreenshot@3.0.0"]
+"args": ["-y", "one-frame@3.0.0"]
 ```
 
 Claude Code:
 
 ```sh
-claude mcp add openscreenshot -- npx -y openscreenshot@3.0.0
+claude mcp add one-frame -- npx -y one-frame@3.0.0
 ```
 
 Restart or reload the client after you save the config. The client must find `npx` (or
@@ -228,7 +228,7 @@ Each capture starts a fresh headless browser with an empty profile.
   (`169.254.0.0/16` and `fd00:ec2::254`) are rejected too, including after a redirect.
 - **MCP mode** captures public `http` and `https` pages only. Private, loopback, and
   link-local addresses are rejected, including a public name that resolves to one, unless
-  you set `OPENSCREENSHOT_ALLOW_PRIVATE=1` in the server environment. Metadata addresses
+  you set `ONE_FRAME_ALLOW_PRIVATE=1` in the server environment. Metadata addresses
   stay blocked either way.
 - **It cannot** see your cookies or signed-in sessions. A page behind a login shows the
   login screen.
@@ -250,22 +250,22 @@ plans are on the [pricing page](https://cloud.openscreenshot.app/pricing).
 ### Sign in
 
 ```sh
-openscreenshot auth login
+one-frame auth login
 ```
 
 The command prints a code, such as `ABCD-EFGH`, and opens https://cloud.openscreenshot.app/device
 in your browser. Sign in with the code that Cloud sends to your email, and approve the code.
-The CLI then stores an API key in `~/.openscreenshot.json`. To use another Cloud base URL, add
-`--cloud <url>`. `openscreenshot auth logout` removes the stored key.
+The CLI then stores an API key in `~/.one-frame.json`. To use another Cloud base URL, add
+`--cloud <url>`. `one-frame auth logout` removes the stored key.
 
 ### Cloud from the CLI
 
 ```sh
 # Full-page PNG, rendered on Cloud
-openscreenshot shot https://example.com --out page.png --full --cloud
+one-frame shot https://example.com --out page.png --full --cloud
 
 # PDF of the page
-openscreenshot shot https://example.com --out page.pdf --cloud --format pdf
+one-frame shot https://example.com --out page.pdf --cloud --format pdf
 ```
 
 `--format` accepts `png`, `jpeg`, `webp`, `pdf`, `html`, and `markdown`. `--full`, `--width`,
@@ -274,14 +274,14 @@ and `--height` work as in local mode.
 The CLI uses the first API key that it finds:
 
 1. `--key osc_live_…` or `--key-file path` (or `--key -` to read stdin)
-2. The `OPENSCREENSHOT_API_KEY` environment variable
+2. The `ONE_FRAME_API_KEY` environment variable
 3. The key that `auth login` stored
 
 `--key` puts the key in the process list and in shell history. Prefer the environment
 variable or `--key-file`. The stored key is written so that only your user can read it,
 including when the file already existed with looser permissions.
 
-The base URL is `--cloud <url>`, then `OPENSCREENSHOT_CLOUD_URL`, then
+The base URL is `--cloud <url>`, then `ONE_FRAME_CLOUD_URL`, then
 `https://cloud.openscreenshot.app`. It must be `https`, except `http` on localhost for
 a local Cloud server. The sign-in page has to be on that same origin; anything else is
 printed and not opened. A host outside `openscreenshot.app` prints a warning.
@@ -298,7 +298,7 @@ Set `cloud: true` on `capture_screenshot` to render on Cloud:
 { "url": "https://example.com", "fullPage": true, "cloud": true }
 ```
 
-The server needs a key from `openscreenshot auth login`, or `OPENSCREENSHOT_API_KEY` in the
+The server needs a key from `one-frame auth login`, or `ONE_FRAME_API_KEY` in the
 server's `env` block. `redact` works in both modes.
 
 Cloud also serves a remote MCP endpoint over Streamable HTTP, for clients that accept only a
@@ -330,16 +330,16 @@ The [Cloud API docs](https://cloud.openscreenshot.app/docs) have every option.
 Windows. If your browser is somewhere else, set `CHROME_PATH` to the executable file:
 
 ```sh
-CHROME_PATH=/usr/bin/chromium openscreenshot shot https://example.com
+CHROME_PATH=/usr/bin/chromium one-frame shot https://example.com
 ```
 
 On Windows, Chrome installed for one user lives under `%LOCALAPPDATA%`, and Edge is not
 probed. Set `CHROME_PATH` for both. In an MCP client, set `CHROME_PATH` in the server's
 `env` block.
 
-**A script hangs on `openscreenshot` with no arguments.** With no arguments and a piped stdin,
+**A script hangs on `one-frame` with no arguments.** With no arguments and a piped stdin,
 the command starts the MCP server and waits for a client. It prints one line to stderr that says
-so. Run `openscreenshot shot <url>` for a capture.
+so. Run `one-frame shot <url>` for a capture.
 
 **Timeout.** The page did not go quiet within 30 seconds. Pages with long-polling or
 streaming connections can do this.
@@ -356,7 +356,7 @@ has no extra wait option yet.
   send the image to that model's provider. Use `redact` to cover data before the image
   leaves the tool.
 - Chrome's renderer sandbox stays on. It is turned off when you pass `--no-sandbox`
-  or set `OPENSCREENSHOT_NO_SANDBOX=1`, or when the process is root. The CLI also
+  or set `ONE_FRAME_NO_SANDBOX=1`, or when the process is root. The CLI also
   turns it off when `CI` is set. MCP mode does not, so an agent in CI still renders
   with the sandbox unless you opt out explicitly. A warning is printed whenever the
   sandbox is off. If Chrome cannot start with the sandbox, the error names that opt-out.
@@ -371,7 +371,7 @@ has no extra wait option yet.
 
 ## Links
 
-- Source: [`mcp/` in PGHQdev/OpenScreenShot](https://github.com/PGHQdev/OpenScreenShot/tree/main/mcp)
-- Browser extension: [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)
+- Source: [`mcp/` in sqhome-jin/OpenScreenShot](https://github.com/sqhome-jin/OpenScreenShot/tree/main/mcp)
+- Browser extension: [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/)
 
-MIT © One Frame @PGHQdev
+MIT © One Frame

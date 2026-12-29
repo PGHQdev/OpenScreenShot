@@ -38,7 +38,7 @@ Apple 沒有記載擷取 `<html>` 時是否包含網頁可見部分以下的內�
 
 ## 使用 One Frame
 
-One Frame 沒有 Safari 版。如果同一台 Mac 上有 Chrome、Firefox、Edge、Brave、Opera、Vivaldi 或 Arc，請在那裡開啟網頁並使用擴充功能。Chrome 和其他 Chromium 瀏覽器從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)安裝。Firefox 從 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安裝。
+One Frame 沒有 Safari 版。如果同一台 Mac 上有 Chrome、Firefox、Edge、Brave、Opera、Vivaldi 或 Arc，請在那裡開啟網頁並使用擴充功能。Chrome 和其他 Chromium 瀏覽器從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)安裝。Firefox 從 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安裝。
 
 1. 在其他瀏覽器中安裝 One Frame，並把它的圖示固定到工具列。
 2. 開啟網頁並點圖示。在 Chrome 中，`⌘⇧S` 也能開始整頁擷取。

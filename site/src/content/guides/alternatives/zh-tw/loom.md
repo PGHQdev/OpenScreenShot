@@ -42,7 +42,7 @@ One Frame 也能擷取截圖。在預設的**一鍵 Express 模式**下，點工
 
 ## 如何轉換
 
-1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)安裝 One Frame。[Firefox 版](https://addons.mozilla.org/firefox/addon/openscreenshot/)只擷取截圖。
+1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)安裝 One Frame。[Firefox 版](https://addons.mozilla.org/firefox/addon/one-frame/)只擷取截圖。
 2. 把圖示固定到工具列。
 3. 在彈出式視窗中點**錄影**，並接受 Chrome 的分頁擷取提示。錄一段簡短的影片，然後點**匯出**。
 4. 在任何分頁按 `Alt+Shift+X` 都能停止錄影。

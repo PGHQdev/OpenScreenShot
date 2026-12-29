@@ -44,7 +44,7 @@ O One Frame não tem captura em lote nem upload para a nuvem. Ele adiciona **Cap
 
 ## Como mudar
 
-1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) ou pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Fixe o ícone na barra de ferramentas e desafixe o FullPage Capture se ele estiver no mesmo lugar.
 3. Abra uma página longa e clique no ícone. Confira o resultado no **Editor**.
 4. Defina **Após capturar** em **Configurações**: **Editor** para anotar, **Copiar** para colar a imagem na hora ou **Baixar** para salvar um PNG sem abrir aba.

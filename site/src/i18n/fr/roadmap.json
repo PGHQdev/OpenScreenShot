@@ -148,19 +148,19 @@
       {
         "version": "v2.5.2",
         "items": [
-          "<strong>OpenScreenShot Cloud en option pour la CLI et MCP</strong> — <code>openscreenshot auth login</code> se connecte avec un code que vous approuvez dans le navigateur. Ensuite, <code>--cloud</code> dans la CLI, ou <code>cloud: true</code> dans l’outil MCP, effectue le rendu de la capture sur OpenScreenShot Cloud, masquage compris. Le mode local reste le mode par défaut."
+          "<strong>OpenScreenShot Cloud en option pour la CLI et MCP</strong> — <code>one-frame auth login</code> se connecte avec un code que vous approuvez dans le navigateur. Ensuite, <code>--cloud</code> dans la CLI, ou <code>cloud: true</code> dans l’outil MCP, effectue le rendu de la capture sur OpenScreenShot Cloud, masquage compris. Le mode local reste le mode par défaut."
         ]
       },
       {
         "version": "v2.5.1",
         "items": [
-          "<strong><code>npx -y openscreenshot</code> démarre le serveur MCP</strong> — sans argument et avec un stdin relié à un tube, le paquet <code>openscreenshot</code> démarre le serveur MCP, comme l’attendent les clients et catalogues MCP. <code>openscreenshot serve</code> fonctionne toujours, et un terminal reçoit toujours l’aide d’utilisation de la CLI."
+          "<strong><code>npx -y one-frame</code> démarre le serveur MCP</strong> — sans argument et avec un stdin relié à un tube, le paquet <code>one-frame</code> démarre le serveur MCP, comme l’attendent les clients et catalogues MCP. <code>one-frame serve</code> fonctionne toujours, et un terminal reçoit toujours l’aide d’utilisation de la CLI."
         ]
       },
       {
         "version": "v2.5.0",
         "items": [
-          "<strong>Masquage pour les captures CLI et MCP</strong> — la CLI et le serveur MCP <code>openscreenshot</code> couvrent par des rectangles noirs, avant la capture, les sélecteurs CSS, les adresses e-mail, les numéros de téléphone, les clés d’API et les rectangles en pixels. La capture échoue sans image si un sélecteur ne correspond à rien ou si la page déplace une cible pendant la capture."
+          "<strong>Masquage pour les captures CLI et MCP</strong> — la CLI et le serveur MCP <code>one-frame</code> couvrent par des rectangles noirs, avant la capture, les sélecteurs CSS, les adresses e-mail, les numéros de téléphone, les clés d’API et les rectangles en pixels. La capture échoue sans image si un sélecteur ne correspond à rien ou si la page déplace une cible pendant la capture."
         ]
       },
       {
@@ -304,7 +304,7 @@
     "heading": "Décidez de la suite.",
     "body": "Ce que les gens demandent guide ce qui se construit.",
     "button": "Proposer une fonctionnalité",
-    "fine": "Envie d’en construire une vous-même ? Les pull requests sont bienvenues. Voir le <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">guide de contribution</a>."
+    "fine": "Envie d’en construire une vous-même ? Les pull requests sont bienvenues. Voir le <a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">guide de contribution</a>."
   },
   "priorities": {
     "heading": "Prochaines priorités suggérées",

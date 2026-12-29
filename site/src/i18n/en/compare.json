@@ -70,7 +70,7 @@
     },
     {
       "feature": "Readable source",
-      "oss": "github.com/pghqdev/OpenScreenShot",
+      "oss": "github.com/sqhome-jin/OpenScreenShot",
       "fpc": "None",
       "gfp": "Old GitHub, not the shipping binary"
     }

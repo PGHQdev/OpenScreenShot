@@ -44,7 +44,7 @@ Zum Schwärzen nutze **Unschärfe** (`B`) mit der Füllung **Deckend**, die den 
 
 ## So wechselst du
 
-1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Hefte das Symbol an die Symbolleiste an.
 3. Klicke auf einer langen Seite auf das Symbol. Mit dem standardmäßigen **Ein-Klick-Express-Modus** startet das eine Aufnahme mit **Ganze Seite** und öffnet den **Editor**. Klicke mit der rechten Maustaste auf die Seite und öffne das Untermenü **One Frame** für **Sichtbarer Bereich**, **Ausschnitt** oder **Element erfassen**.
 4. Lege **Nach Screenshot** in den **Einstellungen** fest: **Editor**, **Kopieren** oder **Speichern**.

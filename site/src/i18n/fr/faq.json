@@ -17,7 +17,7 @@
     },
     {
       "q": "Pourquoi l’en-tête de mon site manque-t-il dans la capture de page entière ?",
-      "a": "<p>Les en-têtes fixes apparaissent <em>bien</em> — ils sont capturés sur la première tuile et composités une seule fois en haut. Quelques rares configurations en <code>position: sticky</code> passent encore entre les mailles du filet. Si vous en rencontrez un, ouvrez un <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\">ticket GitHub</a> avec l’URL de la page.</p>"
+      "a": "<p>Les en-têtes fixes apparaissent <em>bien</em> — ils sont capturés sur la première tuile et composités une seule fois en haut. Quelques rares configurations en <code>position: sticky</code> passent encore entre les mailles du filet. Si vous en rencontrez un, ouvrez un <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\">ticket GitHub</a> avec l’URL de la page.</p>"
     },
     {
       "q": "Puis-je faire défiler la page pendant la sélection d’une zone ?",

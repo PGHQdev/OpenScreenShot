@@ -33,7 +33,7 @@ Vivaldi kann eine Aufnahme auch in eine neue Notiz im Notizen-Panel umwandeln, m
 
 One Frame scrollt die Seite Viewport für Viewport und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen werden einmal oben aufgenommen, und Seiten, die ein inneres Element scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
 
-1. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Vivaldi und füge die Erweiterung hinzu. Vivaldi beschreibt Installationen aus dem Chrome Web Store in seiner [Hilfe zu Erweiterungen](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
+1. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) in Vivaldi und füge die Erweiterung hinzu. Vivaldi beschreibt Installationen aus dem Chrome Web Store in seiner [Hilfe zu Erweiterungen](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
 2. Hefte das One Frame-Symbol an die Symbolleiste an.
 3. Öffne die Seite und klicke auf das Symbol oder drücke `Ctrl+Shift+S` (`⌘⇧S` auf macOS). Mit den Standardeinstellungen startet eine Ganzseiten-Aufnahme, und das Ergebnis öffnet sich im Editor.
 4. Prüfe den Anfang, das Ende und jede fixierte Navigation.

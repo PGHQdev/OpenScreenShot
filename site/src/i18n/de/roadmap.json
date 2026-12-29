@@ -148,19 +148,19 @@
       {
         "version": "v2.5.2",
         "items": [
-          "<strong>Optionale OpenScreenShot Cloud für CLI und MCP</strong> — <code>openscreenshot auth login</code> meldet sich mit einem Code an, der im Browser bestätigt wird. Danach rendert <code>--cloud</code> in der CLI oder <code>cloud: true</code> im MCP-Tool die Aufnahme in OpenScreenShot Cloud, Schwärzung inklusive. Der lokale Modus bleibt der Standard."
+          "<strong>Optionale OpenScreenShot Cloud für CLI und MCP</strong> — <code>one-frame auth login</code> meldet sich mit einem Code an, der im Browser bestätigt wird. Danach rendert <code>--cloud</code> in der CLI oder <code>cloud: true</code> im MCP-Tool die Aufnahme in OpenScreenShot Cloud, Schwärzung inklusive. Der lokale Modus bleibt der Standard."
         ]
       },
       {
         "version": "v2.5.1",
         "items": [
-          "<strong><code>npx -y openscreenshot</code> startet den MCP-Server</strong> — ohne Argumente und mit einem per Pipe verbundenen stdin startet das Paket <code>openscreenshot</code> den MCP-Server, wie MCP-Clients und -Kataloge es erwarten. <code>openscreenshot serve</code> funktioniert weiterhin, und ein Terminal erhält weiterhin die CLI-Hilfe."
+          "<strong><code>npx -y one-frame</code> startet den MCP-Server</strong> — ohne Argumente und mit einem per Pipe verbundenen stdin startet das Paket <code>one-frame</code> den MCP-Server, wie MCP-Clients und -Kataloge es erwarten. <code>one-frame serve</code> funktioniert weiterhin, und ein Terminal erhält weiterhin die CLI-Hilfe."
         ]
       },
       {
         "version": "v2.5.0",
         "items": [
-          "<strong>Schwärzung für CLI- und MCP-Aufnahmen</strong> — die CLI und der MCP-Server <code>openscreenshot</code> decken CSS-Selektoren, E-Mail-Adressen, Telefonnummern, API-Schlüssel und Pixel-Rechtecke vor dem Screenshot mit schwarzen Kästen ab. Die Aufnahme schlägt ohne Bild fehl, wenn ein Selektor nichts trifft oder die Seite während der Aufnahme ein Ziel verschiebt."
+          "<strong>Schwärzung für CLI- und MCP-Aufnahmen</strong> — die CLI und der MCP-Server <code>one-frame</code> decken CSS-Selektoren, E-Mail-Adressen, Telefonnummern, API-Schlüssel und Pixel-Rechtecke vor dem Screenshot mit schwarzen Kästen ab. Die Aufnahme schlägt ohne Bild fehl, wenn ein Selektor nichts trifft oder die Seite während der Aufnahme ein Ziel verschiebt."
         ]
       },
       {
@@ -304,7 +304,7 @@
     "heading": "Bestimme mit, was als Nächstes kommt.",
     "body": "Gebaut wird, wonach Leute fragen.",
     "button": "Funktion vorschlagen",
-    "fine": "Du willst eine davon selbst bauen? Pull Requests sind willkommen. Siehe den <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">Leitfaden zum Mitwirken</a>."
+    "fine": "Du willst eine davon selbst bauen? Pull Requests sind willkommen. Siehe den <a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">Leitfaden zum Mitwirken</a>."
   },
   "priorities": {
     "heading": "Empfohlene nächste Prioritäten",

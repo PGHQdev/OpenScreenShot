@@ -32,7 +32,7 @@ Arc описывает команду в статье [How to take full page scr
 
 One Frame прокручивает страницу экран за экраном и склеивает части в одно изображение. Фиксированные шапки снимаются один раз сверху, а страницы, где прокручивается внутренний элемент, тоже работают. Страница выше 32 000 физических пикселей сохраняется в виде не более чем шести изображений.
 
-1. Откройте [страницу One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) в Arc и добавьте расширение. Arc описывает установку из Chrome Web Store в статье [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
+1. Откройте [страницу One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) в Arc и добавьте расширение. Arc описывает установку из Chrome Web Store в статье [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
 2. Закрепите значок One Frame.
 3. Откройте страницу и нажмите на значок или `⌘⇧S`. С настройками по умолчанию начнётся съёмка всей страницы, и результат откроется в редакторе.
 4. Проверьте верх, низ и закреплённую навигацию.

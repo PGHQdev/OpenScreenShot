@@ -28,7 +28,7 @@ One Frame 是我們的產品，我們也列出了其他工具更適合的情況�
 
 ## One Frame
 
-[One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 免費、沒有付費方案，並以 MIT 授權在 [GitHub 上公開原始碼](https://github.com/pghqdev/OpenScreenShot)。它在 Chrome 線上應用程式商店和 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 都有上架。在工具列圖示上點一下即可開始整頁擷取；可見範圍、選取區域和元素模式在右鍵選單和鍵盤快速鍵中。請見[擷取模式](/zh-tw/docs/#modes)。
+[One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) 免費、沒有付費方案，並以 MIT 授權在 [GitHub 上公開原始碼](https://github.com/sqhome-jin/OpenScreenShot)。它在 Chrome 線上應用程式商店和 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 都有上架。在工具列圖示上點一下即可開始整頁擷取；可見範圍、選取區域和元素模式在右鍵選單和鍵盤快速鍵中。請見[擷取模式](/zh-tw/docs/#modes)。
 
 編輯器包含形狀、箭頭、文字、步驟編號、可用不透明填滿的模糊、聚光、裁切和剪除。匯出格式為 PNG、JPEG、WebP，或 PDF（單頁、符合 A4 或 Letter，或分成多頁）。它在安裝時不要求任何主機存取權。Chrome 版可以把[分頁錄影](/zh-tw/docs/#record)存成 MP4 或 WebM；第一次錄影時，Chrome 會要求分頁擷取權限。Firefox 版只能截圖。
 

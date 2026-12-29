@@ -47,7 +47,7 @@ One Frame 沒有上傳步驟。它在你的瀏覽器中處理和存放擷取，�
 
 ## 如何轉換
 
-1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安裝 One Frame。
+1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安裝 One Frame。
 2. 把圖示固定到工具列。
 3. 試試第一次擷取。在預設的**一鍵 Express 模式**下，點圖示會開始**整個網頁**擷取。要擷取區域，請使用 `Ctrl+Shift+E` 或右鍵選單。
 4. 在**設定**中設定**擷取後**：選擇**剪貼簿**來立即貼上，選擇**編輯器**來加註解，或選擇**下載**來儲存 PNG。

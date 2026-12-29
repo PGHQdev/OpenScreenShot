@@ -33,7 +33,7 @@ Microsoft указывает, что доступность функций мо�
 
 One Frame прокручивает страницу, снимает её по частям и склеивает части в одно изображение. Фиксированные шапки снимаются один раз сверху, а страницы, где прокручивается внутренний элемент, тоже работают. Страница выше 32 000 физических пикселей сохраняется в виде не более чем шести изображений.
 
-1. Откройте [страницу One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) в Edge. Когда Edge спросит, выберите **Allow extensions from other stores** (разрешить расширения из других магазинов), затем добавьте расширение. Microsoft объясняет этот шаг в своей [справке по расширениям](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
+1. Откройте [страницу One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) в Edge. Когда Edge спросит, выберите **Allow extensions from other stores** (разрешить расширения из других магазинов), затем добавьте расширение. Microsoft объясняет этот шаг в своей [справке по расширениям](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
 2. Закрепите значок One Frame на панели инструментов.
 3. Откройте страницу и нажмите на значок. С настройками по умолчанию начнётся съёмка всей страницы, и результат откроется в редакторе.
 4. Проверьте верх, низ и все разделы, которые загружаются при прокрутке.

@@ -42,7 +42,7 @@ One Frame 也能截图。在默认的**一键 Express 模式**下，点击工具
 
 ## 如何切换
 
-1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)安装 One Frame。[Firefox 版](https://addons.mozilla.org/firefox/addon/openscreenshot/)只能截图。
+1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)安装 One Frame。[Firefox 版](https://addons.mozilla.org/firefox/addon/one-frame/)只能截图。
 2. 把图标固定到工具栏。
 3. 在弹出窗口中点击**录屏**，接受 Chrome 的标签页截取提示。录一段短视频，然后点击**导出**。
 4. 按 `Alt+Shift+X` 可从任意标签页停止录制。

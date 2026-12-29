@@ -24,7 +24,7 @@ export async function evaluateIsolated<A extends unknown[], T>(
     const tree = (await send('Page.getFrameTree')) as { frameTree: { frame: { id: string } } };
     const created = (await send('Page.createIsolatedWorld', {
       frameId: tree.frameTree.frame.id,
-      worldName: 'openscreenshot',
+      worldName: 'one-frame',
     })) as { executionContextId: number };
     const expression = `(${fn.toString()})(${args.map((arg) => JSON.stringify(arg)).join(',')})`;
     const evaluated = (await send('Runtime.evaluate', {

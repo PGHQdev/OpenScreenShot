@@ -42,7 +42,7 @@ Apple does not document whether a capture of `<html>` includes the content below
 
 ## With One Frame
 
-One Frame is not available for Safari. If you have Chrome, Firefox, Edge, Brave, Opera, Vivaldi, or Arc on the same Mac, open the page there and use the extension. Chrome and the other Chromium browsers install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox installs it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+One Frame is not available for Safari. If you have Chrome, Firefox, Edge, Brave, Opera, Vivaldi, or Arc on the same Mac, open the page there and use the extension. Chrome and the other Chromium browsers install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). Firefox installs it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 
 1. Install One Frame in the other browser and pin its icon to the toolbar.
 2. Open the page and click the icon. In Chrome, `⌘⇧S` also starts a full-page capture.

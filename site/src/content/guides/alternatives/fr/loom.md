@@ -42,7 +42,7 @@ One Frame prend aussi des captures d’écran. Un clic sur l’icône de la barr
 
 ## Comment passer à One Frame
 
-1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). La [version Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) prend seulement des captures d’écran.
+1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). La [version Firefox](https://addons.mozilla.org/firefox/addon/one-frame/) prend seulement des captures d’écran.
 2. Épinglez l’icône dans la barre d’outils.
 3. Cliquez sur **Enregistrer** dans le popup et acceptez la demande de capture d’onglet de Chrome. Enregistrez une courte prise, puis cliquez sur **Exporter**.
 4. Appuyez sur `Alt+Shift+X` pour arrêter un enregistrement depuis n’importe quel onglet.

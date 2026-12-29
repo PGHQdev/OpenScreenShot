@@ -31,7 +31,7 @@ Chrome 无需扩展即可截取整页截图，但只能通过 DevTools。打开 
 
 One Frame 逐个视口滚动页面，截取每个部分，再把各部分拼接成一张图片。它在第一个部分中截取固定页头，并只在顶部放置一次。滚动内部元素而非窗口的页面也能正常截取。高度超过 32,000 设备像素的页面最多保存为六张图片。
 
-1. [从 Chrome 应用商店 安装 One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)，并把它的图标固定到工具栏。
+1. [从 Chrome 应用商店 安装 One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)，并把它的图标固定到工具栏。
 2. 打开页面并点击图标，或按 `Ctrl+Shift+S`（macOS 上为 `⌘⇧S`）。
 3. 在编辑器中检查结果，尤其是顶部、底部以及所有吸顶导航。
 4. 点击**保存图片**并选择 PNG、JPEG、WebP 或 PDF。旁边的**复制**和 **PDF** 一键即可完成。

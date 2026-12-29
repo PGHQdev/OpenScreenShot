@@ -47,7 +47,7 @@ L’accesso all’installazione è più limitato. One Frame usa `activeTab` per 
 
 ## Come passare a One Frame
 
-1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) o da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) o da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Fissa l’icona alla barra degli strumenti.
 3. Prova una prima cattura. Un clic sull’icona avvia una cattura **Pagina intera** con la **Modalità Express con un clic** predefinita. Per un’area, usa `Ctrl+Shift+E` o il menu del tasto destro.
 4. Imposta **Dopo la cattura** nelle **Impostazioni**: **Appunti** per incollare subito, **Editor** per annotare, oppure **Scarica** per salvare un PNG.

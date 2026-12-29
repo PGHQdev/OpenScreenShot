@@ -33,7 +33,7 @@ Brave 1.75 以降では、`Ctrl+Shift+S`（macOS では `Shift+Cmd+S`）で Brav
 
 One Frame はページをビューポート単位でスクロールし、各部分を 1 枚の画像につなぎ合わせます。固定ヘッダーは最上部に 1 回だけキャプチャされ、内側の要素がスクロールするページにも対応しています。高さが 32,000 デバイス ピクセルを超えるページは、最大 6 枚の画像として保存されます。
 
-1. Brave で [One Frame の掲載ページ](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)を開き、拡張機能を追加します。Chrome ウェブストア からのインストールについては、Brave の [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/) で説明されています。
+1. Brave で [One Frame の掲載ページ](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)を開き、拡張機能を追加します。Chrome ウェブストア からのインストールについては、Brave の [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/) で説明されています。
 2. One Frame のアイコンをツールバーに固定します。
 3. ページを開いてアイコンをクリックします。初期設定では、ページ全体のキャプチャが始まり、結果がエディタで開きます。
 4. 先頭、末尾、固定されたナビゲーションを確認します。

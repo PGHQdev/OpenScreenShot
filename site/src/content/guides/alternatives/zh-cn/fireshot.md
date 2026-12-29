@@ -42,7 +42,7 @@ FireShot 的 Firefox 附加组件最后更新于 2023 年 6 月 5 日，并请�
 
 ## 如何切换
 
-1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安装 One Frame。
+1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) 或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安装 One Frame。
 2. 把图标固定到工具栏。
 3. 在长页面上点击图标。在默认的**一键 Express 模式**下，这会开始**整页**截图并打开**编辑器**。
 4. 在**设置**中设置**截图后**。选择**下载**，每张截图都以 PNG 格式直接保存到你的下载文件夹；或选择**剪贴板**，立即粘贴。

@@ -44,7 +44,7 @@ One Frame 只有一個方案。每種擷取模式、編輯器工具和匯出格�
 
 ## 如何轉換
 
-1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安裝 One Frame。
+1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安裝 One Frame。
 2. 把圖示固定到工具列。
 3. 在長網頁上點圖示。在預設的**一鍵 Express 模式**下，這會開始**整個網頁**擷取並開啟**編輯器**。在網頁上按右鍵並開啟 **One Frame** 子選單，即可使用**可見範圍**、**選取區域**或**擷取元素**。
 4. 在**設定**中設定**擷取後**：**編輯器**、**剪貼簿**或**下載**。

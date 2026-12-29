@@ -10,7 +10,7 @@ updated: 2026-10-21
 The One Frame CLI captures a webpage as a PNG using a locally installed Chrome-compatible browser. It is a separate package from the browser extension. With Node.js, pnpm, and Chrome installed, run:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
+pnpm dlx one-frame shot https://example.com --out screenshot.png --full
 ```
 
 The command starts a separate headless browser, navigates to the URL, writes the image, and closes the browser. It does not attach to the tabs or signed-in profile in your everyday browser.
@@ -20,8 +20,8 @@ The command starts a separate headless browser, navigates to the URL, writes the
 For a viewport screenshot, omit `--full`. Width defaults to 1280 pixels and height defaults to 800 pixels. Set both when a layout needs a particular size:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out desktop.png --width 1440 --height 900
-pnpm dlx openscreenshot shot https://example.com --out narrow.png --width 390 --height 844
+pnpm dlx one-frame shot https://example.com --out desktop.png --width 1440 --height 900
+pnpm dlx one-frame shot https://example.com --out narrow.png --width 390 --height 844
 ```
 
 Width accepts integers from 200 to 3840; height accepts integers from 200 to 2160. A narrow viewport tests responsive layout at that width. It does not emulate a phone’s touch input, device pixel ratio, or mobile browser: the CLI uses a desktop user agent.
@@ -35,7 +35,7 @@ Without `--out`, the command writes `screenshot.png` in the current directory. U
 `--out -` writes PNG bytes to stdout:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out - > screenshot.png
+pnpm dlx one-frame shot https://example.com --out - > screenshot.png
 ```
 
 Use binary-safe redirection. A local capture always produces PNG; naming the output `capture.jpg` or `capture.pdf` does not convert it. For annotated images or PDF output, use the [extension editor](/docs/#export). To get other formats from the CLI, use `--cloud` with `--format`, as described below.
@@ -45,7 +45,7 @@ Use binary-safe redirection. A local capture always produces PNG; naming the out
 Three flags cover data with black boxes in the page before the screenshot, so the unredacted pixels never reach the PNG. Repeat each flag for more targets:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out safe.png \
+pnpm dlx one-frame shot https://example.com --out safe.png \
   --redact "#account-menu" --redact-pattern email,secret --redact-rect 0,0,200,40
 ```
 
@@ -60,19 +60,19 @@ The capture fails with exit code 1 and writes no file if a selector matches noth
 Sign in once:
 
 ```sh
-pnpm dlx openscreenshot auth login
+pnpm dlx one-frame auth login
 ```
 
-The command prints a code, such as `ABCD-EFGH`, and opens `https://cloud.openscreenshot.app/device` in your browser. Sign in with the code that Cloud sends to your email, then approve the code. The CLI stores an API key in `~/.openscreenshot.json`.
+The command prints a code, such as `ABCD-EFGH`, and opens `https://cloud.openscreenshot.app/device` in your browser. Sign in with the code that Cloud sends to your email, then approve the code. The CLI stores an API key in `~/.one-frame.json`.
 
 Then add `--cloud` to a capture:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out page.png --full --cloud
-pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format pdf
+pnpm dlx one-frame shot https://example.com --out page.png --full --cloud
+pnpm dlx one-frame shot https://example.com --out page.pdf --cloud --format pdf
 ```
 
-With `--cloud`, `--format` accepts `png`, `jpeg`, `webp`, `pdf`, `html`, and `markdown`. `--full`, `--width`, and `--height` work as in local mode. The CLI takes the API key from `--key osc_live_…` first, then from the `OPENSCREENSHOT_API_KEY` environment variable, then from the key that `auth login` stored. `--cloud <url>` or `OPENSCREENSHOT_CLOUD_URL` sets another base URL.
+With `--cloud`, `--format` accepts `png`, `jpeg`, `webp`, `pdf`, `html`, and `markdown`. `--full`, `--width`, and `--height` work as in local mode. The CLI takes the API key from `--key osc_live_…` first, then from the `ONE_FRAME_API_KEY` environment variable, then from the key that `auth login` stored. `--cloud <url>` or `ONE_FRAME_CLOUD_URL` sets another base URL.
 
 The redaction flags also work with `--cloud`. The Cloud server draws the black boxes before it returns the image. Redaction needs PNG output, and a selector that matches nothing fails the capture with no image.
 
@@ -83,11 +83,11 @@ In Cloud mode, the URL and the options go to OpenScreenShot Cloud, and the page 
 If Chrome is not found, install it or set `CHROME_PATH` to the browser executable. For example, on a Linux system where Chromium is installed at that path:
 
 ```sh
-CHROME_PATH=/usr/bin/chromium pnpm dlx openscreenshot shot https://example.com --out screenshot.png
+CHROME_PATH=/usr/bin/chromium pnpm dlx one-frame shot https://example.com --out screenshot.png
 ```
 
 Navigation waits for `networkidle2` with a 30-second timeout. The current command has no custom wait, selector wait, cookie, or login options. A successful capture also does not prove that the application loaded correctly: inspect the PNG for error pages, loading states, and missing assets.
 
 Exit code 0 indicates the capture command completed, 1 indicates a capture failure, and 2 indicates invalid usage or validated arguments. Use those codes when chaining commands, then review the image itself.
 
-For repeatable artifacts, read [the CI capture guide](/blog/screenshots-for-ci/). For an agent-driven workflow, see [the MCP setup guide](/blog/screenshot-mcp-server/). The [CLI source](https://github.com/pghqdev/OpenScreenShot/tree/main/mcp/src) is the reference for the available flags.
+For repeatable artifacts, read [the CI capture guide](/blog/screenshots-for-ci/). For an agent-driven workflow, see [the MCP setup guide](/blog/screenshot-mcp-server/). The [CLI source](https://github.com/sqhome-jin/OpenScreenShot/tree/main/mcp/src) is the reference for the available flags.

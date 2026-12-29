@@ -33,7 +33,7 @@ La [lista de atajos de teclado de Vivaldi](https://help.vivaldi.com/desktop/shor
 
 One Frame desplaza la página de pantalla en pantalla y une las partes en una imagen. Las cabeceras fijas se capturan una vez arriba, y las páginas que desplazan un elemento interno también funcionan. Una página de más de 32.000 píxeles de dispositivo de alto se guarda en hasta seis imágenes.
 
-1. Abre la [ficha de One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) en Vivaldi y añade la extensión. Vivaldi explica la instalación desde la Chrome Web Store en su [ayuda sobre extensiones](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
+1. Abre la [ficha de One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) en Vivaldi y añade la extensión. Vivaldi explica la instalación desde la Chrome Web Store en su [ayuda sobre extensiones](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
 2. Fija el icono de One Frame en la barra de herramientas.
 3. Abre la página y haz clic en el icono, o pulsa `Ctrl+Shift+S` (`⌘⇧S` en macOS). Con los ajustes por defecto, empieza una captura de página completa y el resultado se abre en el editor.
 4. Revisa la parte superior, la parte inferior y cualquier navegación fija.

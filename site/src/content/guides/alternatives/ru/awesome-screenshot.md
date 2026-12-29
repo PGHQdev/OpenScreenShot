@@ -44,7 +44,7 @@ One Frame — наш продукт. Сведения об Awesome Screenshot н
 
 ## Как перейти
 
-1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Закрепите значок на панели инструментов.
 3. Нажмите на значок на длинной странице. С включённым по умолчанию **Режим Express в один клик** это запускает съёмку **Вся страница** и открывает **Редактор**. Нажмите на страницу правой кнопкой и откройте подменю **One Frame** для **Видимая часть**, **Выделенная область** или **Снимок элемента**.
 4. Задайте **После съёмки** в **Настройки**: **Редактор**, **Буфер обмена** или **Скачать**.

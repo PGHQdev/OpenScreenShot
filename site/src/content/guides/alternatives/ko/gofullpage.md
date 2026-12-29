@@ -43,7 +43,7 @@ One Frame에는 날짜나 URL 스탬프가 없어요. 대신 **설정**의 파�
 
 ## 바꾸는 방법
 
-1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에서 One Frame을 설치하세요.
+1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/)에서 One Frame을 설치하세요.
 2. 아이콘을 툴바에 고정하세요. GoFullPage가 같은 위치에 고정돼 있다면, 올바른 아이콘을 클릭할 수 있게 고정을 해제하세요.
 3. 긴 페이지를 열고 One Frame 아이콘을 클릭하세요. **편집기**에서 맨 위, 맨 아래, 고정 헤더를 확인하세요.
 4. **설정**에서 **캡처 후**를 정하세요. **편집기**는 캡처마다 주석을 달 수 있게 열어요. **다운로드**는 탭을 열지 않고 PNG를 다운로드 폴더에 저장하며, 캡처하고 바로 저장하는 습관에 가까워요. **클립보드**는 이미지를 복사해요.

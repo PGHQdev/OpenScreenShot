@@ -38,7 +38,7 @@ Apple non documenta se una cattura di `<html>` includa il contenuto sotto la par
 
 ## Con One Frame
 
-One Frame non è disponibile per Safari. Se hai Chrome, Firefox, Edge, Brave, Opera, Vivaldi o Arc sullo stesso Mac, apri lì la pagina e usa l’estensione. Chrome e gli altri browser Chromium la installano dal [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox la installa da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+One Frame non è disponibile per Safari. Se hai Chrome, Firefox, Edge, Brave, Opera, Vivaldi o Arc sullo stesso Mac, apri lì la pagina e usa l’estensione. Chrome e gli altri browser Chromium la installano dal [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). Firefox la installa da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 
 1. Installa One Frame nell’altro browser e fissa la sua icona alla barra degli strumenti.
 2. Apri la pagina e clicca l’icona. In Chrome, anche `⌘⇧S` avvia una cattura a pagina intera.

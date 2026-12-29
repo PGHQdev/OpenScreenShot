@@ -42,7 +42,7 @@ One Frame also takes screenshots. A click on the toolbar icon starts a **Full Pa
 
 ## How to switch
 
-1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). The [Firefox build](https://addons.mozilla.org/firefox/addon/openscreenshot/) captures screenshots only.
+1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). The [Firefox build](https://addons.mozilla.org/firefox/addon/one-frame/) captures screenshots only.
 2. Pin the icon to the toolbar.
 3. Click **Record** in the popup and accept Chrome's tab capture prompt. Record a short take, then click **Export**.
 4. Press `Alt+Shift+X` to stop a recording from any tab.

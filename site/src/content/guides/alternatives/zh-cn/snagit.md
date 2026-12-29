@@ -41,7 +41,7 @@ One Frame 是我们的产品。本页有关 Snagit 的信息截至 2026 年 10 �
 
 ## 如何切换
 
-1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安装 One Frame。
+1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安装 One Frame。
 2. 把图标固定到工具栏。
 3. 在一个长页面上点击图标。在默认的**一键 Express 模式**下，这会开始**整页**截图并打开**编辑器**。
 4. 在**设置**中设置**截图后**：选择**编辑器**进行标注，选择**剪贴板**以立即粘贴，或选择**下载**以保存 PNG。

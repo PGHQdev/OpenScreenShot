@@ -28,7 +28,7 @@ One Frame è un nostro prodotto, e indichiamo i casi in cui un altro strumento �
 
 ## One Frame
 
-[One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) è gratuito, non ha un livello a pagamento e pubblica il suo [sorgente su GitHub](https://github.com/pghqdev/OpenScreenShot) con licenza MIT. È sul Chrome Web Store e su [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). Un clic sull’icona nella barra degli strumenti avvia una cattura a pagina intera; le modalità area visibile, regione selezionata ed elemento sono nel menu del tasto destro e nelle scorciatoie da tastiera. Vedi le [modalità di cattura](/it/docs/#modes).
+[One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) è gratuito, non ha un livello a pagamento e pubblica il suo [sorgente su GitHub](https://github.com/sqhome-jin/OpenScreenShot) con licenza MIT. È sul Chrome Web Store e su [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/). Un clic sull’icona nella barra degli strumenti avvia una cattura a pagina intera; le modalità area visibile, regione selezionata ed elemento sono nel menu del tasto destro e nelle scorciatoie da tastiera. Vedi le [modalità di cattura](/it/docs/#modes).
 
 L’editor include forme, frecce, testo, numeri dei passi, sfocatura con riempimento opaco, spotlight, ritaglio e taglio. L’esportazione è in PNG, JPEG, WebP o PDF come pagina singola, adattata ad A4 o Letter, o divisa su più pagine. Non chiede alcun accesso host all’installazione. La versione per Chrome può [registrare una scheda](/it/docs/#record) in MP4 o WebM; Chrome chiede l’autorizzazione per la cattura della scheda la prima volta che registri. La versione per Firefox fa solo screenshot.
 

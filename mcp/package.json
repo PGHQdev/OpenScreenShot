@@ -1,6 +1,6 @@
 {
-  "name": "openscreenshot",
-  "mcpName": "io.github.PGHQdev/openscreenshot",
+  "name": "one-frame",
+  "mcpName": "io.github.sqhome-jin/one-frame",
   "version": "1.0.0",
   "description": "Take website screenshots from the terminal, CI, or an AI agent. Local CLI and MCP server that drives your installed Chrome.",
   "keywords": [
@@ -19,13 +19,13 @@
   ],
   "homepage": "https://openscreenshot.app",
   "bugs": {
-    "url": "https://github.com/PGHQdev/OpenScreenShot/issues"
+    "url": "https://github.com/sqhome-jin/OpenScreenShot/issues"
   },
   "license": "MIT",
-  "author": "One Frame @PGHQdev",
+  "author": "One Frame",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/PGHQdev/OpenScreenShot.git",
+    "url": "git+https://github.com/sqhome-jin/OpenScreenShot.git",
     "directory": "mcp"
   },
   "type": "module",
@@ -33,8 +33,8 @@
     "node": ">=22.12.0"
   },
   "bin": {
-    "openscreenshot": "dist/bin.js",
-    "openscreenshot-mcp": "dist/bin.js"
+    "one-frame": "dist/bin.js",
+    "one-frame-mcp": "dist/bin.js"
   },
   "files": [
     "dist"

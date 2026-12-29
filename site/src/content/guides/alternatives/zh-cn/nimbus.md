@@ -42,7 +42,7 @@ FuseBase 截图页面没有显示截图 Pro 套餐的价格。FuseBase 定价页
 
 ## 如何切换
 
-1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安装 One Frame。Firefox 版只能截图。
+1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安装 One Frame。Firefox 版只能截图。
 2. 把图标固定到工具栏。
 3. 在页面上点击图标。在默认的**一键 Express 模式**下，这会开始**整页**截图并打开**编辑器**。右键点击页面可选择**可见区域**、**选定区域**和**截取元素**。
 4. 在**设置**中设置**截图后**：**编辑器**、**剪贴板**或**下载**。

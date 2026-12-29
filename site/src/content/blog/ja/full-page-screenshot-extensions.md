@@ -28,7 +28,7 @@ One Frame は私たちの製品です。ほかのツールのほうが合うケ�
 
 ## One Frame
 
-[One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) は無料で、有料プランはありません。[ソースは GitHub](https://github.com/pghqdev/OpenScreenShot) で MIT ライセンスのもと公開しています。Chrome ウェブストア と [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) で入手できます。ツールバーのアイコンをワンクリックすると、ページ全体のキャプチャが始まります。表示領域、選択範囲、要素の各モードは、右クリックメニューとキーボード ショートカットから使えます。[キャプチャ モード](/ja/docs/#modes)をご覧ください。
+[One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) は無料で、有料プランはありません。[ソースは GitHub](https://github.com/sqhome-jin/OpenScreenShot) で MIT ライセンスのもと公開しています。Chrome ウェブストア と [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) で入手できます。ツールバーのアイコンをワンクリックすると、ページ全体のキャプチャが始まります。表示領域、選択範囲、要素の各モードは、右クリックメニューとキーボード ショートカットから使えます。[キャプチャ モード](/ja/docs/#modes)をご覧ください。
 
 エディタには、図形、矢印、テキスト、手順番号、不透明な塗りつぶしを含むぼかし、Spotlight、切り抜き、Cut があります。書き出し形式は PNG、JPEG、WebP、PDF で、PDF は 1 ページにまとめるか、A4 または Letter に合わせるか、複数ページに分割できます。インストール時にホスト権限は求めません。Chrome 版は[タブを録画](/ja/docs/#record)して MP4 または WebM で書き出せます。初めて録画するとき、Chrome がタブキャプチャの許可を求めます。Firefox 版はスクリーンショットのみに対応しています。
 

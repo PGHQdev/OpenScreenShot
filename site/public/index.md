@@ -2,9 +2,9 @@
 
 Free, open-source full page screenshot tool for Chrome and Firefox — full-page (scroll-and-stitch), visible-area, region, and element capture with annotation and PDF export, plus tab recording in Chrome with a timeline editor and MP4 or WebM export. 100% local and private: works fully offline, screenshots and recordings never leave the device.
 
-- Chrome Web Store: https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp
-- Firefox Add-ons: https://addons.mozilla.org/firefox/addon/openscreenshot/
-- Source: https://github.com/pghqdev/OpenScreenShot
+- Chrome Web Store: https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic
+- Firefox Add-ons: https://addons.mozilla.org/firefox/addon/one-frame/
+- Source: https://github.com/sqhome-jin/OpenScreenShot
 - Docs: https://openscreenshot.app/docs/
 - Support: https://openscreenshot.app/support/
 - Privacy: https://openscreenshot.app/privacy/
@@ -28,15 +28,15 @@ Free, open-source full page screenshot tool for Chrome and Firefox — full-page
 
 ## Agents & CLI
 
-`openscreenshot` is a separate, optional CLI/MCP server for scripting screenshots. It is local by default: it drives the Chrome already on your machine and needs no account.
+`one-frame` is a separate, optional CLI/MCP server for scripting screenshots. It is local by default: it drives the Chrome already on your machine and needs no account.
 
 ```bash
-npx openscreenshot shot https://example.com --out shot.png --full
+npx one-frame shot https://example.com --out shot.png --full
 ```
 
-MCP server: `{ "command": "npx", "args": ["openscreenshot"] }`, tool `capture_screenshot`.
+MCP server: `{ "command": "npx", "args": ["one-frame"] }`, tool `capture_screenshot`.
 
-Optional OpenScreenShot Cloud: run `openscreenshot auth login`, then add `--cloud` to `shot` or `cloud: true` to the MCP tool to render the page on Cloud. In Cloud mode, the URL and the options go to OpenScreenShot Cloud. Clients that accept only remote MCP URLs can use https://cloud.openscreenshot.app/mcp with `Authorization: Bearer <api-key>`.
+Optional OpenScreenShot Cloud: run `one-frame auth login`, then add `--cloud` to `shot` or `cloud: true` to the MCP tool to render the page on Cloud. In Cloud mode, the URL and the options go to OpenScreenShot Cloud. Clients that accept only remote MCP URLs can use https://cloud.openscreenshot.app/mcp with `Authorization: Bearer <api-key>`.
 
 Redaction: the CLI flags `--redact`, `--redact-pattern`, and `--redact-rect`, and the MCP `redact` input, cover CSS selectors, email addresses, phone numbers, API keys, and pixel rectangles with black boxes before the screenshot.
 

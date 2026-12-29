@@ -104,7 +104,7 @@
     "eyebrow": "개발자용",
     "heading": "스크립트와 AI 에이전트로",
     "headingMuted": "스크린샷 캡처.",
-    "name": "npm의 <code>openscreenshot</code>",
+    "name": "npm의 <code>one-frame</code>",
     "bullets": [
       "스크립트와 AI 에이전트를 위한 별도의 선택형 도구",
       "로컬에 설치된 Chrome 사용",

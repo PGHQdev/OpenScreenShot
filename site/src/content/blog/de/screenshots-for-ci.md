@@ -14,10 +14,10 @@ Nutze die One Frame-CLI in CI, um ein PNG einer laufenden Anwendung zur Review z
 In einem Projekt, das schon pnpm nutzt, füge die CLI als Entwicklungsabhängigkeit hinzu und committe die daraus entstehenden Änderungen an Manifest und Lockfile:
 
 ```sh
-pnpm add -D -E openscreenshot
+pnpm add -D -E one-frame
 ```
 
-Installiere die Abhängigkeiten in CI mit dem eingefrorenen Lockfile des Projekts. Das Paket nutzt `puppeteer-core` und lädt keinen Browser herunter, daher braucht der Runner zusätzlich Chrome oder Chromium. Setze `CHROME_PATH`, wenn die ausführbare Datei nicht an einem unterstützten Standardort liegt. Auf einem Runner ohne Browser rendert `--cloud` die Seite auf OpenScreenShot Cloud, mit dem API-Schlüssel in `OPENSCREENSHOT_API_KEY`. Cloud-Server erreichen keine `127.0.0.1`-Adresse auf dem Runner, nutze es also für eine bereitgestellte URL.
+Installiere die Abhängigkeiten in CI mit dem eingefrorenen Lockfile des Projekts. Das Paket nutzt `puppeteer-core` und lädt keinen Browser herunter, daher braucht der Runner zusätzlich Chrome oder Chromium. Setze `CHROME_PATH`, wenn die ausführbare Datei nicht an einem unterstützten Standardort liegt. Auf einem Runner ohne Browser rendert `--cloud` die Seite auf OpenScreenShot Cloud, mit dem API-Schlüssel in `ONE_FRAME_API_KEY`. Cloud-Server erreichen keine `127.0.0.1`-Adresse auf dem Runner, nutze es also für eine bereitgestellte URL.
 
 Halte Browserversion, Schriften, Viewport, Anwendungsdaten und Paketversion stabil, wenn du Aufnahmen vergleichst. Eine geänderte Schrift oder ein anderer Browser-Renderer kann ein Bild verändern, auch wenn sich der Anwendungscode nicht geändert hat.
 
@@ -27,8 +27,8 @@ Starte deinen Entwicklungs- oder Vorschauserver mit dem eigenen Befehl des Proje
 
 ```sh
 mkdir -p artifacts
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
 ```
 
 Diese Befehle erzeugen Viewport-Aufnahmen. Füge `--full` für eine Review der ganzen Seite hinzu. Gib dem Artefakt-Upload-Schritt deiner CI das Verzeichnis `artifacts/`, damit Reviewer die Dateien neben einem Pull Request oder Release öffnen können.

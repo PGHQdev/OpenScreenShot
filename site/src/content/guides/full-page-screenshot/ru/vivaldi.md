@@ -33,7 +33,7 @@ Vivaldi также может превратить снимок в новую з
 
 One Frame прокручивает страницу экран за экраном и склеивает части в одно изображение. Фиксированные шапки снимаются один раз сверху, а страницы, где прокручивается внутренний элемент, тоже работают. Страница выше 32 000 физических пикселей сохраняется в виде не более чем шести изображений.
 
-1. Откройте [страницу One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) в Vivaldi и добавьте расширение. Vivaldi описывает установку из Chrome Web Store в своей [справке по расширениям](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
+1. Откройте [страницу One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) в Vivaldi и добавьте расширение. Vivaldi описывает установку из Chrome Web Store в своей [справке по расширениям](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
 2. Закрепите значок One Frame на панели инструментов.
 3. Откройте страницу и нажмите на значок или `Ctrl+Shift+S` (`⌘⇧S` на macOS). С настройками по умолчанию начнётся съёмка всей страницы, и результат откроется в редакторе.
 4. Проверьте верх, низ и закреплённую навигацию.

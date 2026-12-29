@@ -47,7 +47,7 @@ One Frame 没有上传步骤。它在你的浏览器中处理和存储截图，�
 
 ## 如何切换
 
-1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安装 One Frame。
+1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) 或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安装 One Frame。
 2. 把图标固定到工具栏。
 3. 试着截第一张图。在默认的**一键 Express 模式**下，点击图标会开始**整页**截图。要截取区域，使用 `Ctrl+Shift+E` 或右键菜单。
 4. 在**设置**中设置**截图后**：**剪贴板**用于立即粘贴，**编辑器**用于标注，**下载**用于保存 PNG。

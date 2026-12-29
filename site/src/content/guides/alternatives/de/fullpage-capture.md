@@ -44,7 +44,7 @@ One Frame hat keine Stapelaufnahme und keinen Cloud-Upload. Es ergänzt **Elemen
 
 ## So wechselst du
 
-1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Hefte das Symbol an die Symbolleiste an und löse FullPage Capture, wenn es an derselben Stelle sitzt.
 3. Öffne eine lange Seite und klicke auf das Symbol. Prüfe das Ergebnis im **Editor**.
 4. Lege **Nach Screenshot** in den **Einstellungen** fest: **Editor** zum Anmerken, **Kopieren**, um das Bild sofort einzufügen, oder **Speichern**, um ohne Tab ein PNG zu speichern.

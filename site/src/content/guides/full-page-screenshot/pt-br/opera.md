@@ -29,7 +29,7 @@ O Snapshot tem duas opções de imagem. **Capture Full Screen** (capturar tela i
 O One Frame rola a página, captura-a em partes e costura as partes em uma única imagem. Os cabeçalhos fixos são capturados uma vez no topo, e páginas que rolam um elemento interno também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
 
 1. Adicione o complemento **Install Chrome Extensions** pelo Opera add-ons. O Opera explica isso em [Using add-ons from Chrome in Opera](https://blogs.opera.com/tips-and-tricks/2021/10/using-addons-from-chrome-in-opera/).
-2. Abra a [página do One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) e adicione a extensão.
+2. Abra a [página do One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) e adicione a extensão.
 3. Fixe o ícone do One Frame na barra de ferramentas.
 4. Abra a página e clique no ícone, ou pressione `Ctrl+Shift+S` (`⌘⇧S` no macOS). Com as configurações padrão, uma captura de página inteira começa e o resultado abre no editor.
 5. Confira o topo, o fim e qualquer navegação fixa.

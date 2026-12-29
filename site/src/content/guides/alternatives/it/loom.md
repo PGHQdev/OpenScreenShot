@@ -42,7 +42,7 @@ One Frame fa anche screenshot. Un clic sull’icona nella barra degli strumenti 
 
 ## Come passare a One Frame
 
-1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). La [versione per Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) cattura solo screenshot.
+1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). La [versione per Firefox](https://addons.mozilla.org/firefox/addon/one-frame/) cattura solo screenshot.
 2. Fissa l’icona alla barra degli strumenti.
 3. Clicca **Registra** nel popup e accetta la richiesta di Chrome per la cattura della scheda. Registra una breve ripresa, poi clicca **Esporta**.
 4. Premi `Alt+Shift+X` per fermare una registrazione da qualsiasi scheda.

@@ -12,9 +12,9 @@ if (navigator.modelContext && typeof navigator.modelContext.registerTool === 'fu
             type: 'text',
             text: [
               'One Frame runs locally by default, with no account.',
-              `CLI: npx openscreenshot shot ${url} --out shot.png`,
-              'MCP: add { "command": "npx", "args": ["openscreenshot"] } to your client, then call capture_screenshot.',
-              'Optional OpenScreenShot Cloud: run npx openscreenshot auth login, then add --cloud (CLI) or cloud: true (MCP).',
+              `CLI: npx one-frame shot ${url} --out shot.png`,
+              'MCP: add { "command": "npx", "args": ["one-frame"] } to your client, then call capture_screenshot.',
+              'Optional OpenScreenShot Cloud: run npx one-frame auth login, then add --cloud (CLI) or cloud: true (MCP).',
             ].join('\n'),
           },
         ],

@@ -6,7 +6,7 @@
   },
   "entries": [
     {
-      "identifier": "urn:air:openscreenshot.app:server:openscreenshot",
+      "identifier": "urn:air:openscreenshot.app:server:one-frame",
       "displayName": "One Frame MCP server",
       "type": "application/mcp-server-card+json",
       "url": "https://openscreenshot.app/.well-known/mcp/server-card.json",

@@ -70,7 +70,7 @@
     },
     {
       "feature": "読めるソースコード",
-      "oss": "github.com/pghqdev/OpenScreenShot",
+      "oss": "github.com/sqhome-jin/OpenScreenShot",
       "fpc": "なし",
       "gfp": "古い GitHub。配布中のバイナリとは別物"
     }

@@ -32,7 +32,7 @@ Per uno screenshot con stile, attiva la [Developer Mode](https://resources.arc.n
 
 One Frame scorre la pagina una schermata alla volta e unisce le parti in un’unica immagine. Le intestazioni fisse vengono catturate una sola volta in cima, e funzionano anche le pagine che fanno scorrere un elemento interno. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
 
-1. Apri la [scheda di One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Arc e aggiungi l’estensione. Arc descrive le installazioni dal Chrome Web Store in [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
+1. Apri la [scheda di One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) in Arc e aggiungi l’estensione. Arc descrive le installazioni dal Chrome Web Store in [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
 2. Fissa l’icona di One Frame.
 3. Apri la pagina e clicca l’icona, oppure premi `⌘⇧S`. Con le impostazioni predefinite parte una cattura a pagina intera e il risultato si apre nell’editor.
 4. Controlla la parte iniziale, la parte finale e ogni barra di navigazione fissa.

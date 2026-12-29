@@ -42,7 +42,7 @@ PDF работает иначе. Нажмите **Сохранить изобр�
 
 ## Как перейти
 
-1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Закрепите значок на панели инструментов.
 3. Нажмите на значок на длинной странице. С включённым по умолчанию **Режим Express в один клик** это запускает съёмку **Вся страница** и открывает **Редактор**.
 4. Задайте **После съёмки** в **Настройки**. Выберите **Скачать**, чтобы сохранять каждый снимок сразу в папку загрузок как PNG, или **Буфер обмена**, чтобы сразу его вставлять.

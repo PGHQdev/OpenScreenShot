@@ -14,10 +14,10 @@ Utilisez la CLI One Frame en CI pour enregistrer un PNG d’une application en c
 Pour un projet qui utilise déjà pnpm, ajoutez la CLI comme dépendance de développement et commitez les modifications du manifeste et du fichier de verrouillage :
 
 ```sh
-pnpm add -D -E openscreenshot
+pnpm add -D -E one-frame
 ```
 
-En CI, installez les dépendances avec le fichier de verrouillage figé du projet. Le paquet utilise `puppeteer-core` et ne télécharge pas de navigateur : le runner a donc aussi besoin de Chrome ou de Chromium. Définissez `CHROME_PATH` si l’exécutable ne se trouve pas dans un emplacement par défaut pris en charge. Sur un runner sans navigateur, `--cloud` rend la page sur OpenScreenShot Cloud, avec la clé d’API dans `OPENSCREENSHOT_API_KEY`. Les serveurs de Cloud ne peuvent pas joindre une adresse `127.0.0.1` du runner : utilisez ce mode pour une URL déployée.
+En CI, installez les dépendances avec le fichier de verrouillage figé du projet. Le paquet utilise `puppeteer-core` et ne télécharge pas de navigateur : le runner a donc aussi besoin de Chrome ou de Chromium. Définissez `CHROME_PATH` si l’exécutable ne se trouve pas dans un emplacement par défaut pris en charge. Sur un runner sans navigateur, `--cloud` rend la page sur OpenScreenShot Cloud, avec la clé d’API dans `ONE_FRAME_API_KEY`. Les serveurs de Cloud ne peuvent pas joindre une adresse `127.0.0.1` du runner : utilisez ce mode pour une URL déployée.
 
 Gardez stables la version du navigateur, les polices, la zone d’affichage, les données de l’application et la version du paquet quand vous comparez des captures. Une police ou un moteur de rendu modifié peut changer une image même quand le code de l’application n’a pas changé.
 
@@ -27,8 +27,8 @@ Démarrez votre serveur de développement ou d’aperçu avec la commande du pro
 
 ```sh
 mkdir -p artifacts
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
 ```
 
 Ces commandes produisent des captures de la zone d’affichage. Ajoutez `--full` pour une revue de la page entière. Donnez le dossier `artifacts/` à l’étape de téléversement d’artefacts de votre CI pour qu’un relecteur puisse ouvrir les fichiers à côté d’une pull request ou d’une version.

@@ -41,7 +41,7 @@ As capturas ficam no seu dispositivo, e não há conta nem biblioteca na nuvem. 
 
 ## Como mudar
 
-1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) ou pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Fixe o ícone na barra de ferramentas.
 3. Clique no ícone em uma página longa. Com o **Modo Express de um clique** padrão, isso inicia uma captura de **Página inteira** e abre o **Editor**.
 4. Defina **Após capturar** em **Configurações**: **Editor** para anotar, **Copiar** para colar na hora ou **Baixar** para salvar um PNG.

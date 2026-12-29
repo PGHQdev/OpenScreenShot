@@ -104,4 +104,4 @@ If this policy ever changes, the updated version will be published at <https://o
 
 ## Contact
 
-For questions about this privacy policy, open an issue on the [GitHub repository](https://github.com/pghqdev/OpenScreenShot/issues).
+For questions about this privacy policy, open an issue on the [GitHub repository](https://github.com/sqhome-jin/OpenScreenShot/issues).

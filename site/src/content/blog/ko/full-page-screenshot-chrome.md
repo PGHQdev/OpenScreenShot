@@ -11,7 +11,7 @@ One Frame으로 전체 페이지 스크린샷을 찍으려면 웹페이지를 �
 
 ## 단계별로 페이지 캡처하기
 
-1. [Chrome 웹 스토어에서 One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)을 설치하고 아이콘을 툴바에 고정하세요.
+1. [Chrome 웹 스토어에서 One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)을 설치하고 아이콘을 툴바에 고정하세요.
 2. 캡처할 페이지를 여세요. 이미지에 넣고 싶지 않은 배너나 대화상자는 닫으세요.
 3. 필요한 콘텐츠가 로드될 때까지 기다리세요. 이미지를 지연 로드하는 페이지라면 캡처를 시작하기 전에 필요한 부분을 한 번 스크롤해 두세요.
 4. One Frame 아이콘을 클릭하세요. 캡처가 끝날 때까지 탭을 그대로 두세요.

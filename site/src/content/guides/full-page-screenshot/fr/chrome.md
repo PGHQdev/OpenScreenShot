@@ -31,7 +31,7 @@ Il n’existe pas de raccourci unique pour toute la séquence. Google ne documen
 
 One Frame fait défiler la page un écran à la fois, capture chaque partie et assemble les parties en une seule image. Il capture les en-têtes fixes sur la première partie et les place une seule fois en haut. Les pages qui font défiler un élément interne plutôt que la fenêtre fonctionnent aussi. Une page de plus de 32 000 pixels physiques de haut est enregistrée en six images au maximum.
 
-1. Installez [One Frame depuis le Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) et épinglez son icône dans la barre d’outils.
+1. Installez [One Frame depuis le Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) et épinglez son icône dans la barre d’outils.
 2. Ouvrez la page et cliquez sur l’icône, ou appuyez sur `Ctrl+Shift+S` (`⌘⇧S` sur macOS).
 3. Vérifiez le résultat dans l’éditeur, en particulier le haut, le bas et toute navigation collante.
 4. Cliquez sur **Enregistrer l’image** et choisissez PNG, JPEG, WebP ou PDF. **Copier** et **PDF**, juste à côté, terminent en un clic.

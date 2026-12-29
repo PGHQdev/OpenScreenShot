@@ -37,7 +37,7 @@ The preview offers **Download** and **Copy to clipboard**. To add arrows or text
 
 One Frame scrolls the page one viewport at a time and stitches the parts into one image. Fixed headers are captured once at the top, and pages that scroll an inner element work too. A page taller than 32,000 device pixels is saved as up to six images.
 
-1. Open the [One Frame listing](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Brave and add the extension. Brave explains Chrome Web Store installs in [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
+1. Open the [One Frame listing](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) in Brave and add the extension. Brave explains Chrome Web Store installs in [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
 2. Pin the One Frame icon to the toolbar.
 3. Open the page and click the icon. With the default settings, a full-page capture starts and the result opens in the editor.
 4. Check the top, the bottom, and any sticky navigation.

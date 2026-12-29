@@ -17,7 +17,7 @@
     },
     {
       "q": "Warum fehlt der Seitenkopf in meinem Ganzseiten-Screenshot?",
-      "a": "<p>Fixierte Kopfzeilen erscheinen <em>doch</em> — sie werden auf der ersten Kachel aufgenommen und einmal oben eingefügt. Ein paar seltene <code>position: sticky</code>-Konstruktionen rutschen trotzdem noch durch. Wenn du auf eine triffst, öffne ein <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\">GitHub-Issue</a> mit der URL der Seite.</p>"
+      "a": "<p>Fixierte Kopfzeilen erscheinen <em>doch</em> — sie werden auf der ersten Kachel aufgenommen und einmal oben eingefügt. Ein paar seltene <code>position: sticky</code>-Konstruktionen rutschen trotzdem noch durch. Wenn du auf eine triffst, öffne ein <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\">GitHub-Issue</a> mit der URL der Seite.</p>"
     },
     {
       "q": "Kann ich beim Auswählen eines Ausschnitts scrollen?",

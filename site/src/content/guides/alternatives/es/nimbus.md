@@ -42,7 +42,7 @@ La grabación cubre una pestaña. Haz clic en **Grabar** en el menú, elige **Mi
 
 ## Cómo cambiar
 
-1. Instala One Frame desde la [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) o desde [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). La versión para Firefox solo hace capturas de pantalla.
+1. Instala One Frame desde la [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) o desde [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/). La versión para Firefox solo hace capturas de pantalla.
 2. Fija el icono en la barra de herramientas.
 3. Haz clic en el icono en una página. Con el **Modo Express de un clic** por defecto, esto inicia una captura de **Página completa** y abre el **Editor**. Haz clic derecho en la página para **Área visible**, **Región** y **Capturar elemento**.
 4. Configura **Tras capturar** en **Ajustes**: **Editor**, **Portapapeles** o **Descargar**.

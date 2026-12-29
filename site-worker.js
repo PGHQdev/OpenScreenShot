@@ -12,16 +12,16 @@ const HOMEPAGE_LINK =
 // ships each item hidden and empty, and an item stays hidden when its
 // source doesn't answer) and the public /api/stats.json endpoint.
 const STAT_SOURCES = {
-  users: 'https://img.shields.io/chrome-web-store/users/hdabbojjccojlapnfjpdppcpfcnhgmdp.json',
-  firefoxUsers: 'https://img.shields.io/amo/users/openscreenshot.json',
-  version: 'https://img.shields.io/chrome-web-store/v/hdabbojjccojlapnfjpdppcpfcnhgmdp.json',
+  users: 'https://img.shields.io/chrome-web-store/users/jdobfadlejgpnkmmfhldkkkdmmnakaic.json',
+  firefoxUsers: 'https://img.shields.io/amo/users/one-frame.json',
+  version: 'https://img.shields.io/chrome-web-store/v/jdobfadlejgpnkmmfhldkkkdmmnakaic.json',
 };
 // npm downloads come from api.npmjs.org itself: no key, and the shields.io
 // npm badge is the one source that regularly times out. One range call covers
 // 18 months at most, so the all-time total is summed over windows from the
 // package's first day on npm.
-const NPM_PACKAGE = 'openscreenshot';
-const NPM_FIRST_DAY = '2026-08-01';
+const NPM_PACKAGE = 'one-frame';
+const NPM_FIRST_DAY = '2026-12-29';
 const NPM_WINDOW_DAYS = 540;
 const STAT_SHAPE = /^\d[\d,.kKmM+]*$/;
 // The English homepage and the locale homepages (LOCALES in
@@ -276,10 +276,10 @@ const CAPTURE_ERROR_MAX_CODE = 64;
 const CAPTURE_ERROR_MAX_VERSION = 32;
 const CAPTURE_ERROR_MAX_LOCALE = 16;
 
-const CHROME_EXTENSION_ORIGIN = 'chrome-extension://hdabbojjccojlapnfjpdppcpfcnhgmdp';
+const CHROME_EXTENSION_ORIGIN = 'chrome-extension://jdobfadlejgpnkmmfhldkkkdmmnakaic';
 // Firefox's moz-extension origin is a UUID generated per profile
 // (extensions.webextensions.uuids), not the stable add-on id
-// openscreenshot@pghq.dev. There is no single published origin that every
+// one-frame@sqhome-jin.github.io. There is no single published origin that every
 // install shares, so a UUID-shaped moz-extension origin is accepted.
 // CAPTURE_ERROR_ORIGINS can add further origins, such as an unpacked Chrome id.
 // The site itself does not call this endpoint; a missing Origin or

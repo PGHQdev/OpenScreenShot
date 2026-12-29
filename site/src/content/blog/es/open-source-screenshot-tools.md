@@ -27,7 +27,7 @@ Ninguna de estas herramientas funciona en Android ni en iOS. Una extensión del 
 
 ## En el navegador: One Frame
 
-[One Frame](https://github.com/pghqdev/OpenScreenShot) es una extensión con licencia MIT para [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) y [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/). Captura una página completa, el área visible, una región o un elemento. Después abre un editor con flechas, formas, texto, números de paso, desenfoque y recorte, y exporta PNG, JPEG, WebP o PDF. La captura y la edición se ejecutan en tu navegador, y la extensión no sube tus capturas ni grabaciones a ningún servidor. La [documentación](/es/docs/) explica cada modo.
+[One Frame](https://github.com/sqhome-jin/OpenScreenShot) es una extensión con licencia MIT para [Chrome](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) y [Firefox](https://addons.mozilla.org/firefox/addon/one-frame/). Captura una página completa, el área visible, una región o un elemento. Después abre un editor con flechas, formas, texto, números de paso, desenfoque y recorte, y exporta PNG, JPEG, WebP o PDF. La captura y la edición se ejecutan en tu navegador, y la extensión no sube tus capturas ni grabaciones a ningún servidor. La [documentación](/es/docs/) explica cada modo.
 
 La versión para Chrome también [graba una pestaña](/es/docs/#record) con micrófono, audio de la pestaña y webcam opcionales, y exporta MP4 o WebM. La versión para Firefox solo hace capturas de pantalla.
 
@@ -71,7 +71,7 @@ Estas herramientas capturan páginas web desde un comando o desde código, para 
 - [Playwright](https://github.com/microsoft/playwright) es el framework de automatización y pruebas de navegador de Microsoft para Chromium, Firefox y WebKit, con API de captura, PDF y vídeo.
 - [Puppeteer](https://github.com/puppeteer/puppeteer) es la biblioteca de Node.js de Google para Chrome y Firefox, con API de captura, PDF y grabación en MP4.
 
-Nuestro propio paquete `openscreenshot`, con licencia MIT, añade una herramienta de línea de comandos y un servidor MCP para agentes de IA. La [comparativa para desarrolladores](/es/blog/website-screenshot-tools-for-developers/) cubre todas estas herramientas con comandos.
+Nuestro propio paquete `one-frame`, con licencia MIT, añade una herramienta de línea de comandos y un servidor MCP para agentes de IA. La [comparativa para desarrolladores](/es/blog/website-screenshot-tools-for-developers/) cubre todas estas herramientas con comandos.
 
 ## Cuál elegir
 

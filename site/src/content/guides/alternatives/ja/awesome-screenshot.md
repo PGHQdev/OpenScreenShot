@@ -44,7 +44,7 @@ One Frame のプランは 1 つだけです。すべてのキャプチャ モー
 
 ## 切り替え方
 
-1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) から One Frame をインストールします。
+1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) から One Frame をインストールします。
 2. アイコンをツールバーに固定します。
 3. 長いページでアイコンをクリックします。初期設定の**ワンクリック Express モード**では、これで**ページ全体**のキャプチャが始まり、**エディタ**が開きます。**表示領域**、**選択範囲**、**要素をキャプチャ**を使うには、ページを右クリックして **One Frame** サブメニューを開きます。
 4. **設定**で**キャプチャ後**を**エディタ**、**クリップボード**、**ダウンロード**のいずれかに設定します。

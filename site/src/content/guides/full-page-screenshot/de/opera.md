@@ -30,7 +30,7 @@ Snapshot hat zwei Bildoptionen. **Capture Full Screen** („Vollbild aufnehmen�
 One Frame scrollt die Seite, nimmt sie in Teilen auf und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen werden einmal oben aufgenommen, und Seiten, die ein inneres Element scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
 
 1. Füge das Add-on **Install Chrome Extensions** aus den Opera-Add-ons hinzu. Opera erklärt das in [Using add-ons from Chrome in Opera](https://blogs.opera.com/tips-and-tricks/2021/10/using-addons-from-chrome-in-opera/).
-2. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) und füge die Erweiterung hinzu.
+2. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) und füge die Erweiterung hinzu.
 3. Hefte das One Frame-Symbol an die Symbolleiste an.
 4. Öffne die Seite und klicke auf das Symbol oder drücke `Ctrl+Shift+S` (`⌘⇧S` auf macOS). Mit den Standardeinstellungen startet eine Ganzseiten-Aufnahme, und das Ergebnis öffnet sich im Editor.
 5. Prüfe den Anfang, das Ende und jede fixierte Navigation.

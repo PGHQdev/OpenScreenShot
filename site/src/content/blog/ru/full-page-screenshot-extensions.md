@@ -28,7 +28,7 @@ One Frame — наш продукт, и мы перечисляем случаи
 
 ## One Frame
 
-[One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) бесплатен, не имеет платного тарифа и публикует [исходный код на GitHub](https://github.com/pghqdev/OpenScreenShot) под лицензией MIT. Он есть в Chrome Web Store и [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). Один клик по значку на панели инструментов запускает снимок всей страницы; режимы видимой части, выделенной области и элемента доступны в меню правой кнопки и по сочетаниям клавиш. См. [режимы съёмки](/ru/docs/#modes).
+[One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) бесплатен, не имеет платного тарифа и публикует [исходный код на GitHub](https://github.com/sqhome-jin/OpenScreenShot) под лицензией MIT. Он есть в Chrome Web Store и [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/). Один клик по значку на панели инструментов запускает снимок всей страницы; режимы видимой части, выделенной области и элемента доступны в меню правой кнопки и по сочетаниям клавиш. См. [режимы съёмки](/ru/docs/#modes).
 
 В редакторе есть фигуры, стрелки, текст, номера шагов, размытие с непрозрачной заливкой, spotlight, обрезка и вырезание полос. Экспорт — PNG, JPEG, WebP или PDF одной страницей, по размеру A4 или Letter либо с разбивкой на страницы. При установке расширение не запрашивает доступ к сайтам. Версия для Chrome может [записать вкладку](/ru/docs/#record) в MP4 или WebM; при первой записи Chrome запрашивает разрешение на захват вкладки. Версия для Firefox только делает скриншоты.
 

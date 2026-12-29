@@ -42,7 +42,7 @@ O One Frame também faz capturas de tela. Um clique no ícone da barra de ferram
 
 ## Como mudar
 
-1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). A [versão para Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) só faz capturas de tela.
+1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). A [versão para Firefox](https://addons.mozilla.org/firefox/addon/one-frame/) só faz capturas de tela.
 2. Fixe o ícone na barra de ferramentas.
 3. Clique em **Gravar** no popup e aceite o pedido de captura de aba do Chrome. Grave um trecho curto e clique em **Exportar**.
 4. Pressione `Alt+Shift+X` para parar uma gravação a partir de qualquer aba.

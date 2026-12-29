@@ -104,7 +104,7 @@
     "eyebrow": "Pour les développeurs",
     "heading": "Capturez des pages avec",
     "headingMuted": "des scripts et des agents IA.",
-    "name": "<code>openscreenshot</code> sur npm",
+    "name": "<code>one-frame</code> sur npm",
     "bullets": [
       "Un outil séparé et facultatif pour les scripts et les agents IA",
       "Utilise votre installation locale de Chrome",

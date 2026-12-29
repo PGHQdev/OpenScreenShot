@@ -33,7 +33,7 @@ I DevTools di Firefox offrono un secondo metodo. Apri la Web Console e digita `:
 
 La versione di One Frame per Firefox fa solo screenshot. La registrazione delle schede è nella versione per Chrome. La sua modalità a pagina intera scorre la pagina, la cattura in parti e unisce le parti in un’unica immagine, con le intestazioni fisse inserite una sola volta in cima. Funzionano anche le pagine che fanno scorrere un elemento interno invece della finestra.
 
-1. Installa [One Frame da Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) e fissa la sua icona alla barra degli strumenti.
+1. Installa [One Frame da Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) e fissa la sua icona alla barra degli strumenti.
 2. Apri la pagina e scorrila una volta, così si caricano le immagini con caricamento differito, poi torna in cima.
 3. Clicca l’icona di One Frame e scegli **Pagina intera** se si apre il menu delle modalità.
 4. Controlla il risultato nell’editor, soprattutto la parte iniziale, la parte finale e ogni barra di navigazione fissa.

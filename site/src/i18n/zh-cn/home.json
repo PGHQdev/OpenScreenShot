@@ -104,7 +104,7 @@
     "eyebrow": "面向开发者",
     "heading": "通过脚本和 AI 智能体",
     "headingMuted": "截取截图。",
-    "name": "npm 上的 <code>openscreenshot</code>",
+    "name": "npm 上的 <code>one-frame</code>",
     "bullets": [
       "供脚本和 AI 智能体使用的独立可选工具",
       "使用本地安装的 Chrome",

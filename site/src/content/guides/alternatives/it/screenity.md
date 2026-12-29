@@ -37,7 +37,7 @@ L’accesso all’installazione è più limitato. Il manifest di Screenity richi
 
 ## Come passare a One Frame
 
-1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). La [versione per Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) cattura solo screenshot.
+1. Installa One Frame dal [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). La [versione per Firefox](https://addons.mozilla.org/firefox/addon/one-frame/) cattura solo screenshot.
 2. Fissa l’icona alla barra degli strumenti.
 3. Fai un primo screenshot: clicca l’icona su una pagina e controlla il risultato nell’**Editor**.
 4. Clicca **Registra** nel popup e accetta la richiesta di Chrome per la cattura della scheda. Registra una breve ripresa ed esportala.

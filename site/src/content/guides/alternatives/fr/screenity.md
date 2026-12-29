@@ -37,7 +37,7 @@ L’accès demandé à l’installation est plus restreint. Le manifeste de Scre
 
 ## Comment passer à One Frame
 
-1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). La [version Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) prend seulement des captures d’écran.
+1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). La [version Firefox](https://addons.mozilla.org/firefox/addon/one-frame/) prend seulement des captures d’écran.
 2. Épinglez l’icône dans la barre d’outils.
 3. Faites une première capture d’écran : cliquez sur l’icône sur une page et vérifiez le résultat dans l’**Éditeur**.
 4. Cliquez sur **Enregistrer** dans le popup et acceptez la demande de capture d’onglet de Chrome. Enregistrez une courte prise et exportez-la.

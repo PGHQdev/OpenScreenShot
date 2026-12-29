@@ -28,7 +28,7 @@ One Frame은 저희 제품이며, 다른 도구가 더 잘 맞는 경우도 함�
 
 ## One Frame
 
-[One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)은 무료이고 유료 등급이 없으며, MIT 라이선스로 [GitHub에 소스](https://github.com/pghqdev/OpenScreenShot)를 공개합니다. Chrome 웹 스토어와 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에 등록되어 있습니다. 툴바 아이콘을 한 번 클릭하면 전체 페이지 캡처가 시작되고, 보이는 영역, 선택 영역, 요소 모드는 마우스 오른쪽 버튼 메뉴와 키보드 단축키로 사용할 수 있습니다. [캡처 모드](/ko/docs/#modes)를 참고하세요.
+[One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)은 무료이고 유료 등급이 없으며, MIT 라이선스로 [GitHub에 소스](https://github.com/sqhome-jin/OpenScreenShot)를 공개합니다. Chrome 웹 스토어와 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/)에 등록되어 있습니다. 툴바 아이콘을 한 번 클릭하면 전체 페이지 캡처가 시작되고, 보이는 영역, 선택 영역, 요소 모드는 마우스 오른쪽 버튼 메뉴와 키보드 단축키로 사용할 수 있습니다. [캡처 모드](/ko/docs/#modes)를 참고하세요.
 
 편집기에는 도형, 화살표, 텍스트, 단계 번호, 불투명 채우기가 있는 블러, Spotlight, 자르기, Cut이 있습니다. PNG, JPEG, WebP로 내보내거나, PDF를 한 페이지로, A4 또는 Letter에 맞춰, 또는 여러 페이지로 나눠 내보낼 수 있습니다. 설치 시 호스트 접근 권한을 요청하지 않습니다. Chrome 버전은 [탭을 녹화](/ko/docs/#record)해 MP4 또는 WebM으로 저장할 수 있으며, 처음 녹화할 때 Chrome이 탭 캡처 권한을 요청합니다. Firefox 버전은 스크린샷만 찍습니다.
 

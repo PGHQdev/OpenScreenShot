@@ -47,7 +47,7 @@ Der Zugriff bei der Installation ist kleiner. One Frame nutzt `activeTab` für j
 
 ## So wechselst du
 
-1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Hefte das Symbol an die Symbolleiste an.
 3. Probiere eine erste Aufnahme. Ein Klick auf das Symbol startet mit dem standardmäßigen **Ein-Klick-Express-Modus** eine Aufnahme mit **Ganze Seite**. Für einen Bereich nutze `Ctrl+Shift+E` oder das Rechtsklick-Menü.
 4. Lege **Nach Screenshot** in den **Einstellungen** fest: **Kopieren** zum sofortigen Einfügen, **Editor** zum Anmerken oder **Speichern**, um ein PNG zu speichern.

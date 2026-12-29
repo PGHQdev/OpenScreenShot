@@ -33,7 +33,7 @@ Firefox の DevTools には 2 つ目の方法があります。Web コンソー�
 
 Firefox 版の One Frame はスクリーンショットだけに対応しています。タブの録画は Chrome 版にあります。ページ全体のモードはページをスクロールし、部分ごとにキャプチャして 1 枚の画像につなぎ合わせ、固定ヘッダーを最上部に 1 回だけ配置します。ウィンドウの代わりに内側の要素がスクロールするページにも対応しています。
 
-1. [Firefox Add-ons から One Frame](https://addons.mozilla.org/firefox/addon/openscreenshot/) をインストールし、アイコンをツールバーに固定します。
+1. [Firefox Add-ons から One Frame](https://addons.mozilla.org/firefox/addon/one-frame/) をインストールし、アイコンをツールバーに固定します。
 2. ページを開き、遅延読み込みの画像が読み込まれるように一度最後までスクロールしてから、先頭に戻ります。
 3. One Frame のアイコンをクリックし、モードのメニューが開いた場合は**ページ全体**を選びます。
 4. エディタで結果を確認します。特に先頭、末尾、固定されたナビゲーションを確認してください。

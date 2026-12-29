@@ -33,7 +33,7 @@ A [lista de atalhos de teclado do Vivaldi](https://help.vivaldi.com/desktop/shor
 
 O One Frame rola a página uma janela de cada vez e costura as partes em uma única imagem. Os cabeçalhos fixos são capturados uma vez no topo, e páginas que rolam um elemento interno também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
 
-1. Abra a [página do One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) no Vivaldi e adicione a extensão. O Vivaldi explica instalações pela Chrome Web Store na [ajuda sobre extensões](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
+1. Abra a [página do One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) no Vivaldi e adicione a extensão. O Vivaldi explica instalações pela Chrome Web Store na [ajuda sobre extensões](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
 2. Fixe o ícone do One Frame na barra de ferramentas.
 3. Abra a página e clique no ícone, ou pressione `Ctrl+Shift+S` (`⌘⇧S` no macOS). Com as configurações padrão, uma captura de página inteira começa e o resultado abre no editor.
 4. Confira o topo, o fim e qualquer navegação fixa.

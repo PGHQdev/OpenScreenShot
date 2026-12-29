@@ -11,7 +11,7 @@ Für einen Ganzseiten-Screenshot mit One Frame öffnest du die Webseite und klic
 
 ## Die Seite Schritt für Schritt aufnehmen
 
-1. Installiere [One Frame aus dem Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) und pinne das Symbol an die Symbolleiste.
+1. Installiere [One Frame aus dem Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) und pinne das Symbol an die Symbolleiste.
 2. Öffne die Seite, die du aufnehmen willst. Schließe Banner oder Dialoge, die nicht im Bild sein sollen.
 3. Warte, bis die benötigten Inhalte geladen sind. Bei Seiten mit nachgeladenen Bildern scrollst du vor dem Start durch die relevanten Inhalte.
 4. Klicke auf das One Frame-Symbol. Lass den Tab, wie er ist, bis die Aufnahme fertig ist.

@@ -16,9 +16,9 @@ Install Node.js, pnpm, and a Chrome-compatible browser first. Add a server entry
 ```json
 {
   "mcpServers": {
-    "openscreenshot": {
+    "one-frame": {
       "command": "pnpm",
-      "args": ["dlx", "openscreenshot"]
+      "args": ["dlx", "one-frame"]
     }
   }
 }
@@ -74,7 +74,7 @@ Add `cloud: true` to render the page on [OpenScreenShot Cloud](https://cloud.ope
 { "url": "https://example.com", "fullPage": true, "cloud": true }
 ```
 
-Cloud mode needs an API key. Run `pnpm dlx openscreenshot auth login` once to store one, or set `OPENSCREENSHOT_API_KEY` in the server’s environment configuration in the client. `redact` works in both modes. In Cloud mode, the Cloud server draws the black boxes before it returns the image.
+Cloud mode needs an API key. Run `pnpm dlx one-frame auth login` once to store one, or set `ONE_FRAME_API_KEY` in the server’s environment configuration in the client. `redact` works in both modes. In Cloud mode, the Cloud server draws the black boxes before it returns the image.
 
 Cloud also serves a remote MCP endpoint over Streamable HTTP at `https://cloud.openscreenshot.app/mcp`, with the same `capture_screenshot` tool. Send the API key in an `Authorization: Bearer <key>` header. Use it with clients that accept only remote MCP URLs. The free plan gives 100 captures per month with no card; the [pricing page](https://cloud.openscreenshot.app/pricing) lists the other plans.
 
@@ -88,4 +88,4 @@ Ask the agent to identify what is actually visible in the returned image before 
 
 By default, the screenshot is generated locally and returned to the MCP client. If that client uses a hosted model, it may transmit the returned image to the model provider according to its own settings. Local capture does not imply that the whole agent conversation stays on the device. Use `redact` for data that must not reach the provider. With `cloud: true`, the URL and the options go to OpenScreenShot Cloud, and the page renders on its servers; see the [Cloud privacy policy](https://cloud.openscreenshot.app/privacy).
 
-For automated captures with predictable dimensions, see [screenshots for CI](/blog/screenshots-for-ci/). The [agent capture skill](/skills/capture-screenshot.md) and [server source](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts) provide the machine-oriented instructions and tool definition.
+For automated captures with predictable dimensions, see [screenshots for CI](/blog/screenshots-for-ci/). The [agent capture skill](/skills/capture-screenshot.md) and [server source](https://github.com/sqhome-jin/OpenScreenShot/blob/main/mcp/src/serve.ts) provide the machine-oriented instructions and tool definition.

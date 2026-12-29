@@ -33,7 +33,7 @@ Firefox DevTools에는 두 번째 방법이 있어요. 웹 콘솔을 열고 `:sc
 
 One Frame의 Firefox 버전은 스크린샷만 찍어요. 탭 녹화는 Chrome 버전에 있어요. 전체 페이지 모드는 페이지를 스크롤하면서 부분별로 캡처하고, 부분들을 하나의 이미지로 이어 붙이며, 고정 헤더는 맨 위에 한 번만 넣어요. 창 대신 내부 요소가 스크롤되는 페이지도 동작해요.
 
-1. [Firefox Add-ons에서 One Frame](https://addons.mozilla.org/firefox/addon/openscreenshot/)을 설치하고 아이콘을 툴바에 고정하세요.
+1. [Firefox Add-ons에서 One Frame](https://addons.mozilla.org/firefox/addon/one-frame/)을 설치하고 아이콘을 툴바에 고정하세요.
 2. 페이지를 열고 지연 로딩되는 이미지가 불러와지도록 한 번 끝까지 스크롤한 뒤 맨 위로 돌아가세요.
 3. One Frame 아이콘을 클릭하고, 모드 메뉴가 열리면 **전체 페이지**를 고르세요.
 4. 편집기에서 결과를 확인하세요. 특히 맨 위, 맨 아래, 고정 내비게이션을 보세요.

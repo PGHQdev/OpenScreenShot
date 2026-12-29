@@ -44,7 +44,7 @@ One Frame에는 일괄 캡처와 클라우드 업로드가 없어요. 대신 카
 
 ## 바꾸는 방법
 
-1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에서 One Frame을 설치하세요.
+1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/)에서 One Frame을 설치하세요.
 2. 아이콘을 툴바에 고정하고, FullPage Capture가 같은 위치에 있다면 고정을 해제하세요.
 3. 긴 페이지를 열고 아이콘을 클릭하세요. **편집기**에서 결과를 확인하세요.
 4. **설정**에서 **캡처 후**를 정하세요. 주석을 달려면 **편집기**, 이미지를 바로 붙여넣으려면 **클립보드**, 탭을 열지 않고 PNG를 저장하려면 **다운로드**를 고르세요.

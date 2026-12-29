@@ -44,7 +44,7 @@ One Frame 沒有批次擷取，也沒有雲端上傳。它加入了用於擷取�
 
 ## 如何轉換
 
-1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安裝 One Frame。
+1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安裝 One Frame。
 2. 把圖示固定到工具列；如果 FullPage Capture 也在同一個位置，請取消固定它。
 3. 開啟長網頁並點圖示。在**編輯器**中檢查結果。
 4. 在**設定**中設定**擷取後**：選擇**編輯器**來加註解，選擇**剪貼簿**來立即貼上圖片，或選擇**下載**來儲存 PNG 而不開啟分頁。

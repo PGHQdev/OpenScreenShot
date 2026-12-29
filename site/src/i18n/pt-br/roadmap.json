@@ -148,19 +148,19 @@
       {
         "version": "v2.5.2",
         "items": [
-          "<strong>OpenScreenShot Cloud opcional para a CLI e o MCP</strong> — <code>openscreenshot auth login</code> entra com um código que você aprova no navegador. Depois, <code>--cloud</code> na CLI, ou <code>cloud: true</code> na ferramenta MCP, renderiza a captura no OpenScreenShot Cloud, com ocultação de dados incluída. O modo local continua sendo o padrão."
+          "<strong>OpenScreenShot Cloud opcional para a CLI e o MCP</strong> — <code>one-frame auth login</code> entra com um código que você aprova no navegador. Depois, <code>--cloud</code> na CLI, ou <code>cloud: true</code> na ferramenta MCP, renderiza a captura no OpenScreenShot Cloud, com ocultação de dados incluída. O modo local continua sendo o padrão."
         ]
       },
       {
         "version": "v2.5.1",
         "items": [
-          "<strong><code>npx -y openscreenshot</code> inicia o servidor MCP</strong> — sem argumentos e com o stdin vindo de um pipe, o pacote <code>openscreenshot</code> inicia o servidor MCP, como clientes e catálogos MCP esperam. <code>openscreenshot serve</code> continua funcionando, e um terminal continua recebendo a ajuda de uso da CLI."
+          "<strong><code>npx -y one-frame</code> inicia o servidor MCP</strong> — sem argumentos e com o stdin vindo de um pipe, o pacote <code>one-frame</code> inicia o servidor MCP, como clientes e catálogos MCP esperam. <code>one-frame serve</code> continua funcionando, e um terminal continua recebendo a ajuda de uso da CLI."
         ]
       },
       {
         "version": "v2.5.0",
         "items": [
-          "<strong>Ocultação de dados nas capturas da CLI e do MCP</strong> — a CLI e o servidor MCP <code>openscreenshot</code> cobrem seletores CSS, endereços de e-mail, números de telefone, chaves de API e retângulos em pixels com tarjas pretas antes da captura. A captura falha sem gerar imagem se um seletor não corresponder a nada ou se a página mover um alvo durante a captura."
+          "<strong>Ocultação de dados nas capturas da CLI e do MCP</strong> — a CLI e o servidor MCP <code>one-frame</code> cobrem seletores CSS, endereços de e-mail, números de telefone, chaves de API e retângulos em pixels com tarjas pretas antes da captura. A captura falha sem gerar imagem se um seletor não corresponder a nada ou se a página mover um alvo durante a captura."
         ]
       },
       {
@@ -304,7 +304,7 @@
     "heading": "Ajude a definir o que vem depois.",
     "body": "O que as pessoas pedem é o que é construído.",
     "button": "Sugerir um recurso",
-    "fine": "Quer construir um destes? Pull requests são bem-vindos. Veja o <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">guia de contribuição</a>."
+    "fine": "Quer construir um destes? Pull requests são bem-vindos. Veja o <a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">guia de contribuição</a>."
   },
   "priorities": {
     "heading": "Próximas prioridades sugeridas",

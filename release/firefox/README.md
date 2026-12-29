@@ -54,18 +54,18 @@ Add-ons Manager → gear menu → Manage Extension Shortcuts; the popup links to
 
 1. Create a **listed**, desktop-only add-on in the
    [Mozilla Developer Hub](https://addons.mozilla.org/developers/addon/submit/distribution).
-2. Upload `openscreenshot-firefox-v<version>.zip` and the matching
-   `openscreenshot-firefox-source-v<version>.zip` for source review.
+2. Upload `one-frame-firefox-v<version>.zip` and the matching
+   `one-frame-firefox-source-v<version>.zip` for source review.
 3. Use the copy in `listing.md`, the MIT license and the review notes in
    `metadata.json`. Provide screenshots taken in Firefox (do not use Chrome
-   recording promotional images). The fixed add-on ID is `openscreenshot@pghq.dev`;
+   recording promotional images). The fixed add-on ID is `one-frame@sqhome-jin.github.io`;
    retain it for all updates.
 4. The manifest declares no required data collection. Optional
    `browsingActivity` and `websiteContent` are requested only if the user includes
    the page address in an error report. Screenshots and history stay local, and
    private windows are not saved. Firefox does not automatically open the hosted
    welcome or uninstall pages.
-5. The approved listing is [One Frame on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+5. The approved listing is [One Frame on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
    Website install buttons point to this listing.
 6. Create [AMO API credentials](https://addons.mozilla.org/developers/addon/api/key/)
    and set GitHub secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`. Set repository

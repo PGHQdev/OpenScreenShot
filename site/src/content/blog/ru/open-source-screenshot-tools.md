@@ -27,7 +27,7 @@ One Frame — наш продукт. На этой странице сказан
 
 ## В браузере: One Frame
 
-[One Frame](https://github.com/pghqdev/OpenScreenShot) — расширение под лицензией MIT для [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) и [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/). Оно снимает всю страницу, видимую часть, выделенную область или один элемент. Затем открывается редактор со стрелками, фигурами, текстом, номерами шагов, размытием и обрезкой, а экспорт возможен в PNG, JPEG, WebP или PDF. Съёмка и правка выполняются в вашем браузере, и расширение не загружает ваши скриншоты или записи. Каждый режим описан в [документации](/ru/docs/).
+[One Frame](https://github.com/sqhome-jin/OpenScreenShot) — расширение под лицензией MIT для [Chrome](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) и [Firefox](https://addons.mozilla.org/firefox/addon/one-frame/). Оно снимает всю страницу, видимую часть, выделенную область или один элемент. Затем открывается редактор со стрелками, фигурами, текстом, номерами шагов, размытием и обрезкой, а экспорт возможен в PNG, JPEG, WebP или PDF. Съёмка и правка выполняются в вашем браузере, и расширение не загружает ваши скриншоты или записи. Каждый режим описан в [документации](/ru/docs/).
 
 Версия для Chrome также [записывает вкладку](/ru/docs/#record) с микрофоном, звуком вкладки и веб-камерой по желанию и экспортирует MP4 или WebM. Версия для Firefox только делает скриншоты.
 
@@ -71,7 +71,7 @@ Firefox имеет открытый код, и его инструмент Scree
 - [Playwright](https://github.com/microsoft/playwright) — фреймворк Microsoft для автоматизации браузеров и тестирования в Chromium, Firefox и WebKit, с API для скриншотов, PDF и видео.
 - [Puppeteer](https://github.com/puppeteer/puppeteer) — библиотека Google для Node.js для Chrome и Firefox, с API для скриншотов, PDF и записи MP4.
 
-Наш собственный пакет `openscreenshot` под лицензией MIT добавляет инструмент командной строки и MCP-сервер для ИИ-агентов. Все они с командами разобраны в [сравнении для разработчиков](/ru/blog/website-screenshot-tools-for-developers/).
+Наш собственный пакет `one-frame` под лицензией MIT добавляет инструмент командной строки и MCP-сервер для ИИ-агентов. Все они с командами разобраны в [сравнении для разработчиков](/ru/blog/website-screenshot-tools-for-developers/).
 
 ## Что выбрать
 

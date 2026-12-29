@@ -47,7 +47,7 @@ One Frame にはアップロードの手順がありません。キャプチャ�
 
 ## 切り替え方
 
-1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) から One Frame をインストールします。
+1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) から One Frame をインストールします。
 2. アイコンをツールバーに固定します。
 3. 最初のキャプチャを試します。初期設定の**ワンクリック Express モード**では、アイコンをクリックすると**ページ全体**のキャプチャが始まります。範囲をキャプチャするには、`Ctrl+Shift+E` または右クリック メニューを使います。
 4. **設定**で**キャプチャ後**を設定します。すぐに貼り付けるなら**クリップボード**、注釈を付けるなら**エディタ**、PNG を保存するなら**ダウンロード**です。

@@ -2,6 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoilwfc2KeWPqGPPgVx77AXU7WlL8Jivi6qDK0WLlFbsGNIi2e+Bo8eLv9bxt80fDU2Qyo9ZkCPWKyHZZATvRNTw7Dd6LfjAlmL2+HWxGhcmP4MqwqteDhK/x8imRnj7wac4Wz4AH4ZpwsEKMC0+ujWUHtrNkTP/90HV6KSY91DAv9pnENzLC4gBhW2l8od5QBvAAWK0ycmg/YL+ku8rAF8rAXgbC2xMLVbQ+61kpHU79VES0RMrIYOyeHggwYSJeI8d0ZpWh5B2JsVzdwxcWRfpjtKy5R0JOTsStS+w1c5W32N55iZX9ztmp42c2XDv2MGhie23ioVJXT/FyPr0VmQIDAQAB",
   "description": "__MSG_extDesc__",
   "default_locale": "en",
   "minimum_chrome_version": "116",

@@ -21,8 +21,8 @@
     "heading": "取得協助",
     "intro": "遇到錯誤、有功能建議，或需要這裡沒涵蓋的協助時：",
     "items": [
-      "<strong>開一個 GitHub issue</strong>——<a href=\"https://github.com/pghqdev/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/pghqdev/OpenScreenShot/issues</a>",
-      "<strong>參與貢獻</strong>——擴充功能採 MIT 授權，歡迎 pull request。請見 <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>。"
+      "<strong>開一個 GitHub issue</strong>——<a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/sqhome-jin/OpenScreenShot/issues</a>",
+      "<strong>參與貢獻</strong>——擴充功能採 MIT 授權，歡迎 pull request。請見 <a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>。"
     ]
   },
   "cta": {

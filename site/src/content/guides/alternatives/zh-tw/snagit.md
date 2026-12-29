@@ -41,7 +41,7 @@ One Frame 是我們的產品。本頁關於 Snagit 的資訊截至 2026 年 10 �
 
 ## 如何轉換
 
-1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安裝 One Frame。
+1. 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安裝 One Frame。
 2. 把圖示固定到工具列。
 3. 在長網頁上點圖示。在預設的**一鍵 Express 模式**下，這會開始**整個網頁**擷取並開啟**編輯器**。
 4. 在**設定**中設定**擷取後**：選擇**編輯器**來加註解，選擇**剪貼簿**來立即貼上，或選擇**下載**來儲存 PNG。

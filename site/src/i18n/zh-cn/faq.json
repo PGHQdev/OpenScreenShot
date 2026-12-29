@@ -17,7 +17,7 @@
     },
     {
       "q": "为什么整页截图里少了网站的页头？",
-      "a": "<p>固定页头<em>会</em>出现——它们在第一个分块中截取，并只在顶部合成一次。少数罕见的 <code>position: sticky</code> 布局仍会漏过这一处理。如果你遇到了，请带上页面 URL 提交一个 <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\">GitHub issue</a>。</p>"
+      "a": "<p>固定页头<em>会</em>出现——它们在第一个分块中截取，并只在顶部合成一次。少数罕见的 <code>position: sticky</code> 布局仍会漏过这一处理。如果你遇到了，请带上页面 URL 提交一个 <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\">GitHub issue</a>。</p>"
     },
     {
       "q": "选择区域时可以滚动吗？",

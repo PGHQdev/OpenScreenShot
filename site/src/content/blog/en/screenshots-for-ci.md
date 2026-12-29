@@ -14,10 +14,10 @@ Use the One Frame CLI in CI to save a PNG of a running application for review. P
 For a project that already uses pnpm, add the CLI as a development dependency and commit the resulting manifest and lockfile changes:
 
 ```sh
-pnpm add -D -E openscreenshot
+pnpm add -D -E one-frame
 ```
 
-Install dependencies in CI with the project’s frozen lockfile. The package uses `puppeteer-core` and does not download a browser, so the runner also needs Chrome or Chromium. Set `CHROME_PATH` if the executable is not in a supported default location. On a runner without a browser, `--cloud` renders the page on OpenScreenShot Cloud, with the API key in `OPENSCREENSHOT_API_KEY`. Cloud servers cannot reach a `127.0.0.1` address on the runner, so use it for a deployed URL.
+Install dependencies in CI with the project’s frozen lockfile. The package uses `puppeteer-core` and does not download a browser, so the runner also needs Chrome or Chromium. Set `CHROME_PATH` if the executable is not in a supported default location. On a runner without a browser, `--cloud` renders the page on OpenScreenShot Cloud, with the API key in `ONE_FRAME_API_KEY`. Cloud servers cannot reach a `127.0.0.1` address on the runner, so use it for a deployed URL.
 
 Keep the browser version, fonts, viewport, application data, and package version stable when comparing captures. A changed font or browser renderer can alter an image even when the application code has not changed.
 
@@ -27,8 +27,8 @@ Start your development or preview server using the project’s own command. Wait
 
 ```sh
 mkdir -p artifacts
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
 ```
 
 These commands produce viewport captures. Add `--full` for a whole-page review. Give your CI artifact upload step the `artifacts/` directory so a reviewer can open the files alongside a pull request or release.

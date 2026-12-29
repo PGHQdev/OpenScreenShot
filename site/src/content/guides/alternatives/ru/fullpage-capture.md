@@ -44,7 +44,7 @@ PDF работает иначе. Нажмите **Сохранить изобр�
 
 ## Как перейти
 
-1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Установите One Frame из [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) или из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Закрепите значок на панели инструментов и открепите FullPage Capture, если он стоит на том же месте.
 3. Откройте длинную страницу и нажмите на значок. Проверьте результат в **Редактор**.
 4. Задайте **После съёмки** в **Настройки**: **Редактор** для аннотаций, **Буфер обмена**, чтобы сразу вставить изображение, или **Скачать**, чтобы сохранить PNG без открытия вкладки.

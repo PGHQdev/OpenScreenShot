@@ -33,7 +33,7 @@ Vivaldi 还可以把截图转为“笔记”面板中的一条新笔记，并附
 
 One Frame 逐个视口滚动页面，并把各部分拼接成一张图片。固定页头只在顶部截取一次，滚动内部元素的页面也能正常截取。高度超过 32,000 设备像素的页面最多保存为六张图片。
 
-1. 在 Vivaldi 中打开 [One Frame 商店页面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)并添加扩展。Vivaldi 在其[扩展帮助](https://help.vivaldi.com/desktop/appearance-customization/extensions/)中介绍了如何从 Chrome 应用商店 安装。
+1. 在 Vivaldi 中打开 [One Frame 商店页面](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)并添加扩展。Vivaldi 在其[扩展帮助](https://help.vivaldi.com/desktop/appearance-customization/extensions/)中介绍了如何从 Chrome 应用商店 安装。
 2. 把 One Frame 图标固定到工具栏。
 3. 打开页面并点击图标，或按 `Ctrl+Shift+S`（macOS 上为 `⌘⇧S`）。在默认设置下，整页截图立即开始，结果在编辑器中打开。
 4. 检查顶部、底部以及所有吸顶导航。

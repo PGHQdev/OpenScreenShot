@@ -21,8 +21,8 @@ test('server exposes capture_screenshot', async () => {
 
 test('capture_screenshot with cloud renders on OpenScreenShot Cloud', async () => {
   const requests: { url: string; body: Record<string, unknown> }[] = [];
-  vi.stubEnv('OPENSCREENSHOT_API_KEY', 'osc_test_k');
-  vi.stubEnv('OPENSCREENSHOT_CLOUD_URL', 'https://cloud.test');
+  vi.stubEnv('ONE_FRAME_API_KEY', 'osc_test_k');
+  vi.stubEnv('ONE_FRAME_CLOUD_URL', 'https://cloud.test');
   vi.stubGlobal('fetch', async (url: unknown, init: RequestInit) => {
     requests.push({ url: String(url), body: JSON.parse(String(init.body)) });
     return new Response(new Uint8Array([137, 80, 78, 71]), { status: 200 });
@@ -53,7 +53,7 @@ test('capture_screenshot with cloud renders on OpenScreenShot Cloud', async () =
 });
 
 test('capture_screenshot rejects file and loopback urls', async () => {
-  vi.stubEnv('OPENSCREENSHOT_ALLOW_PRIVATE', '');
+  vi.stubEnv('ONE_FRAME_ALLOW_PRIVATE', '');
   const server = buildServer();
   const client = new Client({ name: 'test', version: '0.0.0' });
   const [clientT, serverT] = InMemoryTransport.createLinkedPair();

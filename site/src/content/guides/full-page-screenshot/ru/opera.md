@@ -29,7 +29,7 @@ Opera описывает Snapshot на своей [справочной стра
 One Frame прокручивает страницу, снимает её по частям и склеивает части в одно изображение. Фиксированные шапки снимаются один раз сверху, а страницы, где прокручивается внутренний элемент, тоже работают. Страница выше 32 000 физических пикселей сохраняется в виде не более чем шести изображений.
 
 1. Добавьте дополнение **Install Chrome Extensions** из каталога дополнений Opera. Opera объясняет это в статье [Using add-ons from Chrome in Opera](https://blogs.opera.com/tips-and-tricks/2021/10/using-addons-from-chrome-in-opera/).
-2. Откройте [страницу One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) и добавьте расширение.
+2. Откройте [страницу One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) и добавьте расширение.
 3. Закрепите значок One Frame на панели инструментов.
 4. Откройте страницу и нажмите на значок или `Ctrl+Shift+S` (`⌘⇧S` на macOS). С настройками по умолчанию начнётся съёмка всей страницы, и результат откроется в редакторе.
 5. Проверьте верх, низ и закреплённую навигацию.

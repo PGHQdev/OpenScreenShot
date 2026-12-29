@@ -31,7 +31,7 @@ Für den ganzen Ablauf gibt es kein einzelnes Tastenkürzel. Google dokumentiert
 
 One Frame scrollt die Seite Viewport für Viewport, nimmt jeden Teil auf und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen nimmt es auf dem ersten Teil auf und setzt sie einmal oben ein. Seiten, die ein inneres Element statt des Fensters scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
 
-1. Installiere [One Frame aus dem Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) und hefte das Symbol an die Symbolleiste an.
+1. Installiere [One Frame aus dem Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) und hefte das Symbol an die Symbolleiste an.
 2. Öffne die Seite und klicke auf das Symbol oder drücke `Ctrl+Shift+S` (`⌘⇧S` auf macOS).
 3. Prüfe das Ergebnis im Editor, besonders den Anfang, das Ende und jede fixierte Navigation.
 4. Klicke auf **Bild speichern** und wähle PNG, JPEG, WebP oder PDF. **Kopieren** und **PDF** daneben erledigen es mit einem Klick.

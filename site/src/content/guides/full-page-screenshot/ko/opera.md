@@ -29,7 +29,7 @@ Snapshot에는 이미지 옵션이 두 가지 있어요. **Capture Full Screen**
 One Frame은 페이지를 스크롤하면서 부분별로 캡처하고, 부분들을 하나의 이미지로 이어 붙여요. 고정 헤더는 맨 위에 한 번만 캡처되고, 내부 요소가 스크롤되는 페이지도 동작해요. 높이가 32,000 기기 픽셀을 넘는 페이지는 최대 여섯 개의 이미지로 저장돼요.
 
 1. Opera 부가 기능에서 **Install Chrome Extensions** 부가 기능을 추가하세요. Opera는 [Using add-ons from Chrome in Opera](https://blogs.opera.com/tips-and-tricks/2021/10/using-addons-from-chrome-in-opera/)에서 이를 설명해요.
-2. [One Frame 페이지](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)를 열고 확장 프로그램을 추가하세요.
+2. [One Frame 페이지](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)를 열고 확장 프로그램을 추가하세요.
 3. One Frame 아이콘을 툴바에 고정하세요.
 4. 페이지를 열고 아이콘을 클릭하거나 `Ctrl+Shift+S`(macOS에서는 `⌘⇧S`)를 누르세요. 기본 설정에서는 전체 페이지 캡처가 시작되고 결과가 편집기에서 열려요.
 5. 맨 위, 맨 아래, 고정 내비게이션을 확인하세요.

@@ -1,21 +1,21 @@
 ---
 title: 개발자, CI, AI 에이전트를 위한 웹사이트 스크린샷 도구
-description: openscreenshot CLI·MCP, shot-scraper, Playwright 등을 런타임, 전체 페이지, CLI, MCP, 동영상, 라이선스로 비교.
+description: one-frame CLI·MCP, shot-scraper, Playwright 등을 런타임, 전체 페이지, CLI, MCP, 동영상, 라이선스로 비교.
 audience: developers
 order: 9
 published: 2026-10-09
 updated: 2026-10-21
 ---
 
-셸 스크립트나 CI 작업에서 공개 페이지의 PNG만 필요하다면 openscreenshot, shot-scraper, capture-website-cli, pageres-cli 같은 명령줄 도구로 충분합니다. 캡처에 로그인, 클릭, 검증, 동영상이 필요하다면 Playwright나 Puppeteer로 작성하세요. AI 에이전트에는 로컬 MCP 서버가 모델에 스크린샷을 반환합니다. `openscreenshot serve`는 호출당 스크린샷 하나를 찍고, Playwright MCP는 브라우저 세션 전체를 제어합니다.
+셸 스크립트나 CI 작업에서 공개 페이지의 PNG만 필요하다면 one-frame, shot-scraper, capture-website-cli, pageres-cli 같은 명령줄 도구로 충분합니다. 캡처에 로그인, 클릭, 검증, 동영상이 필요하다면 Playwright나 Puppeteer로 작성하세요. AI 에이전트에는 로컬 MCP 서버가 모델에 스크린샷을 반환합니다. `one-frame serve`는 호출당 스크린샷 하나를 찍고, Playwright MCP는 브라우저 세션 전체를 제어합니다.
 
-`openscreenshot` 패키지는 저희 제품이며, 이 페이지는 이 패키지가 더 약한 선택인 경우를 함께 설명합니다. 기능을 비교할 뿐 도구의 순위를 매기지 않습니다. openscreenshot에 관한 사실은 2026년 10월 21일 기준, 다른 도구에 관한 사실은 2026년 10월 17일 기준이며, 아래에 링크한 각 프로젝트의 저장소, 패키지 레지스트리, 공식 문서를 근거로 합니다.
+`one-frame` 패키지는 저희 제품이며, 이 페이지는 이 패키지가 더 약한 선택인 경우를 함께 설명합니다. 기능을 비교할 뿐 도구의 순위를 매기지 않습니다. openscreenshot에 관한 사실은 2026년 10월 21일 기준, 다른 도구에 관한 사실은 2026년 10월 17일 기준이며, 아래에 링크한 각 프로젝트의 저장소, 패키지 레지스트리, 공식 문서를 근거로 합니다.
 
 ## 도구 한눈에 보기
 
 | 도구                | 언어 / 런타임                                     | 전체 페이지         | CLI                           | MCP                        | 동영상             | 라이선스   |
 | ------------------- | ------------------------------------------------- | ------------------- | ----------------------------- | -------------------------- | ------------------ | ---------- |
-| openscreenshot      | Node.js 22.12+, 설치된 Chrome, Chromium 또는 Edge | `--full`            | 예                            | 예, stdio, Cloud에서 HTTP  | 아니요             | MIT        |
+| one-frame           | Node.js 22.12+, 설치된 Chrome, Chromium 또는 Edge | `--full`            | 예                            | 예, stdio, Cloud에서 HTTP  | 아니요             | MIT        |
 | shot-scraper        | Python 3.10+, Playwright 브라우저                 | 기본값              | 예                            | 명시되지 않음              | 예, WebM 또는 MP4  | Apache-2.0 |
 | capture-website-cli | Node.js 20+, Puppeteer Chrome                     | `--full-page`       | 예                            | 명시되지 않음              | 아니요             | MIT        |
 | pageres-cli         | Node.js 20+, Puppeteer Chrome                     | 기본값              | 예                            | 명시되지 않음              | 아니요             | MIT        |
@@ -25,15 +25,15 @@ updated: 2026-10-21
 
 “명시되지 않음”은 저희가 확인한 프로젝트 자체 문서에 해당 기능에 관한 설명이 없다는 뜻입니다.
 
-## openscreenshot (CLI 및 MCP 서버)
+## one-frame (CLI 및 MCP 서버)
 
-[openscreenshot](https://www.npmjs.com/package/openscreenshot)은 `puppeteer-core`로 컴퓨터에 이미 설치된 Chrome, Chromium, Edge를 제어하므로 브라우저를 다운로드하지 않습니다. 명령 하나로 전체 페이지 PNG를 저장합니다.
+[one-frame](https://www.npmjs.com/package/one-frame)은 `puppeteer-core`로 컴퓨터에 이미 설치된 Chrome, Chromium, Edge를 제어하므로 브라우저를 다운로드하지 않습니다. 명령 하나로 전체 페이지 PNG를 저장합니다.
 
 ```sh
-npx openscreenshot shot https://example.com --out example.png --full
+npx one-frame shot https://example.com --out example.png --full
 ```
 
-플래그는 `--out`(파일, 또는 stdout은 `-`), `--full`, `--width`(200~~3840, 기본값 1280), `--height`(200~~2160, 기본값 800), 그리고 세 가지 가리기 플래그인 `--redact`(CSS 선택자), `--redact-pattern`(`email`, `phone`, `secret` 중 하나), `--redact-rect`(픽셀 사각형)입니다. 가리기는 스크린샷을 찍기 전에 페이지 안에 검은 상자를 그립니다. 종료 코드 0은 파일이 기록되었음을, 1은 캡처 실패를, 2는 잘못된 사용법을 뜻합니다. `openscreenshot serve`는 stdio로 MCP 서버를 시작하며, 도구는 `capture_screenshot` 하나입니다. 이 도구는 `url`, `fullPage`, `width`, `height`, `redact`, `cloud`를 받아 PNG 이미지 콘텐츠를 반환합니다. 설정 방법은 [CLI 가이드](/ko/blog/screenshot-cli/), [MCP 가이드](/ko/blog/screenshot-mcp-server/), [CI 가이드](/ko/blog/screenshots-for-ci/)에서 다루며, 기준은 [소스](https://github.com/pghqdev/OpenScreenShot/tree/main/mcp/src)입니다. `--cloud` 또는 `cloud: true`를 사용하면 무료 플랜이 있는 호스팅 API [OpenScreenShot Cloud](https://cloud.openscreenshot.app)에서 페이지를 렌더링하며, CLI는 JPEG, WebP, PDF, HTML, Markdown도 기록할 수 있습니다.
+플래그는 `--out`(파일, 또는 stdout은 `-`), `--full`, `--width`(200~~3840, 기본값 1280), `--height`(200~~2160, 기본값 800), 그리고 세 가지 가리기 플래그인 `--redact`(CSS 선택자), `--redact-pattern`(`email`, `phone`, `secret` 중 하나), `--redact-rect`(픽셀 사각형)입니다. 가리기는 스크린샷을 찍기 전에 페이지 안에 검은 상자를 그립니다. 종료 코드 0은 파일이 기록되었음을, 1은 캡처 실패를, 2는 잘못된 사용법을 뜻합니다. `one-frame serve`는 stdio로 MCP 서버를 시작하며, 도구는 `capture_screenshot` 하나입니다. 이 도구는 `url`, `fullPage`, `width`, `height`, `redact`, `cloud`를 받아 PNG 이미지 콘텐츠를 반환합니다. 설정 방법은 [CLI 가이드](/ko/blog/screenshot-cli/), [MCP 가이드](/ko/blog/screenshot-mcp-server/), [CI 가이드](/ko/blog/screenshots-for-ci/)에서 다루며, 기준은 [소스](https://github.com/sqhome-jin/OpenScreenShot/tree/main/mcp/src)입니다. `--cloud` 또는 `cloud: true`를 사용하면 무료 플랜이 있는 호스팅 API [OpenScreenShot Cloud](https://cloud.openscreenshot.app)에서 페이지를 렌더링하며, CLI는 JPEG, WebP, PDF, HTML, Markdown도 기록할 수 있습니다.
 
 더 약한 선택인 경우:
 
@@ -114,15 +114,15 @@ await page.screenshot({ path: 'page.png', fullPage: true });
 }
 ```
 
-`browser_take_screenshot` 도구는 `fullPage` 매개변수를 받아 PNG, JPEG, WebP를 반환합니다. PDF와 동영상 도구는 `--caps`로 선택해 켭니다. 브라우저는 기본으로 화면이 보이는 상태로 실행되고 영구 프로필을 유지하므로 로그인 상태가 이어질 수 있습니다. `--isolated`, `--storage-state`, `--extension`(실행 중인 Chrome이나 Edge에 연결)으로 이 동작을 바꿀 수 있습니다. `--port`는 stdio 대신 HTTP로 서비스합니다. 아직 0.0.x 릴리스(v0.0.83)입니다. 에이전트가 로그인, 클릭, 양식 입력을 해야 한다면 `openscreenshot serve` 대신 이 도구를 고르세요.
+`browser_take_screenshot` 도구는 `fullPage` 매개변수를 받아 PNG, JPEG, WebP를 반환합니다. PDF와 동영상 도구는 `--caps`로 선택해 켭니다. 브라우저는 기본으로 화면이 보이는 상태로 실행되고 영구 프로필을 유지하므로 로그인 상태가 이어질 수 있습니다. `--isolated`, `--storage-state`, `--extension`(실행 중인 Chrome이나 Edge에 연결)으로 이 동작을 바꿀 수 있습니다. `--port`는 stdio 대신 HTTP로 서비스합니다. 아직 0.0.x 릴리스(v0.0.83)입니다. 에이전트가 로그인, 클릭, 양식 입력을 해야 한다면 `one-frame serve` 대신 이 도구를 고르세요.
 
 ## 무엇을 고를까요
 
-- **스크립트나 CI 아티팩트용 공개 페이지 PNG:** openscreenshot, shot-scraper, capture-website-cli.
+- **스크립트나 CI 아티팩트용 공개 페이지 PNG:** one-frame, shot-scraper, capture-website-cli.
 - **같은 페이지를 여러 너비로:** pageres-cli.
 - **먼저 요소를 숨기거나 CSS 주입:** capture-website-cli 또는 shot-scraper.
 - **명령줄에서 PDF나 스크립트로 만든 데모 동영상:** shot-scraper.
 - **테스트 스위트에서 로그인, 클릭, 검증:** Playwright 또는 Puppeteer.
-- **페이지를 보기만 하면 되는 에이전트:** `openscreenshot serve`.
+- **페이지를 보기만 하면 되는 에이전트:** `one-frame serve`.
 - **페이지와 상호작용하거나 로그인해야 하는 에이전트:** Playwright MCP.
 - **로그인된 페이지를 캡처하고 주석을 다는 사람:** 확장 프로그램. [전체 페이지 확장 프로그램 비교](/ko/blog/full-page-screenshot-extensions/)를 참고하세요.

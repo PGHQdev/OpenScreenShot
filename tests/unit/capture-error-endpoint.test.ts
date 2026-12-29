@@ -21,7 +21,7 @@ beforeEach(() => {
   };
 });
 
-const CHROME_ORIGIN = 'chrome-extension://hdabbojjccojlapnfjpdppcpfcnhgmdp';
+const CHROME_ORIGIN = 'chrome-extension://jdobfadlejgpnkmmfhldkkkdmmnakaic';
 const MOZ_ORIGIN = 'moz-extension://aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
 
 function post(body: unknown, headers: Record<string, string> = {}) {

@@ -21,8 +21,8 @@
     "heading": "获取帮助",
     "intro": "遇到 bug、有功能需求，或需要本页未涵盖的帮助：",
     "items": [
-      "<strong>提交 GitHub issue</strong>——<a href=\"https://github.com/pghqdev/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/pghqdev/OpenScreenShot/issues</a>",
-      "<strong>参与贡献</strong>——扩展采用 MIT 许可。欢迎 Pull Request。参见 <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>。"
+      "<strong>提交 GitHub issue</strong>——<a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/sqhome-jin/OpenScreenShot/issues</a>",
+      "<strong>参与贡献</strong>——扩展采用 MIT 许可。欢迎 Pull Request。参见 <a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a>。"
     ]
   },
   "cta": {

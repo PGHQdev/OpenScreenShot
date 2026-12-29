@@ -14,10 +14,10 @@ updated: 2026-10-21
 如果專案已經使用 pnpm，請把 CLI 加為開發相依套件，並提交因此變更的 manifest 和 lockfile：
 
 ```sh
-pnpm add -D -E openscreenshot
+pnpm add -D -E one-frame
 ```
 
-在 CI 中用專案凍結的 lockfile 安裝相依套件。這個套件使用 `puppeteer-core`，不會下載瀏覽器，所以執行器上也需要 Chrome 或 Chromium。如果執行檔不在支援的預設位置，請設定 `CHROME_PATH`。在沒有瀏覽器的執行器上，可以用 `--cloud` 在 OpenScreenShot Cloud 上渲染頁面，API 金鑰放在 `OPENSCREENSHOT_API_KEY`。Cloud 伺服器無法連到執行器上的 `127.0.0.1` 位址，所以請用於已部署的網址。
+在 CI 中用專案凍結的 lockfile 安裝相依套件。這個套件使用 `puppeteer-core`，不會下載瀏覽器，所以執行器上也需要 Chrome 或 Chromium。如果執行檔不在支援的預設位置，請設定 `CHROME_PATH`。在沒有瀏覽器的執行器上，可以用 `--cloud` 在 OpenScreenShot Cloud 上渲染頁面，API 金鑰放在 `ONE_FRAME_API_KEY`。Cloud 伺服器無法連到執行器上的 `127.0.0.1` 位址，所以請用於已部署的網址。
 
 比較擷取結果時，請保持瀏覽器版本、字型、可視區域、應用程式資料和套件版本不變。即使應用程式程式碼沒有改變，字型或瀏覽器算繪引擎變了，圖片也可能不同。
 
@@ -27,8 +27,8 @@ pnpm add -D -E openscreenshot
 
 ```sh
 mkdir -p artifacts
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
 ```
 
 這些指令會擷取可視區域。加上 `--full` 可審閱整個頁面。把 `artifacts/` 目錄交給 CI 的產出檔上傳步驟，審閱者就能在 pull request 或版本旁開啟這些檔案。

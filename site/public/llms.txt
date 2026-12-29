@@ -1,12 +1,12 @@
 # One Frame
 
-> Free, open-source (MIT) full page screenshot extension for Chrome and Firefox: full-page (scroll-and-stitch), visible-area, region, and element capture, an annotation editor, and export to PNG, JPEG, WebP, or PDF. The Chrome build also records the current tab, with auto zoom at clicks, a webcam bubble, and MP4 or WebM export. 100% local: screenshots and recordings never leave the device. A separate npm CLI and MCP server, `openscreenshot`, takes website screenshots from a terminal, CI, or an AI agent, and can redact selectors, text patterns, and rectangles before the image is written.
+> Free, open-source (MIT) full page screenshot extension for Chrome and Firefox: full-page (scroll-and-stitch), visible-area, region, and element capture, an annotation editor, and export to PNG, JPEG, WebP, or PDF. The Chrome build also records the current tab, with auto zoom at clicks, a webcam bubble, and MP4 or WebM export. 100% local: screenshots and recordings never leave the device. A separate npm CLI and MCP server, `one-frame`, takes website screenshots from a terminal, CI, or an AI agent, and can redact selectors, text patterns, and rectangles before the image is written.
 
-- Chrome Web Store: https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp
-- Firefox Add-ons: https://addons.mozilla.org/firefox/addon/openscreenshot/
-- Source: https://github.com/pghqdev/OpenScreenShot
-- npm: https://www.npmjs.com/package/openscreenshot
-- OpenScreenShot Cloud: https://cloud.openscreenshot.app/ — a separate, hosted screenshot API that renders pages on Cloud servers. Free plan: 100 captures per month, no card. API docs: https://cloud.openscreenshot.app/docs. The `openscreenshot` CLI and MCP server use it only when you ask: run `openscreenshot auth login`, then add `--cloud` (CLI) or `cloud: true` (MCP tool). Cloud also serves a remote MCP endpoint at https://cloud.openscreenshot.app/mcp (Streamable HTTP, Bearer API key).
+- Chrome Web Store: https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic
+- Firefox Add-ons: https://addons.mozilla.org/firefox/addon/one-frame/
+- Source: https://github.com/sqhome-jin/OpenScreenShot
+- npm: https://www.npmjs.com/package/one-frame
+- OpenScreenShot Cloud: https://cloud.openscreenshot.app/ — a separate, hosted screenshot API that renders pages on Cloud servers. Free plan: 100 captures per month, no card. API docs: https://cloud.openscreenshot.app/docs. The `one-frame` CLI and MCP server use it only when you ask: run `one-frame auth login`, then add `--cloud` (CLI) or `cloud: true` (MCP tool). Cloud also serves a remote MCP endpoint at https://cloud.openscreenshot.app/mcp (Streamable HTTP, Bearer API key).
 
 Every page on this site has a Markdown copy at `<page URL>index.md`, linked from the page head; the homepage also answers `Accept: text/markdown`. The site is in English, Deutsch, Español, Français, Italiano, 日本語, 한국어, Português (Brasil), Русский, 简体中文, and 繁體中文 (prefix `/de/`, `/es/`, ...).
 
@@ -28,7 +28,7 @@ Every page on this site has a Markdown copy at `<page URL>index.md`, linked from
 - [Capture website screenshots for CI and release reviews](https://openscreenshot.app/blog/screenshots-for-ci/): Create repeatable PNG artifacts with the One Frame CLI and understand what a screenshot capture can verify in a build pipeline.
 - [Full-page screenshot extensions compared (2026)](https://openscreenshot.app/blog/full-page-screenshot-extensions/): Six full-page screenshot extensions compared on price, source code, install permissions, annotation, PDF export, and recording, plus the browsers' built-in tools.
 - [Open-source screenshot tools for every platform](https://openscreenshot.app/blog/open-source-screenshot-tools/): Open-source screenshot tools by platform: One Frame and Screenity in the browser, ShareX and Flameshot on the desktop, shot-scraper for scripts.
-- [Website screenshot tools for developers, CI, and AI agents](https://openscreenshot.app/blog/website-screenshot-tools-for-developers/): The openscreenshot CLI and MCP server vs shot-scraper, capture-website-cli, pageres, Playwright, and Puppeteer, compared on full-page capture, MCP, video, and license.
+- [Website screenshot tools for developers, CI, and AI agents](https://openscreenshot.app/blog/website-screenshot-tools-for-developers/): The one-frame CLI and MCP server vs shot-scraper, capture-website-cli, pageres, Playwright, and Puppeteer, compared on full-page capture, MCP, video, and license.
 
 ## Use cases
 
@@ -65,11 +65,11 @@ Every page on this site has a Markdown copy at `<page URL>index.md`, linked from
 
 ## Agents & CLI
 
-- [capture-screenshot skill](https://openscreenshot.app/skills/capture-screenshot.md): agent skill for scripting screenshots via the openscreenshot CLI/MCP server
+- [capture-screenshot skill](https://openscreenshot.app/skills/capture-screenshot.md): agent skill for scripting screenshots via the one-frame CLI/MCP server
 - [API catalog](https://openscreenshot.app/.well-known/api-catalog): RFC 9727 machine-readable service catalog
-- [auth.md](https://openscreenshot.app/auth.md): no authentication for local use — the CLI and MCP server run locally by default; the optional Cloud mode uses an API key from `openscreenshot auth login`
+- [auth.md](https://openscreenshot.app/auth.md): no authentication for local use — the CLI and MCP server run locally by default; the optional Cloud mode uses an API key from `one-frame auth login`
 
 ## Optional
 
 - [Privacy policy](https://openscreenshot.app/privacy/): captures stay on the device; the only outbound report is one the user chooses to send after a failed capture
-- [License](https://github.com/pghqdev/OpenScreenShot/blob/main/LICENSE): MIT
+- [License](https://github.com/sqhome-jin/OpenScreenShot/blob/main/LICENSE): MIT

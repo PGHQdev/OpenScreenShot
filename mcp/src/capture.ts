@@ -68,7 +68,7 @@ export async function capture(opts: CaptureOptions, launch: CaptureLaunch = {}):
   const sandboxReason = chromeSandboxOff(env, launch.noSandbox === true, policy.mode);
   if (sandboxReason) {
     process.stderr.write(
-      `openscreenshot: Chrome's renderer sandbox is off (${sandboxReason}). Only capture pages you trust.\n`,
+      `one-frame: Chrome's renderer sandbox is off (${sandboxReason}). Only capture pages you trust.\n`,
     );
   }
   const pageUrl = new URL(opts.url);

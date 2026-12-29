@@ -106,7 +106,7 @@ test('cloud shot sends redaction targets to Cloud', async () => {
 test('cloud shot without a key fails before fetching', async () => {
   await expect(
     captureCloud({ url: 'https://example.com' }, {} as NodeJS.ProcessEnv, fetch, () => undefined),
-  ).rejects.toThrow('OPENSCREENSHOT_API_KEY');
+  ).rejects.toThrow('ONE_FRAME_API_KEY');
 });
 
 test('cloud shot surfaces the problem code on failure', async () => {
@@ -223,12 +223,12 @@ test('auth login approves a device code in the browser and stores the minted key
   expect(waits).toEqual([5000, 5000, 10000]);
   expect(calls[0]).toMatchObject({
     url: '/api/auth/device/code',
-    body: { client_id: 'openscreenshot-cli' },
+    body: { client_id: 'one-frame-cli' },
   });
   expect(calls[1].body).toEqual({
     grant_type: 'urn:ietf:params:oauth:grant-type:device_code',
     device_code: 'dev-123',
-    client_id: 'openscreenshot-cli',
+    client_id: 'one-frame-cli',
   });
   expect(calls.at(-1)).toMatchObject({ url: '/api/cli-key', auth: 'Bearer session-token' });
 });

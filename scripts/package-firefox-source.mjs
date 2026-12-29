@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, rmSync } from 'node:fs';
 
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
-const archive = `openscreenshot-firefox-source-v${version}.zip`;
+const archive = `one-frame-firefox-source-v${version}.zip`;
 // Include the working tree sources, including newly added files before commit.
 // Restrict to build inputs so local browser profiles and credentials stay out.
 const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {

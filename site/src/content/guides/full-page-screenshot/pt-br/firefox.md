@@ -33,7 +33,7 @@ O DevTools do Firefox tem um segundo caminho. Abra o Web Console e digite `:scre
 
 A versão do One Frame para Firefox só faz capturas de tela. A gravação de abas está na versão para Chrome. O modo de página inteira rola a página, captura-a em partes e costura as partes em uma única imagem, com os cabeçalhos fixos colocados uma vez no topo. Páginas que rolam um elemento interno em vez da janela também funcionam.
 
-1. Instale o [One Frame pelo Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) e fixe o ícone dele na barra de ferramentas.
+1. Instale o [One Frame pelo Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) e fixe o ícone dele na barra de ferramentas.
 2. Abra a página e role por ela uma vez para que as imagens com carregamento lento carreguem, depois volte ao topo.
 3. Clique no ícone do One Frame e escolha **Página inteira** se o menu de modos abrir.
 4. Confira o resultado no editor, principalmente o topo, o fim e qualquer navegação fixa.

@@ -32,7 +32,7 @@ Para una captura con estilo, activa el [modo de desarrollador](https://resources
 
 One Frame desplaza la página de pantalla en pantalla y une las partes en una imagen. Las cabeceras fijas se capturan una vez arriba, y las páginas que desplazan un elemento interno también funcionan. Una página de más de 32.000 píxeles de dispositivo de alto se guarda en hasta seis imágenes.
 
-1. Abre la [ficha de One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) en Arc y añade la extensión. Arc explica la instalación desde la Chrome Web Store en [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
+1. Abre la [ficha de One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) en Arc y añade la extensión. Arc explica la instalación desde la Chrome Web Store en [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
 2. Fija el icono de One Frame.
 3. Abre la página y haz clic en el icono, o pulsa `⌘⇧S`. Con los ajustes por defecto, empieza una captura de página completa y el resultado se abre en el editor.
 4. Revisa la parte superior, la parte inferior y cualquier navegación fija.

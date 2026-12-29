@@ -37,7 +37,7 @@ One Frame は私たちの製品です。このページの Screenity に関す�
 
 ## 切り替え方
 
-1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) から One Frame をインストールします。[Firefox 版](https://addons.mozilla.org/firefox/addon/openscreenshot/)はスクリーンショットだけに対応しています。
+1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) から One Frame をインストールします。[Firefox 版](https://addons.mozilla.org/firefox/addon/one-frame/)はスクリーンショットだけに対応しています。
 2. アイコンをツールバーに固定します。
 3. 最初のスクリーンショットを撮ります。ページでアイコンをクリックし、**エディタ**で結果を確認します。
 4. ポップアップで**録画**をクリックし、Chrome のタブのキャプチャの確認を許可します。短い録画をして書き出します。

@@ -37,7 +37,7 @@ Der Zugriff bei der Installation ist kleiner. Das Manifest von Screenity verlang
 
 ## So wechselst du
 
-1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Die [Firefox-Version](https://addons.mozilla.org/firefox/addon/openscreenshot/) nimmt nur Screenshots auf.
+1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). Die [Firefox-Version](https://addons.mozilla.org/firefox/addon/one-frame/) nimmt nur Screenshots auf.
 2. Hefte das Symbol an die Symbolleiste an.
 3. Mach einen ersten Screenshot: Klicke auf einer Seite auf das Symbol und prüfe das Ergebnis im **Editor**.
 4. Klicke im Popup auf **Aufnehmen** und bestätige die Chrome-Abfrage zur Tab-Aufnahme. Nimm einen kurzen Test auf und exportiere ihn.

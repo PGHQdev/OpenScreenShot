@@ -32,7 +32,7 @@ Arc は [How to take full page screen captures in Arc](https://resources.arc.net
 
 One Frame はページをビューポート単位でスクロールし、各部分を 1 枚の画像につなぎ合わせます。固定ヘッダーは最上部に 1 回だけキャプチャされ、内側の要素がスクロールするページにも対応しています。高さが 32,000 デバイス ピクセルを超えるページは、最大 6 枚の画像として保存されます。
 
-1. Arc で [One Frame の掲載ページ](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)を開き、拡張機能を追加します。Chrome ウェブストア からのインストールについては、Arc の [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open) で説明されています。
+1. Arc で [One Frame の掲載ページ](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)を開き、拡張機能を追加します。Chrome ウェブストア からのインストールについては、Arc の [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open) で説明されています。
 2. One Frame のアイコンを固定します。
 3. ページを開いてアイコンをクリックするか、`⌘⇧S` を押します。初期設定では、ページ全体のキャプチャが始まり、結果がエディタで開きます。
 4. 先頭、末尾、固定されたナビゲーションを確認します。

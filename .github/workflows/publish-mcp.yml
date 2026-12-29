@@ -75,14 +75,14 @@ jobs:
         # registry delay reaches the MCP Registry step instead of failing here.
         run: |
           V="$(node -p "require('./package.json').version")"
-          if [ -n "$(npm view "openscreenshot@$V" version 2>/dev/null)" ]; then
-            echo "openscreenshot@$V is already on npm"
+          if [ -n "$(npm view "one-frame@$V" version 2>/dev/null)" ]; then
+            echo "one-frame@$V is already on npm"
           else
             npm publish
           fi
 
       # The official MCP Registry (registry.modelcontextprotocol.io) lists the
-      # npm package under io.github.PGHQdev/openscreenshot; the case must match
+      # npm package under io.github.sqhome-jin/one-frame; the case must match
       # the GitHub login. It verifies ownership through package.json mcpName,
       # so the npm publish above must land first. Versions are immutable.
       - name: Sync server.json version from tag

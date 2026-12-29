@@ -148,19 +148,19 @@
       {
         "version": "v2.5.2",
         "items": [
-          "<strong>Optional OpenScreenShot Cloud for the CLI and MCP</strong> — <code>openscreenshot auth login</code> signs in with a code that you approve in the browser. Then <code>--cloud</code> on the CLI, or <code>cloud: true</code> on the MCP tool, renders the capture on OpenScreenShot Cloud, redaction included. Local mode stays the default."
+          "<strong>Optional OpenScreenShot Cloud for the CLI and MCP</strong> — <code>one-frame auth login</code> signs in with a code that you approve in the browser. Then <code>--cloud</code> on the CLI, or <code>cloud: true</code> on the MCP tool, renders the capture on OpenScreenShot Cloud, redaction included. Local mode stays the default."
         ]
       },
       {
         "version": "v2.5.1",
         "items": [
-          "<strong><code>npx -y openscreenshot</code> starts the MCP server</strong> — with no arguments on a piped stdin, the <code>openscreenshot</code> package starts the MCP server, as MCP clients and catalogs expect. <code>openscreenshot serve</code> still works, and a terminal still gets the CLI usage."
+          "<strong><code>npx -y one-frame</code> starts the MCP server</strong> — with no arguments on a piped stdin, the <code>one-frame</code> package starts the MCP server, as MCP clients and catalogs expect. <code>one-frame serve</code> still works, and a terminal still gets the CLI usage."
         ]
       },
       {
         "version": "v2.5.0",
         "items": [
-          "<strong>Redaction for CLI and MCP captures</strong> — the <code>openscreenshot</code> CLI and MCP server cover CSS selectors, email addresses, phone numbers, API keys, and pixel rectangles with black boxes before the screenshot. The capture fails with no image if a selector matches nothing or the page moves a target during the capture."
+          "<strong>Redaction for CLI and MCP captures</strong> — the <code>one-frame</code> CLI and MCP server cover CSS selectors, email addresses, phone numbers, API keys, and pixel rectangles with black boxes before the screenshot. The capture fails with no image if a selector matches nothing or the page moves a target during the capture."
         ]
       },
       {
@@ -304,7 +304,7 @@
     "heading": "Shape what ships next.",
     "body": "What people ask for is what gets built.",
     "button": "Suggest a feature",
-    "fine": "Want to build one of these? Pull requests are welcome. See the <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">contributing guide</a>."
+    "fine": "Want to build one of these? Pull requests are welcome. See the <a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">contributing guide</a>."
   },
   "priorities": {
     "heading": "Suggested next priorities",

@@ -11,7 +11,7 @@ To take a full-page screenshot with One Frame, open the webpage and click the ex
 
 ## Capture the page step by step
 
-1. Install [One Frame from the Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) and pin its icon to the toolbar.
+1. Install [One Frame from the Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) and pin its icon to the toolbar.
 2. Open the page you want to capture. Dismiss any banners or dialogs you do not want in the image.
 3. Wait for the content you need to load. For pages with lazy-loaded images, scroll through the relevant content before starting.
 4. Click the One Frame icon. Leave the tab in place while the capture completes.

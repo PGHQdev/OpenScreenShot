@@ -43,7 +43,7 @@ One Frame には日付や URL のスタンプ機能はありません。代わ�
 
 ## 切り替え方
 
-1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) から One Frame をインストールします。
+1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) から One Frame をインストールします。
 2. アイコンをツールバーに固定します。同じ場所に GoFullPage が固定されている場合は、正しいアイコンをクリックできるように固定を外します。
 3. 長いページを開き、One Frame のアイコンをクリックします。**エディタ**で、先頭、末尾、固定ヘッダーを確認します。
 4. **設定**で**キャプチャ後**を設定します。**エディタ**では各キャプチャが注釈用に開きます。**ダウンロード**ではタブを開かずに PNG をダウンロード フォルダに保存するため、キャプチャして保存するだけの使い方に近くなります。**クリップボード**では画像をコピーします。

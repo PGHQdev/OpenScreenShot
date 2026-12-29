@@ -17,7 +17,7 @@
     },
     {
       "q": "Perché l'intestazione del sito manca dallo screenshot a pagina intera?",
-      "a": "<p>Le intestazioni fisse <em>appaiono</em>: vengono catturate nella prima porzione e composte una sola volta in alto. Qualche raro caso di <code>position: sticky</code> sfugge ancora. Se ne incontri uno, apri una <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\">issue su GitHub</a> con l'URL della pagina.</p>"
+      "a": "<p>Le intestazioni fisse <em>appaiono</em>: vengono catturate nella prima porzione e composte una sola volta in alto. Qualche raro caso di <code>position: sticky</code> sfugge ancora. Se ne incontri uno, apri una <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\">issue su GitHub</a> con l'URL della pagina.</p>"
     },
     {
       "q": "Posso scorrere mentre seleziono una regione?",

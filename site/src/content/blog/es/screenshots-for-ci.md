@@ -14,10 +14,10 @@ Usa la CLI de One Frame en CI para guardar un PNG de una aplicación en ejecuci�
 En un proyecto que ya usa pnpm, añade la CLI como dependencia de desarrollo y haz commit de los cambios resultantes en el manifiesto y el lockfile:
 
 ```sh
-pnpm add -D -E openscreenshot
+pnpm add -D -E one-frame
 ```
 
-Instala las dependencias en CI con el lockfile congelado del proyecto. El paquete usa `puppeteer-core` y no descarga ningún navegador, así que el runner también necesita Chrome o Chromium. Define `CHROME_PATH` si el ejecutable no está en una ubicación por defecto admitida. En un runner sin navegador, `--cloud` renderiza la página en OpenScreenShot Cloud, con la clave de API en `OPENSCREENSHOT_API_KEY`. Los servidores de Cloud no llegan a una dirección `127.0.0.1` del runner, así que úsalo con una URL desplegada.
+Instala las dependencias en CI con el lockfile congelado del proyecto. El paquete usa `puppeteer-core` y no descarga ningún navegador, así que el runner también necesita Chrome o Chromium. Define `CHROME_PATH` si el ejecutable no está en una ubicación por defecto admitida. En un runner sin navegador, `--cloud` renderiza la página en OpenScreenShot Cloud, con la clave de API en `ONE_FRAME_API_KEY`. Los servidores de Cloud no llegan a una dirección `127.0.0.1` del runner, así que úsalo con una URL desplegada.
 
 Mantén estables la versión del navegador, las fuentes, el viewport, los datos de la aplicación y la versión del paquete cuando compares capturas. Un cambio de fuente o del motor de renderizado del navegador puede alterar una imagen aunque el código de la aplicación no haya cambiado.
 
@@ -27,8 +27,8 @@ Inicia tu servidor de desarrollo o de vista previa con el comando propio del pro
 
 ```sh
 mkdir -p artifacts
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
 ```
 
 Estos comandos producen capturas del viewport. Añade `--full` para revisar la página entera. Pasa el directorio `artifacts/` al paso de subida de artefactos de tu CI para que un revisor pueda abrir los archivos junto a una pull request o una versión.

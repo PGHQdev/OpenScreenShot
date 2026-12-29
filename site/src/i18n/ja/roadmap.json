@@ -148,19 +148,19 @@
       {
         "version": "v2.5.2",
         "items": [
-          "<strong>CLI と MCP で OpenScreenShot Cloud を選択可能に</strong> — <code>openscreenshot auth login</code> は、ブラウザーで承認するコードでサインインします。その後、CLI の <code>--cloud</code> または MCP ツールの <code>cloud: true</code> で、キャプチャを OpenScreenShot Cloud でレンダリングします。墨消しにも対応します。既定は引き続きローカル モードです。"
+          "<strong>CLI と MCP で OpenScreenShot Cloud を選択可能に</strong> — <code>one-frame auth login</code> は、ブラウザーで承認するコードでサインインします。その後、CLI の <code>--cloud</code> または MCP ツールの <code>cloud: true</code> で、キャプチャを OpenScreenShot Cloud でレンダリングします。墨消しにも対応します。既定は引き続きローカル モードです。"
         ]
       },
       {
         "version": "v2.5.1",
         "items": [
-          "<strong><code>npx -y openscreenshot</code> で MCP サーバーが起動</strong> — 引数なしで標準入力 (stdin) がパイプで渡された場合、<code>openscreenshot</code> パッケージは MCP クライアントやカタログが想定するとおりに MCP サーバーを起動します。<code>openscreenshot serve</code> も引き続き使えます。ターミナルでは引き続き CLI の使い方が表示されます。"
+          "<strong><code>npx -y one-frame</code> で MCP サーバーが起動</strong> — 引数なしで標準入力 (stdin) がパイプで渡された場合、<code>one-frame</code> パッケージは MCP クライアントやカタログが想定するとおりに MCP サーバーを起動します。<code>one-frame serve</code> も引き続き使えます。ターミナルでは引き続き CLI の使い方が表示されます。"
         ]
       },
       {
         "version": "v2.5.0",
         "items": [
-          "<strong>CLI と MCP のキャプチャで墨消し</strong> — <code>openscreenshot</code> の CLI と MCP サーバーは、スクリーンショットを撮る前に、CSS セレクター、メール アドレス、電話番号、API キー、ピクセル単位の四角形を黒い四角で覆います。セレクターに一致する要素がない場合や、キャプチャ中にページが対象を動かした場合、キャプチャは画像を作らずに失敗します。"
+          "<strong>CLI と MCP のキャプチャで墨消し</strong> — <code>one-frame</code> の CLI と MCP サーバーは、スクリーンショットを撮る前に、CSS セレクター、メール アドレス、電話番号、API キー、ピクセル単位の四角形を黒い四角で覆います。セレクターに一致する要素がない場合や、キャプチャ中にページが対象を動かした場合、キャプチャは画像を作らずに失敗します。"
         ]
       },
       {
@@ -304,7 +304,7 @@
     "heading": "次のリリースを一緒に形に。",
     "body": "求められたものが作られます。",
     "button": "機能を提案",
-    "fine": "この中のどれかを自分で作ってみたいですか？プル リクエストを歓迎します。<a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">コントリビュート ガイド</a>をご覧ください。"
+    "fine": "この中のどれかを自分で作ってみたいですか？プル リクエストを歓迎します。<a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">コントリビュート ガイド</a>をご覧ください。"
   },
   "priorities": {
     "heading": "次に取り組む優先候補",

@@ -34,7 +34,7 @@ Edge hat auch die Chromium-DevTools-Aufnahme. Öffne die DevTools, schalte die G
 
 One Frame scrollt die Seite, nimmt sie in Teilen auf und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen werden einmal oben aufgenommen, und Seiten, die ein inneres Element scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
 
-1. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Edge. Wenn Edge fragt, wähle **Allow extensions from other stores** („Erweiterungen aus anderen Stores zulassen“) und füge dann die Erweiterung hinzu. Microsoft erklärt diesen Schritt in seiner [Hilfe zu Erweiterungen](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
+1. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) in Edge. Wenn Edge fragt, wähle **Allow extensions from other stores** („Erweiterungen aus anderen Stores zulassen“) und füge dann die Erweiterung hinzu. Microsoft erklärt diesen Schritt in seiner [Hilfe zu Erweiterungen](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
 2. Hefte das One Frame-Symbol an die Symbolleiste an.
 3. Öffne die Seite und klicke auf das Symbol. Mit den Standardeinstellungen startet eine Ganzseiten-Aufnahme, und das Ergebnis öffnet sich im Editor.
 4. Prüfe den Anfang, das Ende und jeden Abschnitt, der beim Scrollen lädt.

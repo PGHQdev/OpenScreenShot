@@ -43,7 +43,7 @@ One Frame 没有日期或网址水印。改用**设置**中的文件名模板，
 
 ## 如何切换
 
-1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安装 One Frame。
+1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) 或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安装 One Frame。
 2. 把图标固定到工具栏。如果 GoFullPage 固定在同一位置，取消固定它，以免点错图标。
 3. 打开一个长页面并点击 One Frame 图标。在**编辑器**中检查顶部、底部和所有固定页头。
 4. 在**设置**中设置**截图后**。**编辑器**会打开每张截图以便标注。**下载**把 PNG 保存到你的下载文件夹而不打开标签页，接近“截图即保存”的习惯。**剪贴板**复制图片。

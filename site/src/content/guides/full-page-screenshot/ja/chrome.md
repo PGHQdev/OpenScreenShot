@@ -31,7 +31,7 @@ Chrome では拡張機能なしでページ全体のスクリーンショット�
 
 One Frame はページをビューポート単位でスクロールし、各部分をキャプチャして 1 枚の画像につなぎ合わせます。固定ヘッダーは最初の部分でキャプチャし、最上部に 1 回だけ配置します。ウィンドウの代わりに内側の要素がスクロールするページにも対応しています。高さが 32,000 デバイス ピクセルを超えるページは、最大 6 枚の画像として保存されます。
 
-1. [Chrome ウェブストア から One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) をインストールし、アイコンをツールバーに固定します。
+1. [Chrome ウェブストア から One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) をインストールし、アイコンをツールバーに固定します。
 2. ページを開いてアイコンをクリックするか、`Ctrl+Shift+S`（macOS では `⌘⇧S`）を押します。
 3. エディタで結果を確認します。特に先頭、末尾、固定されたナビゲーションを確認してください。
 4. **画像を保存**をクリックし、PNG、JPEG、WebP、PDF のいずれかを選びます。その横の**コピー**と **PDF** は 1 回のクリックで完了します。

@@ -32,7 +32,7 @@ Arc는 [How to take full page screen captures in Arc](https://resources.arc.net/
 
 One Frame은 페이지를 뷰포트 단위로 스크롤하면서 부분들을 하나의 이미지로 이어 붙여요. 고정 헤더는 맨 위에 한 번만 캡처되고, 내부 요소가 스크롤되는 페이지도 동작해요. 높이가 32,000 기기 픽셀을 넘는 페이지는 최대 여섯 개의 이미지로 저장돼요.
 
-1. Arc에서 [One Frame 페이지](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)를 열고 확장 프로그램을 추가하세요. Arc는 [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open)에서 Chrome 웹 스토어 설치를 다뤄요.
+1. Arc에서 [One Frame 페이지](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)를 열고 확장 프로그램을 추가하세요. Arc는 [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open)에서 Chrome 웹 스토어 설치를 다뤄요.
 2. One Frame 아이콘을 고정하세요.
 3. 페이지를 열고 아이콘을 클릭하거나 `⌘⇧S`를 누르세요. 기본 설정에서는 전체 페이지 캡처가 시작되고 결과가 편집기에서 열려요.
 4. 맨 위, 맨 아래, 고정 내비게이션을 확인하세요.

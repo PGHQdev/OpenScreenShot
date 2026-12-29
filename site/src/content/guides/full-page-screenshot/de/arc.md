@@ -32,7 +32,7 @@ Für einen gestalteten Screenshot schalte den [Developer Mode](https://resources
 
 One Frame scrollt die Seite Viewport für Viewport und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen werden einmal oben aufgenommen, und Seiten, die ein inneres Element scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
 
-1. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Arc und füge die Erweiterung hinzu. Arc beschreibt Installationen aus dem Chrome Web Store in [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
+1. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) in Arc und füge die Erweiterung hinzu. Arc beschreibt Installationen aus dem Chrome Web Store in [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
 2. Hefte das One Frame-Symbol an.
 3. Öffne die Seite und klicke auf das Symbol oder drücke `⌘⇧S`. Mit den Standardeinstellungen startet eine Ganzseiten-Aufnahme, und das Ergebnis öffnet sich im Editor.
 4. Prüfe den Anfang, das Ende und jede fixierte Navigation.

@@ -34,7 +34,7 @@ Edge también tiene la captura de DevTools de Chromium. Abre DevTools, activa la
 
 One Frame desplaza la página, la captura por partes y une las partes en una imagen. Las cabeceras fijas se capturan una vez arriba, y las páginas que desplazan un elemento interno también funcionan. Una página de más de 32.000 píxeles de dispositivo de alto se guarda en hasta seis imágenes.
 
-1. Abre la [ficha de One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) en Edge. Cuando Edge lo pregunte, selecciona **Allow extensions from other stores** (permitir extensiones de otras tiendas) y, después, añade la extensión. Microsoft explica este paso en su [ayuda sobre extensiones](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
+1. Abre la [ficha de One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) en Edge. Cuando Edge lo pregunte, selecciona **Allow extensions from other stores** (permitir extensiones de otras tiendas) y, después, añade la extensión. Microsoft explica este paso en su [ayuda sobre extensiones](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
 2. Fija el icono de One Frame en la barra de herramientas.
 3. Abre la página y haz clic en el icono. Con los ajustes por defecto, empieza una captura de página completa y el resultado se abre en el editor.
 4. Revisa la parte superior, la parte inferior y cualquier sección que se carga al desplazarte.

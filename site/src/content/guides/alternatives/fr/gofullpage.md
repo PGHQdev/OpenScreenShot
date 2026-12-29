@@ -43,7 +43,7 @@ One Frame n’ajoute pas de tampon de date ou d’URL. Utilisez plutôt le modè
 
 ## Comment passer à One Frame
 
-1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) ou depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Épinglez l’icône dans la barre d’outils. Si GoFullPage est épinglé au même endroit, désépinglez-le pour cliquer sur la bonne icône.
 3. Ouvrez une longue page et cliquez sur l’icône One Frame. Vérifiez le haut, le bas et tout en-tête collant dans l’**Éditeur**.
 4. Réglez **Après capture** dans les **Paramètres**. **Éditeur** ouvre chaque capture pour l’annoter. **Télécharger** enregistre un PNG dans votre dossier de téléchargements sans ouvrir d’onglet, ce qui se rapproche d’une habitude « capturer et enregistrer ». **Presse-papiers** copie l’image.

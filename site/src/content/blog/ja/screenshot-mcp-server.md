@@ -16,9 +16,9 @@ One Frame には、ツールを 1 つ持つローカル MCP サーバー `captur
 ```json
 {
   "mcpServers": {
-    "openscreenshot": {
+    "one-frame": {
       "command": "pnpm",
-      "args": ["dlx", "openscreenshot"]
+      "args": ["dlx", "one-frame"]
     }
   }
 }
@@ -74,7 +74,7 @@ Chrome が通常とは異なる場所にインストールされている場合�
 { "url": "https://example.com", "fullPage": true, "cloud": true }
 ```
 
-Cloud モードには API キーが必要です。`pnpm dlx openscreenshot auth login` を一度実行してキーを保存するか、クライアントのサーバー設定で環境変数 `OPENSCREENSHOT_API_KEY` を設定してください。`redact` はどちらのモードでも使えます。Cloud モードでは、Cloud のサーバーが画像を返す前に黒い四角を描きます。
+Cloud モードには API キーが必要です。`pnpm dlx one-frame auth login` を一度実行してキーを保存するか、クライアントのサーバー設定で環境変数 `ONE_FRAME_API_KEY` を設定してください。`redact` はどちらのモードでも使えます。Cloud モードでは、Cloud のサーバーが画像を返す前に黒い四角を描きます。
 
 Cloud は、Streamable HTTP のリモート MCP エンドポイントも `https://cloud.openscreenshot.app/mcp` で提供しています。ツールは同じ `capture_screenshot` です。API キーは `Authorization: Bearer <key>` ヘッダーで送ります。リモートの MCP URL しか受け付けないクライアントでは、こちらを使ってください。無料プランでは、カード登録なしで月 100 回までキャプチャできます。そのほかのプランは[料金ページ](https://cloud.openscreenshot.app/pricing)をご覧ください。
 
@@ -88,4 +88,4 @@ Cloud は、Streamable HTTP のリモート MCP エンドポイントも `https:
 
 デフォルトでは、スクリーンショットはローカルで生成され、MCP クライアントに返されます。そのクライアントがホスト型のモデルを使っている場合、クライアント自身の設定に従って、返された画像をモデルの提供元に送信することがあります。キャプチャがローカルであっても、エージェントとの会話全体がデバイス上に留まるとは限りません。提供元に届いてはならないデータには、`redact` を使ってください。`cloud: true` の場合は、URL とオプションが OpenScreenShot Cloud に送られ、ページは Cloud のサーバーでレンダリングされます。詳しくは [Cloud のプライバシー ポリシー](https://cloud.openscreenshot.app/privacy)をご覧ください。
 
-サイズが予測できる自動キャプチャについては、[CI 向けのスクリーンショット](/ja/blog/screenshots-for-ci/)をご覧ください。[エージェント用のキャプチャ スキル](/skills/capture-screenshot.md)と[サーバーのソース](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts)に、機械向けの手順とツールの定義があります。
+サイズが予測できる自動キャプチャについては、[CI 向けのスクリーンショット](/ja/blog/screenshots-for-ci/)をご覧ください。[エージェント用のキャプチャ スキル](/skills/capture-screenshot.md)と[サーバーのソース](https://github.com/sqhome-jin/OpenScreenShot/blob/main/mcp/src/serve.ts)に、機械向けの手順とツールの定義があります。

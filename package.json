@@ -1,5 +1,5 @@
 {
-  "name": "openscreenshot",
+  "name": "one-frame",
   "version": "1.0.0",
   "description": "Open-source screenshot tool for Chrome and Firefox — full-page, region, and visible-area capture with annotation and PDF export.",
   "license": "MIT",
@@ -8,10 +8,10 @@
   "engines": {
     "node": ">=22.19.0"
   },
-  "author": "One Frame @PGHQdev",
+  "author": "One Frame",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pghqdev/OpenScreenShot"
+    "url": "https://github.com/sqhome-jin/OpenScreenShot"
   },
   "scripts": {
     "icons": "node scripts/generate-icons.mjs",
@@ -24,7 +24,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "build": "pnpm run tokens && tsc --noEmit && vite build",
-    "package": "pnpm run build && rm -f openscreenshot-v$npm_package_version.zip && cd dist && zip -r -X ../openscreenshot-v$npm_package_version.zip .",
+    "package": "pnpm run build && rm -f one-frame-v$npm_package_version.zip && cd dist && zip -r -X ../one-frame-v$npm_package_version.zip .",
     "site:build": "astro build --root site && node scripts/site-markdown.mjs && node scripts/site-lastmod.mjs",
     "site:dev": "astro dev --root site",
     "site:preview": "wrangler dev",
@@ -42,7 +42,7 @@
     "smoke:capture": "node tests/browser/capture-overlay-smoke.mjs",
     "build:firefox": "pnpm run tokens && tsc --noEmit && vite build --mode firefox",
     "dev:firefox": "vite --mode firefox",
-    "package:firefox": "pnpm run build:firefox && web-ext build --source-dir dist-firefox --artifacts-dir . --filename openscreenshot-firefox-v{version}.zip --overwrite-dest",
+    "package:firefox": "pnpm run build:firefox && web-ext build --source-dir dist-firefox --artifacts-dir . --filename one-frame-firefox-v{version}.zip --overwrite-dest",
     "lint:firefox": "web-ext lint --source-dir dist-firefox",
     "source:firefox": "node scripts/package-firefox-source.mjs"
   },

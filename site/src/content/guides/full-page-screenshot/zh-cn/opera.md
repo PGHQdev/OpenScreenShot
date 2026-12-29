@@ -29,7 +29,7 @@ Snapshot 有两个图片选项。**Capture Full Screen**（截取全屏）只截
 One Frame 滚动页面，分段截取，再把各部分拼接成一张图片。固定页头只在顶部截取一次，滚动内部元素的页面也能正常截取。高度超过 32,000 设备像素的页面最多保存为六张图片。
 
 1. 从 Opera 附加组件中添加 **Install Chrome Extensions** 附加组件。Opera 在 [Using add-ons from Chrome in Opera](https://blogs.opera.com/tips-and-tricks/2021/10/using-addons-from-chrome-in-opera/) 中说明了这一点。
-2. 打开 [One Frame 商店页面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)并添加扩展。
+2. 打开 [One Frame 商店页面](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)并添加扩展。
 3. 把 One Frame 图标固定到工具栏。
 4. 打开页面并点击图标，或按 `Ctrl+Shift+S`（macOS 上为 `⌘⇧S`）。在默认设置下，整页截图立即开始，结果在编辑器中打开。
 5. 检查顶部、底部以及所有吸顶导航。

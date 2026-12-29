@@ -30,7 +30,7 @@ Snapshot ha due opzioni per le immagini. **Capture Full Screen** (cattura scherm
 One Frame scorre la pagina, la cattura in parti e unisce le parti in un’unica immagine. Le intestazioni fisse vengono catturate una sola volta in cima, e funzionano anche le pagine che fanno scorrere un elemento interno. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
 
 1. Aggiungi il componente **Install Chrome Extensions** dai componenti aggiuntivi di Opera. Opera lo spiega in [Using add-ons from Chrome in Opera](https://blogs.opera.com/tips-and-tricks/2021/10/using-addons-from-chrome-in-opera/).
-2. Apri la [scheda di One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) e aggiungi l’estensione.
+2. Apri la [scheda di One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) e aggiungi l’estensione.
 3. Fissa l’icona di One Frame alla barra degli strumenti.
 4. Apri la pagina e clicca l’icona, oppure premi `Ctrl+Shift+S` (`⌘⇧S` su macOS). Con le impostazioni predefinite parte una cattura a pagina intera e il risultato si apre nell’editor.
 5. Controlla la parte iniziale, la parte finale e ogni barra di navigazione fissa.

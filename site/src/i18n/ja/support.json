@@ -21,8 +21,8 @@
     "heading": "サポートを受ける",
     "intro": "バグを見つけたとき、機能をリクエストしたいとき、ここに載っていないことで助けが必要なときは:",
     "items": [
-      "<strong>GitHub issue を開く</strong> — <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/pghqdev/OpenScreenShot/issues</a>",
-      "<strong>コントリビュート</strong> — この拡張機能は MIT ライセンスです。プル リクエストを歓迎します。<a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a> をご覧ください。"
+      "<strong>GitHub issue を開く</strong> — <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\" target=\"_blank\" rel=\"noopener\">github.com/sqhome-jin/OpenScreenShot/issues</a>",
+      "<strong>コントリビュート</strong> — この拡張機能は MIT ライセンスです。プル リクエストを歓迎します。<a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">CONTRIBUTING.md</a> をご覧ください。"
     ]
   },
   "cta": {

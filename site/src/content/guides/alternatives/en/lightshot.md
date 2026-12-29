@@ -47,7 +47,7 @@ Install-time access is smaller. One Frame uses `activeTab` for one tab at a time
 
 ## How to switch
 
-1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Pin the icon to the toolbar.
 3. Try a first capture. A click on the icon starts a **Full Page** capture with the default **One-click Express mode**. For an area, use `Ctrl+Shift+E` or the right-click menu.
 4. Set **After capture** in **Settings**: **Clipboard** to paste at once, **Editor** to annotate, or **Download** to save a PNG.

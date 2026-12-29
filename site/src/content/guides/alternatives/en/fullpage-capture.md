@@ -44,7 +44,7 @@ One Frame has no batch capture and no cloud upload. It adds **Capture element** 
 
 ## How to switch
 
-1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Pin the icon to the toolbar, and unpin FullPage Capture if it sits in the same place.
 3. Open a long page and click the icon. Check the result in the **Editor**.
 4. Set **After capture** in **Settings**: **Editor** to annotate, **Clipboard** to paste the image at once, or **Download** to save a PNG with no tab.

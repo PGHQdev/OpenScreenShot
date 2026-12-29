@@ -32,7 +32,7 @@ Para uma captura estilizada, ative o [Developer Mode](https://resources.arc.net/
 
 O One Frame rola a página uma janela de cada vez e costura as partes em uma única imagem. Os cabeçalhos fixos são capturados uma vez no topo, e páginas que rolam um elemento interno também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
 
-1. Abra a [página do One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) no Arc e adicione a extensão. O Arc explica instalações pela Chrome Web Store em [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
+1. Abra a [página do One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) no Arc e adicione a extensão. O Arc explica instalações pela Chrome Web Store em [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
 2. Fixe o ícone do One Frame.
 3. Abra a página e clique no ícone, ou pressione `⌘⇧S`. Com as configurações padrão, uma captura de página inteira começa e o resultado abre no editor.
 4. Confira o topo, o fim e qualquer navegação fixa.

@@ -17,7 +17,7 @@
     },
     {
       "q": "Por que o cabeçalho do site sumiu da captura de página inteira?",
-      "a": "<p>Cabeçalhos fixos <em>aparecem</em>, sim — eles são capturados no primeiro bloco e compostos uma única vez no topo. Alguns casos raros de <code>position: sticky</code> ainda escapam disso. Se você encontrar um, abra uma <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\">issue no GitHub</a> com a URL da página.</p>"
+      "a": "<p>Cabeçalhos fixos <em>aparecem</em>, sim — eles são capturados no primeiro bloco e compostos uma única vez no topo. Alguns casos raros de <code>position: sticky</code> ainda escapam disso. Se você encontrar um, abra uma <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\">issue no GitHub</a> com a URL da página.</p>"
     },
     {
       "q": "Posso rolar a página enquanto seleciono uma região?",

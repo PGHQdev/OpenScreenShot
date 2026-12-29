@@ -42,7 +42,7 @@ Das Firefox-Add-on von FireShot wurde zuletzt am 5. Juni 2023 aktualisiert und v
 
 ## So wechselst du
 
-1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Hefte das Symbol an die Symbolleiste an.
 3. Klicke auf einer langen Seite auf das Symbol. Mit dem standardmäßigen **Ein-Klick-Express-Modus** startet das eine Aufnahme mit **Ganze Seite** und öffnet den **Editor**.
 4. Lege **Nach Screenshot** in den **Einstellungen** fest. Wähle **Speichern**, um jede Aufnahme direkt als PNG in deinen Download-Ordner zu speichern, oder **Kopieren**, um sie sofort einzufügen.

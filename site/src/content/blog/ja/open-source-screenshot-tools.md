@@ -27,7 +27,7 @@ One Frame は私たちの製品です。このページでは One Frame が合�
 
 ## ブラウザ: One Frame
 
-[One Frame](https://github.com/pghqdev/OpenScreenShot) は、[Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) と [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) 向けの MIT ライセンスの拡張機能です。ページ全体、表示領域、選択範囲、1 つの要素をキャプチャできます。その後、矢印、図形、テキスト、手順番号、ぼかし、切り抜きを備えたエディタが開き、PNG、JPEG、WebP、PDF で書き出せます。キャプチャと編集はブラウザ内で実行され、拡張機能がスクリーンショットや録画をアップロードすることはありません。各モードは[ドキュメント](/ja/docs/)で説明しています。
+[One Frame](https://github.com/sqhome-jin/OpenScreenShot) は、[Chrome](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) と [Firefox](https://addons.mozilla.org/firefox/addon/one-frame/) 向けの MIT ライセンスの拡張機能です。ページ全体、表示領域、選択範囲、1 つの要素をキャプチャできます。その後、矢印、図形、テキスト、手順番号、ぼかし、切り抜きを備えたエディタが開き、PNG、JPEG、WebP、PDF で書き出せます。キャプチャと編集はブラウザ内で実行され、拡張機能がスクリーンショットや録画をアップロードすることはありません。各モードは[ドキュメント](/ja/docs/)で説明しています。
 
 Chrome 版では、任意でマイク、タブの音声、ウェブカメラを加えて[タブを録画](/ja/docs/#record)し、MP4 または WebM で書き出すこともできます。Firefox 版はスクリーンショットのみに対応しています。
 
@@ -71,7 +71,7 @@ Firefox はオープンソースで、その Screenshots ツールはインス�
 - [Playwright](https://github.com/microsoft/playwright) は Microsoft のブラウザ自動化・テスト フレームワークで、Chromium、Firefox、WebKit に対応し、スクリーンショット、PDF、動画の API を備えています。
 - [Puppeteer](https://github.com/puppeteer/puppeteer) は Google の Chrome と Firefox 向けの Node.js ライブラリで、スクリーンショット、PDF、MP4 録画の API を備えています。
 
-私たちの MIT ライセンスの `openscreenshot` パッケージは、コマンド ライン ツールと AI エージェント向けの MCP サーバーを提供します。これらすべてについては、コマンド付きで[開発者向けの比較](/ja/blog/website-screenshot-tools-for-developers/)で説明しています。
+私たちの MIT ライセンスの `one-frame` パッケージは、コマンド ライン ツールと AI エージェント向けの MCP サーバーを提供します。これらすべてについては、コマンド付きで[開発者向けの比較](/ja/blog/website-screenshot-tools-for-developers/)で説明しています。
 
 ## どれを選ぶか
 

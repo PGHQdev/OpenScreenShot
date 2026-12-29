@@ -44,7 +44,7 @@ One Frame 没有批量截图，也没有云端上传。它增加了用于截取�
 
 ## 如何切换
 
-1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安装 One Frame。
+1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) 或 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) 安装 One Frame。
 2. 把图标固定到工具栏；如果 FullPage Capture 固定在同一位置，取消固定它。
 3. 打开一个长页面并点击图标。在**编辑器**中检查结果。
 4. 在**设置**中设置**截图后**：**编辑器**用于标注，**剪贴板**用于立即粘贴图片，**下载**用于直接保存 PNG 而不打开标签页。

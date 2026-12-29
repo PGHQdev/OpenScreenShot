@@ -33,7 +33,7 @@ La vista previa ofrece **Download** y **Copy to clipboard**. Para añadir flecha
 
 One Frame desplaza la página de pantalla en pantalla y une las partes en una imagen. Las cabeceras fijas se capturan una vez arriba, y las páginas que desplazan un elemento interno también funcionan. Una página de más de 32.000 píxeles de dispositivo de alto se guarda en hasta seis imágenes.
 
-1. Abre la [ficha de One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) en Brave y añade la extensión. Brave explica la instalación desde la Chrome Web Store en [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
+1. Abre la [ficha de One Frame](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) en Brave y añade la extensión. Brave explica la instalación desde la Chrome Web Store en [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
 2. Fija el icono de One Frame en la barra de herramientas.
 3. Abre la página y haz clic en el icono. Con los ajustes por defecto, empieza una captura de página completa y el resultado se abre en el editor.
 4. Revisa la parte superior, la parte inferior y cualquier navegación fija.

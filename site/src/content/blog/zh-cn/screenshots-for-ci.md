@@ -14,10 +14,10 @@ updated: 2026-10-21
 对于已经使用 pnpm 的项目，请把 CLI 添加为开发依赖，并提交由此产生的清单文件和锁文件更改：
 
 ```sh
-pnpm add -D -E openscreenshot
+pnpm add -D -E one-frame
 ```
 
-在 CI 中使用项目的冻结锁文件安装依赖。该软件包使用 `puppeteer-core`，不会下载浏览器，因此运行器还需要 Chrome 或 Chromium。如果可执行文件不在受支持的默认位置，请设置 `CHROME_PATH`。在没有浏览器的运行器上，可以用 `--cloud` 在 OpenScreenShot Cloud 上渲染页面，API 密钥放在 `OPENSCREENSHOT_API_KEY` 中。Cloud 服务器无法访问运行器上的 `127.0.0.1` 地址，因此请将它用于已部署的 URL。
+在 CI 中使用项目的冻结锁文件安装依赖。该软件包使用 `puppeteer-core`，不会下载浏览器，因此运行器还需要 Chrome 或 Chromium。如果可执行文件不在受支持的默认位置，请设置 `CHROME_PATH`。在没有浏览器的运行器上，可以用 `--cloud` 在 OpenScreenShot Cloud 上渲染页面，API 密钥放在 `ONE_FRAME_API_KEY` 中。Cloud 服务器无法访问运行器上的 `127.0.0.1` 地址，因此请将它用于已部署的 URL。
 
 比较截图时，请保持浏览器版本、字体、视口、应用数据和软件包版本稳定。即使应用代码没有变化，字体或浏览器渲染器的变化也可能改变图片。
 
@@ -27,8 +27,8 @@ pnpm add -D -E openscreenshot
 
 ```sh
 mkdir -p artifacts
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
-pnpm exec openscreenshot shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/desktop.png --width 1440 --height 900
+pnpm exec one-frame shot http://127.0.0.1:4321 --out artifacts/narrow.png --width 390 --height 844
 ```
 
 这些命令生成视口截图。如需审查整个页面，请加上 `--full`。把 `artifacts/` 目录交给 CI 的产物上传步骤，审查者就能在拉取请求或发布旁打开这些文件。

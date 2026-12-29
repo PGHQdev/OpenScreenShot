@@ -31,7 +31,7 @@ Não há um atalho único para a sequência inteira. O Google não documenta fer
 
 O One Frame rola a página uma janela de cada vez, captura cada parte e costura as partes em uma única imagem. Ele captura os cabeçalhos fixos na primeira parte e os coloca uma vez no topo. Páginas que rolam um elemento interno em vez da janela também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
 
-1. Instale o [One Frame pela Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) e fixe o ícone dele na barra de ferramentas.
+1. Instale o [One Frame pela Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) e fixe o ícone dele na barra de ferramentas.
 2. Abra a página e clique no ícone, ou pressione `Ctrl+Shift+S` (`⌘⇧S` no macOS).
 3. Confira o resultado no editor, principalmente o topo, o fim e qualquer navegação fixa.
 4. Clique em **Salvar imagem** e escolha PNG, JPEG, WebP ou PDF. **Copiar** e **PDF**, ao lado, concluem com um clique.

@@ -17,7 +17,7 @@
     },
     {
       "q": "¿Por qué falta la cabecera de mi sitio en la captura de página completa?",
-      "a": "<p>Las cabeceras fijas <em>sí</em> aparecen: se capturan en la primera franja y se componen una sola vez arriba. Algunas configuraciones raras de <code>position: sticky</code> todavía se escapan. Si encuentras una, abre una <a href=\"https://github.com/pghqdev/OpenScreenShot/issues\">incidencia en GitHub</a> con la URL de la página.</p>"
+      "a": "<p>Las cabeceras fijas <em>sí</em> aparecen: se capturan en la primera franja y se componen una sola vez arriba. Algunas configuraciones raras de <code>position: sticky</code> todavía se escapan. Si encuentras una, abre una <a href=\"https://github.com/sqhome-jin/OpenScreenShot/issues\">incidencia en GitHub</a> con la URL de la página.</p>"
     },
     {
       "q": "¿Puedo hacer scroll mientras selecciono una región?",

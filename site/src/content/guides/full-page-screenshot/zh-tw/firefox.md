@@ -33,7 +33,7 @@ Firefox DevTools 還有第二種方法。開啟 Web Console（網頁主控台）
 
 Firefox 版的 One Frame 只能擷取截圖。分頁錄影功能在 Chrome 版中。它的整頁模式會捲動網頁，分段擷取，再把各部分拼接成一張圖片，固定式頁首只在頂端放置一次。捲動的是內部元素而非視窗的網頁也可以。
 
-1. [從 Firefox Add-ons 安裝 One Frame](https://addons.mozilla.org/firefox/addon/openscreenshot/)，並把它的圖示固定到工具列。
+1. [從 Firefox Add-ons 安裝 One Frame](https://addons.mozilla.org/firefox/addon/one-frame/)，並把它的圖示固定到工具列。
 2. 開啟網頁並完整捲動一次，讓延遲載入的圖片載入，再回到頂端。
 3. 點 One Frame 圖示；如果開啟了模式選單，請選擇**整個網頁**。
 4. 在編輯器中檢查結果，特別是頂端、底部和任何黏性導覽列。

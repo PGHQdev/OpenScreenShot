@@ -33,7 +33,7 @@ Die Vorschau bietet **Download** und **Copy to clipboard**. Um Pfeile oder Text 
 
 One Frame scrollt die Seite Viewport für Viewport und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen werden einmal oben aufgenommen, und Seiten, die ein inneres Element scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
 
-1. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Brave und füge die Erweiterung hinzu. Brave erklärt Installationen aus dem Chrome Web Store in [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
+1. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) in Brave und füge die Erweiterung hinzu. Brave erklärt Installationen aus dem Chrome Web Store in [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
 2. Hefte das One Frame-Symbol an die Symbolleiste an.
 3. Öffne die Seite und klicke auf das Symbol. Mit den Standardeinstellungen startet eine Ganzseiten-Aufnahme, und das Ergebnis öffnet sich im Editor.
 4. Prüfe den Anfang, das Ende und jede fixierte Navigation.

@@ -32,7 +32,7 @@ Arc 在 [How to take full page screen captures in Arc](https://resources.arc.net
 
 One Frame 逐个视口滚动页面，并把各部分拼接成一张图片。固定页头只在顶部截取一次，滚动内部元素的页面也能正常截取。高度超过 32,000 设备像素的页面最多保存为六张图片。
 
-1. 在 Arc 中打开 [One Frame 商店页面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)并添加扩展。Arc 在 [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open) 中介绍了如何从 Chrome 应用商店 安装。
+1. 在 Arc 中打开 [One Frame 商店页面](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)并添加扩展。Arc 在 [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open) 中介绍了如何从 Chrome 应用商店 安装。
 2. 固定 One Frame 图标。
 3. 打开页面并点击图标，或按 `⌘⇧S`。在默认设置下，整页截图立即开始，结果在编辑器中打开。
 4. 检查顶部、底部以及所有吸顶导航。

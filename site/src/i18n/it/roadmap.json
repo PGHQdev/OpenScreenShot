@@ -148,19 +148,19 @@
       {
         "version": "v2.5.2",
         "items": [
-          "<strong>OpenScreenShot Cloud opzionale per CLI e MCP</strong> — <code>openscreenshot auth login</code> accede con un codice da approvare nel browser. Poi <code>--cloud</code> nella CLI, o <code>cloud: true</code> nello strumento MCP, esegue il rendering della cattura su OpenScreenShot Cloud, oscuramento incluso. La modalità locale resta quella predefinita."
+          "<strong>OpenScreenShot Cloud opzionale per CLI e MCP</strong> — <code>one-frame auth login</code> accede con un codice da approvare nel browser. Poi <code>--cloud</code> nella CLI, o <code>cloud: true</code> nello strumento MCP, esegue il rendering della cattura su OpenScreenShot Cloud, oscuramento incluso. La modalità locale resta quella predefinita."
         ]
       },
       {
         "version": "v2.5.1",
         "items": [
-          "<strong><code>npx -y openscreenshot</code> avvia il server MCP</strong> — senza argomenti e con stdin collegato a una pipe, il pacchetto <code>openscreenshot</code> avvia il server MCP, come si aspettano i client e i cataloghi MCP. <code>openscreenshot serve</code> continua a funzionare, e un terminale riceve ancora le istruzioni d’uso della CLI."
+          "<strong><code>npx -y one-frame</code> avvia il server MCP</strong> — senza argomenti e con stdin collegato a una pipe, il pacchetto <code>one-frame</code> avvia il server MCP, come si aspettano i client e i cataloghi MCP. <code>one-frame serve</code> continua a funzionare, e un terminale riceve ancora le istruzioni d’uso della CLI."
         ]
       },
       {
         "version": "v2.5.0",
         "items": [
-          "<strong>Oscuramento per le catture da CLI e MCP</strong> — la CLI e il server MCP <code>openscreenshot</code> coprono con riquadri neri, prima dello screenshot, selettori CSS, indirizzi email, numeri di telefono, chiavi API e rettangoli in pixel. La cattura fallisce senza immagine se un selettore non trova corrispondenze o se la pagina sposta un target durante la cattura."
+          "<strong>Oscuramento per le catture da CLI e MCP</strong> — la CLI e il server MCP <code>one-frame</code> coprono con riquadri neri, prima dello screenshot, selettori CSS, indirizzi email, numeri di telefono, chiavi API e rettangoli in pixel. La cattura fallisce senza immagine se un selettore non trova corrispondenze o se la pagina sposta un target durante la cattura."
         ]
       },
       {
@@ -304,7 +304,7 @@
     "heading": "Decidi cosa arriva dopo.",
     "body": "Quello che le persone chiedono è quello che viene costruito.",
     "button": "Suggerisci una funzionalità",
-    "fine": "Vuoi costruirne una tu? Le pull request sono benvenute. Vedi la <a href=\"https://github.com/pghqdev/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">guida per contribuire</a>."
+    "fine": "Vuoi costruirne una tu? Le pull request sono benvenute. Vedi la <a href=\"https://github.com/sqhome-jin/OpenScreenShot/blob/main/CONTRIBUTING.md\" target=\"_blank\" rel=\"noopener\">guida per contribuire</a>."
   },
   "priorities": {
     "heading": "Prossime priorità suggerite",

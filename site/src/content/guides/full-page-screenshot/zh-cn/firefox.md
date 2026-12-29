@@ -33,7 +33,7 @@ Firefox DevTools 提供了第二种方式。打开 Web 控制台并输入 `:scre
 
 Firefox 版 One Frame 只能截图，标签页录屏在 Chrome 版中。它的整页模式滚动页面，分段截取，再把各部分拼接成一张图片，固定页头只在顶部放置一次。滚动内部元素而非窗口的页面也能正常截取。
 
-1. [从 Firefox Add-ons 安装 One Frame](https://addons.mozilla.org/firefox/addon/openscreenshot/)，并把它的图标固定到工具栏。
+1. [从 Firefox Add-ons 安装 One Frame](https://addons.mozilla.org/firefox/addon/one-frame/)，并把它的图标固定到工具栏。
 2. 打开页面并滚动一遍，让懒加载的图片加载，然后回到顶部。
 3. 点击 One Frame 图标；如果打开了模式菜单，请选择**整页**。
 4. 在编辑器中检查结果，尤其是顶部、底部以及所有吸顶导航。

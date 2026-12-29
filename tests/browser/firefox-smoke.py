@@ -22,7 +22,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = json.loads((ROOT / 'package.json').read_text())['version']
-ADDON_ID = 'openscreenshot@pghq.dev'
+ADDON_ID = 'one-frame@sqhome-jin.github.io'
 
 
 class Fixture(http.server.BaseHTTPRequestHandler):
@@ -92,7 +92,7 @@ def main():
                 wait.until(lambda d: dialog not in d.window_handles)
 
         try:
-            driver.install_addon(str(ROOT / f'openscreenshot-firefox-v{VERSION}.zip'), temporary=True)
+            driver.install_addon(str(ROOT / f'one-frame-firefox-v{VERSION}.zip'), temporary=True)
             driver.set_context('chrome')
             uuids = json.loads(driver.execute_script('return Services.prefs.getCharPref("extensions.webextensions.uuids")'))
             base = 'moz-extension://' + uuids[ADDON_ID]

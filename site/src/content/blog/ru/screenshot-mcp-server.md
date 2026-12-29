@@ -16,9 +16,9 @@ One Frame предоставляет локальный MCP-сервер с од
 ```json
 {
   "mcpServers": {
-    "openscreenshot": {
+    "one-frame": {
       "command": "pnpm",
-      "args": ["dlx", "openscreenshot"]
+      "args": ["dlx", "one-frame"]
     }
   }
 }
@@ -74,7 +74,7 @@ One Frame предоставляет локальный MCP-сервер с од
 { "url": "https://example.com", "fullPage": true, "cloud": true }
 ```
 
-Режиму Cloud нужен API-ключ. Один раз выполните `pnpm dlx openscreenshot auth login`, чтобы сохранить ключ, или задайте `OPENSCREENSHOT_API_KEY` в настройках окружения сервера в клиенте. `redact` работает в обоих режимах. В режиме Cloud сервер Cloud рисует чёрные прямоугольники до того, как вернуть изображение.
+Режиму Cloud нужен API-ключ. Один раз выполните `pnpm dlx one-frame auth login`, чтобы сохранить ключ, или задайте `ONE_FRAME_API_KEY` в настройках окружения сервера в клиенте. `redact` работает в обоих режимах. В режиме Cloud сервер Cloud рисует чёрные прямоугольники до того, как вернуть изображение.
 
 Cloud также предоставляет удалённую точку подключения MCP через Streamable HTTP по адресу `https://cloud.openscreenshot.app/mcp` с тем же инструментом `capture_screenshot`. Передавайте API-ключ в заголовке `Authorization: Bearer <key>`. Используйте её с клиентами, которые принимают только удалённые MCP URL. Бесплатный план даёт 100 съёмок в месяц без карты; остальные планы перечислены на [странице цен](https://cloud.openscreenshot.app/pricing).
 
@@ -88,4 +88,4 @@ Cloud также предоставляет удалённую точку под
 
 По умолчанию скриншот создаётся локально и возвращается MCP-клиенту. Если клиент использует размещённую модель, он может передать полученное изображение поставщику модели согласно своим настройкам. Локальная съёмка не означает, что весь разговор с агентом остаётся на устройстве. Используйте `redact` для данных, которые не должны попасть к поставщику. С `cloud: true` URL и параметры уходят в OpenScreenShot Cloud, а страница рендерится на его серверах; см. [политику конфиденциальности Cloud](https://cloud.openscreenshot.app/privacy).
 
-Для автоматической съёмки с предсказуемыми размерами см. [скриншоты для CI](/ru/blog/screenshots-for-ci/). [Навык агента для съёмки](/skills/capture-screenshot.md) и [исходный код сервера](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts) содержат инструкции для машин и определение инструмента.
+Для автоматической съёмки с предсказуемыми размерами см. [скриншоты для CI](/ru/blog/screenshots-for-ci/). [Навык агента для съёмки](/skills/capture-screenshot.md) и [исходный код сервера](https://github.com/sqhome-jin/OpenScreenShot/blob/main/mcp/src/serve.ts) содержат инструкции для машин и определение инструмента.

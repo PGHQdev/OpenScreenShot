@@ -7,7 +7,7 @@ import { HttpCaptureUrl, mcpPolicy } from './policy.js';
 import { Redact } from './redact.js';
 
 export function buildServer(): McpServer {
-  const server = new McpServer({ name: 'openscreenshot', version: '1.0.0' });
+  const server = new McpServer({ name: 'one-frame', version: '1.0.0' });
   server.registerTool(
     'capture_screenshot',
     {
@@ -15,7 +15,7 @@ export function buildServer(): McpServer {
         'Capture a PNG screenshot of a public http or https page via the system Chrome, or on ' +
         'OpenScreenShot Cloud with cloud: true. file:, data:, and other schemes are rejected. ' +
         'Private, loopback, and link-local addresses are rejected unless the server was started ' +
-        'with OPENSCREENSHOT_ALLOW_PRIVATE=1. Cloud metadata addresses are always rejected. ' +
+        'with ONE_FRAME_ALLOW_PRIVATE=1. Cloud metadata addresses are always rejected. ' +
         'Use redact to cover elements, text patterns, or rectangles with black boxes before ' +
         'the screenshot is taken, in either mode. The capture fails with no image if a selector ' +
         'matches nothing or the page changes during the capture. Redaction runs outside the ' +
@@ -31,7 +31,7 @@ export function buildServer(): McpServer {
           .optional()
           .describe(
             'Render on OpenScreenShot Cloud instead of the local Chrome. Needs an API key from ' +
-              '`openscreenshot auth login` or OPENSCREENSHOT_API_KEY.',
+              '`one-frame auth login` or ONE_FRAME_API_KEY.',
           ),
       },
     },

@@ -37,7 +37,7 @@ Install-time access is smaller. Screenity's manifest requires `<all_urls>`, and 
 
 ## How to switch
 
-1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). The [Firefox build](https://addons.mozilla.org/firefox/addon/openscreenshot/) captures screenshots only.
+1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic). The [Firefox build](https://addons.mozilla.org/firefox/addon/one-frame/) captures screenshots only.
 2. Pin the icon to the toolbar.
 3. Take a first screenshot: click the icon on a page and check the result in the **Editor**.
 4. Click **Record** in the popup and accept Chrome's tab capture prompt. Record a short take and export it.

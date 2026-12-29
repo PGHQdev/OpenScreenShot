@@ -26,23 +26,23 @@ import {
 import { hasRedaction } from './redact.js';
 
 const USAGE =
-  'usage: openscreenshot shot <url> [--out file|-] [--full] [--width n] [--height n]\n' +
+  'usage: one-frame shot <url> [--out file|-] [--full] [--width n] [--height n]\n' +
   '         [--redact selector]... [--redact-pattern email|phone|secret]... [--redact-rect x,y,w,h]...\n' +
   '         [--cloud [base-url]] [--key osc_live_…] [--key-file path] [--format png|jpeg|webp|pdf|html|markdown]\n' +
   '         [--no-sandbox]\n' +
   '         --cloud renders through OpenScreenShot Cloud instead of local Chrome.\n' +
-  '         Auth order: --key or --key-file, OPENSCREENSHOT_API_KEY, key stored by `auth login`.\n' +
+  '         Auth order: --key or --key-file, ONE_FRAME_API_KEY, key stored by `auth login`.\n' +
   '         --key is discouraged: it is visible to other local users. Prefer the env var,\n' +
   '         --key-file, or --key - to read the key from stdin.\n' +
-  '         Base URL: --cloud <url> or OPENSCREENSHOT_CLOUD_URL\n' +
+  '         Base URL: --cloud <url> or ONE_FRAME_CLOUD_URL\n' +
   '         (default https://cloud.openscreenshot.app). https is required except for localhost.\n' +
-  '       openscreenshot auth login [--cloud <url>]\n' +
+  '       one-frame auth login [--cloud <url>]\n' +
   '         Shows a code and opens the browser to approve it, then stores an API key\n' +
-  '         at ~/.openscreenshot.json.\n' +
-  '       openscreenshot auth logout   removes the stored key.\n' +
-  '       openscreenshot serve   MCP server over stdio; also the default with no arguments on a pipe\n';
+  '         at ~/.one-frame.json.\n' +
+  '       one-frame auth logout   removes the stored key.\n' +
+  '       one-frame serve   MCP server over stdio; also the default with no arguments on a pipe\n';
 
-const CONFIG = join(homedir(), '.openscreenshot.json');
+const CONFIG = join(homedir(), '.one-frame.json');
 
 function storedKey(): string | undefined {
   try {
@@ -52,7 +52,7 @@ function storedKey(): string | undefined {
   }
 }
 
-const CLIENT_ID = 'openscreenshot-cli';
+const CLIENT_ID = 'one-frame-cli';
 const DEVICE_GRANT = 'urn:ietf:params:oauth:grant-type:device_code';
 
 export interface LoginDeps {
@@ -172,7 +172,7 @@ export async function deviceLogin(base: string, deps: LoginDeps = {}): Promise<s
   let token: string | undefined;
   while (!token) {
     if (Date.now() > deadline)
-      throw new Error('the code expired; run `openscreenshot auth login` again');
+      throw new Error('the code expired; run `one-frame auth login` again');
     await sleep(interval);
     const res = await post('/api/auth/device/token', {
       grant_type: DEVICE_GRANT,
@@ -185,14 +185,14 @@ export async function deviceLogin(base: string, deps: LoginDeps = {}): Promise<s
     else if (body.error === 'access_denied')
       throw new Error('the request was denied in the browser');
     else if (body.error === 'expired_token')
-      throw new Error('the code expired; run `openscreenshot auth login` again');
+      throw new Error('the code expired; run `one-frame auth login` again');
     else if (body.error !== 'authorization_pending')
       throw new Error(`sign-in failed (${body.error ?? res.status})`);
   }
 
   const mint = await post(
     '/api/cli-key',
-    { name: 'openscreenshot cli' },
+    { name: 'one-frame cli' },
     { authorization: `Bearer ${token}` },
   );
   if (!mint.ok) throw new Error(`could not mint key (${mint.status})`);
@@ -219,14 +219,14 @@ export async function captureCloud(
   stored: () => string | undefined = storedKey,
   policy: CapturePolicy = CLI_POLICY,
 ): Promise<Buffer> {
-  const key = args.cloudKey ?? env.OPENSCREENSHOT_API_KEY ?? stored();
+  const key = args.cloudKey ?? env.ONE_FRAME_API_KEY ?? stored();
   if (!key)
     throw new Error(
-      '--cloud needs an API key: --key, OPENSCREENSHOT_API_KEY, or `openscreenshot auth login`.',
+      '--cloud needs an API key: --key, ONE_FRAME_API_KEY, or `one-frame auth login`.',
     );
   await assertCaptureUrl(args.url, policy);
   const base = resolveCloudBase(
-    args.cloudUrl ?? env.OPENSCREENSHOT_CLOUD_URL ?? 'https://cloud.openscreenshot.app',
+    args.cloudUrl ?? env.ONE_FRAME_CLOUD_URL ?? 'https://cloud.openscreenshot.app',
   );
   const format = FORMATS.has(args.format ?? '') ? args.format! : 'png';
   const res = await fetcher(`${base}/v1/screenshot`, {
@@ -287,7 +287,7 @@ export function readApiKey(
   if (key === '-') return readFileSync(0, 'utf8').trim();
   if (key && !key.startsWith('--')) {
     warn(
-      'warning: --key puts the API key in the process list and shell history. Prefer OPENSCREENSHOT_API_KEY or --key-file.',
+      'warning: --key puts the API key in the process list and shell history. Prefer ONE_FRAME_API_KEY or --key-file.',
     );
     return key;
   }
@@ -302,7 +302,7 @@ export async function runCli(argv: string[]): Promise<number> {
     try {
       base = resolveCloudBase(
         flag(argv, 'cloud') ??
-          process.env.OPENSCREENSHOT_CLOUD_URL ??
+          process.env.ONE_FRAME_CLOUD_URL ??
           'https://cloud.openscreenshot.app',
       );
     } catch (err) {
@@ -312,7 +312,7 @@ export async function runCli(argv: string[]): Promise<number> {
     try {
       if (sub === 'login') {
         await deviceLogin(base);
-        process.stdout.write('Signed in — API key stored at ~/.openscreenshot.json\n');
+        process.stdout.write('Signed in — API key stored at ~/.one-frame.json\n');
         return 0;
       }
       if (sub === 'logout') {

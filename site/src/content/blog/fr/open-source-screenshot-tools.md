@@ -27,7 +27,7 @@ Aucun de ces outils ne fonctionne sur Android ou iOS. Une extension de navigateu
 
 ## Dans le navigateur : One Frame
 
-[One Frame](https://github.com/pghqdev/OpenScreenShot) est une extension sous licence MIT pour [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) et [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/). Elle capture une page entière, la zone visible, une zone sélectionnée ou un élément. Elle ouvre ensuite un éditeur avec flèches, formes, texte, numéros d’étape, flou et recadrage, et exporte en PNG, JPEG, WebP ou PDF. La capture et la modification s’exécutent dans votre navigateur, et l’extension ne téléverse ni vos captures ni vos enregistrements. La [documentation](/fr/docs/) décrit chaque mode.
+[One Frame](https://github.com/sqhome-jin/OpenScreenShot) est une extension sous licence MIT pour [Chrome](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) et [Firefox](https://addons.mozilla.org/firefox/addon/one-frame/). Elle capture une page entière, la zone visible, une zone sélectionnée ou un élément. Elle ouvre ensuite un éditeur avec flèches, formes, texte, numéros d’étape, flou et recadrage, et exporte en PNG, JPEG, WebP ou PDF. La capture et la modification s’exécutent dans votre navigateur, et l’extension ne téléverse ni vos captures ni vos enregistrements. La [documentation](/fr/docs/) décrit chaque mode.
 
 La version Chrome [enregistre aussi un onglet](/fr/docs/#record) avec, en option, le micro, l’audio de l’onglet et la webcam, et exporte en MP4 ou WebM. La version Firefox ne fait que des captures d’écran.
 
@@ -71,7 +71,7 @@ Ces outils capturent des pages web depuis une commande ou du code, pour les tâc
 - [Playwright](https://github.com/microsoft/playwright) est le framework d’automatisation de navigateur et de test de Microsoft pour Chromium, Firefox et WebKit, avec des API de capture, de PDF et de vidéo.
 - [Puppeteer](https://github.com/puppeteer/puppeteer) est la bibliothèque Node.js de Google pour Chrome et Firefox, avec des API de capture, de PDF et d’enregistrement MP4.
 
-Notre propre paquet `openscreenshot`, sous licence MIT, ajoute un outil en ligne de commande et un serveur MCP pour les agents IA. Le [comparatif pour les développeurs](/fr/blog/website-screenshot-tools-for-developers/) présente tous ces outils avec leurs commandes.
+Notre propre paquet `one-frame`, sous licence MIT, ajoute un outil en ligne de commande et un serveur MCP pour les agents IA. Le [comparatif pour les développeurs](/fr/blog/website-screenshot-tools-for-developers/) présente tous ces outils avec leurs commandes.
 
 ## Lequel choisir
 

@@ -44,7 +44,7 @@ One Frame には一括キャプチャとクラウドへのアップロードは�
 
 ## 切り替え方
 
-1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) から One Frame をインストールします。
+1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) から One Frame をインストールします。
 2. アイコンをツールバーに固定し、同じ場所に FullPage Capture がある場合は固定を外します。
 3. 長いページを開いてアイコンをクリックします。**エディタ**で結果を確認します。
 4. **設定**で**キャプチャ後**を設定します。注釈を付けるなら**エディタ**、すぐに画像を貼り付けるなら**クリップボード**、タブを開かずに PNG を保存するなら**ダウンロード**です。

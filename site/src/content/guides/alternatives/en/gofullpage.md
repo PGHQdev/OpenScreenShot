@@ -43,7 +43,7 @@ One Frame has no date or URL stamp. Use the filename template in **Settings** wi
 
 ## How to switch
 
-1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Install One Frame from the [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/).
 2. Pin the icon to the toolbar. If GoFullPage is pinned in the same place, unpin it so that you click the right icon.
 3. Open a long page and click the One Frame icon. Check the top, the bottom, and any sticky header in the **Editor**.
 4. Set **After capture** in **Settings**. **Editor** opens each capture for annotation. **Download** saves a PNG to your downloads folder with no tab, which is close to a capture-and-save habit. **Clipboard** copies the image.

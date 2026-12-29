@@ -38,7 +38,7 @@ Apple はこの方法を [Print or create a PDF of a webpage in Safari](https://
 
 ## One Frame を使う場合
 
-One Frame は Safari では使えません。同じ Mac に Chrome、Firefox、Edge、Brave、Opera、Vivaldi、Arc のいずれかがある場合は、そのブラウザでページを開いて拡張機能を使ってください。Chrome とほかの Chromium ブラウザでは [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) から、Firefox では [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) からインストールします。
+One Frame は Safari では使えません。同じ Mac に Chrome、Firefox、Edge、Brave、Opera、Vivaldi、Arc のいずれかがある場合は、そのブラウザでページを開いて拡張機能を使ってください。Chrome とほかの Chromium ブラウザでは [Chrome ウェブストア](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) から、Firefox では [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) からインストールします。
 
 1. 別のブラウザに One Frame をインストールし、アイコンをツールバーに固定します。
 2. ページを開いてアイコンをクリックします。Chrome では `⌘⇧S` でもページ全体のキャプチャが始まります。

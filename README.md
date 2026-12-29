@@ -10,14 +10,14 @@ Open-source full-page screenshot and tab recording extension for Chrome and Fire
 Capture, annotate, blur, and export as PNG, JPEG, WebP, or PDF. Everything runs on your
 device — no account, no uploads, no telemetry.
 
-[![CI](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/ci.yml/badge.svg)](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/ci.yml) [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hdabbojjccojlapnfjpdppcpfcnhgmdp?label=Chrome&color=4285F4)](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) [![Firefox Add-ons](https://img.shields.io/amo/v/openscreenshot?label=Firefox&color=FF7139)](https://addons.mozilla.org/firefox/addon/openscreenshot/) [![License](https://img.shields.io/badge/license-MIT-1B1A17)](./LICENSE)
+[![CI](https://github.com/sqhome-jin/OpenScreenShot/actions/workflows/ci.yml/badge.svg)](https://github.com/sqhome-jin/OpenScreenShot/actions/workflows/ci.yml) [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/jdobfadlejgpnkmmfhldkkkdmmnakaic?label=Chrome&color=4285F4)](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) [![Firefox Add-ons](https://img.shields.io/amo/v/one-frame?label=Firefox&color=FF7139)](https://addons.mozilla.org/firefox/addon/one-frame/) [![License](https://img.shields.io/badge/license-MIT-1B1A17)](./LICENSE)
 
 <br />
 
 <table>
 <tr>
 <td align="center" width="280">
-<a href="https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp">
+<a href="https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic">
 <img src="site/public/assets/brands/chrome.svg" alt="Chrome" width="24" height="24" />
 <img src="site/public/assets/brands/edge.svg" alt="Edge" width="24" height="24" />
 <img src="site/public/assets/brands/brave.svg" alt="Brave" width="24" height="24" />
@@ -28,7 +28,7 @@ device — no account, no uploads, no telemetry.
 <sub>Chrome 116+ · Edge · Brave · Arc · Chromium</sub>
 </td>
 <td align="center" width="280">
-<a href="https://addons.mozilla.org/firefox/addon/openscreenshot/">
+<a href="https://addons.mozilla.org/firefox/addon/one-frame/">
 <img src="site/public/assets/brands/firefox.svg" alt="Firefox" width="24" height="24" /><br />
 <strong>Add to Firefox</strong>
 </a><br />
@@ -60,7 +60,7 @@ device — no account, no uploads, no telemetry.
 </table>
 
 [Website](https://openscreenshot.app) · [Docs](https://openscreenshot.app/docs/) ·
-[Roadmap](./ROADMAP.md) · [Report a bug](https://github.com/PGHQdev/OpenScreenShot/issues)
+[Roadmap](./ROADMAP.md) · [Report a bug](https://github.com/sqhome-jin/OpenScreenShot/issues)
 
 <br />
 
@@ -103,8 +103,8 @@ The full tour, every setting, and browser guides live in the
 
 ## Quick start
 
-1. **Install** from the [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)
-   or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) and pin
+1. **Install** from the [Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)
+   or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/one-frame/) and pin
    the extension to the toolbar.
 2. **Click the icon** to capture the whole page. Right-click the page for visible-area and
    region capture, or use a shortcut.
@@ -229,18 +229,18 @@ one-frame/
 
 ## CLI & MCP
 
-[![npm](https://img.shields.io/npm/v/openscreenshot?label=openscreenshot&color=E8503A)](https://www.npmjs.com/package/openscreenshot) [![npm downloads](https://img.shields.io/npm/dt/openscreenshot?label=downloads&color=1B1A17)](https://www.npmjs.com/package/openscreenshot)
+[![npm](https://img.shields.io/npm/v/one-frame?label=one-frame&color=E8503A)](https://www.npmjs.com/package/one-frame) [![npm downloads](https://img.shields.io/npm/dt/one-frame?label=downloads&color=1B1A17)](https://www.npmjs.com/package/one-frame)
 
-`openscreenshot` (npm) is a separate, optional package that drives the Chrome already on
+`one-frame` (npm) is a separate, optional package that drives the Chrome already on
 your machine. It is local by default and needs no account. Requires Node.js 22.12+ and
 Chrome, Chromium, or Edge. Every option is documented in the
 [package README](./mcp/README.md).
 
 ```bash
-npx -y openscreenshot@1.0.0 shot https://example.com --out shot.png --full
+npx -y one-frame@1.0.0 shot https://example.com --out shot.png --full
 ```
 
-Pin the version (for example `npm i -D openscreenshot@1.0.0`) in CI so renders stay
+Pin the version (for example `npm i -D one-frame@1.0.0`) in CI so renders stay
 reproducible.
 
 Cover secrets before the pixels are written: `--redact "<css selector>"`,
@@ -253,12 +253,12 @@ with `{ "url": "https://example.com", "fullPage": true }`:
 ```json
 {
   "mcpServers": {
-    "openscreenshot": { "command": "npx", "args": ["-y", "openscreenshot@1.0.0"] }
+    "one-frame": { "command": "npx", "args": ["-y", "one-frame@1.0.0"] }
   }
 }
 ```
 
-Claude Code: `claude mcp add openscreenshot -- npx -y openscreenshot@1.0.0`.
+Claude Code: `claude mcp add one-frame -- npx -y one-frame@1.0.0`.
 
 The server runs locally over **stdio**; your client must support launching a local MCP
 process. For clients that accept only remote MCP URLs, the separate, proprietary

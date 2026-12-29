@@ -33,7 +33,7 @@ Edge 也有 Chromium 的 DevTools 截图功能。打开 DevTools，开启设备�
 
 One Frame 滚动页面，分段截取，再把各部分拼接成一张图片。固定页头只在顶部截取一次，滚动内部元素的页面也能正常截取。高度超过 32,000 设备像素的页面最多保存为六张图片。
 
-1. 在 Edge 中打开 [One Frame 商店页面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)。Edge 询问时，选择 **Allow extensions from other stores**（允许来自其他应用商店的扩展），然后添加扩展。Microsoft 在其[扩展帮助](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)中说明了这一步。
+1. 在 Edge 中打开 [One Frame 商店页面](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)。Edge 询问时，选择 **Allow extensions from other stores**（允许来自其他应用商店的扩展），然后添加扩展。Microsoft 在其[扩展帮助](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)中说明了这一步。
 2. 把 One Frame 图标固定到工具栏。
 3. 打开页面并点击图标。在默认设置下，整页截图立即开始，结果在编辑器中打开。
 4. 检查顶部、底部以及所有在滚动时加载的区块。

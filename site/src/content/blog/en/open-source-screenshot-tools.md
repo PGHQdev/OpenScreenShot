@@ -27,7 +27,7 @@ None of these tools runs on Android or iOS. A browser extension sees only the we
 
 ## In the browser: One Frame
 
-[One Frame](https://github.com/pghqdev/OpenScreenShot) is an MIT-licensed extension for [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) and [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/). It captures a full page, the visible area, a selected region, or one element. It then opens an editor with arrows, shapes, text, step numbers, blur, and crop, and exports PNG, JPEG, WebP, or PDF. Capture and editing run in your browser, and the extension does not upload your screenshots or recordings. The [documentation](/docs/) covers each mode.
+[One Frame](https://github.com/sqhome-jin/OpenScreenShot) is an MIT-licensed extension for [Chrome](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) and [Firefox](https://addons.mozilla.org/firefox/addon/one-frame/). It captures a full page, the visible area, a selected region, or one element. It then opens an editor with arrows, shapes, text, step numbers, blur, and crop, and exports PNG, JPEG, WebP, or PDF. Capture and editing run in your browser, and the extension does not upload your screenshots or recordings. The [documentation](/docs/) covers each mode.
 
 The Chrome build also [records a tab](/docs/#record) with optional microphone, tab audio, and webcam, and exports MP4 or WebM. The Firefox build takes screenshots only.
 
@@ -71,7 +71,7 @@ These tools capture web pages from a command or from code, for repeat work and C
 - [Playwright](https://github.com/microsoft/playwright) is Microsoft’s browser automation and test framework for Chromium, Firefox, and WebKit, with screenshot, PDF, and video APIs.
 - [Puppeteer](https://github.com/puppeteer/puppeteer) is Google’s Node.js library for Chrome and Firefox, with screenshot, PDF, and MP4 recording APIs.
 
-Our own MIT-licensed `openscreenshot` package adds a command-line tool and an MCP server for AI agents. The [developer comparison](/blog/website-screenshot-tools-for-developers/) covers all of these with commands.
+Our own MIT-licensed `one-frame` package adds a command-line tool and an MCP server for AI agents. The [developer comparison](/blog/website-screenshot-tools-for-developers/) covers all of these with commands.
 
 ## Which one to pick
 

@@ -11,7 +11,7 @@ Pour faire une capture de page entière avec One Frame, ouvrez la page web et cl
 
 ## Capturer la page étape par étape
 
-1. Installez [One Frame depuis le Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) et épinglez son icône dans la barre d’outils.
+1. Installez [One Frame depuis le Chrome Web Store](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) et épinglez son icône dans la barre d’outils.
 2. Ouvrez la page à capturer. Fermez les bannières ou les boîtes de dialogue que vous ne voulez pas dans l’image.
 3. Attendez que le contenu nécessaire se charge. Sur les pages dont les images se chargent à la demande, faites défiler le contenu utile avant de commencer.
 4. Cliquez sur l’icône One Frame. Restez sur l’onglet pendant que la capture se termine.

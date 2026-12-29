@@ -33,7 +33,7 @@ Brave 沒有這個工具的說明中心文章。以下步驟依據 Brave 的[版
 
 One Frame 會逐個可視區域捲動網頁，並把各部分拼接成一張圖片。固定式頁首只會在頂端擷取一次，捲動內部元素的網頁也可以。高度超過 32,000 裝置像素的網頁會儲存成最多六張圖片。
 
-1. 在 Brave 中開啟 [One Frame 商店頁面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)並新增擴充功能。Brave 在 [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/) 中說明如何從 Chrome 線上應用程式商店安裝。
+1. 在 Brave 中開啟 [One Frame 商店頁面](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic)並新增擴充功能。Brave 在 [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/) 中說明如何從 Chrome 線上應用程式商店安裝。
 2. 把 One Frame 圖示固定到工具列。
 3. 開啟網頁並點圖示。在預設設定下，整頁擷取會開始，結果會在編輯器中開啟。
 4. 檢查頂端、底部和任何黏性導覽列。

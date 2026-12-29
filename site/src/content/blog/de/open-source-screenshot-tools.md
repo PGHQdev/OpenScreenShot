@@ -27,7 +27,7 @@ Keines dieser Tools läuft auf Android oder iOS. Eine Browsererweiterung sieht n
 
 ## Im Browser: One Frame
 
-[One Frame](https://github.com/pghqdev/OpenScreenShot) ist eine MIT-lizenzierte Erweiterung für [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) und [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/). Sie nimmt eine ganze Seite, den sichtbaren Bereich, einen Ausschnitt oder ein einzelnes Element auf. Dann öffnet sie einen Editor mit Pfeilen, Formen, Text, Schrittnummern, Unschärfe und Zuschneiden und exportiert PNG, JPEG, WebP oder PDF. Aufnahme und Bearbeitung laufen in deinem Browser, und die Erweiterung lädt deine Screenshots und Aufnahmen nicht hoch. Die [Dokumentation](/de/docs/) behandelt jeden Modus.
+[One Frame](https://github.com/sqhome-jin/OpenScreenShot) ist eine MIT-lizenzierte Erweiterung für [Chrome](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) und [Firefox](https://addons.mozilla.org/firefox/addon/one-frame/). Sie nimmt eine ganze Seite, den sichtbaren Bereich, einen Ausschnitt oder ein einzelnes Element auf. Dann öffnet sie einen Editor mit Pfeilen, Formen, Text, Schrittnummern, Unschärfe und Zuschneiden und exportiert PNG, JPEG, WebP oder PDF. Aufnahme und Bearbeitung laufen in deinem Browser, und die Erweiterung lädt deine Screenshots und Aufnahmen nicht hoch. Die [Dokumentation](/de/docs/) behandelt jeden Modus.
 
 Die Chrome-Version [nimmt auch einen Tab auf](/de/docs/#record), optional mit Mikrofon, Tab-Audio und Webcam, und exportiert MP4 oder WebM. Die Firefox-Version nimmt nur Screenshots auf.
 
@@ -71,7 +71,7 @@ Diese Tools nehmen Webseiten per Befehl oder per Code auf, für wiederkehrende A
 - [Playwright](https://github.com/microsoft/playwright) ist Microsofts Framework für Browser-Automatisierung und Tests für Chromium, Firefox und WebKit, mit APIs für Screenshots, PDF und Video.
 - [Puppeteer](https://github.com/puppeteer/puppeteer) ist Googles Node.js-Bibliothek für Chrome und Firefox, mit APIs für Screenshots, PDF und MP4-Aufnahmen.
 
-Unser eigenes MIT-lizenziertes Paket `openscreenshot` bringt ein Kommandozeilen-Tool und einen MCP-Server für KI-Agenten mit. Der [Vergleich für Entwickler](/de/blog/website-screenshot-tools-for-developers/) behandelt all diese Tools mit Befehlen.
+Unser eigenes MIT-lizenziertes Paket `one-frame` bringt ein Kommandozeilen-Tool und einen MCP-Server für KI-Agenten mit. Der [Vergleich für Entwickler](/de/blog/website-screenshot-tools-for-developers/) behandelt all diese Tools mit Befehlen.
 
 ## Welches Tool du wählen solltest
 
