@@ -1620,8 +1620,8 @@ async function main() {
     );
     assert(!!overlayFile, `the built logger module is ${overlayFile}`);
     await page.goto(`${base}${PAGE}`, { waitUntil: 'load' });
-    const logged = await page.evaluate(async (file) => {
-      const sent = [];
+    const mounted = await page.evaluate(async (file) => {
+      const sent = (window.__smokeSent = []);
       chrome.runtime.sendMessage = async (msg) => {
         sent.push(msg);
         return {};
@@ -1633,11 +1633,19 @@ async function main() {
       const first = mount('seg-1', 0, false, true);
       const again = mount('seg-1', 0, false, true);
       const after = document.getElementsByTagName('*').length;
-      window.dispatchEvent(new MouseEvent('mousedown', { clientX: 40, clientY: 30 }));
+      // A page can script this event, so the logger must ignore it.
+      window.dispatchEvent(new MouseEvent('mousedown', { clientX: 70, clientY: 60 }));
+      return { before, after, first, again };
+    }, overlayFile);
+    await page.mouse.move(40, 30);
+    await page.mouse.down();
+    const sent = await page.evaluate(async () => {
       await new Promise((done) => setTimeout(done, 1200));
       window.__ossRecOverlay?.();
-      return { before, after, first, again, sent };
-    }, overlayFile);
+      return window.__smokeSent;
+    });
+    await page.mouse.up();
+    const logged = { ...mounted, sent };
     assert(logged.first === 'fresh' && logged.again === 'synced', 'mounts once, then re-syncs');
     assert(
       logged.after === logged.before,
@@ -1649,6 +1657,10 @@ async function main() {
     assert(
       clicks.some((e) => e.x === 40 && e.y === 30),
       `a click on the page reaches the engine (${JSON.stringify(clicks)})`,
+    );
+    assert(
+      !clicks.some((e) => e.x === 70 && e.y === 60),
+      'a click that a page script made is ignored',
     );
 
     step("the popup opens the recorder's session list, not a specific session");
