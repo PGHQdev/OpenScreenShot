@@ -233,6 +233,9 @@ export function useEditor() {
   const [future, setFuture] = useState<HistoryEntry[]>([]);
   const [, setViewTick] = useState(0);
   const [capture, setCapture] = useState<LastCapture | null>(null);
+  // Nothing drawn on, or cut from, an ephemeral capture may reach the disk.
+  const ephemeralRef = useRef(false);
+  ephemeralRef.current = capture?.ephemeral === true;
   const [imageSize, setImageSize] = useState<{ w: number; h: number } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -746,7 +749,7 @@ export function useEditor() {
     c.setImage(img);
     setImageSize({ w: img.naturalWidth, h: img.naturalHeight });
     if (img === baseImageRef.current) void clearDraftImage();
-    else void setDraftImage(img.src);
+    else if (!ephemeralRef.current) void setDraftImage(img.src);
     return true;
   }, []);
 
@@ -2006,7 +2009,7 @@ export function useEditor() {
     cx.drawImage(c.composeImage(), n.x, n.y, n.w, n.h, 0, 0, canvas.width, canvas.height);
     const cropped = canvas.toDataURL('image/png');
     // The draft's coordinates now belong to this image, not to the stash.
-    void setDraftImage(cropped);
+    if (!ephemeralRef.current) void setDraftImage(cropped);
     const img = new Image();
     img.onload = () => {
       // An undo taken while this was decoding has already put the pre-crop
@@ -2418,6 +2421,7 @@ export function useEditor() {
             mode: 'import',
             title: titleFromFilename(p.name),
             capturedAt: Date.now(),
+            ephemeral: capture?.ephemeral,
           };
       // A fresh import is stashed like a capture, so the popup's "Reopen
       // last" and a page reload both find it. A shelf entry is already
