@@ -165,10 +165,12 @@ try {
   await page.addScriptTag({ content: script.code });
   const outer = await page.evaluate(() => {
     const metrics = window.captureModule.getMetrics(true);
-    return { metrics, id: document.querySelector('[data-oss-scroller="1"]')?.id };
+    const scroller = document.querySelector('[data-oss-scroller="1"]');
+    return { metrics, id: scroller?.id, width: scroller?.clientWidth };
   });
   assert.equal(outer.id, 'main', 'an off-screen nested scroller is skipped');
-  assert.deepEqual(outer.metrics.container, { x: 0, y: 0, width: 800, height: 600 });
+  // Classic scrollbars, as on Linux, take part of the 800px.
+  assert.deepEqual(outer.metrics.container, { x: 0, y: 0, width: outer.width, height: 600 });
 
   // Inner scroll boxes in the captured region grow to their content, then shrink back.
   await page.setContent(
