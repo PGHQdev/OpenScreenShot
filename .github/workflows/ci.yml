@@ -131,6 +131,9 @@ jobs:
       - name: Element picker smoke
         run: pnpm run smoke:element
 
+      - name: Capture stitching smoke
+        run: pnpm run smoke:stitch
+
       - name: Editor keyboard smoke
         run: pnpm run smoke:editor
 

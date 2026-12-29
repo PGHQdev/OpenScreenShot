@@ -40,6 +40,7 @@
     "smoke:setup": "node tests/browser/setup-smoke.mjs",
     "smoke:worker": "node tests/browser/worker-thumbnail-smoke.mjs",
     "smoke:capture": "node tests/browser/capture-overlay-smoke.mjs",
+    "smoke:stitch": "node tests/browser/capture-stitch-smoke.mjs",
     "build:firefox": "pnpm run tokens && tsc --noEmit && vite build --mode firefox",
     "dev:firefox": "vite --mode firefox",
     "package:firefox": "pnpm run build:firefox && web-ext build --source-dir dist-firefox --artifacts-dir . --filename openscreenshot-firefox-v{version}.zip --overwrite-dest",
