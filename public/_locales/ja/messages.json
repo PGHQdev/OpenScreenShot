@@ -2465,6 +2465,18 @@
     "message": "キャプチャが予期せず失敗しました。",
     "description": "Capture error: unexpected failure."
   },
+  "errSiteBlocked": {
+    "message": "このサイトでは拡張機能がオフになっています。ブラウザの拡張機能メニューで許可してから、もう一度お試しください。",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "ブラウザまたは組織の設定により、このページでは拡張機能がブロックされています。",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "拡張機能がこのページにアクセスできません。タブまたはページが変わった可能性があります。ページに戻ってもう一度お試しください。",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
   "editorFitWidth": {
     "message": "幅に合わせる",
     "description": "Editor toolbar label."

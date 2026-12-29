@@ -2465,6 +2465,18 @@
     "message": "A captura falhou inesperadamente.",
     "description": "Capture error: unexpected failure."
   },
+  "errSiteBlocked": {
+    "message": "As extensões estão desativadas neste site. Permita-as no menu de extensões do navegador e tente de novo.",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "Seu navegador ou sua organização bloqueia extensões nesta página.",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "A extensão não tem acesso a esta página. A aba ou a página pode ter mudado. Volte à página e tente de novo.",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
   "editorFitWidth": {
     "message": "Ajustar à largura",
     "description": "Editor toolbar label."

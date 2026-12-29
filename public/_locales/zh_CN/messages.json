@@ -2465,6 +2465,18 @@
     "message": "截图意外失败。",
     "description": "Capture error: unexpected failure."
   },
+  "errSiteBlocked": {
+    "message": "此网站已关闭扩展程序。请在浏览器的扩展程序菜单中允许，然后重试。",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "您的浏览器或组织禁止扩展程序在此页面上运行。",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "扩展程序无法访问此页面。标签页或页面可能已发生变化。请返回该页面重试。",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
   "editorFitWidth": {
     "message": "适应宽度",
     "description": "Editor toolbar label."

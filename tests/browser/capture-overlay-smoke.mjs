@@ -118,6 +118,25 @@ try {
   console.log(
     'Capture overlay: clean pixels, isolation, progress, reduced motion and cleanup passed.',
   );
+
+  // SVG editors leave elements in their own namespace, which have no dataset or style.
+  await page.setContent(`<style>*{position:sticky;overflow:auto;scrollbar-color:red blue}</style>
+    <div id="host" style="height:2000px"></div>`);
+  await page.addScriptTag({ content: scrolling.code });
+  const foreign = await page.evaluate(() => {
+    const el = document.createElementNS('urn:editor', 'editor:namedview');
+    el.setAttribute('style', 'display:block;height:10px');
+    el.textContent = 'x';
+    document.querySelector('#host').append(el);
+    const { getMetrics, prepareCapture, hideFixedElements, restoreCapture } = window.scrollModule;
+    const metrics = getMetrics(true);
+    prepareCapture();
+    hideFixedElements();
+    restoreCapture();
+    return { hasDataset: 'dataset' in el, height: metrics.scrollHeight };
+  });
+  assert.equal(foreign.hasDataset, false, 'fixture must hold an element without dataset');
+  assert(foreign.height > 0, 'elements without dataset must not break measurement');
 } finally {
   await browser.close();
 }

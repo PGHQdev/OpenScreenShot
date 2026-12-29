@@ -2465,6 +2465,18 @@
     "message": "擷取意外失敗。",
     "description": "Capture error: unexpected failure."
   },
+  "errSiteBlocked": {
+    "message": "此網站已關閉擴充功能。請在瀏覽器的擴充功能選單中允許，然後再試一次。",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "您的瀏覽器或機構禁止擴充功能在此頁面上執行。",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "擴充功能無法存取此頁面。分頁或頁面可能已變更。請返回該頁面再試一次。",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
   "editorFitWidth": {
     "message": "符合寬度",
     "description": "Editor toolbar label."

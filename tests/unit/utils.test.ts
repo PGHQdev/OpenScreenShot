@@ -104,6 +104,8 @@ describe('isProtectedUrl', () => {
   it('blocks the web store', () => {
     expect(isProtectedUrl('https://chrome.google.com/webstore/detail/x')).toBe(true);
     expect(isProtectedUrl('https://chromewebstore.google.com/detail/x')).toBe(true);
+    // Only Edge blocks its store; Chrome captures the page.
+    expect(isProtectedUrl('https://microsoftedge.microsoft.com/addons/detail/x')).toBe(false);
   });
   it('allows normal https pages', () => {
     expect(isProtectedUrl('https://example.com')).toBe(false);
@@ -220,6 +222,7 @@ describe('Firefox protected pages', () => {
     'moz-extension://id/editor.html',
     'https://addons.mozilla.org/en-US/firefox/',
     'https://accounts.firefox.com/',
+    'https://support.mozilla.org/en-US/kb/storage',
   ])('rejects %s before injection', (url) => {
     expect(isProtectedUrl(url, true)).toBe(true);
   });

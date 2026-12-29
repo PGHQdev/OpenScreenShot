@@ -208,5 +208,17 @@
   "errUnknown": {
     "message": "Yakalama beklenmedik şekilde başarısız oldu.",
     "description": "Capture error: unexpected failure."
+  },
+  "errSiteBlocked": {
+    "message": "Uzantılar bu site için kapalı. Tarayıcının uzantılar menüsünden izin verip tekrar deneyin.",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "Tarayıcınız veya kuruluşunuz bu sayfada uzantıları engelliyor.",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "Uzantının bu sayfaya erişimi yok. Sekme veya sayfa değişmiş olabilir. Sayfaya dönüp tekrar deneyin.",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
   }
 }

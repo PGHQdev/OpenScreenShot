@@ -2465,6 +2465,18 @@
     "message": "캡처가 예기치 않게 실패했습니다.",
     "description": "Capture error: unexpected failure."
   },
+  "errSiteBlocked": {
+    "message": "이 사이트에서 확장 프로그램이 꺼져 있습니다. 브라우저의 확장 프로그램 메뉴에서 허용한 후 다시 시도하세요.",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "브라우저 또는 조직에서 이 페이지의 확장 프로그램을 차단합니다.",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "확장 프로그램이 이 페이지에 액세스할 수 없습니다. 탭이나 페이지가 변경되었을 수 있습니다. 페이지로 돌아가 다시 시도하세요.",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
   "editorFitWidth": {
     "message": "너비에 맞추기",
     "description": "Editor toolbar label."

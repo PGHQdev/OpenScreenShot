@@ -208,5 +208,17 @@
   "errUnknown": {
     "message": "Vastleggen is onverwacht mislukt.",
     "description": "Capture error: unexpected failure."
+  },
+  "errSiteBlocked": {
+    "message": "Extensies zijn uitgeschakeld voor deze site. Sta ze toe in het extensiemenu van de browser en probeer het opnieuw.",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "Je browser of organisatie blokkeert extensies op deze pagina.",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "De extensie heeft geen toegang tot deze pagina. Het tabblad of de pagina is mogelijk veranderd. Ga terug naar de pagina en probeer het opnieuw.",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
   }
 }

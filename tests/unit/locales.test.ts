@@ -71,6 +71,9 @@ const MINIMUM_KEYS = [
   'errClipboard',
   'errSave',
   'errUnknown',
+  'errSiteBlocked',
+  'errPolicyBlocked',
+  'errAccessLost',
 ];
 const TITLE_MAX = 75;
 const SUMMARY_MAX = 132;

@@ -25,14 +25,17 @@ export async function openCaptureProgress(sourceWindowId: number): Promise<void>
     // Let the browser position the window if source bounds are unavailable.
   }
   try {
-    const window = await chrome.windows.create({
+    const options: chrome.windows.CreateData = {
       url: chrome.runtime.getURL('src/progress/index.html'),
       type: 'popup',
       width: 360,
       height: 320,
       focused: true,
-      ...position,
-    });
+    };
+    // Chrome rejects a position that is mostly off-screen.
+    const window = await chrome.windows
+      .create({ ...options, ...position })
+      .catch(() => chrome.windows.create(options));
     windowId = window?.id;
   } catch {
     // Managed browsers or unavailable window APIs must not prevent capture.
@@ -63,6 +66,36 @@ export async function finishCaptureProgress(
   } catch {
     return false;
   }
+}
+
+/** Copy from the extension's own window, which no page policy or http limit covers. */
+export async function copyInProgressWindow(
+  sourceWindowId: number,
+  captureId: string,
+): Promise<{ copied: boolean; error?: string }> {
+  const live =
+    windowId !== undefined &&
+    (await chrome.windows.get(windowId).then(
+      () => true,
+      () => false,
+    ));
+  if (!live) {
+    windowId = undefined;
+    await openCaptureProgress(sourceWindowId);
+    setCaptureProgress(null);
+  }
+  if (windowId === undefined) return { copied: false, error: 'No window to copy from' };
+  // The clipboard accepts writes only from a focused document.
+  await chrome.windows.update(windowId, { focused: true }).catch(() => {});
+  for (let attempt = 0; attempt < 20; attempt++) {
+    // A new window has no listener until its page loads.
+    const reply = await chrome.runtime
+      .sendMessage({ type: 'CAPTURE_WINDOW_COPY', captureId })
+      .catch(() => undefined);
+    if (reply) return reply;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+  return { copied: false, error: 'The copy window did not answer' };
 }
 
 export async function closeCaptureProgress(): Promise<void> {

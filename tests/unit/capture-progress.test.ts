@@ -27,6 +27,14 @@ it('centers a focused window over the source browser window', async () => {
     expect.objectContaining({ left: 520, top: 440, focused: true }),
   );
 });
+it('lets the browser place the window when the centered position is off-screen', async () => {
+  windows.create.mockRejectedValueOnce(new Error('Invalid value for bounds'));
+  await api.openCaptureProgress(1);
+  expect(windows.create).toHaveBeenLastCalledWith(
+    expect.not.objectContaining({ left: expect.anything() }),
+  );
+  expect(await api.finishCaptureProgress('editor', 1)).toBe(true);
+});
 it('keeps the result ready for an explicit editor handoff', async () => {
   await api.openCaptureProgress(1);
   expect(await api.finishCaptureProgress('editor', 1)).toBe(true);
@@ -39,7 +47,7 @@ it('falls back to normal delivery when the user closed the window', async () => 
   expect(await api.finishCaptureProgress('editor', 1)).toBe(false);
 });
 it('does not prevent capture when window creation is blocked', async () => {
-  windows.create.mockRejectedValueOnce(new Error('blocked'));
+  windows.create.mockRejectedValue(new Error('blocked'));
   await api.openCaptureProgress(1);
   expect(await api.finishCaptureProgress('editor', 1)).toBe(false);
 });

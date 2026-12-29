@@ -39,13 +39,15 @@ export interface CaptureProgress {
 
 export interface CaptureComplete {
   type: 'CAPTURE_COMPLETE';
-  imageUrl: string;
   width: number;
   height: number;
 }
 
 export type CaptureErrorCode =
   | 'protected-page'
+  | 'site-blocked'
+  | 'policy-blocked'
+  | 'access-lost'
   | 'file-access'
   | 'blank-page'
   | 'too-large'

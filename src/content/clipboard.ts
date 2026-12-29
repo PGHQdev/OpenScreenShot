@@ -8,13 +8,15 @@
  */
 
 /**
- * Copy a PNG data URL to the clipboard. Returns false rather than throwing, so
- * the caller can report a single "could not copy" message for every cause.
+ * Copy a PNG data URL to the clipboard. Returns the reason rather than throwing,
+ * so the caller can report it.
  *
  * The focus wait exists because `navigator.clipboard.write` rejects while the
  * page is unfocused, and right after a popup click the popup still holds focus.
  */
-export async function copyImageToClipboard(dataUrl: string): Promise<boolean> {
+export async function copyImageToClipboard(
+  dataUrl: string,
+): Promise<{ copied: boolean; error?: string }> {
   const waitForFocus = async (): Promise<void> => {
     for (let i = 0; i < 20 && !document.hasFocus(); i++) {
       await new Promise((resolve) => setTimeout(resolve, 50));
@@ -24,8 +26,8 @@ export async function copyImageToClipboard(dataUrl: string): Promise<boolean> {
     await waitForFocus();
     const blob = await (await fetch(dataUrl)).blob();
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-    return true;
-  } catch {
-    return false;
+    return { copied: true };
+  } catch (err) {
+    return { copied: false, error: String(err) };
   }
 }

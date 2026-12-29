@@ -208,5 +208,17 @@
   "errUnknown": {
     "message": "कैप्चर अप्रत्याशित रूप से विफल रहा।",
     "description": "Capture error: unexpected failure."
+  },
+  "errSiteBlocked": {
+    "message": "इस साइट के लिए एक्सटेंशन बंद हैं। ब्राउज़र के एक्सटेंशन मेन्यू में अनुमति दें, फिर दोबारा कोशिश करें।",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "आपका ब्राउज़र या संगठन इस पेज पर एक्सटेंशन को ब्लॉक करता है।",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "एक्सटेंशन के पास इस पेज का एक्सेस नहीं है। हो सकता है कि टैब या पेज बदल गया हो। पेज पर वापस जाएँ और दोबारा कोशिश करें।",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
   }
 }

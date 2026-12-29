@@ -69,6 +69,10 @@ export function toDownloadPath(name: string): string {
     .join('/');
 }
 
+/** Mozilla sites where Firefox never runs an extension, whatever its permissions. */
+const FIREFOX_RESTRICTED =
+  /^https:\/\/(addons\.mozilla\.org|accounts\.firefox\.com|support\.mozilla\.org)(?:[/:]|$)/i;
+
 /** True for URLs the extension is not allowed to capture. */
 export function isProtectedUrl(url: string | undefined, firefox = IS_FIREFOX): boolean {
   if (!url) return true;
@@ -83,7 +87,7 @@ export function isProtectedUrl(url: string | undefined, firefox = IS_FIREFOX): b
     url.startsWith('chrome://') ||
     url.startsWith('chrome-extension://') ||
     url.startsWith('moz-extension://') ||
-    (firefox && /^https:\/\/(addons\.mozilla\.org|accounts\.firefox\.com)(?:[/:]|$)/i.test(url)) ||
+    (firefox && FIREFOX_RESTRICTED.test(url)) ||
     url.startsWith('edge://') ||
     url.startsWith('devtools://') ||
     url.startsWith('about:') ||

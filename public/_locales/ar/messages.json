@@ -208,5 +208,17 @@
   "errUnknown": {
     "message": "فشل الالتقاط بشكل غير متوقع.",
     "description": "Capture error: unexpected failure."
+  },
+  "errSiteBlocked": {
+    "message": "الإضافات متوقفة على هذا الموقع. اسمح بها من قائمة الإضافات في المتصفح ثم أعد المحاولة.",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "يحظر متصفحك أو مؤسستك الإضافات على هذه الصفحة.",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "لا يمكن للإضافة الوصول إلى هذه الصفحة. ربما تغيّرت علامة التبويب أو الصفحة. ارجع إلى الصفحة وأعد المحاولة.",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
   }
 }

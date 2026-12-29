@@ -208,5 +208,17 @@
   "errUnknown": {
     "message": "Przechwytywanie nieoczekiwanie się nie powiodło.",
     "description": "Capture error: unexpected failure."
+  },
+  "errSiteBlocked": {
+    "message": "Rozszerzenia są wyłączone w tej witrynie. Zezwól na nie w menu rozszerzeń przeglądarki i spróbuj ponownie.",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "Przeglądarka lub organizacja blokuje rozszerzenia na tej stronie.",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "Rozszerzenie nie ma dostępu do tej strony. Karta lub strona mogła się zmienić. Wróć na stronę i spróbuj ponownie.",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
   }
 }

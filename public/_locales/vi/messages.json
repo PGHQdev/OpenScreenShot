@@ -208,5 +208,17 @@
   "errUnknown": {
     "message": "Chụp thất bại ngoài dự kiến.",
     "description": "Capture error: unexpected failure."
+  },
+  "errSiteBlocked": {
+    "message": "Tiện ích bị tắt trên trang web này. Hãy cho phép trong menu Tiện ích của trình duyệt rồi thử lại.",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "Trình duyệt hoặc tổ chức của bạn chặn tiện ích trên trang này.",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "Tiện ích không có quyền truy cập trang này. Thẻ hoặc trang có thể đã thay đổi. Hãy quay lại trang và thử lại.",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
   }
 }

@@ -2465,6 +2465,18 @@
     "message": "Capture failed unexpectedly.",
     "description": "Capture error: unexpected failure."
   },
+  "errSiteBlocked": {
+    "message": "Extensions are turned off for this site. Allow them in the browser’s Extensions menu, then try again.",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "Your browser or organization blocks extensions on this page.",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "The extension has no access to this page. The tab or page may have changed. Return to the page and try again.",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
   "editorFitWidth": {
     "message": "Fit width",
     "description": "Editor toolbar label."

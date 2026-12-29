@@ -2465,6 +2465,18 @@
     "message": "Захват неожиданно завершился ошибкой.",
     "description": "Capture error: unexpected failure."
   },
+  "errSiteBlocked": {
+    "message": "Расширения отключены на этом сайте. Разрешите их в меню расширений браузера и повторите попытку.",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "Ваш браузер или организация блокирует расширения на этой странице.",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "У расширения нет доступа к этой странице. Возможно, вкладка или страница изменилась. Вернитесь на страницу и повторите попытку.",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
   "editorFitWidth": {
     "message": "По ширине",
     "description": "Editor toolbar label."

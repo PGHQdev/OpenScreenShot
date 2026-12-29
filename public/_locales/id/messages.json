@@ -208,5 +208,17 @@
   "errUnknown": {
     "message": "Penangkapan gagal secara tak terduga.",
     "description": "Capture error: unexpected failure."
+  },
+  "errSiteBlocked": {
+    "message": "Ekstensi dinonaktifkan untuk situs ini. Izinkan di menu Ekstensi browser, lalu coba lagi.",
+    "description": "Capture error: the user turned extensions off for this site in the browser."
+  },
+  "errPolicyBlocked": {
+    "message": "Browser atau organisasi Anda memblokir ekstensi di halaman ini.",
+    "description": "Capture error: the browser or an administrator policy blocks extensions on this page."
+  },
+  "errAccessLost": {
+    "message": "Ekstensi tidak memiliki akses ke halaman ini. Tab atau halaman mungkin telah berubah. Kembali ke halaman dan coba lagi.",
+    "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
   }
 }

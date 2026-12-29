@@ -1,6 +1,7 @@
 import {
   openCaptureProgress,
   closeCaptureProgress,
+  copyInProgressWindow,
   setCaptureProgress,
   getCaptureProgress,
   finishCaptureProgress,
@@ -64,6 +65,7 @@ import { updateCaptureOverlay } from '../content/capture-overlay';
 import { selectRegion } from '../content/region-select';
 import { selectElement } from '../content/element-select';
 import { copyImageToClipboard } from '../content/clipboard';
+import { classifyCaptureFailure, SOURCE_TAB_INACTIVE } from '../shared/capture-error';
 import { restoreRecBadge } from '@/background/recording';
 
 const EDITOR_URL = chrome.runtime.getURL('src/editor/index.html');
@@ -493,19 +495,22 @@ async function runInTab<A extends unknown[]>(
   await chrome.scripting.executeScript({ target: { tabId }, func, args });
 }
 
-async function captureVisibleTabPng(
-  tabId: number,
-  windowId: number,
-  requireSourceTab = false,
-): Promise<string> {
+async function captureVisibleTabPng(tabId: number, windowId: number): Promise<string> {
   // Fail closed if hiding fails; a progress card must never enter the image.
   await runInTab(tabId, updateCaptureOverlay, ['hide']);
   await delay(PAINT_SETTLE_MS);
-  if (requireSourceTab) {
+  for (let retried = false; ; retried = true) {
+    // captureVisibleTab takes the window's active tab, which the user may have changed.
     const [active] = await chrome.tabs.query({ active: true, windowId });
-    if (active?.id !== tabId) throw new Error('The source tab is no longer active');
+    if (active?.id !== tabId) throw new Error(SOURCE_TAB_INACTIVE);
+    try {
+      return await chrome.tabs.captureVisibleTab(windowId, { format: 'png' });
+    } catch (err) {
+      // Chrome can fail to read a frame back from the GPU once; the next frame can work.
+      if (retried || !/image readback failed/i.test(String(err))) throw err;
+      await delay(CAPTURE_THROTTLE_MS);
+    }
   }
-  return chrome.tabs.captureVisibleTab(windowId, { format: 'png' });
 }
 
 async function captureVisible(tab: chrome.tabs.Tab): Promise<void> {
@@ -528,7 +533,7 @@ async function captureVisible(tab: chrome.tabs.Tab): Promise<void> {
       windowId,
       tab.incognito === true,
     );
-    if (delivered) broadcast({ type: 'CAPTURE_COMPLETE', imageUrl: dataUrl, width, height });
+    if (delivered) broadcast({ type: 'CAPTURE_COMPLETE', width, height });
   } finally {
     await removeCaptureProgress(tabId);
   }
@@ -576,7 +581,7 @@ async function captureRegion(tab: chrome.tabs.Tab, repeat = false): Promise<void
       windowId,
       tab.incognito === true,
     );
-    if (delivered) broadcast({ type: 'CAPTURE_COMPLETE', imageUrl: dataUrl, width: w, height: h });
+    if (delivered) broadcast({ type: 'CAPTURE_COMPLETE', width: w, height: h });
   } finally {
     await removeCaptureProgress(tabId);
   }
@@ -612,7 +617,7 @@ async function captureElement(tab: chrome.tabs.Tab): Promise<void> {
   // captures the window's active tab, not a tab id: never capture a different page.
   const windowId = tab.windowId ?? chrome.windows.WINDOW_ID_CURRENT;
   const [active] = await chrome.tabs.query({ active: true, windowId });
-  if (active?.id !== tabId) return;
+  if (active?.id !== tabId) throw new Error(SOURCE_TAB_INACTIVE);
   if (selection.kind === 'full-page') {
     await captureFullPage(tab);
     return;
@@ -641,7 +646,7 @@ async function captureElement(tab: chrome.tabs.Tab): Promise<void> {
   }
 
   try {
-    const tile = await captureVisibleTabPng(tabId, windowId, true);
+    const tile = await captureVisibleTabPng(tabId, windowId);
     await showCaptureProgress(tabId, null);
     const dpr = metrics.devicePixelRatio;
     const x = Math.round(rect.x * dpr);
@@ -660,7 +665,7 @@ async function captureElement(tab: chrome.tabs.Tab): Promise<void> {
       windowId,
       tab.incognito === true,
     );
-    if (delivered) broadcast({ type: 'CAPTURE_COMPLETE', imageUrl: dataUrl, width, height });
+    if (delivered) broadcast({ type: 'CAPTURE_COMPLETE', width, height });
   } finally {
     await removeCaptureProgress(tabId);
   }
@@ -814,7 +819,6 @@ async function captureFullPage(tab: chrome.tabs.Tab): Promise<void> {
     if (delivered) {
       broadcast({
         type: 'CAPTURE_COMPLETE',
-        imageUrl: firstPartUrl,
         width: canvasWidth,
         height: parts[0].height,
       });
@@ -903,12 +907,15 @@ async function deliverCapture(
     if (getCaptureProgress()) {
       await chrome.windows.update(windowId, { focused: true }).catch(() => {});
     }
-    const copied = await execInTab(tabId, copyImageToClipboard, [dataUrl]);
+    // Pages on http, and pages whose policy forbids clipboard writes, refuse the copy.
+    let { copied, error } = await execInTab(tabId, copyImageToClipboard, [dataUrl]);
+    if (!copied) ({ copied, error } = await copyInProgressWindow(windowId, captureId));
     if (!copied) {
       broadcast({
         type: 'CAPTURE_ERROR',
         code: 'quick-action',
         message: chrome.i18n.getMessage('errClipboard'),
+        detail: error,
       });
       return false;
     }
@@ -1017,11 +1024,13 @@ function commandToMode(command: string): CaptureMode | null {
 
 function onCaptureError(err: unknown): void {
   console.error('[OpenScreenShot] capture failed', err);
+  const detail = err instanceof Error ? err.message : String(err);
+  const { code, messageKey } = classifyCaptureFailure(detail);
   broadcast({
     type: 'CAPTURE_ERROR',
-    code: 'unknown',
-    message: chrome.i18n.getMessage('errUnknown'),
-    detail: err instanceof Error ? err.message : String(err),
+    code,
+    message: chrome.i18n.getMessage(messageKey),
+    detail,
   });
 }
 

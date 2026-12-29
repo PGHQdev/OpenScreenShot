@@ -67,6 +67,8 @@ export function getMetrics(excludeScrollbars = false): Metrics {
   let scroller: HTMLElement | null = null;
   let bestOverflow = Math.max(documentScrolls ? vh * 0.5 : 4, de.scrollHeight - vh);
   for (const el of document.querySelectorAll<HTMLElement>('*')) {
+    // Elements in a foreign namespace, which SVG editors leave behind, have no dataset or style.
+    if (!el.dataset) continue;
     const cs = getComputedStyle(el);
     if (cs.overflowY !== 'auto' && cs.overflowY !== 'scroll') continue;
     const overflow = el.scrollHeight - el.clientHeight;
@@ -82,7 +84,7 @@ export function getMetrics(excludeScrollbars = false): Metrics {
   const root = scroller ?? de;
   if (scroller || documentScrolls) {
     for (const el of root.querySelectorAll<HTMLElement>('*')) {
-      if (el === document.body || el.dataset.ossExpanded !== undefined) continue;
+      if (!el.dataset || el === document.body || el.dataset.ossExpanded !== undefined) continue;
       if (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') continue;
       const cs = getComputedStyle(el);
       if (cs.overflowY !== 'auto' && cs.overflowY !== 'scroll') continue;
@@ -186,6 +188,7 @@ export function prepareCapture(): void {
   // Only override elements already using it, avoiding a switch of scrollbar
   // styling systems (which can change custom scrollbar dimensions).
   const colored = [...document.querySelectorAll<HTMLElement>('*')].filter((el) => {
+    if (!el.style) return false;
     if (el !== root && el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth)
       return false;
     const color = getComputedStyle(el).getPropertyValue('scrollbar-color');
@@ -235,8 +238,9 @@ export function prepareCapture(): void {
  */
 export function hideFixedElements(): void {
   const scroller = document.querySelector('[data-oss-scroller="1"]');
-  const els = document.querySelectorAll('*');
+  const els = document.querySelectorAll<HTMLElement>('*');
   for (const el of els) {
+    if (!el.dataset) continue;
     if (el.hasAttribute('data-oss-capture-overlay')) continue;
     // A fixed app shell holds the scroller; hiding it would blank every later tile.
     if (scroller && el.contains(scroller)) continue;

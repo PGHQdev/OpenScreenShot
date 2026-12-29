@@ -96,6 +96,18 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return true;
   }
 
+  if (message?.type === 'CAPTURE_WINDOW_COPY') {
+    void openCapture(message.captureId)
+      .then((capture) =>
+        capture
+          ? copyImageToClipboard(capture.dataUrl)
+          : { copied: false, error: 'The capture is not stored' },
+      )
+      .catch((err) => ({ copied: false, error: String(err) }))
+      .then(sendResponse);
+    return true;
+  }
+
   if (message?.type === 'CAPTURE_STARTED' && currentState?.result) window.close();
   if (message?.type === 'CAPTURE_WINDOW_PROGRESS') {
     receivedUpdate = true;
@@ -162,7 +174,7 @@ copy.addEventListener('click', async () => {
     const capture = await openCapture(captureId);
     // The write runs in this window: it has the click's focus and gesture,
     // unlike the service worker, which has no clipboard at all.
-    const copied = capture !== null && (await copyImageToClipboard(capture.dataUrl));
+    const copied = capture !== null && (await copyImageToClipboard(capture.dataUrl)).copied;
     if (copied) {
       status.textContent = chrome.i18n.getMessage('captureCopied');
       showResult('clipboard');

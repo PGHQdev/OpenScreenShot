@@ -37,6 +37,9 @@ let events: string[];
 let messages: Array<{ type: string }>;
 let listener: (message: unknown, sender?: { id?: string }) => void;
 let failAt: string | undefined;
+let failWith: string | undefined;
+let clipboardResult: { copied: boolean; error?: string };
+let windowCopy: { copied: boolean; error?: string };
 let captures: number;
 let overlayVisible: boolean;
 let elementSelection: unknown;
@@ -65,6 +68,7 @@ function makeChrome() {
       setUninstallURL: noop,
       sendMessage: async (message: { type: string }) => {
         messages.push(message);
+        return message.type === 'CAPTURE_WINDOW_COPY' ? windowCopy : undefined;
       },
     },
     action: {
@@ -88,6 +92,7 @@ function makeChrome() {
         events.push('window:open');
         return { id: 9 };
       }),
+      update: noop,
       remove: vi.fn(async () => {
         events.push('window:close');
       }),
@@ -106,7 +111,8 @@ function makeChrome() {
         events.push('snapshot');
         expect(overlayVisible, 'overlay must never be visible in captured pixels').toBe(false);
         captures++;
-        if (failAt === `snapshot:${captures}`) throw new Error('capture failed');
+        if (failAt === `snapshot:${captures}` || failAt === 'snapshot:all')
+          throw new Error(failWith ?? 'capture failed');
         return 'data:image/png;base64,tile';
       },
     },
@@ -122,7 +128,7 @@ function makeChrome() {
         const name = func.name;
         const event = name === 'updateCaptureOverlay' ? `overlay:${args[0]}` : name;
         events.push(event);
-        if (event === failAt) throw new Error('injection failed');
+        if (event === failAt) throw new Error(failWith ?? 'injection failed');
         if (name === 'updateCaptureOverlay') overlayVisible = args[0] === 'show';
         if (name === 'updateCaptureOverlay' && args[0] === 'hide' && switchTabBeforeSnapshot) {
           sourceTabActive = false;
@@ -143,7 +149,7 @@ function makeChrome() {
           result = elementSelection;
           if (switchTabAfterSelection) sourceTabActive = false;
         }
-        if (name === 'copyImageToClipboard') result = true;
+        if (name === 'copyImageToClipboard') result = clipboardResult;
         if (name === 'stitchTiles' || name === 'cropTile') {
           throw new Error(`${name} was injected into the page`);
         }
@@ -183,6 +189,9 @@ beforeEach(async () => {
   vi.mocked(setLastCapture).mockClear();
   vi.mocked(setLastRegion).mockClear();
   failAt = undefined;
+  failWith = undefined;
+  clipboardResult = { copied: true };
+  windowCopy = { copied: true };
   fakeChrome = makeChrome();
   vi.stubGlobal('chrome', fakeChrome);
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
@@ -358,6 +367,7 @@ describe('screenshot capture overlay lifecycle', () => {
     await capture('element');
     expect(captures).toBe(0);
     expect(setLastCapture).not.toHaveBeenCalled();
+    expect(messages).toContainEqual(expect.objectContaining({ code: 'access-lost' }));
   });
 
   it('rechecks the active tab immediately before capturing element pixels', async () => {
@@ -413,4 +423,73 @@ describe('screenshot capture overlay lifecycle', () => {
       expect(messages.some((m) => m.type === 'CAPTURE_ERROR')).toBe(true);
     },
   );
+
+  it.each(['full-page', 'visible', 'region', 'element'])(
+    'keeps the image out of the %s completion message, which Chrome caps at 64 MiB',
+    async (mode) => {
+      await capture(mode);
+      expect(messages.some((m) => m.type === 'CAPTURE_COMPLETE')).toBe(true);
+      expect(JSON.stringify(messages)).not.toContain('data:image');
+    },
+  );
+
+  it.each(['full-page', 'visible', 'region'])(
+    'never captures another tab when the user switches during a %s capture',
+    async (mode) => {
+      switchTabBeforeSnapshot = true;
+      await capture(mode);
+      expect(captures).toBe(0);
+      expect(setLastCapture).not.toHaveBeenCalled();
+      expect(messages).toContainEqual(
+        expect.objectContaining({ type: 'CAPTURE_ERROR', code: 'access-lost' }),
+      );
+    },
+  );
+
+  it('tells the user when the browser blocks extensions on the site', async () => {
+    failAt = 'getMetrics';
+    failWith = 'Blocked';
+    await capture();
+    expect(messages).toContainEqual({
+      type: 'CAPTURE_ERROR',
+      code: 'site-blocked',
+      message: 'errSiteBlocked',
+      detail: 'Blocked',
+    });
+  });
+
+  it('copies from its own window when the page refuses the clipboard', async () => {
+    captureAction = 'clipboard';
+    clipboardResult = { copied: false, error: 'NotAllowedError: policy' };
+    windowCopy = { copied: true };
+    await capture('visible');
+    expect(fakeChrome.windows.create).toHaveBeenCalled();
+    expect(messages.some((m) => m.type === 'CAPTURE_COMPLETE')).toBe(true);
+    expect(messages.some((m) => m.type === 'CAPTURE_ERROR')).toBe(false);
+  });
+
+  it('retries one failed frame readback, and reports a second', async () => {
+    failWith = 'Failed to capture tab: image readback failed';
+    failAt = 'snapshot:1';
+    await capture('visible');
+    expect(captures).toBe(2);
+    expect(messages.some((m) => m.type === 'CAPTURE_COMPLETE')).toBe(true);
+
+    messages = [];
+    captures = 0;
+    failAt = 'snapshot:all';
+    await capture('visible');
+    expect(captures).toBe(2);
+    expect(messages).toContainEqual(expect.objectContaining({ code: 'unknown', detail: failWith }));
+  });
+
+  it('keeps the reason when neither the page nor the window can copy', async () => {
+    captureAction = 'clipboard';
+    clipboardResult = { copied: false, error: 'NotAllowedError: policy' };
+    windowCopy = { copied: false, error: 'NotAllowedError: denied' };
+    await capture('visible');
+    expect(messages).toContainEqual(
+      expect.objectContaining({ code: 'quick-action', detail: 'NotAllowedError: denied' }),
+    );
+  });
 });
