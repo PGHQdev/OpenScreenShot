@@ -1006,6 +1006,7 @@ export function useEditor() {
       const requestedCapture = new URLSearchParams(window.location.search).get('capture');
       const cap = requestedCapture ? await openCapture(requestedCapture) : await getLastCapture();
       if (!cap) {
+        if (requestedCapture) setStageNotice(t('editorCaptureNotStored'));
         setLoading(false);
         return;
       }

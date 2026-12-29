@@ -2379,6 +2379,10 @@
     "message": "그 캡처는 더 이상 없어요.",
     "description": "Editor: stage notice shown when a capture history entry no longer exists in storage."
   },
+  "editorCaptureNotStored": {
+    "message": "이 스크린샷은 더 이상 저장되어 있지 않아요. 다시 캡처하세요.",
+    "description": "Editor: stage notice when the capture in the address is gone, for example after a reload of a large private capture that was kept in memory only."
+  },
   "editorHistoryCaptureLoadFailed": {
     "message": "그 캡처를 불러올 수 없었어요.",
     "description": "Editor: stage notice shown when a capture history entry fails to decode."

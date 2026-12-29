@@ -2379,6 +2379,10 @@
     "message": "這張截圖已不存在。",
     "description": "Editor: stage notice shown when a capture history entry no longer exists in storage."
   },
+  "editorCaptureNotStored": {
+    "message": "這張截圖已不再儲存。請重新截圖。",
+    "description": "Editor: stage notice when the capture in the address is gone, for example after a reload of a large private capture that was kept in memory only."
+  },
   "editorHistoryCaptureLoadFailed": {
     "message": "無法載入這張截圖。",
     "description": "Editor: stage notice shown when a capture history entry fails to decode."

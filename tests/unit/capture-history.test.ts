@@ -48,7 +48,10 @@ beforeEach(() => {
   const stub = makeStorageStub();
   storeRef = stub.store;
   sessionRef = stub.sessionStore;
-  vi.stubGlobal('chrome', { storage: { local: stub.local, session: stub.session } });
+  vi.stubGlobal('chrome', {
+    storage: { local: stub.local, session: stub.session },
+    runtime: { onMessage: { addListener: vi.fn() } },
+  });
   vi.stubGlobal('crypto', {
     ...crypto,
     randomUUID: vi.fn(
@@ -439,8 +442,29 @@ describe('thumbnail fallback observability (R-28a Important #2)', () => {
     expect(await storage.openCapture(second)).not.toBeNull();
     expect(await storage.openCapture(third)).not.toBeNull();
 
-    await expect(save(2000)).rejects.toThrow('QUOTA_BYTES');
+    // Too large on its own: it stays in memory and evicts nothing.
+    const large = await save(2000);
+    expect((await storage.openCapture(large))?.dataUrl).toHaveLength(2000);
     expect(await storage.openCapture(third)).not.toBeNull();
+    expect(storeRef.size).toBe(0);
+  });
+
+  it('keeps every part of a split capture when session storage is full', async () => {
+    const storage = await import('../../src/shared/storage');
+    const area = chrome.storage.session;
+    const set = area.set.bind(area);
+    area.set = (async (items: Record<string, unknown>) => {
+      if (JSON.stringify(items).length > 1000) throw new Error('QUOTA_BYTES quota exceeded');
+      await set(items);
+    }) as typeof area.set;
+    const ids = [];
+    for (let part = 1; part <= 4; part++) {
+      const image = String(part).repeat(400);
+      ids.push(await storage.setLastCapture(capture({ dataUrl: image }), part, false));
+    }
+    for (const [i, id] of ids.entries()) {
+      expect((await storage.openCapture(id))?.dataUrl).toBe(String(i + 1).repeat(400));
+    }
   });
 
   it('does not warn or bump the counter when the encode succeeds', async () => {

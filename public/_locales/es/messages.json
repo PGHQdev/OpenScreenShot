@@ -2379,6 +2379,10 @@
     "message": "Esa captura ya no existe.",
     "description": "Editor: stage notice shown when a capture history entry no longer exists in storage."
   },
+  "editorCaptureNotStored": {
+    "message": "Esta captura ya no está guardada. Hazla de nuevo.",
+    "description": "Editor: stage notice when the capture in the address is gone, for example after a reload of a large private capture that was kept in memory only."
+  },
   "editorHistoryCaptureLoadFailed": {
     "message": "No se pudo cargar esa captura.",
     "description": "Editor: stage notice shown when a capture history entry fails to decode."

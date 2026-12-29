@@ -1,6 +1,7 @@
 import './style.css';
 import type { CaptureProgress } from '../background/capture-progress';
 import { copyImageToClipboard } from '../content/clipboard';
+import { fetchHeldCapture, whenTaken } from '../shared/memory-capture';
 import { openCapture } from '../shared/storage';
 
 const status = document.querySelector<HTMLElement>('#status')!;
@@ -53,6 +54,8 @@ function showError(key: string): void {
 function render(state: CaptureProgress | null): void {
   if (!state) return;
   currentState = state;
+  // The worker can stop while this window waits for a click.
+  if (state.result && state.captureId) void fetchHeldCapture(state.captureId);
   const label = chrome.i18n.getMessage(
     state.result
       ? { editor: 'captureReady', clipboard: 'captureCopied', download: 'captureSaved' }[
@@ -142,12 +145,15 @@ async function openEditor(autoPdf = false): Promise<boolean> {
     if (autoPdf) params.set('pdf', '1');
     const query = params.toString();
     const url = chrome.runtime.getURL('src/editor/index.html') + (query ? `?${query}` : '');
+    const taken = currentState.captureId ? whenTaken(currentState.captureId) : undefined;
     if (sourceExists) {
       await chrome.tabs.create({ url, windowId: sourceId });
       await chrome.windows.update(sourceId!, { focused: true }).catch(() => {});
     } else {
       await chrome.windows.create({ url, type: 'normal', focused: true });
     }
+    // Every caller closes this window next.
+    await taken;
     return true;
   } catch {
     showError('popupOpenFailed');

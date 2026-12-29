@@ -1,3 +1,4 @@
+import { fetchHeldCapture, forgetHeldCaptures, holdCapture } from './memory-capture';
 import type {
   CaptureError,
   CaptureHistoryEntry,
@@ -323,19 +324,23 @@ async function readEphemeralBag(): Promise<Record<string, LastCapture>> {
   return (stored[EPHEMERAL_KEY] as Record<string, LastCapture> | undefined) ?? {};
 }
 
-async function writeEphemeral(capture: LastCapture): Promise<void> {
+async function writeEphemeral(capture: LastCapture & { id: string }, floor: number): Promise<void> {
   const session = chrome.storage.session;
   const older = Object.values(await readEphemeralBag()).sort((a, b) => b.capturedAt - a.capturedAt);
   const kept = [capture, ...older].slice(0, EPHEMERAL_LIMIT);
-  // Session storage holds 10 MB in all, so older captures make room for this one.
+  // Session storage holds 10 MB in all, so older captures make room for this
+  // one. The newest `floor` belong together, so past them this one stays in memory.
   for (;;) {
     try {
       await session.set({
         [EPHEMERAL_KEY]: Object.fromEntries(kept.map((entry) => [entry.id, entry])),
       });
       return;
-    } catch (err) {
-      if (kept.length <= 1) throw err;
+    } catch {
+      if (kept.length <= floor) {
+        holdCapture(capture);
+        return;
+      }
       kept.pop();
     }
   }
@@ -347,7 +352,8 @@ async function writeEphemeral(capture: LastCapture): Promise<void> {
  * thumbnail encode runs *before* the lock is taken — see `withCaptureLock`'s
  * own doc comment for why.
  *
- * `persist` false keeps the image in session storage only. Private-window
+ * `persist` false keeps the image in session storage, or in memory when it is
+ * too large for that. Private-window
  * captures and captures taken while history is off use that path, so they
  * are not written to the profile and do not outlive the browser session.
  */
@@ -358,7 +364,7 @@ export async function setLastCapture(
 ): Promise<string> {
   const id = crypto.randomUUID();
   if (!persist) {
-    await writeEphemeral({ ...capture, id, ephemeral: true });
+    await writeEphemeral({ ...capture, id, ephemeral: true }, floor);
     return id;
   }
   const thumbnail = await safeThumbnail(capture.dataUrl);
@@ -407,7 +413,7 @@ export async function openCapture(id: string): Promise<LastCapture | null> {
   if (ephemeral) return ephemeral;
   const list = await listCaptureHistory();
   const entry = list.find((e) => e.id === id);
-  if (!entry) return null;
+  if (!entry) return fetchHeldCapture(id);
   const stored = await chrome.storage.local.get(captureImageKey(id));
   const dataUrl = stored[captureImageKey(id)] as string | undefined;
   if (!dataUrl) return null;
@@ -444,6 +450,7 @@ export async function clearCaptureHistory(): Promise<void> {
     for (const entry of list) await chrome.storage.local.remove(captureImageKey(entry.id));
   });
   await chrome.storage.session?.remove(EPHEMERAL_KEY);
+  forgetHeldCaptures();
   await clearDraft();
   await clearDraftImage();
 }

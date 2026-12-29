@@ -2379,6 +2379,10 @@
     "message": "Dieser Screenshot ist nicht mehr da.",
     "description": "Editor: stage notice shown when a capture history entry no longer exists in storage."
   },
+  "editorCaptureNotStored": {
+    "message": "Dieser Screenshot ist nicht mehr gespeichert. Nehmen Sie ihn erneut auf.",
+    "description": "Editor: stage notice when the capture in the address is gone, for example after a reload of a large private capture that was kept in memory only."
+  },
   "editorHistoryCaptureLoadFailed": {
     "message": "Dieser Screenshot ließ sich nicht laden.",
     "description": "Editor: stage notice shown when a capture history entry fails to decode."

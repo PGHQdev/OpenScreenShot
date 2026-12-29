@@ -2379,6 +2379,10 @@
     "message": "Этого снимка больше нет.",
     "description": "Editor: stage notice shown when a capture history entry no longer exists in storage."
   },
+  "editorCaptureNotStored": {
+    "message": "Этот скриншот больше не хранится. Сделайте его снова.",
+    "description": "Editor: stage notice when the capture in the address is gone, for example after a reload of a large private capture that was kept in memory only."
+  },
   "editorHistoryCaptureLoadFailed": {
     "message": "Не удалось загрузить снимок.",
     "description": "Editor: stage notice shown when a capture history entry fails to decode."
