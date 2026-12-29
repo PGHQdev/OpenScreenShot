@@ -6,12 +6,11 @@
 
 **The whole page. One click. Yours to keep.**
 
-Open-source full-page screenshot extension for Chrome and Firefox. Capture, annotate, blur,
-export as PNG, JPEG, WebP, or PDF, and record a tab. Everything runs on your device. No account.
+Open-source full-page screenshot and tab recording extension for Chrome and Firefox.
+Capture, annotate, blur, and export as PNG, JPEG, WebP, or PDF. Everything runs on your
+device — no account, no uploads, no telemetry.
 
-[![CI](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/ci.yml/badge.svg)](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/ci.yml) [![Chrome release](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/release.yml/badge.svg)](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/release.yml) [![Firefox release](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/release-firefox.yml/badge.svg)](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/release-firefox.yml) [![MCP publish](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/publish-mcp.yml/badge.svg)](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/publish-mcp.yml)
-
-[![License](https://img.shields.io/badge/license-MIT-1B1A17)](./LICENSE) [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hdabbojjccojlapnfjpdppcpfcnhgmdp?label=Chrome&color=4285F4)](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) [![Firefox Add-ons](https://img.shields.io/amo/v/openscreenshot?label=Firefox&color=FF7139)](https://addons.mozilla.org/firefox/addon/openscreenshot/)
+[![CI](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/ci.yml/badge.svg)](https://github.com/PGHQdev/OpenScreenShot/actions/workflows/ci.yml) [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hdabbojjccojlapnfjpdppcpfcnhgmdp?label=Chrome&color=4285F4)](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) [![Firefox Add-ons](https://img.shields.io/amo/v/openscreenshot?label=Firefox&color=FF7139)](https://addons.mozilla.org/firefox/addon/openscreenshot/) [![License](https://img.shields.io/badge/license-MIT-1B1A17)](./LICENSE)
 
 <br />
 
@@ -26,19 +25,19 @@ export as PNG, JPEG, WebP, or PDF, and record a tab. Everything runs on your dev
 <img src="site/public/assets/brands/chromium.svg" alt="Chromium" width="24" height="24" /><br />
 <strong>Add to Chrome</strong>
 </a><br />
-<sub>Chrome · Edge · Brave · Arc · Chromium</sub>
+<sub>Chrome 116+ · Edge · Brave · Arc · Chromium</sub>
 </td>
 <td align="center" width="280">
 <a href="https://addons.mozilla.org/firefox/addon/openscreenshot/">
 <img src="site/public/assets/brands/firefox.svg" alt="Firefox" width="24" height="24" /><br />
 <strong>Add to Firefox</strong>
 </a><br />
-<sub>Firefox for desktop · 140+</sub>
+<sub>Firefox for desktop 140+</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="280">
-<a href="#mcp">
+<a href="#cli--mcp">
 <img src="site/public/assets/brands/claude.svg" alt="Claude" width="24" height="24" />
 <img src="site/public/assets/brands/chatgpt.svg" alt="ChatGPT" width="24" height="24" />
 <picture>
@@ -51,7 +50,7 @@ export as PNG, JPEG, WebP, or PDF, and record a tab. Everything runs on your dev
 <sub>Local server · client setup required</sub>
 </td>
 <td align="center" width="280">
-<a href="#cli">
+<a href="#cli--mcp">
 <img src="site/public/assets/brands/terminal.svg" alt="Terminal" width="24" height="24" /><br />
 <strong>CLI</strong>
 </a><br />
@@ -60,7 +59,8 @@ export as PNG, JPEG, WebP, or PDF, and record a tab. Everything runs on your dev
 </tr>
 </table>
 
-[Website](https://openscreenshot.app) · [Docs](https://openscreenshot.app/docs/) · [Roadmap](./ROADMAP.md) · [Report a bug](https://github.com/PGHQdev/OpenScreenShot/issues)
+[Website](https://openscreenshot.app) · [Docs](https://openscreenshot.app/docs/) ·
+[Roadmap](./ROADMAP.md) · [Report a bug](https://github.com/PGHQdev/OpenScreenShot/issues)
 
 <br />
 
@@ -70,106 +70,106 @@ export as PNG, JPEG, WebP, or PDF, and record a tab. Everything runs on your dev
 
 </div>
 
-Capture the whole web page, crop it, mark it up, blur what is private, and save it as an
-image or a PDF. Every step runs in your browser, and there is no account. Screenshots stay
-on your device. The only thing the extension can send is an error report you review and
-choose to send after a failed capture. See [PRIVACY.md](./PRIVACY.md).
+## What it does
 
-## Capture → edit → share
+- **Whole page in one click** — the toolbar icon scrolls and stitches the entire page,
+  including sticky headers and nested scrollers. Turn off Express mode in settings to see
+  the mode picker on every click.
+- **Four capture modes** — full page, visible area, selected region, and a single element
+  (card, image, chart, table), from the popup, the right-click menu, or keyboard shortcuts.
+  Optional 3, 5, or 10 second delay.
+- **Built-in editor** — arrows, shapes, text, numbered steps, spotlight, highlighter, and
+  crop, with full undo.
+- **Redaction** — soft blur, mosaic, or opaque fill before you share a capture.
+- **Tab recording (Chrome)** — auto-zoom at your clicks, optional mic and webcam, area
+  selection, trim, and WebM export. Recording controls stay out of the video.
+- **Local exports** — PNG, JPEG, WebP, multi-page PDF, or copy straight to the clipboard.
+  Up to 12 recent captures can be kept in local history.
+- **Automation** — a separate optional CLI and local MCP server for terminals, CI, and AI
+  agents ([details](#cli--mcp)).
 
-- **One click, whole page** — the toolbar icon captures the entire scrolling page,
-  even behind sticky headers and inside nested scrollers (a settings toggle restores
-  the mode picker)
-- **Visible area, region, and element capture** from the popup, the right-click menu,
-  or keyboard shortcuts, with an optional 3, 5, or 10 second delay
-- **Annotate** with arrows, shapes, text, numbered steps, spotlight, highlighter, and crop,
-  with full undo
-- **Blur or redact secrets** before you share: soft blur, mosaic, or an opaque fill
-- **Record the tab in Chrome** with auto-zoom at your clicks, mic and webcam, and trim. Pick
-  the part of the tab to record and check your camera first; the controls stay out of the video
-- **Export** as PNG, JPEG, WebP, or multi-page PDF, or copy straight to the clipboard
-- **Script it** from a terminal, CI, or an AI agent with the [CLI and MCP server](#cli--mcp)
+|                                              | Chrome & Chromium (116+) | Firefox desktop (140+) |
+| -------------------------------------------- | ------------------------ | ---------------------- |
+| Full-page, visible, region & element capture | ✓                        | ✓                      |
+| Annotations, redaction & local history       | ✓                        | ✓                      |
+| Image, PDF & clipboard export                | ✓                        | ✓                      |
+| Tab recording, auto-zoom, trim               | ✓                        | Not available          |
 
-The full tour, every shortcut, and the settings reference live in the
-[docs](https://openscreenshot.app/docs/).
+Edge, Brave, Arc, and other Chromium browsers can install the Chrome build. Screen-wide
+color picking and floating capture windows appear only when the browser supports them.
 
-### Guides
+The full tour, every setting, and browser guides live in the
+[documentation](https://openscreenshot.app/docs/).
 
-- [How to take a full-page screenshot in Chrome](https://openscreenshot.app/blog/full-page-screenshot-chrome/),
-  and the same for [Edge, Firefox, Safari, Brave, Opera, Vivaldi, and Arc](https://openscreenshot.app/full-page-screenshot/)
-- [Save a screenshot as a PDF](https://openscreenshot.app/blog/save-screenshot-as-pdf/) ·
-  [Redact a screenshot](https://openscreenshot.app/blog/redact-screenshot/)
-- [Screenshots from the command line](https://openscreenshot.app/blog/screenshot-cli/) ·
-  [A local screenshot MCP server](https://openscreenshot.app/blog/screenshot-mcp-server/) ·
-  [Screenshots in CI](https://openscreenshot.app/blog/screenshots-for-ci/)
-- [Full-page screenshot extensions compared](https://openscreenshot.app/blog/full-page-screenshot-extensions/) ·
-  [Alternatives to GoFullPage, FireShot, Awesome Screenshot, and more](https://openscreenshot.app/alternatives/)
+## Quick start
 
-## Install
+1. **Install** from the [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)
+   or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) and pin
+   the extension to the toolbar.
+2. **Click the icon** to capture the whole page. Right-click the page for visible-area and
+   region capture, or use a shortcut.
+3. **Edit and share** — annotate, redact, copy to the clipboard, or save an image or PDF.
 
-|                                              | Chrome & Chromium                                                                             | Firefox                                                                     |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Install                                      | [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) |
-| Full-page, visible, region & element capture | ✓                                                                                             | ✓                                                                           |
-| Annotations, redaction & local history       | ✓                                                                                             | ✓                                                                           |
-| Image, PDF & clipboard export                | ✓                                                                                             | ✓                                                                           |
-| Screen recording                             | Chrome                                                                                        | Not available                                                               |
+With **Express mode** on (the default), one click captures the whole page and opens the
+editor. Turn it off in settings to choose the capture mode each time.
 
-Firefox requires **desktop version 140 or later**. The Chrome extension also works in
-Edge, Brave, Arc, and other Chromium browsers. Screen-wide color picking and floating
-capture windows appear only when the browser supports them.
+| Shortcut (macOS / Windows & Linux) | Action                              |
+| ---------------------------------- | ----------------------------------- |
+| `⌘⇧S` / `Ctrl+Shift+S`             | Capture full page                   |
+| `Alt+Shift+V`                      | Capture visible area                |
+| `⌘⇧E` / `Ctrl+Shift+E`             | Capture selected region             |
+| `Alt+Shift+X`                      | Stop the current recording (Chrome) |
 
-### Your first screenshot
+Element capture: hover over an element to highlight it, use `↑` / `↓` for a larger or
+smaller area and `←` / `→` to move between elements, then click or press `Enter` to
+capture (`Esc` cancels). Clipped elements offer a full-page fallback. For a sourced
+feature comparison, see [How it compares](https://openscreenshot.app/compare/).
 
-1. **Install** from your browser’s store and pin the extension to the toolbar.
-2. **Click the icon** to capture the whole page. Right-click for visible-area and region capture.
-3. **Edit and share** — annotate, redact, copy, or save an image or PDF.
+## Privacy & permissions
 
-Prefer a capture menu on every click? Turn off **Express mode** in settings.
-For alternatives and a sourced feature comparison, see [How it compares](https://openscreenshot.app/compare/).
+Everything is local by default. One Frame has no account, no analytics, and no automatic
+telemetry; `host_permissions` is empty, so the extension has no standing access to the
+sites you visit. Captures, recordings, and edits stay in local browser storage until you
+export or delete them.
 
-### Element capture
+Data can leave your device only when you choose to send it:
 
-Choose **Capture element** from the page or extension right-click menu, or from
-the popup when Express mode is off. Hover over a card, image, chart, or table to
-highlight it. Use ↑ / ↓ to select a larger or smaller area, or ← / → to move
-between elements without a mouse. Click or press Enter to capture; Esc cancels.
+- An **error report** you review and send from the popup after a failed capture.
+- **Uninstall feedback** you type and send on the uninstall page.
+- A **Cloud capture** if you explicitly opt into the separate hosted API with the CLI or
+  MCP server.
 
-The capture follows your existing Editor, Clipboard, or Download setting. The
-element must be fully visible: scroll it into view, or use the **Capture full
-page** fallback offered for clipped elements. Content inside an iframe is
-captured as part of the iframe's visible rectangle. No new permissions are needed.
-
-## Private by design
-
-`host_permissions` is empty: `activeTab` grants access on your click, and the extension
-does not have standing access to every website. Captures, recordings, and edits stay
-in local browser storage until you export or delete them. Chrome can optionally request
-broader access for recording across sites; Firefox does not request recording permissions. Full policy: [PRIVACY.md](./PRIVACY.md).
+The authoritative policy is [PRIVACY.md](./PRIVACY.md) and
+<https://openscreenshot.app/privacy/>.
 
 <details>
 <summary><b>Every permission, line by line</b></summary>
 
 <br />
 
-| Permission                           | Why                                                                                                                                          |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `activeTab`                          | Access the current tab — only when you click the extension, use a shortcut, or pick a capture from the right-click menu                      |
-| `scripting`                          | Inject on-demand page functions for scroll-and-stitch, region selection, the quick-mode clipboard write, and the recording's click tracker   |
-| `storage` (+ `unlimitedStorage`)     | Settings, the last region rect, editing drafts, a parked Record click, and stashing large full-page PNGs and recording chunks for the editor |
-| `downloads`                          | Save exports, quick-mode captures, and recording exports to your Downloads folder                                                            |
-| `contextMenus`                       | Add one capture submenu to the page right-click menu                                                                                         |
-| `clipboardWrite`                     | Copy a screenshot from the editor or from quick mode; it never reads the clipboard                                                           |
-| `offscreen` (Chrome)                 | Run the recording engine in a hidden document — `MediaRecorder` and the IndexedDB writes need a page context a service worker doesn't have   |
-| `tabCapture` (Chrome, optional)      | Requested once, at your first recording; every recording after that starts in one click                                                      |
-| `<all_urls>` (Chrome, optional host) | Only if you turn on "Record across sites" — keeps click tracking alive when a recording navigates to a new origin                            |
+| Permission                       | Why                                                                                                                                         | Browser          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `activeTab`                      | Access the current tab only when you click the extension, use a shortcut, or pick a capture from the right-click menu                       | Chrome & Firefox |
+| `scripting`                      | Inject on-demand functions for scroll-and-stitch, element and region selection, quick-mode clipboard write, and the recording click tracker | Chrome & Firefox |
+| `storage` (+ `unlimitedStorage`) | Settings, last region rect, editing drafts, a parked Record click, and local capture history                                                | Chrome & Firefox |
+| `downloads`                      | Save exports, quick-mode captures, and recording exports to your Downloads folder                                                           | Chrome & Firefox |
+| `contextMenus`                   | Add one capture submenu to the page right-click menu                                                                                        | Chrome & Firefox |
+| `clipboardWrite`                 | Copy a screenshot from the editor or quick mode; it never reads the clipboard                                                               | Chrome & Firefox |
+| `offscreen`                      | Run the recording engine in a hidden document (`MediaRecorder` and IndexedDB chunk writes need a page context)                              | Chrome only      |
+| `tabCapture` (optional)          | Requested once at your first recording; every recording after that starts in one click                                                      | Chrome only      |
+| `<all_urls>` (optional host)     | Only if you turn on "Record across sites" — keeps click tracking alive across origins during a recording                                    | Chrome only      |
+
+Firefox also declares `data_collection_permissions` with `required: ['none']` and
+`optional: ['browsingActivity', 'websiteContent']` for the error report with a page
+address; those are requested only if you check that box and press Send.
 
 </details>
 
 ## Development
 
 TypeScript (strict) + Preact, bundled by Vite + [@crxjs/vite-plugin](https://github.com/crxjs/crxjs).
-One runtime dependency (Preact); unit tests with Vitest. Node.js 22.19+ and pnpm 10.33.0.
+One runtime dependency (Preact); unit tests with Vitest. Requires Node.js 22.19+ and
+pnpm 10.33.0 (`packageManager` in `package.json`).
 
 ```bash
 pnpm install --frozen-lockfile
@@ -195,8 +195,8 @@ The [Firefox release guide](release/firefox/README.md) covers reviewer source ar
 verification, and automated Mozilla submissions. Tagged releases have separate Chrome
 and Firefox workflows; store review determines when each update becomes available.
 
-For the website, use `pnpm site:dev`; a push to `main` deploys it. See
-[CONTRIBUTING.md](./CONTRIBUTING.md) for the contribution workflow.
+For the website, use `pnpm site:dev`; a push to `main` deploys it via Cloudflare Workers
+Builds. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the contribution workflow.
 
 <details>
 <summary><b>Project structure</b></summary>
@@ -204,17 +204,19 @@ For the website, use `pnpm site:dev`; a push to `main` deploys it. See
 <br />
 
 ```
-openscreenshot/
+one-frame/
 ├── manifest.json            # MV3 manifest (crxjs entry)
 ├── public/                  # icons + i18n messages
 ├── src/
 │   ├── background/          # service worker (capture + recording coordinator)
-│   ├── content/             # on-demand capture funcs (scroll, region, recording click tracker)
-│   ├── control/             # recording control tab: area, camera preview, Start/Stop (Preact)
+│   ├── content/             # on-demand capture funcs (scroll, region, click tracker)
+│   ├── control/             # recording control tab (Preact)
 │   ├── editor/              # annotation editor + export (Preact, own tab)
 │   ├── offscreen/           # recording engine: MediaRecorder + IndexedDB chunks
-│   ├── popup/               # popup UI (Preact)
-│   ├── recorder/            # recording editor: timeline, zoom, trim, export (Preact, own tab)
+│   ├── popup/               # popup and settings UI (Preact)
+│   ├── progress/            # capture progress page
+│   ├── recorder/            # recording editor: timeline, zoom, trim, export (Preact)
+│   ├── setup/               # first-run setup page
 │   └── shared/              # design tokens, messaging, storage, types, utils
 ├── mcp/                     # optional local CLI + MCP server
 ├── site/                    # Astro website + localized content
@@ -229,59 +231,49 @@ openscreenshot/
 
 [![npm](https://img.shields.io/npm/v/openscreenshot?label=openscreenshot&color=E8503A)](https://www.npmjs.com/package/openscreenshot) [![npm downloads](https://img.shields.io/npm/dt/openscreenshot?label=downloads&color=1B1A17)](https://www.npmjs.com/package/openscreenshot)
 
-`openscreenshot` (npm) is a separate, optional tool that drives the Chrome already on your
-machine. It is local by default and needs no account. Node.js 22.12 or newer and Chrome,
-Chromium, or Edge are required. The [package README](./mcp/README.md) has every option.
-
-Optional: `openscreenshot auth login`, then `--cloud` on the CLI or `cloud: true` on the MCP
-tool, renders the page on [OpenScreenShot Cloud](https://cloud.openscreenshot.app), a hosted
-screenshot API with a free plan. In Cloud mode, the URL and the options go to Cloud.
-
-### CLI
+`openscreenshot` (npm) is a separate, optional package that drives the Chrome already on
+your machine. It is local by default and needs no account. Requires Node.js 22.12+ and
+Chrome, Chromium, or Edge. Every option is documented in the
+[package README](./mcp/README.md).
 
 ```bash
-npx openscreenshot shot https://example.com --out shot.png --full
+npx -y openscreenshot@2.5.2 shot https://example.com --out shot.png --full
 ```
+
+Pin the version (for example `npm i -D openscreenshot@2.5.2`) in CI so renders stay
+reproducible.
 
 Cover secrets before the pixels are written: `--redact "<css selector>"`,
 `--redact-pattern email,phone,secret`, and `--redact-rect x,y,w,h` put black boxes over
 their targets, and the capture fails rather than writes an image if a target moves.
 
-### MCP
-
-Add this server entry to your MCP client’s configuration, then call `capture_screenshot`
+Add this server entry to your MCP client's configuration, then call `capture_screenshot`
 with `{ "url": "https://example.com", "fullPage": true }`:
 
 ```json
 {
   "mcpServers": {
-    "openscreenshot": { "command": "npx", "args": ["-y", "openscreenshot"] }
+    "openscreenshot": { "command": "npx", "args": ["-y", "openscreenshot@2.5.2"] }
   }
 }
 ```
 
-Claude Code: `claude mcp add openscreenshot -- npx -y openscreenshot`.
+Claude Code: `claude mcp add openscreenshot -- npx -y openscreenshot@2.5.2`.
 
-The server runs locally over **stdio**. Your client must support launching a local MCP
-process. For clients that accept only remote MCP URLs, OpenScreenShot Cloud serves
-`https://cloud.openscreenshot.app/mcp` (Streamable HTTP, `Authorization: Bearer <api-key>`). The tool returns
-the PNG to the client, which may send it to a hosted model: use the `redact` input for data
-that must not leave the device.
-
-Built for the terminal-heavy parts of the job:
-
-- **DevOps** — snapshot dashboards, status pages, and admin UIs straight into incident
-  reports, runbooks, and postmortems, from cron or a chat command
-- **CI/CD** — capture pages in your pipeline for docs, release notes, and visual diffs
-  on every deploy: one command, no hosted service needed
+The server runs locally over **stdio**; your client must support launching a local MCP
+process. For clients that accept only remote MCP URLs, the separate, proprietary
+[OpenScreenShot Cloud](https://cloud.openscreenshot.app) provides a hosted
+`https://cloud.openscreenshot.app/mcp` endpoint (`Authorization: Bearer <api-key>`).
+Cloud is not part of this MIT-licensed repository. The CLI and MCP tool return the PNG
+to the client, which may send it to a hosted model: use the `redact` input for data that
+must not leave the device.
 
 ## Contributing
 
-Desktop and web apps are also in progress. Follow their development on the
-[roadmap](./ROADMAP.md).
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) and the [roadmap](./ROADMAP.md).
+Bug reports, feature ideas, and pull requests are welcome. See
+[CONTRIBUTING.md](./CONTRIBUTING.md), the [roadmap](./ROADMAP.md), and
+[SECURITY.md](./SECURITY.md).
 
 ## License
 
-[MIT](./LICENSE) © One Frame @PGHQdev
+[MIT](./LICENSE) © One Frame

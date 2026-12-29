@@ -6,7 +6,7 @@ repeated here. Title max 45 characters; short description max 132.
 
 ## Title (45 chars max)
 
-Full Page Screenshot & Screen Recorder - One Frame
+Full Page Screenshot & Recorder - One Frame
 
 ## Short description (132 chars max)
 

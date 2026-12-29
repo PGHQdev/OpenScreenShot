@@ -1,32 +1,33 @@
 # Contributing to One Frame
 
-Thanks for your interest in contributing! 🎉 One Frame is an open-source Chrome extension and we welcome bug reports, feature ideas, and pull requests.
+Thanks for your interest in contributing! 🎉 One Frame is an open-source Chrome and Firefox
+extension, and we welcome bug reports, feature ideas, and pull requests.
 
 ## Getting set up
 
 1. Fork and clone the repo.
-2. Install Node.js 22+ and npm 10+.
-3. Run `npm install`.
-4. Run `npm run icons` to generate the extension icons.
-5. Run `npm run dev` and load `dist/` as an unpacked extension (see [README](./README.md)).
+2. Install Node.js 22.19+ and pnpm 10.33.0.
+3. Run `pnpm install --frozen-lockfile`.
+4. Run `pnpm run icons` to generate the extension icons.
+5. Run `pnpm run dev` and load `dist/` as an unpacked extension (see [README](./README.md)).
 
 ## Development workflow
 
 - **TypeScript strict mode** is on. Please keep types clean — no `any` unless justified in a comment.
 - Design values live in `src/shared/tokens.css`, the single source. Stylesheets read the custom
-  properties; canvas code imports `src/shared/design-tokens.ts`, which `npm run tokens` generates
-  from that CSS (`npm run build` runs it too). Edit the CSS, regenerate, and commit both — a test
+  properties; canvas code imports `src/shared/design-tokens.ts`, which `pnpm run tokens` generates
+  from that CSS (`pnpm run build` runs it too). Edit the CSS, regenerate, and commit both — a test
   fails when the generated module is stale. Don't hard-code hex values.
 - Run the checks locally before pushing:
 
   ```bash
-  npm run lint
-  npm run typecheck
-  npm test
-  npm run build
+  pnpm lint
+  pnpm typecheck
+  pnpm test
+  pnpm run build
   ```
 
-- Format with `npm run format` (Prettier).
+- Format with `pnpm run format` (Prettier).
 
 ## Commit messages
 
@@ -54,4 +55,4 @@ chore(deps): bump vite to 7.3
 
 ## Milestones
 
-We build in milestones (see [README](./README.md) status table). If you'd like to take on a chunk of work, open an issue first to discuss scope.
+We build in milestones (see [ROADMAP.md](./ROADMAP.md)). If you'd like to take on a chunk of work, open an issue first to discuss scope.
