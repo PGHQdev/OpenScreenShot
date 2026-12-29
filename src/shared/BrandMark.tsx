@@ -1,30 +1,46 @@
 /**
  * The "ink viewfinder" brand mark — same artwork as the toolbar icon
- * (scripts/generate-icons.mjs). Brand colors are fixed, not themed: the mark
- * is the paper tile in both light and dark UI, exactly as in the toolbar.
+ * (scripts/generate-icons.mjs and media/brand-mark.svg). Brand colors are
+ * fixed, not themed: the mark is the paper tile in both light and dark UI.
  */
 export function BrandMark({ size = 24 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 128 128" aria-hidden="true">
-      <rect x="6" y="6" width="116" height="116" rx="30" fill="#FAFAF7" />
-      <rect
-        x="7.5"
-        y="7.5"
-        width="113"
-        height="113"
-        rx="28.5"
-        fill="none"
-        stroke="#1B1A17"
-        stroke-width="3"
-        opacity="0.14"
+      <defs>
+        <linearGradient id="of-tile" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="1" stopColor="#F2F1EE" />
+        </linearGradient>
+        <radialGradient id="of-shutter" cx="0.35" cy="0.3" r="0.75">
+          <stop offset="0" stopColor="#FF6E5A" />
+          <stop offset="1" stopColor="#E24330" />
+        </radialGradient>
+      </defs>
+      <path
+        d="M40 4 L88 4 C114 4 124 14 124 40 L124 88 C124 114 114 124 88 124 L40 124 C14 124 4 114 4 88 L4 40 C4 14 14 4 40 4 Z"
+        fill="url(#of-tile)"
       />
-      <g stroke="#1B1A17" stroke-width="11" stroke-linecap="round" fill="none">
-        <path d="M30 46 v-8 a8 8 0 0 1 8 -8 h8" />
-        <path d="M82 30 h8 a8 8 0 0 1 8 8 v8" />
-        <path d="M98 82 v8 a8 8 0 0 1 -8 8 h-8" />
-        <path d="M46 98 h-8 a8 8 0 0 1 -8 -8 v-8" />
+      <path
+        d="M40 5.5 L88 5.5 C112.5 5.5 122.5 15.5 122.5 40 L122.5 88 C122.5 112.5 112.5 122.5 88 122.5 L40 122.5 C15.5 122.5 5.5 112.5 5.5 88 L5.5 40 C5.5 15.5 15.5 5.5 40 5.5 Z"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.5"
+        opacity="0.9"
+      />
+      <path
+        d="M40 4 L88 4 C114 4 124 14 124 40 L124 88 C124 114 114 124 88 124 L40 124 C14 124 4 114 4 88 L4 40 C4 14 14 4 40 4 Z"
+        fill="none"
+        stroke="#1D1D1F"
+        strokeWidth="1.5"
+        opacity="0.12"
+      />
+      <g stroke="#1D1D1F" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <path d="M28 48 V39 A11 11 0 0 1 39 28 H48" />
+        <path d="M80 28 H89 A11 11 0 0 1 100 39 V48" />
+        <path d="M100 80 V89 A11 11 0 0 1 89 100 H80" />
+        <path d="M48 100 H39 A11 11 0 0 1 28 89 V80" />
       </g>
-      <circle cx="64" cy="64" r="13" fill="#E8503A" />
+      <circle cx="64" cy="64" r="14" fill="url(#of-shutter)" />
     </svg>
   );
 }

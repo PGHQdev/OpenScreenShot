@@ -1,5 +1,5 @@
-/* Hallmark · macrostructure: Workbench · tone: Workspace · anchor hue: blue
- * Shared source of truth for extension chrome; see design.md.
+/* One Frame · macrostructure: macOS-native App · tone: Quiet · anchor hue: system blue
+ * Shared source of truth for extension chrome; see docs/design/one-page-design-system.md.
  * npm run tokens generates design-tokens.ts for canvas consumers.
  * Keep theme colors in hex: the canvas generator and contrast tests consume them.
  * --text-1/2/3 are body inks; --accent-ink is the accessible action ink.
