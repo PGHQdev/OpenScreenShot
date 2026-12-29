@@ -1,7 +1,10 @@
 import type { Page } from 'puppeteer-core';
 
-/** Chrome's usual max texture height. Taller full-page captures are refused. */
+/** Chrome's usual max texture height, so the tallest single screenshot. */
 export const MAX_CAPTURE_HEIGHT = 16_384;
+
+/** Taller full-page captures are refused: joined bands are held in memory. */
+export const MAX_PAGE_HEIGHT = 65_536;
 
 type Evaluated = {
   result?: { value?: unknown };
@@ -57,8 +60,8 @@ export async function measurePageHeight(page: Page): Promise<number> {
   return height;
 }
 
-export function assertPageHeight(height: number): void {
-  if (height > MAX_CAPTURE_HEIGHT) {
-    throw new Error(`page is ${height}px tall, above the ${MAX_CAPTURE_HEIGHT}px full-page limit`);
+export function assertPageHeight(height: number, limit = MAX_CAPTURE_HEIGHT): void {
+  if (height > limit) {
+    throw new Error(`page is ${height}px tall, above the ${limit}px full-page limit`);
   }
 }

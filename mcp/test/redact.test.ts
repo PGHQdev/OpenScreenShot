@@ -150,7 +150,12 @@ describe('capture with redact', () => {
   });
 
   test('a page taller than the texture limit fails before a huge viewport is set', async () => {
-    await expect(shot('/too-tall', { fullPage: true })).rejects.toThrow(/16384/);
+    await expect(
+      shot('/too-tall', {
+        fullPage: true,
+        redact: { rects: [{ x: 0, y: 0, width: 5, height: 5 }] },
+      }),
+    ).rejects.toThrow(/16384/);
   });
 
   test('a target that moves during the capture fails', async () => {

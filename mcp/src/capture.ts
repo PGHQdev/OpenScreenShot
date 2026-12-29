@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
 import { z } from 'zod';
-import { assertPageHeight, measurePageHeight } from './isolated.js';
+import { prepareFullPage, screenshotFullPage, waitForContent } from './full-page.js';
 import { chromeProxyArgs, startPinnedProxy, upstreamProxyFor } from './pinned-proxy.js';
 import {
   assertCaptureRequest,
@@ -111,11 +111,12 @@ export async function capture(opts: CaptureOptions, launch: CaptureLaunch = {}):
       if (blocked) throw new Error(blocked, { cause: err });
       throw err;
     }
+    await waitForContent(page);
+    if (opts.fullPage) await prepareFullPage(page);
     if (hasRedaction(opts.redact))
       return await captureRedacted(page, opts.redact, opts.fullPage, opts.width);
-    if (opts.fullPage) assertPageHeight(await measurePageHeight(page));
-    const png = await page.screenshot({ fullPage: opts.fullPage, type: 'png' });
-    return Buffer.from(png);
+    if (opts.fullPage) return await screenshotFullPage(page);
+    return Buffer.from(await page.screenshot({ type: 'png' }));
   } finally {
     await browser?.close();
     await proxy.close();

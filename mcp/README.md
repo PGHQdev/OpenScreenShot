@@ -25,7 +25,7 @@ Local by default, with no account and no API key. [OpenScreenShot Cloud](#opensc
 - MCP captures refuse private, loopback, and link-local addresses, including a public name that resolves to one, unless `OPENSCREENSHOT_ALLOW_PRIVATE=1`. The CLI still captures those dev servers. Both modes refuse `file:` and `data:` URLs, and cloud metadata addresses (`169.254.0.0/16` and `fd00:ec2::254`).
 - MCP no longer turns the Chrome sandbox off when `CI` is set. Set `OPENSCREENSHOT_NO_SANDBOX=1` in the server environment to turn it off. The CLI still turns it off when `CI` is set.
 - The fixed Chrome 131 user agent is gone. Chrome sends its own.
-- A full-page capture taller than 16384px fails.
+- A full-page capture taller than 16384px fails. Later versions raise this limit. See [Full-page captures](#full-page-captures).
 - A custom Cloud base URL must be `https`, except `http` on localhost.
 - A name is resolved once, and Chrome connects to that address through a local proxy. In MCP mode the name is refused if any address in that answer is disallowed. If the first address cannot be reached, the next address from that answer is tried.
 - When `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` is set, that connection is sent through the proxy after the address check. A scheme-less `host:port` is treated as `http`. Any other value, such as `socks5://`, fails the capture instead of connecting directly. `NO_PROXY` still connects directly. A configured proxy used to be ignored.
@@ -218,8 +218,26 @@ Redaction looks up elements outside the page's own JavaScript world, so a page c
 hide a target by replacing `querySelector` or `getBoundingClientRect`. That does not make
 it a guarantee against a hostile page: text in a canvas or an image, and a page that
 changes after the boxes are placed, can still leave something visible. A page that moves
-a target fails the capture. A full-page capture taller than 16384px fails instead of
-growing the viewport without a limit.
+a target fails the capture. With redaction, a full-page capture taller than 16384px fails
+instead of growing the viewport without a limit.
+
+## Full-page captures
+
+Every local capture waits for the network to go quiet, for up to 5 seconds. A page that still shows
+almost nothing gets 3 more seconds.
+
+With `--full` or `fullPage: true`, the capture also gets the page ready before the screenshot:
+
+- On a page that scrolls, it grows inner scroll boxes to show their content. Boxes in a fixed or
+  sticky panel, and boxes that their parent would clip, keep their size.
+- In an app shell that fills the window, it makes the window taller until the main panel shows all
+  of its content. Smaller scroll boxes keep their size.
+- It scrolls to the bottom and back, so lazy images and content that appears on scroll load.
+- A feed that loads more on scroll is followed to about 8000px.
+
+A page taller than 65536px fails. An app panel taller than 16384px is cut there, with a warning on
+stderr. A list taller than 16384px that removes the rows out of view can show blank rows, also with
+a warning. A bar that is fixed to the window can cover the content under it.
 
 ## What it can and cannot capture
 
