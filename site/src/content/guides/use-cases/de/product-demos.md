@@ -5,7 +5,7 @@ order: 6
 published: 2026-10-09
 ---
 
-Um eine kurze Produktdemo aus einem Browser-Tab aufzunehmen, nutze **Aufnehmen** in der Chrome-Erweiterung von OpenScreenShot. Wähle den ganzen Tab oder einen Teil davon, schalte Mikrofon, Tab-Audio oder Webcam ein und nimm die Demo auf. Der Editor fügt dann bei jedem Klick einen Zoom hinzu, lässt dich die Aufnahme kürzen und exportiert ein MP4. Die Firefox-Version unterstützt nur Screenshots und hat keinen Rekorder.
+Um eine kurze Produktdemo aus einem Browser-Tab aufzunehmen, nutze **Aufnehmen** in der Chrome-Erweiterung von One Frame. Wähle den ganzen Tab oder einen Teil davon, schalte Mikrofon, Tab-Audio oder Webcam ein und nimm die Demo auf. Der Editor fügt dann bei jedem Klick einen Zoom hinzu, lässt dich die Aufnahme kürzen und exportiert ein MP4. Die Firefox-Version unterstützt nur Screenshots und hat keinen Rekorder.
 
 ## Eine Demo aufnehmen, Schritt für Schritt
 
@@ -14,7 +14,7 @@ Um eine kurze Produktdemo aus einem Browser-Tab aufzunehmen, nutze **Aufnehmen**
 3. Klicke im Popup auf **Aufnehmen**. Der Aufnahme-Tab öffnet sich neben deiner Seite. Beim ersten Mal fragt Chrome einmal nach der Erlaubnis, den Tab aufzunehmen.
 4. Schalte bei Bedarf **Mikro**, **Tab-Audio** oder **Webcam** ein und erlaube die Berechtigungsabfrage deines Browsers.
 5. Behalte **Ganzer Tab** oder ziehe über das Bild deiner Seite, um nur einen Teil davon aufzunehmen.
-6. Klicke auf **Aufnahme starten**. OpenScreenShot wechselt zu deiner Seite. Führe die Demo in gleichmäßigem Tempo mit bewussten Klicks vor.
+6. Klicke auf **Aufnahme starten**. One Frame wechselt zu deiner Seite. Führe die Demo in gleichmäßigem Tempo mit bewussten Klicks vor.
 7. Drücke `Alt+Shift+X` zum Beenden oder gehe zurück zum Aufnahme-Tab und klicke auf **Stopp**. Der Aufnahme-Editor öffnet sich im selben Tab.
 8. Passe die Zooms an, kürze Anfang und Ende und klicke auf **MP4 exportieren**.
 

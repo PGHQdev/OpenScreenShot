@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "在你離開之前 — OpenScreenShot",
+    "title": "在你離開之前 — One Frame",
     "description": "您的評價幫助更多人發現它，您的回饋幫助我們改進它。"
   },
-  "heading": "感謝試用 OpenScreenShot。",
+  "heading": "感謝試用 One Frame。",
   "lead": "您的評價幫助更多人發現它，您的回饋幫助我們改進它。",
   "broken": {
     "heading": "我們可以改善什麼？",
@@ -12,7 +12,7 @@
     "contactLabel": "如需回覆，請留下你的信箱（選填）",
     "cta": "送出意見",
     "failed": "沒能送出。請寫信到",
-    "thanks": "感謝您的回饋，幫助我們改善 OpenScreenShot。",
+    "thanks": "感謝您的回饋，幫助我們改善 One Frame。",
     "replyToggle": "希望收到回覆？"
   }
 }

@@ -5,7 +5,7 @@ order: 4
 published: 2026-10-09
 ---
 
-Safari su Mac non ha un comando per gli screenshot a pagina intera. L’opzione integrata più vicina è un PDF: scegli **File** > **Print** (Stampa), clicca **PDF** in fondo alla finestra e salva il file. Per un file immagine, il Web Inspector di Safari può catturare un elemento della pagina. OpenScreenShot non ha una versione per Safari. Safari installa le Safari Web Extensions dal Mac App Store e non può installare pacchetti del Chrome Web Store o componenti aggiuntivi di Firefox. Su un Mac, Chrome, Firefox, Edge e altri browser possono eseguire OpenScreenShot.
+Safari su Mac non ha un comando per gli screenshot a pagina intera. L’opzione integrata più vicina è un PDF: scegli **File** > **Print** (Stampa), clicca **PDF** in fondo alla finestra e salva il file. Per un file immagine, il Web Inspector di Safari può catturare un elemento della pagina. One Frame non ha una versione per Safari. Safari installa le Safari Web Extensions dal Mac App Store e non può installare pacchetti del Chrome Web Store o componenti aggiuntivi di Firefox. Su un Mac, Chrome, Firefox, Edge e altri browser possono eseguire One Frame.
 
 ## Metodo integrato
 
@@ -36,11 +36,11 @@ Apple non documenta se una cattura di `<html>` includa il contenuto sotto la par
 - **Contenitori di scorrimento interni.** Alcuni sviluppatori segnalano che le catture automatiche a pagina intera in WebKit, il motore di Safari, mostrano solo un’altezza di schermo quando una pagina fa scorrere un pannello dentro una struttura ad altezza fissa. Controlla con attenzione le pagine costruite in quel modo.
 - **Intestazioni fisse.** Controlla nel risultato se un’intestazione manca, è ripetuta o è nel posto sbagliato.
 
-## Con OpenScreenShot
+## Con One Frame
 
-OpenScreenShot non è disponibile per Safari. Se hai Chrome, Firefox, Edge, Brave, Opera, Vivaldi o Arc sullo stesso Mac, apri lì la pagina e usa l’estensione. Chrome e gli altri browser Chromium la installano dal [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox la installa da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+One Frame non è disponibile per Safari. Se hai Chrome, Firefox, Edge, Brave, Opera, Vivaldi o Arc sullo stesso Mac, apri lì la pagina e usa l’estensione. Chrome e gli altri browser Chromium la installano dal [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox la installa da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 
-1. Installa OpenScreenShot nell’altro browser e fissa la sua icona alla barra degli strumenti.
+1. Installa One Frame nell’altro browser e fissa la sua icona alla barra degli strumenti.
 2. Apri la pagina e clicca l’icona. In Chrome, anche `⌘⇧S` avvia una cattura a pagina intera.
 3. Controlla il risultato nell’editor.
 4. Clicca **Salva immagine** e scegli PNG, JPEG, WebP o PDF.
@@ -51,6 +51,6 @@ L’estensione scorre la pagina, unisce le parti in un’unica immagine e inseri
 
 - Usa **File** > **Print** > **PDF** in Safari per conservare una copia leggibile di un articolo o di una pagina di ricevuta.
 - Usa **Capture Screenshot** di Web Inspector per un’immagine di una parte della pagina, come una scheda o un grafico.
-- Usa OpenScreenShot in un altro browser sul tuo Mac per un’immagine a pagina intera da annotare, o per un PDF della pagina così come appare sullo schermo. La [guida da screenshot a PDF](/it/blog/save-screenshot-as-pdf/) confronta i layout PDF, e [salvare una copia visiva di una pagina](/it/use-cases/archive-web-pages/) tratta nomi dei file e archiviazione.
+- Usa One Frame in un altro browser sul tuo Mac per un’immagine a pagina intera da annotare, o per un PDF della pagina così come appare sullo schermo. La [guida da screenshot a PDF](/it/blog/save-screenshot-as-pdf/) confronta i layout PDF, e [salvare una copia visiva di una pagina](/it/use-cases/archive-web-pages/) tratta nomi dei file e archiviazione.
 
 Per altre domande, consulta [assistenza e limitazioni note](/it/support/).

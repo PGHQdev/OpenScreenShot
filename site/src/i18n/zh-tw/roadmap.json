@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "路線圖 — OpenScreenShot",
-    "description": "OpenScreenShot 路線圖——這個開放原始碼 Chrome / Firefox 截圖擴充功能規劃中的功能與構想。一切保持 100% 本機：沒有伺服器、沒有帳號。"
+    "title": "路線圖 — One Frame",
+    "description": "One Frame 路線圖——這個開放原始碼 Chrome / Firefox 截圖擴充功能規劃中的功能與構想。一切保持 100% 本機：沒有伺服器、沒有帳號。"
   },
   "doc": {
     "label": "已推出與探索中",
@@ -129,7 +129,7 @@
         {
           "name": "擷取桌面視窗或整個螢幕",
           "status": "out",
-          "note": "它需要 <code>desktopCapture</code> 權限，會加上「擷取螢幕內容」的安裝警告，而且每次擷取都要經過 Chrome 的選取器。OpenScreenShot 的 <code>host_permissions</code> 是空的，維持這一點比這個功能更有價值。"
+          "note": "它需要 <code>desktopCapture</code> 權限，會加上「擷取螢幕內容」的安裝警告，而且每次擷取都要經過 Chrome 的選取器。One Frame 的 <code>host_permissions</code> 是空的，維持這一點比這個功能更有價值。"
         }
       ]
     }

@@ -1,11 +1,11 @@
 ---
 title: 'So nimmst du in Chrome einen Ganzseiten-Screenshot auf: DevTools oder Erweiterung'
-description: Nutze den Befehl Capture full size screenshot in den Chrome DevTools, kenne seine Grenzen und vergleiche ihn mit einer Ganzseiten-Aufnahme in OpenScreenShot.
+description: Nutze den Befehl Capture full size screenshot in den Chrome DevTools, kenne seine Grenzen und vergleiche ihn mit einer Ganzseiten-Aufnahme in One Frame.
 order: 1
 published: 2026-10-09
 ---
 
-Chrome kann ohne Erweiterung einen Ganzseiten-Screenshot aufnehmen, aber nur über die DevTools. Öffne die DevTools, öffne das Befehlsmenü, tippe `screenshot` und führe **Capture full size screenshot** aus. Chrome speichert die ganze Seite als PNG-Datei. Die normalen Chrome-Menüs haben keinen Screenshot-Eintrag: Die Hilfe von Google listet unter **Cast, save, and share** („Streamen, speichern und teilen“) nur Teilen, An deine Geräte senden und QR-Code erstellen auf. Für eine Aufnahme, die du markieren, als PDF exportieren oder auf einer Seite machen kannst, die in einem Bereich scrollt, installiere OpenScreenShot und klicke auf das Symbol.
+Chrome kann ohne Erweiterung einen Ganzseiten-Screenshot aufnehmen, aber nur über die DevTools. Öffne die DevTools, öffne das Befehlsmenü, tippe `screenshot` und führe **Capture full size screenshot** aus. Chrome speichert die ganze Seite als PNG-Datei. Die normalen Chrome-Menüs haben keinen Screenshot-Eintrag: Die Hilfe von Google listet unter **Cast, save, and share** („Streamen, speichern und teilen“) nur Teilen, An deine Geräte senden und QR-Code erstellen auf. Für eine Aufnahme, die du markieren, als PDF exportieren oder auf einer Seite machen kannst, die in einem Bereich scrollt, installiere One Frame und klicke auf das Symbol.
 
 ## Integrierte Methode
 
@@ -27,28 +27,28 @@ Für den ganzen Ablauf gibt es kein einzelnes Tastenkürzel. Google dokumentiert
 - **Lazy Loading.** Bilder und Frames mit `loading="lazy"` laden erst, wenn du in ihre Nähe scrollst. Scrolle durch die Seite, bevor du den Befehl ausführst, sonst können Teile des Bildes leer bleiben.
 - **Innere Scroll-Container.** Chromium bemisst die Aufnahme nach der eigenen Scrollgröße der Seite. Scrollt eine Seite einen Bereich in einer Hülle mit fester Höhe, zum Beispiel eine Web-App oder eine Dokumentationsseite mit scrollendem Inhaltsbereich, zeigt die Aufnahme nur eine Bildschirmhöhe dieses Bereichs.
 
-## Mit OpenScreenShot
+## Mit One Frame
 
-OpenScreenShot scrollt die Seite Viewport für Viewport, nimmt jeden Teil auf und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen nimmt es auf dem ersten Teil auf und setzt sie einmal oben ein. Seiten, die ein inneres Element statt des Fensters scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
+One Frame scrollt die Seite Viewport für Viewport, nimmt jeden Teil auf und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen nimmt es auf dem ersten Teil auf und setzt sie einmal oben ein. Seiten, die ein inneres Element statt des Fensters scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
 
-1. Installiere [OpenScreenShot aus dem Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) und hefte das Symbol an die Symbolleiste an.
+1. Installiere [One Frame aus dem Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) und hefte das Symbol an die Symbolleiste an.
 2. Öffne die Seite und klicke auf das Symbol oder drücke `Ctrl+Shift+S` (`⌘⇧S` auf macOS).
 3. Prüfe das Ergebnis im Editor, besonders den Anfang, das Ende und jede fixierte Navigation.
 4. Klicke auf **Bild speichern** und wähle PNG, JPEG, WebP oder PDF. **Kopieren** und **PDF** daneben erledigen es mit einem Klick.
 
 Öffnet sich statt einer Aufnahme ein Menü, wähle **Ganze Seite**. Die Einstellung **Ein-Klick-Express-Modus** steuert das. Die [Anleitung für Ganzseiten-Screenshots in Chrome](/de/blog/full-page-screenshot-chrome/) führt Schritt für Schritt durch die Erweiterung, auch bei fehlenden oder wiederholten Abschnitten. Die [Übersicht der Aufnahmemodi](/de/docs/#modes) und die [Export-Übersicht](/de/docs/#export) listen alle Optionen auf.
 
-## DevTools und OpenScreenShot im Vergleich
+## DevTools und One Frame im Vergleich
 
-- **Start:** Die DevTools brauchen zwei Tastenkürzel und einen getippten Befehl. OpenScreenShot braucht einen Klick oder ein Tastenkürzel.
-- **Ergebnis:** Die DevTools speichern ein PNG. OpenScreenShot exportiert PNG, JPEG, WebP oder PDF oder kopiert das Bild.
-- **Bearbeitung:** Die DevTools haben keine. OpenScreenShot öffnet einen Editor mit Pfeilen, Text, Schrittnummern, Unschärfe und Zuschneiden.
-- **Installation:** Die DevTools sind schon in Chrome enthalten. OpenScreenShot ist eine MIT-lizenzierte Erweiterung, die Aufnahmen lokal verarbeitet.
+- **Start:** Die DevTools brauchen zwei Tastenkürzel und einen getippten Befehl. One Frame braucht einen Klick oder ein Tastenkürzel.
+- **Ergebnis:** Die DevTools speichern ein PNG. One Frame exportiert PNG, JPEG, WebP oder PDF oder kopiert das Bild.
+- **Bearbeitung:** Die DevTools haben keine. One Frame öffnet einen Editor mit Pfeilen, Text, Schrittnummern, Unschärfe und Zuschneiden.
+- **Installation:** Die DevTools sind schon in Chrome enthalten. One Frame ist eine MIT-lizenzierte Erweiterung, die Aufnahmen lokal verarbeitet.
 
 ## Was du nutzen solltest
 
 - Nutze die DevTools für ein einmaliges PNG einer normalen Seite auf einem Computer, auf dem du keine Erweiterungen hinzufügen kannst.
-- Nutze OpenScreenShot für Seiten, die einen inneren Bereich scrollen, Seiten mit fixierten Kopfzeilen und Aufnahmen, die du vor dem Teilen markieren willst, wie bei [Fehlerberichten](/de/use-cases/bug-reports/) oder beim [Design-Review](/de/use-cases/design-review/).
+- Nutze One Frame für Seiten, die einen inneren Bereich scrollen, Seiten mit fixierten Kopfzeilen und Aufnahmen, die du vor dem Teilen markieren willst, wie bei [Fehlerberichten](/de/use-cases/bug-reports/) oder beim [Design-Review](/de/use-cases/design-review/).
 - Beide funktionieren auch in Microsoft Edge; die [Edge-Anleitung](/de/full-page-screenshot/edge/) behandelt das eigene Screenshot-Tool von Edge.
 
 Schlägt eine Aufnahme auf einer Browserseite wie `chrome://settings` fehl, siehe [Support und bekannte Einschränkungen](/de/support/).

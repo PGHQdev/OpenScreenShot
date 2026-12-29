@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "Captura de página completa y grabador de pantalla - OpenScreenShot",
+    "message": "Captura de página completa y grabador de pantalla - One Frame",
     "description": "Extension name shown in Chrome UI."
   },
   "extNameFirefox": {
-    "message": "Captura de página completa - OpenScreenShot",
+    "message": "Captura de página completa - One Frame",
     "description": "Extension name in the Firefox build, which takes screenshots only and has no recorder."
   },
   "extDesc": {
@@ -116,11 +116,11 @@
     "description": "One-time editor note after the update that made a toolbar click capture the full page."
   },
   "setupPinTitle": {
-    "message": "Fija OpenScreenShot",
+    "message": "Fija One Frame",
     "description": "Popup: nudge to pin the extension, shown while it is not on the toolbar."
   },
   "setupPinSub": {
-    "message": "Haz clic en el 🧩 de arriba y luego en el 📌 junto a OpenScreenShot.",
+    "message": "Haz clic en el 🧩 de arriba y luego en el 📌 junto a One Frame.",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
   "editorCopyIdle": {

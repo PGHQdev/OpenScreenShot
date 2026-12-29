@@ -1,6 +1,6 @@
 # Mozilla listing copy
 
-**Name:** Full Page Screenshot - OpenScreenShot
+**Name:** Full Page Screenshot - One Frame
 
 **Summary:** Capture full pages, visible areas, a selected region or one page element. Annotate and export images or PDFs. Open source, with local processing and no account.
 

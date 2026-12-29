@@ -7,7 +7,7 @@
     },
     {
       "q": "Does it work on chrome:// and extension pages?",
-      "a": "<p>No. Browser settings, extension pages, and browser stores are restricted. OpenScreenShot shows an error when a page cannot be captured. Use it on regular web pages.</p>",
+      "a": "<p>No. Browser settings, extension pages, and browser stores are restricted. One Frame shows an error when a page cannot be captured. Use it on regular web pages.</p>",
       "home": true
     },
     {

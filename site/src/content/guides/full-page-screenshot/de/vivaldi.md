@@ -1,11 +1,11 @@
 ---
 title: So nimmst du in Vivaldi einen Ganzseiten-Screenshot auf
-description: Nimm mit dem Capture-Tool von Vivaldi eine ganze Seite als PNG oder JPEG auf, kenne die 30.000-Pixel-Grenze und nutze OpenScreenShot aus dem Chrome Web Store.
+description: Nimm mit dem Capture-Tool von Vivaldi eine ganze Seite als PNG oder JPEG auf, kenne die 30.000-Pixel-Grenze und nutze One Frame aus dem Chrome Web Store.
 order: 7
 published: 2026-10-09
 ---
 
-Vivaldi hat ein integriertes Capture-Tool. Klicke auf das Kamerasymbol in der Statusleiste, wähle **Full Page** („Ganze Seite“), wähle PNG, JPEG oder die Zwischenablage und klicke auf **Capture** („Aufnehmen“). Full-Page-Aufnahmen enden bei 30.000 Pixeln. OpenScreenShot funktioniert auch in Vivaldi: Vivaldi ist ein Chromium-Browser und installiert Erweiterungen aus dem Chrome Web Store.
+Vivaldi hat ein integriertes Capture-Tool. Klicke auf das Kamerasymbol in der Statusleiste, wähle **Full Page** („Ganze Seite“), wähle PNG, JPEG oder die Zwischenablage und klicke auf **Capture** („Aufnehmen“). Full-Page-Aufnahmen enden bei 30.000 Pixeln. One Frame funktioniert auch in Vivaldi: Vivaldi ist ein Chromium-Browser und installiert Erweiterungen aus dem Chrome Web Store.
 
 ## Integrierte Methode
 
@@ -29,12 +29,12 @@ Vivaldi kann eine Aufnahme auch in eine neue Notiz im Notizen-Panel umwandeln, m
 - **Innere Scroll-Container.** Entwickler berichten, dass Ganzseiten-Aufnahmen in Chromium, Firefox und WebKit nur eine Bildschirmhöhe eines Bereichs zeigen, der in einer Hülle mit fester Höhe scrollt. Vivaldi dokumentiert sein Verhalten hier nicht, also prüfe Web-Apps und Dokumentationsseiten mit scrollendem Inhaltsbereich.
 - **Anmerkungen.** Vivaldi dokumentiert keine Zeichen- oder Anmerkungswerkzeuge für Aufnahmen. Um Pfeile oder Text hinzuzufügen, öffne die Datei in einer anderen App.
 
-## Mit OpenScreenShot
+## Mit One Frame
 
-OpenScreenShot scrollt die Seite Viewport für Viewport und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen werden einmal oben aufgenommen, und Seiten, die ein inneres Element scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
+One Frame scrollt die Seite Viewport für Viewport und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen werden einmal oben aufgenommen, und Seiten, die ein inneres Element scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
 
-1. Öffne den [OpenScreenShot-Eintrag](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Vivaldi und füge die Erweiterung hinzu. Vivaldi beschreibt Installationen aus dem Chrome Web Store in seiner [Hilfe zu Erweiterungen](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
-2. Hefte das OpenScreenShot-Symbol an die Symbolleiste an.
+1. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Vivaldi und füge die Erweiterung hinzu. Vivaldi beschreibt Installationen aus dem Chrome Web Store in seiner [Hilfe zu Erweiterungen](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
+2. Hefte das One Frame-Symbol an die Symbolleiste an.
 3. Öffne die Seite und klicke auf das Symbol oder drücke `Ctrl+Shift+S` (`⌘⇧S` auf macOS). Mit den Standardeinstellungen startet eine Ganzseiten-Aufnahme, und das Ergebnis öffnet sich im Editor.
 4. Prüfe den Anfang, das Ende und jede fixierte Navigation.
 5. Klicke auf **Bild speichern** und wähle PNG, JPEG, WebP oder PDF, oder klicke auf **Kopieren**.
@@ -44,7 +44,7 @@ OpenScreenShot scrollt die Seite Viewport für Viewport und setzt die Teile zu e
 ## Was du nutzen solltest
 
 - Nutze das Capture-Tool von Vivaldi für ein PNG oder JPEG einer Seite unter 30.000 Pixeln, besonders wenn du die Aufnahme mit ihrer URL in einer Notiz haben willst.
-- Nutze OpenScreenShot für längere Seiten, Seiten, die einen inneren Bereich scrollen, oder Aufnahmen, die du markieren oder als PDF speichern willst, wie bei [Hilfedokumenten und Tutorials](/de/use-cases/documentation/) oder beim [Design-Review](/de/use-cases/design-review/).
+- Nutze One Frame für längere Seiten, Seiten, die einen inneren Bereich scrollen, oder Aufnahmen, die du markieren oder als PDF speichern willst, wie bei [Hilfedokumenten und Tutorials](/de/use-cases/documentation/) oder beim [Design-Review](/de/use-cases/design-review/).
 - Lege ein Vivaldi-Tastenkürzel fest, wenn du oft aufnimmst und keine Anmerkungen brauchst.
 
 Die [Opera-Anleitung](/de/full-page-screenshot/opera/) und die [Brave-Anleitung](/de/full-page-screenshot/brave/) behandeln andere Chromium-Browser mit eigenen Aufnahme-Tools. Für Seiten, die Erweiterungen blockieren, etwa Browsereinstellungen, siehe [Support und bekannte Einschränkungen](/de/support/).

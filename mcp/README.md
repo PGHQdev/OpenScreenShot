@@ -236,7 +236,7 @@ Each capture starts a fresh headless browser with an empty profile.
   the network is quiet (`networkidle2`), for up to 30 seconds.
 
 For signed-in pages, annotations, or PDF export, use the
-[OpenScreenShot browser extension](https://openscreenshot.app) for Chrome and Firefox.
+[One Frame browser extension](https://openscreenshot.app) for Chrome and Firefox.
 
 ## OpenScreenShot Cloud (optional)
 
@@ -312,7 +312,7 @@ remote MCP URL:
 
 With `--cloud` or `cloud: true`, the URL and the options go to OpenScreenShot Cloud, and the
 page renders on Cloud servers. Read the [Cloud privacy policy](https://cloud.openscreenshot.app/privacy).
-Local mode sends nothing to OpenScreenShot.
+Local mode sends nothing to One Frame.
 
 The [Cloud API docs](https://cloud.openscreenshot.app/docs) have every option.
 
@@ -350,7 +350,7 @@ has no extra wait option yet.
 ## Privacy and security
 
 - In local mode, everything runs on your machine. The package sends no telemetry and calls no
-  OpenScreenShot server. It calls OpenScreenShot Cloud only for `auth login`, `--cloud`, or
+  One Frame server. It calls OpenScreenShot Cloud only for `auth login`, `--cloud`, or
   `cloud: true`.
 - In MCP mode, your client receives the image. If the client uses a hosted model, it may
   send the image to that model's provider. Use `redact` to cover data before the image
@@ -374,4 +374,4 @@ has no extra wait option yet.
 - Source: [`mcp/` in PGHQdev/OpenScreenShot](https://github.com/PGHQdev/OpenScreenShot/tree/main/mcp)
 - Browser extension: [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)
 
-MIT © OpenScreenShot @PGHQdev
+MIT © One Frame @PGHQdev

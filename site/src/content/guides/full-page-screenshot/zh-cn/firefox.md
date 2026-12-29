@@ -1,11 +1,11 @@
 ---
 title: 如何在 Firefox 中截取整页截图
-description: 用 Firefox 内置的 Screenshots 工具或 :screenshot 命令截取整个页面，了解尺寸上限，并使用 OpenScreenShot 附加组件。
+description: 用 Firefox 内置的 Screenshots 工具或 :screenshot 命令截取整个页面，了解尺寸上限，并使用 One Frame 附加组件。
 order: 3
 published: 2026-10-09
 ---
 
-Firefox 内置 Screenshots（截图）工具。按 `Ctrl+Shift+S`（macOS 上为 `Cmd+Shift+S`），选择 **Save full page**（保存整个页面），然后选择 **Download**（下载）保存 PNG，或选择 **Copy**（复制）把图片放到剪贴板。Firefox 版 OpenScreenShot 附加组件增加了一个编辑器，可添加箭头、文字和遮盖，并可导出为 PNG、JPEG、WebP 或 PDF。
+Firefox 内置 Screenshots（截图）工具。按 `Ctrl+Shift+S`（macOS 上为 `Cmd+Shift+S`），选择 **Save full page**（保存整个页面），然后选择 **Download**（下载）保存 PNG，或选择 **Copy**（复制）把图片放到剪贴板。Firefox 版 One Frame 附加组件增加了一个编辑器，可添加箭头、文字和遮盖，并可导出为 PNG、JPEG、WebP 或 PDF。
 
 ## 内置方法
 
@@ -29,22 +29,22 @@ Firefox DevTools 提供了第二种方式。打开 Web 控制台并输入 `:scre
 - **无限滚动**：随滚动不断加载更多内容的信息流没有真正的底部。截图只包含你开始截图之前已加载的内容。
 - **吸顶页头**：分享前请检查图片的顶部和中部，看页头是否缺失、重复或位置错误。
 
-## 使用 OpenScreenShot
+## 使用 One Frame
 
-Firefox 版 OpenScreenShot 只能截图，标签页录屏在 Chrome 版中。它的整页模式滚动页面，分段截取，再把各部分拼接成一张图片，固定页头只在顶部放置一次。滚动内部元素而非窗口的页面也能正常截取。
+Firefox 版 One Frame 只能截图，标签页录屏在 Chrome 版中。它的整页模式滚动页面，分段截取，再把各部分拼接成一张图片，固定页头只在顶部放置一次。滚动内部元素而非窗口的页面也能正常截取。
 
-1. [从 Firefox Add-ons 安装 OpenScreenShot](https://addons.mozilla.org/firefox/addon/openscreenshot/)，并把它的图标固定到工具栏。
+1. [从 Firefox Add-ons 安装 One Frame](https://addons.mozilla.org/firefox/addon/openscreenshot/)，并把它的图标固定到工具栏。
 2. 打开页面并滚动一遍，让懒加载的图片加载，然后回到顶部。
-3. 点击 OpenScreenShot 图标；如果打开了模式菜单，请选择**整页**。
+3. 点击 One Frame 图标；如果打开了模式菜单，请选择**整页**。
 4. 在编辑器中检查结果，尤其是顶部、底部以及所有吸顶导航。
 5. 点击**保存图片**并选择 PNG、JPEG、WebP 或 PDF，或点击**复制**。
 
-Firefox 把 `Ctrl+Shift+S` 用于它自己的 Screenshots 工具，因此要使用 OpenScreenShot 时，请点击工具栏图标。[截图模式参考](/zh-cn/docs/#modes)介绍了各个模式，[导出参考](/zh-cn/docs/#export)介绍了格式和缩放比例。
+Firefox 把 `Ctrl+Shift+S` 用于它自己的 Screenshots 工具，因此要使用 One Frame 时，请点击工具栏图标。[截图模式参考](/zh-cn/docs/#modes)介绍了各个模式，[导出参考](/zh-cn/docs/#export)介绍了格式和缩放比例。
 
 ## 如何选择
 
 - 对于为整个窗口滚动且不超过尺寸上限的页面，如需快速生成 PNG，请使用 Firefox Screenshots。
 - 如果你已经在使用 Web 控制台，请使用 `:screenshot --fullpage` 命令。
-- 对于滚动内部面板的页面，以及需要标注或保存为 PDF 的截图，请使用 OpenScreenShot，例如[错误报告](/zh-cn/use-cases/bug-reports/)或[保存页面副本](/zh-cn/use-cases/archive-web-pages/)。
+- 对于滚动内部面板的页面，以及需要标注或保存为 PDF 的截图，请使用 One Frame，例如[错误报告](/zh-cn/use-cases/bug-reports/)或[保存页面副本](/zh-cn/use-cases/archive-web-pages/)。
 
-[Chrome 指南](/zh-cn/full-page-screenshot/chrome/)和 [Edge 指南](/zh-cn/full-page-screenshot/edge/)介绍了在 Chromium 浏览器中完成同样的任务，OpenScreenShot 在这些浏览器中还可以录制标签页。对于 Firefox 设置等阻止扩展的页面，请参阅[支持与已知限制](/zh-cn/support/)。
+[Chrome 指南](/zh-cn/full-page-screenshot/chrome/)和 [Edge 指南](/zh-cn/full-page-screenshot/edge/)介绍了在 Chromium 浏览器中完成同样的任务，One Frame 在这些浏览器中还可以录制标签页。对于 Firefox 设置等阻止扩展的页面，请参阅[支持与已知限制](/zh-cn/support/)。

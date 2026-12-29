@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "Captura de página inteira e gravador de tela - OpenScreenShot",
+    "message": "Captura de página inteira e gravador de tela - One Frame",
     "description": "Extension name shown in Chrome UI."
   },
   "extNameFirefox": {
-    "message": "Captura de página inteira - OpenScreenShot",
+    "message": "Captura de página inteira - One Frame",
     "description": "Extension name in the Firefox build, which takes screenshots only and has no recorder."
   },
   "extDesc": {
@@ -772,11 +772,11 @@
     "description": "Setup page: one-line assurance under the trust pills."
   },
   "setupPinTitle": {
-    "message": "Fixe o OpenScreenShot",
+    "message": "Fixe o One Frame",
     "description": "Popup: nudge to pin the extension, shown while it is not on the toolbar."
   },
   "setupPinSub": {
-    "message": "Clique no 🧩 ali em cima e depois no 📌 ao lado do OpenScreenShot.",
+    "message": "Clique no 🧩 ali em cima e depois no 📌 ao lado do One Frame.",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
   "setupFromRecord": {
@@ -1750,7 +1750,7 @@
     "description": "Editor: heading shown over the empty-state overlay."
   },
   "editorCaptureHint": {
-    "message": "Capture uma página com o OpenScreenShot e ela abre aqui.",
+    "message": "Capture uma página com o One Frame e ela abre aqui.",
     "description": "Editor: empty-state body text."
   },
   "editorDropHint": {
@@ -1762,7 +1762,7 @@
     "description": "Editor: empty-state button that opens the popup."
   },
   "editorOpenExtensionIcon": {
-    "message": "Clique no ícone do OpenScreenShot na barra de ferramentas.",
+    "message": "Clique no ícone do One Frame na barra de ferramentas.",
     "description": "Editor: empty-state fallback text shown when openPopup() fails."
   },
   "editorReplaceImage": {
@@ -2114,7 +2114,7 @@
     }
   },
   "editorPinWindowTitle": {
-    "message": "Captura fixada (atualiza enquanto você edita) — OpenScreenShot",
+    "message": "Captura fixada (atualiza enquanto você edita) — One Frame",
     "description": "Editor: the pinned floating window’s document title."
   },
   "editorPinnedCaptureAlt": {
@@ -2571,7 +2571,7 @@
     "description": "Toolbar popup shown on browser-restricted pages."
   },
   "restrictedInstructions": {
-    "message": "Abra a página de exemplo e clique no ícone do OpenScreenShot nessa nova aba.",
+    "message": "Abra a página de exemplo e clique no ícone do One Frame nessa nova aba.",
     "description": "Toolbar popup shown on browser-restricted pages."
   },
   "restrictedSample": {
@@ -2598,7 +2598,7 @@
     "message": "Help diagnose this capture error"
   },
   "captureReportBody": {
-    "message": "Review the details, then send an anonymous error report to help improve OpenScreenShot."
+    "message": "Review the details, then send an anonymous error report to help improve One Frame."
   },
   "captureReportDetails": {
     "message": "Technical details (optional)"
@@ -2666,11 +2666,11 @@
     "description": "Recording control tab: camera preview placeholder while the camera opens."
   },
   "ctlCameraBlocked": {
-    "message": "A câmera está bloqueada para o OpenScreenShot. A gravação continua sem ela.",
+    "message": "A câmera está bloqueada para o One Frame. A gravação continua sem ela.",
     "description": "Recording control tab: camera preview placeholder when the camera is blocked or missing."
   },
   "ctlMicBlocked": {
-    "message": "O microfone está bloqueado para o OpenScreenShot. A gravação continua sem ele.",
+    "message": "O microfone está bloqueado para o One Frame. A gravação continua sem ele.",
     "description": "Recording control tab: note when the microphone is blocked or missing."
   },
   "ctlFixPermissions": {
@@ -2720,7 +2720,7 @@
     "description": "Recording control tab: button that switches to the tab being recorded."
   },
   "ctlNoTarget": {
-    "message": "Abra esta página pelo ícone do OpenScreenShot na barra de ferramentas, na aba que você quer gravar.",
+    "message": "Abra esta página pelo ícone do One Frame na barra de ferramentas, na aba que você quer gravar.",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
   },
   "captureReportIncludePage": {

@@ -5,13 +5,13 @@ order: 5
 published: 2026-10-09
 ---
 
-To keep a visual copy of a web page, capture it with **Full Page** and save it as a PNG or a PDF with the date and site in the filename. OpenScreenShot scrolls the page, stitches the parts into one image, and saves the file on your computer. A screenshot records how the page looked on your screen; it is not proof that the page was authentic or unchanged.
+To keep a visual copy of a web page, capture it with **Full Page** and save it as a PNG or a PDF with the date and site in the filename. One Frame scrolls the page, stitches the parts into one image, and saves the file on your computer. A screenshot records how the page looked on your screen; it is not proof that the page was authentic or unchanged.
 
 ## Save a copy of a page step by step
 
 1. Open **Settings** from the popup or the toolbar icon’s right-click menu. Set **Filename template** to a pattern with `{date}` and `{domain}`, for example `Archive/{domain}/{date}_{title}`.
 2. Open the page. Scroll through it once so lazy-loaded images and comments load, then return to the top.
-3. Click the OpenScreenShot icon. With the default settings, this starts a **Full Page** capture and opens the result in the **Editor**.
+3. Click the One Frame icon. With the default settings, this starts a **Full Page** capture and opens the result in the **Editor**.
 4. Check the top, the bottom, and any section that loads as you scroll.
 5. Click **Save image**. In the **Export** dialog, choose **PNG** or **PDF**, check the filename, and click **Export**.
 
@@ -49,6 +49,6 @@ A full-page capture also misses content that the page never rendered: collapsed 
 
 ## Where the copies are stored
 
-OpenScreenShot processes captures in your browser and stores them in local storage on your device. It does not upload them to a server. Exported files go to your downloads folder. They stay on your computer until you share or upload them, and the service you upload to has its own storage rules. See the [privacy policy](/privacy/) for details.
+One Frame processes captures in your browser and stores them in local storage on your device. It does not upload them to a server. Exported files go to your downloads folder. They stay on your computer until you share or upload them, and the service you upload to has its own storage rules. See the [privacy policy](/privacy/) for details.
 
 The [settings reference](/docs/#settings) covers the filename template. To mark up a capture for colleagues, see [capturing a page for design review](/use-cases/design-review/).

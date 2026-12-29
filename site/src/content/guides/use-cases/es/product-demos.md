@@ -5,7 +5,7 @@ order: 6
 published: 2026-10-09
 ---
 
-Para grabar una demostración breve de un producto desde una pestaña del navegador, usa **Grabar** en la extensión de OpenScreenShot para Chrome. Elige la pestaña entera o una parte, activa el micrófono, el audio de la pestaña o la webcam, y graba la demostración. Después, el editor añade un zoom en cada clic, te permite recortar la toma y exporta un MP4. La versión para Firefox solo admite capturas de pantalla y no tiene grabadora.
+Para grabar una demostración breve de un producto desde una pestaña del navegador, usa **Grabar** en la extensión de One Frame para Chrome. Elige la pestaña entera o una parte, activa el micrófono, el audio de la pestaña o la webcam, y graba la demostración. Después, el editor añade un zoom en cada clic, te permite recortar la toma y exporta un MP4. La versión para Firefox solo admite capturas de pantalla y no tiene grabadora.
 
 ## Grabar una demostración paso a paso
 
@@ -14,7 +14,7 @@ Para grabar una demostración breve de un producto desde una pestaña del navega
 3. Haz clic en **Grabar** en el menú. La pestaña de grabación se abre junto a tu página. La primera vez, Chrome pide una sola vez permiso para capturar la pestaña.
 4. Activa **Mic**, **Audio** o **Webcam** según lo necesites, y acepta la solicitud de permiso de tu navegador.
 5. Deja **Pestaña completa**, o arrastra sobre la imagen de tu página para grabar solo una parte.
-6. Haz clic en **Empezar a grabar**. OpenScreenShot cambia a tu página. Haz la demostración a un ritmo constante, con clics deliberados.
+6. Haz clic en **Empezar a grabar**. One Frame cambia a tu página. Haz la demostración a un ritmo constante, con clics deliberados.
 7. Pulsa `Alt+Shift+X` para detener la grabación, o vuelve a la pestaña de grabación y haz clic en **Detener**. El editor de grabaciones se abre en la misma pestaña.
 8. Ajusta los zooms, recorta el inicio y el final, y haz clic en **Exportar MP4**.
 

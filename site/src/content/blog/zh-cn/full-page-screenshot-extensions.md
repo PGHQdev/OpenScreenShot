@@ -1,6 +1,6 @@
 ---
 title: 整页截图扩展对比（2026）
-description: 从价格、源代码、权限、标注、PDF 和录屏对比 OpenScreenShot、GoFullPage 等 6 款扩展，并介绍浏览器内置工具。
+description: 从价格、源代码、权限、标注、PDF 和录屏对比 One Frame、GoFullPage 等 6 款扩展，并介绍浏览器内置工具。
 audience: everyday
 order: 7
 published: 2026-10-09
@@ -8,13 +8,13 @@ published: 2026-10-09
 
 如果你只是偶尔需要整页截图，Chrome DevTools、Microsoft Edge 和 Firefox 的内置工具无需安装就能截取整个页面。如果你经常截取页面，下面这些扩展在以下方面各不相同：哪些功能免费、安装时请求哪些网站访问权限、能否录制视频，以及源代码是否公开。每一节都说明了该工具适合谁。
 
-OpenScreenShot 是我们的产品，我们也列出了其他工具更合适的情况。所有事实截至 2026 年 10 月 9 日，来自商店页面、扩展清单和厂商页面，链接附在各节中。本页比较功能，不对工具排名。
+One Frame 是我们的产品，我们也列出了其他工具更合适的情况。所有事实截至 2026 年 10 月 9 日，来自商店页面、扩展清单和厂商页面，链接附在各节中。本页比较功能，不对工具排名。
 
 ## 工具一览
 
 | 工具                  | 价格                                  | 开源                        | 安装时访问所有网站 | 标注免费？                         | PDF                         | 录屏                 |
 | --------------------- | ------------------------------------- | --------------------------- | ------------------ | ---------------------------------- | --------------------------- | -------------------- |
-| OpenScreenShot        | 免费                                  | 是，MIT                     | 否                 | 是                                 | 是                          | 仅标签页，Chrome 版  |
+| One Frame             | 免费                                  | 是，MIT                     | 否                 | 是                                 | 是                          | 仅标签页，Chrome 版  |
 | GoFullPage            | 免费；Premium 每年 $12                | 否                          | 否                 | 否，需 Premium                     | 是；智能分页需 Premium      | 否                   |
 | FullPage Capture      | 免费；Pro 每年 $19                    | 否                          | 是                 | 是                                 | 是；可搜索 PDF 需 Pro       | 否                   |
 | Awesome Screenshot    | 免费方案；付费方案每月 $5 起          | 无公开源代码                | 是                 | 基础工具；付费方案提供全部工具     | 是                          | 桌面、标签页、摄像头 |
@@ -26,9 +26,9 @@ OpenScreenShot 是我们的产品，我们也列出了其他工具更合适的�
 
 “安装时访问所有网站”是指扩展在你添加时请求访问每个网站的主机权限。Chrome 会把这项请求显示为“Read and change all your data on all websites”（读取和更改您在所有网站上的所有数据）。
 
-## OpenScreenShot
+## One Frame
 
-[OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 免费，没有付费层级，并以 MIT 许可证在 [GitHub 上公开源代码](https://github.com/pghqdev/OpenScreenShot)。它已上架 Chrome 应用商店 和 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)。点击一次工具栏图标即可开始整页截图；可见区域、选定区域和元素模式在右键菜单和键盘快捷键中。见[截图模式](/zh-cn/docs/#modes)。
+[One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 免费，没有付费层级，并以 MIT 许可证在 [GitHub 上公开源代码](https://github.com/pghqdev/OpenScreenShot)。它已上架 Chrome 应用商店 和 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)。点击一次工具栏图标即可开始整页截图；可见区域、选定区域和元素模式在右键菜单和键盘快捷键中。见[截图模式](/zh-cn/docs/#modes)。
 
 编辑器包含形状、箭头、文字、步骤编号、带不透明填充的模糊、Spotlight（聚光）、裁剪和 Cut（裁切）。导出格式为 PNG、JPEG、WebP 或 PDF，PDF 可为单页、适配 A4 或 Letter，或拆分为多页。它在安装时不请求任何主机权限。Chrome 版可以[录制标签页](/zh-cn/docs/#record)并导出为 MP4 或 WebM；第一次录制时，Chrome 会请求标签页捕获权限。Firefox 版只能截图。
 
@@ -90,11 +90,11 @@ Safari、Brave、Opera、Vivaldi 和 Arc 请参阅[各浏览器指南](/zh-cn/fu
 ## 该选哪一个
 
 - **只截一个页面、就在今天、无需安装：** 你浏览器的内置工具。
-- **免费标注和 PDF、安装时不访问所有网站、源代码可读：** OpenScreenShot。
+- **免费标注和 PDF、安装时不访问所有网站、源代码可读：** One Frame。
 - **一键截图、不需要标注：** GoFullPage 的免费版。
 - **可搜索 PDF 或批量截图：** FullPage Capture Pro 或 FireShot Pro。
 - **为团队提供分享链接和桌面录制：** Awesome Screenshot 或 FuseBase Pro。
 - **截取桌面应用：** 使用桌面工具；见[适用于各平台的开源截图工具](/zh-cn/blog/open-source-screenshot-tools/)。
 - **通过脚本或 CI 截图：** 见[面向开发者的网站截图工具](/zh-cn/blog/website-screenshot-tools-for-developers/)。
 
-所有这些工具在处理无限滚动的信息流和延迟加载的图片时都可能遇到困难；[Chrome 整页截图指南](/zh-cn/blog/full-page-screenshot-chrome/)说明了如何检查截图。如需并排对比 OpenScreenShot、GoFullPage 和 FullPage Capture，请参阅[对比页面](/zh-cn/compare/)。
+所有这些工具在处理无限滚动的信息流和延迟加载的图片时都可能遇到困难；[Chrome 整页截图指南](/zh-cn/blog/full-page-screenshot-chrome/)说明了如何检查截图。如需并排对比 One Frame、GoFullPage 和 FullPage Capture，请参阅[对比页面](/zh-cn/compare/)。

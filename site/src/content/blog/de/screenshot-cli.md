@@ -1,13 +1,13 @@
 ---
 title: Website-Screenshots über die Kommandozeile aufnehmen
-description: Speichere PNG-Screenshots mit der OpenScreenShot-CLI mit festem Viewport, als Ganzseiten-Aufnahme oder als Binärausgabe nach stdout.
+description: Speichere PNG-Screenshots mit der One Frame-CLI mit festem Viewport, als Ganzseiten-Aufnahme oder als Binärausgabe nach stdout.
 audience: developers
 order: 4
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-Die OpenScreenShot-CLI nimmt eine Webseite als PNG auf und nutzt dafür einen lokal installierten Chrome-kompatiblen Browser. Sie ist ein von der Browsererweiterung getrenntes Paket. Wenn Node.js, pnpm und Chrome installiert sind, führe aus:
+Die One Frame-CLI nimmt eine Webseite als PNG auf und nutzt dafür einen lokal installierten Chrome-kompatiblen Browser. Sie ist ein von der Browsererweiterung getrenntes Paket. Wenn Node.js, pnpm und Chrome installiert sind, führe aus:
 
 ```sh
 pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
@@ -76,7 +76,7 @@ Mit `--cloud` akzeptiert `--format` die Werte `png`, `jpeg`, `webp`, `pdf`, `htm
 
 Die Flags zum Schwärzen funktionieren auch mit `--cloud`. Der Cloud-Server zeichnet die schwarzen Kästen, bevor er das Bild zurückgibt. Das Schwärzen braucht PNG als Ausgabe, und ein Selektor ohne Treffer lässt die Aufnahme ohne Bild fehlschlagen.
 
-Im Cloud-Modus gehen die URL und die Optionen an OpenScreenShot Cloud, und die Seite wird auf dessen Servern gerendert; siehe die [Datenschutzerklärung von Cloud](https://cloud.openscreenshot.app/privacy). Der lokale Modus sendet nichts an OpenScreenShot. Der kostenlose Plan bietet 100 Aufnahmen pro Monat ohne Kreditkarte, und fehlgeschlagene Aufnahmen sind kostenlos. Die [Preisseite](https://cloud.openscreenshot.app/pricing) listet die weiteren Pläne, und die [API-Dokumentation](https://cloud.openscreenshot.app/docs) beschreibt jede Option.
+Im Cloud-Modus gehen die URL und die Optionen an OpenScreenShot Cloud, und die Seite wird auf dessen Servern gerendert; siehe die [Datenschutzerklärung von Cloud](https://cloud.openscreenshot.app/privacy). Der lokale Modus sendet nichts an One Frame. Der kostenlose Plan bietet 100 Aufnahmen pro Monat ohne Kreditkarte, und fehlgeschlagene Aufnahmen sind kostenlos. Die [Preisseite](https://cloud.openscreenshot.app/pricing) listet die weiteren Pläne, und die [API-Dokumentation](https://cloud.openscreenshot.app/docs) beschreibt jede Option.
 
 ## Häufige Fehler beheben
 

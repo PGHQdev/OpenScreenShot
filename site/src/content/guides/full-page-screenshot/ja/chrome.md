@@ -1,11 +1,11 @@
 ---
 title: 'Chrome でページ全体のスクリーンショットを撮る方法: DevTools か拡張機能か'
-description: Chrome DevTools の Capture full size screenshot コマンドの使い方と弱点を確認し、OpenScreenShot のキャプチャと比べます。
+description: Chrome DevTools の Capture full size screenshot コマンドの使い方と弱点を確認し、One Frame のキャプチャと比べます。
 order: 1
 published: 2026-10-09
 ---
 
-Chrome では拡張機能なしでページ全体のスクリーンショットを撮れますが、使えるのは DevTools からだけです。DevTools を開き、コマンド メニューを開いて `screenshot` と入力し、**Capture full size screenshot**（フルサイズのスクリーンショットをキャプチャ）を実行します。Chrome はページ全体を PNG ファイルとして保存します。Chrome の通常のメニューにはスクリーンショットの項目がありません。Google のヘルプでは、**Cast, save, and share**（キャスト、保存、共有）の下に Share、Send to your devices、Create QR code が挙げられています。注釈を付けたい、PDF で書き出したい、パネルの中でスクロールするページをキャプチャしたい場合は、OpenScreenShot をインストールしてアイコンをクリックします。
+Chrome では拡張機能なしでページ全体のスクリーンショットを撮れますが、使えるのは DevTools からだけです。DevTools を開き、コマンド メニューを開いて `screenshot` と入力し、**Capture full size screenshot**（フルサイズのスクリーンショットをキャプチャ）を実行します。Chrome はページ全体を PNG ファイルとして保存します。Chrome の通常のメニューにはスクリーンショットの項目がありません。Google のヘルプでは、**Cast, save, and share**（キャスト、保存、共有）の下に Share、Send to your devices、Create QR code が挙げられています。注釈を付けたい、PDF で書き出したい、パネルの中でスクロールするページをキャプチャしたい場合は、One Frame をインストールしてアイコンをクリックします。
 
 ## 標準機能による方法
 
@@ -27,28 +27,28 @@ Chrome では拡張機能なしでページ全体のスクリーンショット�
 - **遅延読み込み。** `loading="lazy"` が指定された画像やフレームは、その近くまでスクロールしたときにだけ読み込まれます。コマンドを実行する前にページを最後までスクロールしてください。そうしないと、画像の一部が空白のまま残ることがあります。
 - **内側のスクロール コンテナ。** Chromium はページ自体のスクロール サイズからキャプチャのサイズを決めます。高さが固定された枠の中でパネルがスクロールするページ（たとえば、コンテンツ欄がスクロールするウェブアプリやドキュメント サイト）では、そのパネルの 1 画面分の高さしか写りません。
 
-## OpenScreenShot を使う場合
+## One Frame を使う場合
 
-OpenScreenShot はページをビューポート単位でスクロールし、各部分をキャプチャして 1 枚の画像につなぎ合わせます。固定ヘッダーは最初の部分でキャプチャし、最上部に 1 回だけ配置します。ウィンドウの代わりに内側の要素がスクロールするページにも対応しています。高さが 32,000 デバイス ピクセルを超えるページは、最大 6 枚の画像として保存されます。
+One Frame はページをビューポート単位でスクロールし、各部分をキャプチャして 1 枚の画像につなぎ合わせます。固定ヘッダーは最初の部分でキャプチャし、最上部に 1 回だけ配置します。ウィンドウの代わりに内側の要素がスクロールするページにも対応しています。高さが 32,000 デバイス ピクセルを超えるページは、最大 6 枚の画像として保存されます。
 
-1. [Chrome ウェブストア から OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) をインストールし、アイコンをツールバーに固定します。
+1. [Chrome ウェブストア から One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) をインストールし、アイコンをツールバーに固定します。
 2. ページを開いてアイコンをクリックするか、`Ctrl+Shift+S`（macOS では `⌘⇧S`）を押します。
 3. エディタで結果を確認します。特に先頭、末尾、固定されたナビゲーションを確認してください。
 4. **画像を保存**をクリックし、PNG、JPEG、WebP、PDF のいずれかを選びます。その横の**コピー**と **PDF** は 1 回のクリックで完了します。
 
 キャプチャではなくメニューが開いた場合は、**ページ全体**を選びます。この動作は**ワンクリック Express モード**の設定で切り替えます。[Chrome でページ全体のスクリーンショットを撮るガイド](/ja/blog/full-page-screenshot-chrome/)では、セクションが欠ける場合や繰り返される場合も含めて、拡張機能の使い方を順に説明しています。すべてのオプションは[キャプチャ モードのリファレンス](/ja/docs/#modes)と[書き出しのリファレンス](/ja/docs/#export)で確認できます。
 
-## DevTools と OpenScreenShot の比較
+## DevTools と One Frame の比較
 
-- **開始:** DevTools では 2 つのショートカットとコマンドの入力が必要です。OpenScreenShot では 1 回のクリックか 1 つのショートカットで済みます。
-- **出力:** DevTools は PNG を保存します。OpenScreenShot は PNG、JPEG、WebP、PDF で書き出すか、画像をコピーします。
-- **編集:** DevTools には編集機能がありません。OpenScreenShot は、矢印、テキスト、手順番号、ぼかし、切り抜きを備えたエディタを開きます。
-- **インストール:** DevTools は Chrome に最初から入っています。OpenScreenShot は MIT ライセンスの拡張機能で、キャプチャをローカルで処理します。
+- **開始:** DevTools では 2 つのショートカットとコマンドの入力が必要です。One Frame では 1 回のクリックか 1 つのショートカットで済みます。
+- **出力:** DevTools は PNG を保存します。One Frame は PNG、JPEG、WebP、PDF で書き出すか、画像をコピーします。
+- **編集:** DevTools には編集機能がありません。One Frame は、矢印、テキスト、手順番号、ぼかし、切り抜きを備えたエディタを開きます。
+- **インストール:** DevTools は Chrome に最初から入っています。One Frame は MIT ライセンスの拡張機能で、キャプチャをローカルで処理します。
 
 ## どちらを使うか
 
 - 拡張機能を追加できないコンピューターで、普通のページの PNG を 1 回だけ撮る場合は DevTools を使います。
-- 内側のパネルがスクロールするページ、固定ヘッダーのあるページ、共有前に注釈を付けたいキャプチャには OpenScreenShot を使います。たとえば[バグ報告](/ja/use-cases/bug-reports/)や[デザイン レビュー](/ja/use-cases/design-review/)です。
+- 内側のパネルがスクロールするページ、固定ヘッダーのあるページ、共有前に注釈を付けたいキャプチャには One Frame を使います。たとえば[バグ報告](/ja/use-cases/bug-reports/)や[デザイン レビュー](/ja/use-cases/design-review/)です。
 - どちらも Microsoft Edge で使えます。Edge 独自のスクリーンショット ツールについては [Edge のガイド](/ja/full-page-screenshot/edge/)で説明しています。
 
 `chrome://settings` などのブラウザのページでキャプチャに失敗する場合は、[サポートと既知の制限事項](/ja/support/)を参照してください。

@@ -1,12 +1,12 @@
 ---
 title: Come fare uno screenshot a pagina intera in Microsoft Edge
-description: Cattura un’intera pagina con lo strumento Screenshot integrato di Edge o il comando dei DevTools, conosci i limiti e usa OpenScreenShot dal Chrome Web Store.
+description: Cattura un’intera pagina con lo strumento Screenshot integrato di Edge o il comando dei DevTools, conosci i limiti e usa One Frame dal Chrome Web Store.
 order: 2
 published: 2026-10-09
 updated: 2026-10-20
 ---
 
-Per fare uno screenshot a pagina intera in Microsoft Edge, premi `Ctrl+Shift+S` e seleziona **Capture full page** (cattura pagina intera). Edge cattura la pagina dall’alto in basso, quindi non devi scorrere. Si apre un’anteprima con strumenti di disegno, e copi l’immagine o la salvi sul tuo dispositivo. Lo strumento prima si chiamava Web capture. OpenScreenShot funziona anche in Edge quando vuoi un’immagine a pagina intera da annotare ed esportare come PNG, JPEG, WebP o PDF: Edge è un browser Chromium e lo installa dal Chrome Web Store dopo che hai consentito le estensioni di altri store.
+Per fare uno screenshot a pagina intera in Microsoft Edge, premi `Ctrl+Shift+S` e seleziona **Capture full page** (cattura pagina intera). Edge cattura la pagina dall’alto in basso, quindi non devi scorrere. Si apre un’anteprima con strumenti di disegno, e copi l’immagine o la salvi sul tuo dispositivo. Lo strumento prima si chiamava Web capture. One Frame funziona anche in Edge quando vuoi un’immagine a pagina intera da annotare ed esportare come PNG, JPEG, WebP o PDF: Edge è un browser Chromium e lo installa dal Chrome Web Store dopo che hai consentito le estensioni di altri store.
 
 ## Metodo integrato
 
@@ -30,22 +30,22 @@ Edge ha anche la cattura dei DevTools di Chromium. Apri i DevTools, attiva l’e
 - **Caricamento differito.** Le immagini contrassegnate con `loading="lazy"` si caricano solo quando scorri vicino a esse. Scorri la pagina prima di catturarla, altrimenti parti dell’immagine possono restare vuote.
 - **Intestazioni fisse.** Uno strumento di cattura che scorre e unisce più parti ripete ogni elemento che resta sullo schermo. Controlla se un’intestazione compare più di una volta lungo l’immagine.
 
-## Con OpenScreenShot
+## Con One Frame
 
-OpenScreenShot scorre la pagina, la cattura in parti e unisce le parti in un’unica immagine. Le intestazioni fisse vengono catturate una sola volta in cima, e funzionano anche le pagine che fanno scorrere un elemento interno. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
+One Frame scorre la pagina, la cattura in parti e unisce le parti in un’unica immagine. Le intestazioni fisse vengono catturate una sola volta in cima, e funzionano anche le pagine che fanno scorrere un elemento interno. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
 
-1. Apri la [scheda di OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Edge. Quando Edge lo chiede, seleziona **Allow extensions from other stores** (consenti estensioni da altri store), poi aggiungi l’estensione. Microsoft spiega questo passaggio nella sua [guida alle estensioni](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
-2. Fissa l’icona di OpenScreenShot alla barra degli strumenti.
+1. Apri la [scheda di One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Edge. Quando Edge lo chiede, seleziona **Allow extensions from other stores** (consenti estensioni da altri store), poi aggiungi l’estensione. Microsoft spiega questo passaggio nella sua [guida alle estensioni](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
+2. Fissa l’icona di One Frame alla barra degli strumenti.
 3. Apri la pagina e clicca l’icona. Con le impostazioni predefinite parte una cattura a pagina intera e il risultato si apre nell’editor.
 4. Controlla la parte iniziale, la parte finale e ogni sezione che si carica durante lo scorrimento.
 5. Clicca **Salva immagine** e scegli PNG, JPEG, WebP o PDF, oppure clicca **Copia**.
 
-La scorciatoia per la pagina intera di OpenScreenShot è `Ctrl+Shift+S`, gli stessi tasti dello strumento Screenshot di Edge. Se i tasti aprono lo strumento di Edge, clicca invece l’icona, oppure imposta un tasto diverso con il link **Scorciatoie** nel menu di cattura. Il [riferimento delle modalità di cattura](/it/docs/#modes) elenca le altre modalità.
+La scorciatoia per la pagina intera di One Frame è `Ctrl+Shift+S`, gli stessi tasti dello strumento Screenshot di Edge. Se i tasti aprono lo strumento di Edge, clicca invece l’icona, oppure imposta un tasto diverso con il link **Scorciatoie** nel menu di cattura. Il [riferimento delle modalità di cattura](/it/docs/#modes) elenca le altre modalità.
 
 ## Quale usare
 
 - Usa lo strumento Screenshot di Edge per una cattura rapida con qualche segno a penna, su una pagina che fa scorrere l’intera finestra.
-- Usa OpenScreenShot quando una pagina fa scorrere un pannello interno, quando ti serve l’esportazione in PDF, JPEG o WebP, oppure quando ti servono numeri di passo e oscuramento pieno, come nella [documentazione di aiuto e nei tutorial](/it/use-cases/documentation/) o nelle [risposte di assistenza](/it/use-cases/customer-support/).
+- Usa One Frame quando una pagina fa scorrere un pannello interno, quando ti serve l’esportazione in PDF, JPEG o WebP, oppure quando ti servono numeri di passo e oscuramento pieno, come nella [documentazione di aiuto e nei tutorial](/it/use-cases/documentation/) o nelle [risposte di assistenza](/it/use-cases/customer-support/).
 - Usa la cattura dei DevTools quando l’amministratore ha disattivato lo strumento Screenshot e non puoi installare estensioni.
 
-Il [riferimento dell’esportazione](/it/docs/#export) descrive formati di file e scala. Per le pagine che OpenScreenShot non può catturare, come le impostazioni del browser, consulta [assistenza e limitazioni note](/it/support/).
+Il [riferimento dell’esportazione](/it/docs/#export) descrive formati di file e scala. Per le pagine che One Frame non può catturare, come le impostazioni del browser, consulta [assistenza e limitazioni note](/it/support/).

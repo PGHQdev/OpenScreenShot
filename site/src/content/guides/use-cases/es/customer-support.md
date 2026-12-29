@@ -5,12 +5,12 @@ order: 7
 published: 2026-10-09
 ---
 
-Para responder un ticket de soporte con una captura, captura la pantalla que el cliente necesita ver, numera los pasos que debe seguir, oculta los datos del cliente y pega la imagen en tu respuesta. En OpenScreenShot, la acción **Portapapeles** copia una captura sin abrir el editor, y las insignias de **Número de paso** muestran el orden de los clics. Para marcar una captura que te envió un cliente, pégala o suéltala en el **Editor**.
+Para responder un ticket de soporte con una captura, captura la pantalla que el cliente necesita ver, numera los pasos que debe seguir, oculta los datos del cliente y pega la imagen en tu respuesta. En One Frame, la acción **Portapapeles** copia una captura sin abrir el editor, y las insignias de **Número de paso** muestran el orden de los clics. Para marcar una captura que te envió un cliente, pégala o suéltala en el **Editor**.
 
 ## Responder con una captura anotada paso a paso
 
 1. Abre la pantalla de tu producto que responde a la pregunta, por ejemplo una página de ajustes.
-2. Haz clic derecho en la página, abre el submenú **OpenScreenShot** y elige **Región** o **Capturar elemento**. Deja suficiente interfaz para que el cliente encuentre el mismo sitio.
+2. Haz clic derecho en la página, abre el submenú **One Frame** y elige **Región** o **Capturar elemento**. Deja suficiente interfaz para que el cliente encuentre el mismo sitio.
 3. En el **Editor**, añade un **Número de paso** (`S`) en cada control, en el orden en que el cliente hace clic en ellos.
 4. Selecciona **Desenfocar** (`B`), elige **Sólido** en **Ocultación** y cubre los nombres, las direcciones de correo, los números de pedido y los ID de cuenta.
 5. Haz clic en **Copiar**, o pulsa `Ctrl+C` (`⌘C` en macOS).

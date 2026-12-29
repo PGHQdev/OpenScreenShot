@@ -8,13 +8,13 @@ published: 2026-10-09
 
 If you need a full-page screenshot only now and then, the tools built into Chrome DevTools, Microsoft Edge, and Firefox capture a whole page with no install. If you capture pages often, the extensions below differ in what is free, what site access they ask for at install, whether they record video, and whether their source is public. Each section says who the tool suits.
 
-OpenScreenShot is our product, and we list the cases where another tool fits better. All facts are as of 9 October 2026 and come from store listings, extension manifests, and vendor pages, linked in each section. This page compares features and does not rank the tools.
+One Frame is our product, and we list the cases where another tool fits better. All facts are as of 9 October 2026 and come from store listings, extension manifests, and vendor pages, linked in each section. This page compares features and does not rank the tools.
 
 ## The tools at a glance
 
 | Tool                  | Price                                  | Open source                      | All-sites access at install | Annotation free?                         | PDF                                  | Recording              |
 | --------------------- | -------------------------------------- | -------------------------------- | --------------------------- | ---------------------------------------- | ------------------------------------ | ---------------------- |
-| OpenScreenShot        | Free                                   | Yes, MIT                         | No                          | Yes                                      | Yes                                  | Tab only, Chrome build |
+| One Frame             | Free                                   | Yes, MIT                         | No                          | Yes                                      | Yes                                  | Tab only, Chrome build |
 | GoFullPage            | Free; Premium $12 a year               | No                               | No                          | No, Premium                              | Yes; smart page splitting is Premium | No                     |
 | FullPage Capture      | Free; Pro $19 a year                   | No                               | Yes                         | Yes                                      | Yes; searchable PDF is Pro           | No                     |
 | Awesome Screenshot    | Free plan; paid from $5 a month        | No public source                 | Yes                         | Basic tools; all tools on paid plans     | Yes                                  | Desktop, tab, camera   |
@@ -26,9 +26,9 @@ OpenScreenShot is our product, and we list the cases where another tool fits bet
 
 “All-sites access at install” means the extension asks for host access to every website when you add it. Chrome shows that request as “Read and change all your data on all websites.”
 
-## OpenScreenShot
+## One Frame
 
-[OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) is free, has no paid tier, and publishes its [source on GitHub](https://github.com/pghqdev/OpenScreenShot) under the MIT license. It is in the Chrome Web Store and [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). One click on the toolbar icon starts a full-page capture; visible area, selected region, and element modes are on the right-click menu and keyboard shortcuts. See the [capture modes](/docs/#modes).
+[One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) is free, has no paid tier, and publishes its [source on GitHub](https://github.com/pghqdev/OpenScreenShot) under the MIT license. It is in the Chrome Web Store and [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). One click on the toolbar icon starts a full-page capture; visible area, selected region, and element modes are on the right-click menu and keyboard shortcuts. See the [capture modes](/docs/#modes).
 
 The editor includes shapes, arrows, text, step numbers, blur with an opaque fill, spotlight, crop, and cut. Export is PNG, JPEG, WebP, or PDF as one page, fit to A4 or Letter, or split across pages. It asks for no host access at install. The Chrome build can [record a tab](/docs/#record) to MP4 or WebM; Chrome asks for tab capture the first time you record. The Firefox build takes screenshots only.
 
@@ -90,11 +90,11 @@ For Safari, Brave, Opera, Vivaldi, and Arc, see the [per-browser guides](/full-p
 ## Which one to pick
 
 - **One page, today, no install:** the built-in tool in your browser.
-- **Free markup and PDF, no all-sites access at install, readable source:** OpenScreenShot.
+- **Free markup and PDF, no all-sites access at install, readable source:** One Frame.
 - **One-click capture with no markup:** GoFullPage’s free version.
 - **Searchable PDF or batch capture:** FullPage Capture Pro or FireShot Pro.
 - **Share links and desktop recording for a team:** Awesome Screenshot or FuseBase Pro.
 - **Screenshots of desktop apps:** a desktop tool; see [open-source screenshot tools for every platform](/blog/open-source-screenshot-tools/).
 - **Screenshots from a script or CI:** see [website screenshot tools for developers](/blog/website-screenshot-tools-for-developers/).
 
-All these tools can struggle with infinite feeds and lazy-loaded images; the [Chrome full-page guide](/blog/full-page-screenshot-chrome/) explains how to check a capture. For a side-by-side of OpenScreenShot, GoFullPage, and FullPage Capture, see the [comparison page](/compare/).
+All these tools can struggle with infinite feeds and lazy-loaded images; the [Chrome full-page guide](/blog/full-page-screenshot-chrome/) explains how to check a capture. For a side-by-side of One Frame, GoFullPage, and FullPage Capture, see the [comparison page](/compare/).

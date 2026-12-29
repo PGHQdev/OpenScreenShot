@@ -1,20 +1,20 @@
 ---
 title: How to take a full-page screenshot in Chrome
-description: Capture an entire scrolling webpage with OpenScreenShot, check the result, and export it as an image or PDF.
+description: Capture an entire scrolling webpage with One Frame, check the result, and export it as an image or PDF.
 audience: everyday
 order: 1
 published: 2026-09-18
 updated: 2026-10-09
 ---
 
-To take a full-page screenshot with OpenScreenShot, open the webpage and click the extension’s toolbar icon. With the default settings, capture starts immediately and the finished image opens in the editor. The extension scrolls the page and stitches the captured sections into one image.
+To take a full-page screenshot with One Frame, open the webpage and click the extension’s toolbar icon. With the default settings, capture starts immediately and the finished image opens in the editor. The extension scrolls the page and stitches the captured sections into one image.
 
 ## Capture the page step by step
 
-1. Install [OpenScreenShot from the Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) and pin its icon to the toolbar.
+1. Install [One Frame from the Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) and pin its icon to the toolbar.
 2. Open the page you want to capture. Dismiss any banners or dialogs you do not want in the image.
 3. Wait for the content you need to load. For pages with lazy-loaded images, scroll through the relevant content before starting.
-4. Click the OpenScreenShot icon. Leave the tab in place while the capture completes.
+4. Click the One Frame icon. Leave the tab in place while the capture completes.
 5. Inspect the image in the editor, especially the first and last sections and any sticky navigation.
 6. Click **Save image** and choose PNG, JPEG, WebP, or PDF in the **Export** dialog.
 
@@ -32,7 +32,7 @@ If clicking the icon opens the mode picker instead, select **Full Page**. The **
 
 A full-page screenshot records a page as it is rendered. It is not an export of everything a website could eventually load. Infinite feeds, virtualized lists, moving content, and embedded scroll areas can make that distinction visible.
 
-OpenScreenShot handles sticky headers and nested scrollers, but a page that replaces its content as it scrolls can still produce an incomplete result. Let the page settle, load the relevant section, then retry. For an endlessly growing feed, capture the important region instead. Browser-internal pages and other protected surfaces may block extension capture; see [support and known limitations](/support/).
+One Frame handles sticky headers and nested scrollers, but a page that replaces its content as it scrolls can still produce an incomplete result. Let the page settle, load the relevant section, then retry. For an endlessly growing feed, capture the important region instead. Browser-internal pages and other protected surfaces may block extension capture; see [support and known limitations](/support/).
 
 ## Choose an export that fits the destination
 

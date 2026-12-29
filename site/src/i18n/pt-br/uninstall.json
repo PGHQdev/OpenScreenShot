@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "Antes de você ir — OpenScreenShot",
+    "title": "Antes de você ir — One Frame",
     "description": "Sua avaliação ajuda outras pessoas a conhecê-lo. Seu feedback nos ajuda a melhorá-lo."
   },
-  "heading": "Obrigado por experimentar o OpenScreenShot.",
+  "heading": "Obrigado por experimentar o One Frame.",
   "lead": "Sua avaliação ajuda outras pessoas a conhecê-lo. Seu feedback nos ajuda a melhorá-lo.",
   "broken": {
     "heading": "O que podemos melhorar?",
@@ -12,7 +12,7 @@
     "contactLabel": "Seu e-mail, se quiser uma resposta (opcional)",
     "cta": "Enviar feedback",
     "failed": "Não deu para enviar. Escreva para",
-    "thanks": "Obrigado pelo feedback. Ele nos ajuda a melhorar o OpenScreenShot.",
+    "thanks": "Obrigado pelo feedback. Ele nos ajuda a melhorar o One Frame.",
     "replyToggle": "Quer uma resposta?"
   }
 }

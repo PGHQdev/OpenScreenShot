@@ -660,7 +660,7 @@ async function handleStart(
     await chrome.tabs.update(tabId, { active: true }).catch(() => {});
     await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
   } catch (err) {
-    console.error('[OpenScreenShot] recording start failed', err);
+    console.error('[One Frame] recording start failed', err);
     if (mounted) await unmountOverlay(tabId);
     // The session row was already written when this threw (a navigating tab
     // fails `execInTab`, for one), and a row left at status 'recording' with
@@ -827,7 +827,7 @@ async function retainFailedSession(
     }
     return true;
   } catch (err) {
-    console.error('[OpenScreenShot] retaining the failed session failed', err);
+    console.error('[One Frame] retaining the failed session failed', err);
     return false;
   }
 }
@@ -871,7 +871,7 @@ async function discardRun(
       await deleteSession(sessionId);
     }
   } catch (err) {
-    console.error('[OpenScreenShot] discarding the abandoned start failed', err);
+    console.error('[One Frame] discarding the abandoned start failed', err);
   }
 }
 
@@ -1030,7 +1030,7 @@ async function handleQuery(sendResponse: (state: RecState) => void): Promise<voi
       camDenied: !!state.camDenied,
     });
   } catch (err) {
-    console.error('[OpenScreenShot] REC_QUERY failed', err);
+    console.error('[One Frame] REC_QUERY failed', err);
     // The reply below is a guess, not an answer: a live recording would be
     // reported as idle. Whoever asked has to know the state is untrustworthy.
     void reportFailure('query-failed');
@@ -1161,7 +1161,7 @@ async function handleEngineWriteFailed(
 }
 
 async function handleEngineError(sessionId: string, message: string): Promise<void> {
-  console.error('[OpenScreenShot] recording engine error', message);
+  console.error('[One Frame] recording engine error', message);
   resolveStartPending();
   const state = await getRecState();
   // Only the live session's own error may tear anything down. A late error

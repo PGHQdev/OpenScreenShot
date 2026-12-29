@@ -1,11 +1,11 @@
 ---
 title: Come fare uno screenshot a pagina intera in Brave
-description: Attiva il pulsante screenshot nella barra degli strumenti di Brave, cattura una pagina intera in PNG, vedi i limiti e usa OpenScreenShot dal Chrome Web Store.
+description: Attiva il pulsante screenshot nella barra degli strumenti di Brave, cattura una pagina intera in PNG, vedi i limiti e usa One Frame dal Chrome Web Store.
 order: 5
 published: 2026-10-09
 ---
 
-Brave 1.94 e versioni successive hanno uno strumento screenshot integrato. Attiva il pulsante screenshot in `brave://settings/appearance`, cliccalo e seleziona **Full page** (pagina intera). In Brave 1.96 e versioni successive si apre un’anteprima in cui scarichi un PNG o copi l’immagine. OpenScreenShot funziona anche in Brave: Brave è un browser Chromium e installa le estensioni dal Chrome Web Store.
+Brave 1.94 e versioni successive hanno uno strumento screenshot integrato. Attiva il pulsante screenshot in `brave://settings/appearance`, cliccalo e seleziona **Full page** (pagina intera). In Brave 1.96 e versioni successive si apre un’anteprima in cui scarichi un PNG o copi l’immagine. One Frame funziona anche in Brave: Brave è un browser Chromium e installa le estensioni dal Chrome Web Store.
 
 ## Metodo integrato
 
@@ -29,22 +29,22 @@ L’anteprima offre **Download** e **Copy to clipboard**. Per aggiungere frecce 
 - **Contenitori di scorrimento interni.** Chromium dimensiona la cattura in base alla dimensione di scorrimento della pagina stessa. Quando una pagina fa scorrere un pannello dentro una struttura ad altezza fissa, la cattura mostra solo un’altezza di schermo di quel pannello.
 - **Scorrimento infinito.** Un feed che continua a caricare non ha una vera fine. La cattura contiene solo ciò che si è caricato prima dell’avvio.
 
-## Con OpenScreenShot
+## Con One Frame
 
-OpenScreenShot scorre la pagina una schermata alla volta e unisce le parti in un’unica immagine. Le intestazioni fisse vengono catturate una sola volta in cima, e funzionano anche le pagine che fanno scorrere un elemento interno. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
+One Frame scorre la pagina una schermata alla volta e unisce le parti in un’unica immagine. Le intestazioni fisse vengono catturate una sola volta in cima, e funzionano anche le pagine che fanno scorrere un elemento interno. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
 
-1. Apri la [scheda di OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Brave e aggiungi l’estensione. Brave spiega le installazioni dal Chrome Web Store in [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
-2. Fissa l’icona di OpenScreenShot alla barra degli strumenti.
+1. Apri la [scheda di One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Brave e aggiungi l’estensione. Brave spiega le installazioni dal Chrome Web Store in [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
+2. Fissa l’icona di One Frame alla barra degli strumenti.
 3. Apri la pagina e clicca l’icona. Con le impostazioni predefinite parte una cattura a pagina intera e il risultato si apre nell’editor.
 4. Controlla la parte iniziale, la parte finale e ogni barra di navigazione fissa.
 5. Clicca **Salva immagine** e scegli PNG, JPEG, WebP o PDF, oppure clicca **Copia**.
 
-La scorciatoia per la pagina intera di OpenScreenShot è `Ctrl+Shift+S` (`⌘⇧S` su macOS), gli stessi tasti dello strumento screenshot di Brave. Se i tasti aprono lo strumento di Brave, clicca invece l’icona, oppure imposta un tasto diverso con il link **Scorciatoie** nel menu di cattura. Se l’icona apre un menu, seleziona **Pagina intera**; l’impostazione **Modalità Express con un clic** controlla questo comportamento.
+La scorciatoia per la pagina intera di One Frame è `Ctrl+Shift+S` (`⌘⇧S` su macOS), gli stessi tasti dello strumento screenshot di Brave. Se i tasti aprono lo strumento di Brave, clicca invece l’icona, oppure imposta un tasto diverso con il link **Scorciatoie** nel menu di cattura. Se l’icona apre un menu, seleziona **Pagina intera**; l’impostazione **Modalità Express con un clic** controlla questo comportamento.
 
 ## Quale usare
 
 - Usa il pulsante **Full page** di Brave per un PNG rapido di una pagina che fa scorrere l’intera finestra.
-- Usa OpenScreenShot per le pagine che fanno scorrere un pannello interno, per l’esportazione in PDF, JPEG o WebP, o per annotare e oscurare prima di condividere, come nelle [segnalazioni di bug](/it/use-cases/bug-reports/).
-- Usa il pannello **Beautify** di OpenScreenShot quando la cattura va in un post: aggiunge spaziatura, angoli arrotondati, un’ombra e uno sfondo. Consulta [screenshot per i social media](/it/use-cases/social-media/).
+- Usa One Frame per le pagine che fanno scorrere un pannello interno, per l’esportazione in PDF, JPEG o WebP, o per annotare e oscurare prima di condividere, come nelle [segnalazioni di bug](/it/use-cases/bug-reports/).
+- Usa il pannello **Beautify** di One Frame quando la cattura va in un post: aggiunge spaziatura, angoli arrotondati, un’ombra e uno sfondo. Consulta [screenshot per i social media](/it/use-cases/social-media/).
 
 Il [riferimento delle modalità di cattura](/it/docs/#modes) e il [riferimento dell’esportazione](/it/docs/#export) elencano ogni opzione. La [guida per Chrome](/it/full-page-screenshot/chrome/) tratta la cattura dei DevTools, presente anche in Brave. Per le pagine che bloccano le estensioni, come le impostazioni del browser, consulta [assistenza e limitazioni note](/it/support/).

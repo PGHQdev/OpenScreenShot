@@ -1,11 +1,11 @@
 ---
 title: 如何在 Arc 中截取整页截图
-description: 在 macOS 上用 Arc 的 Capture Full Page 命令保存 PNG，了解其未说明之处，从 Chrome 应用商店 安装 OpenScreenShot。
+description: 在 macOS 上用 Arc 的 Capture Full Page 命令保存 PNG，了解其未说明之处，从 Chrome 应用商店 安装 One Frame。
 order: 8
 published: 2026-10-09
 ---
 
-macOS 版 Arc 有一个 **Capture Full Page**（截取整页）命令。按 `Cmd+T` 打开命令栏，输入 `Capture Full Page` 并选中它。Arc 会把整个页面的 PNG 下载到你的默认下载位置。Arc 的帮助文档只为 macOS 说明了这个命令。OpenScreenShot 同样可在 Arc 中使用：Arc 是 Chromium 浏览器，可以从 Chrome 应用商店 安装扩展。
+macOS 版 Arc 有一个 **Capture Full Page**（截取整页）命令。按 `Cmd+T` 打开命令栏，输入 `Capture Full Page` 并选中它。Arc 会把整个页面的 PNG 下载到你的默认下载位置。Arc 的帮助文档只为 macOS 说明了这个命令。One Frame 同样可在 Arc 中使用：Arc 是 Chromium 浏览器，可以从 Chrome 应用商店 安装扩展。
 
 ## 内置方法
 
@@ -28,22 +28,22 @@ Arc 在 [How to take full page screen captures in Arc](https://resources.arc.net
 - **内部滚动容器**：有开发者反映，Chromium、Firefox 和 WebKit 中的整页截图，对于在固定高度外壳内滚动的面板，只显示一屏高度。请检查带有滚动内容窗格的网页应用和文档网站。
 - **无限滚动**：持续加载的信息流没有真正的底部。截图只包含你开始截图之前已加载的内容。
 
-## 使用 OpenScreenShot
+## 使用 One Frame
 
-OpenScreenShot 逐个视口滚动页面，并把各部分拼接成一张图片。固定页头只在顶部截取一次，滚动内部元素的页面也能正常截取。高度超过 32,000 设备像素的页面最多保存为六张图片。
+One Frame 逐个视口滚动页面，并把各部分拼接成一张图片。固定页头只在顶部截取一次，滚动内部元素的页面也能正常截取。高度超过 32,000 设备像素的页面最多保存为六张图片。
 
-1. 在 Arc 中打开 [OpenScreenShot 商店页面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)并添加扩展。Arc 在 [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open) 中介绍了如何从 Chrome 应用商店 安装。
-2. 固定 OpenScreenShot 图标。
+1. 在 Arc 中打开 [One Frame 商店页面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)并添加扩展。Arc 在 [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open) 中介绍了如何从 Chrome 应用商店 安装。
+2. 固定 One Frame 图标。
 3. 打开页面并点击图标，或按 `⌘⇧S`。在默认设置下，整页截图立即开始，结果在编辑器中打开。
 4. 检查顶部、底部以及所有吸顶导航。
 5. 点击**保存图片**并选择 PNG、JPEG、WebP 或 PDF，或点击**复制**。
 
-如果点击图标打开的是菜单，请选择**整页**；这由**一键 Express 模式**设置控制。要在 OpenScreenShot 中为截图添加样式，请在编辑器中打开 **Beautify** 面板：它可添加内边距、圆角、阴影，以及渐变、纯色或透明背景，边框会进入每次导出。[截图模式参考](/zh-cn/docs/#modes)和[导出参考](/zh-cn/docs/#export)列出了所有选项。
+如果点击图标打开的是菜单，请选择**整页**；这由**一键 Express 模式**设置控制。要在 One Frame 中为截图添加样式，请在编辑器中打开 **Beautify** 面板：它可添加内边距、圆角、阴影，以及渐变、纯色或透明背景，边框会进入每次导出。[截图模式参考](/zh-cn/docs/#modes)和[导出参考](/zh-cn/docs/#export)列出了所有选项。
 
 ## 如何选择
 
 - 在 macOS 上，如需为整个窗口滚动的页面快速生成 PNG，请使用 Arc 的 **Capture Full Page**。
-- 对于滚动内部面板的页面，或者你想标注、遮盖或将截图保存为 PDF 时，请使用 OpenScreenShot，例如[设计评审](/zh-cn/use-cases/design-review/)。
-- 如需自定义内边距和背景的带样式图片，请使用 OpenScreenShot 的 **Beautify** 面板，例如[社交媒体截图](/zh-cn/use-cases/social-media/)。
+- 对于滚动内部面板的页面，或者你想标注、遮盖或将截图保存为 PDF 时，请使用 One Frame，例如[设计评审](/zh-cn/use-cases/design-review/)。
+- 如需自定义内边距和背景的带样式图片，请使用 One Frame 的 **Beautify** 面板，例如[社交媒体截图](/zh-cn/use-cases/social-media/)。
 
 [Chrome 指南](/zh-cn/full-page-screenshot/chrome/)比较了 Chrome 的 DevTools 截图和扩展，[Brave 指南](/zh-cn/full-page-screenshot/brave/)介绍了另一款带内置工具的 Chromium 浏览器。对于浏览器设置等阻止扩展的页面，请参阅[支持与已知限制](/zh-cn/support/)。

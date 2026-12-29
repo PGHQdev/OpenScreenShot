@@ -1,6 +1,6 @@
-# Contributing to OpenScreenShot
+# Contributing to One Frame
 
-Thanks for your interest in contributing! 🎉 OpenScreenShot is an open-source Chrome extension and we welcome bug reports, feature ideas, and pull requests.
+Thanks for your interest in contributing! 🎉 One Frame is an open-source Chrome extension and we welcome bug reports, feature ideas, and pull requests.
 
 ## Getting set up
 

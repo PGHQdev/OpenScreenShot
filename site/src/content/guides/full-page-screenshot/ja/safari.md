@@ -5,7 +5,7 @@ order: 4
 published: 2026-10-09
 ---
 
-Mac の Safari には、ページ全体のスクリーンショットを撮るコマンドがありません。標準機能でいちばん近いのは PDF です。**File**（ファイル）> **Print**（プリント）を選び、ダイアログの下部にある **PDF** をクリックしてファイルを保存します。画像ファイルが必要な場合は、Safari の Web インスペクタでページの要素を 1 つキャプチャできます。OpenScreenShot には Safari 版がありません。Safari は Mac App Store から Safari Web Extensions をインストールする仕組みで、Chrome ウェブストア や Firefox アドオンのパッケージはインストールできません。Mac では、Chrome、Firefox、Edge などのブラウザで OpenScreenShot を使えます。
+Mac の Safari には、ページ全体のスクリーンショットを撮るコマンドがありません。標準機能でいちばん近いのは PDF です。**File**（ファイル）> **Print**（プリント）を選び、ダイアログの下部にある **PDF** をクリックしてファイルを保存します。画像ファイルが必要な場合は、Safari の Web インスペクタでページの要素を 1 つキャプチャできます。One Frame には Safari 版がありません。Safari は Mac App Store から Safari Web Extensions をインストールする仕組みで、Chrome ウェブストア や Firefox アドオンのパッケージはインストールできません。Mac では、Chrome、Firefox、Edge などのブラウザで One Frame を使えます。
 
 ## 標準機能による方法
 
@@ -36,11 +36,11 @@ Apple はこの方法を [Print or create a PDF of a webpage in Safari](https://
 - **内側のスクロール コンテナ。** 開発者の報告によると、Safari のエンジンである WebKit で自動化されたページ全体のキャプチャを行うと、高さが固定された枠の中でパネルがスクロールするページでは 1 画面分の高さしか写りません。そのように作られたページは注意して確認してください。
 - **固定ヘッダー。** 結果を見て、ヘッダーが欠けていないか、繰り返されていないか、ずれていないかを確認してください。
 
-## OpenScreenShot を使う場合
+## One Frame を使う場合
 
-OpenScreenShot は Safari では使えません。同じ Mac に Chrome、Firefox、Edge、Brave、Opera、Vivaldi、Arc のいずれかがある場合は、そのブラウザでページを開いて拡張機能を使ってください。Chrome とほかの Chromium ブラウザでは [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) から、Firefox では [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) からインストールします。
+One Frame は Safari では使えません。同じ Mac に Chrome、Firefox、Edge、Brave、Opera、Vivaldi、Arc のいずれかがある場合は、そのブラウザでページを開いて拡張機能を使ってください。Chrome とほかの Chromium ブラウザでは [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) から、Firefox では [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) からインストールします。
 
-1. 別のブラウザに OpenScreenShot をインストールし、アイコンをツールバーに固定します。
+1. 別のブラウザに One Frame をインストールし、アイコンをツールバーに固定します。
 2. ページを開いてアイコンをクリックします。Chrome では `⌘⇧S` でもページ全体のキャプチャが始まります。
 3. エディタで結果を確認します。
 4. **画像を保存**をクリックし、PNG、JPEG、WebP、PDF のいずれかを選びます。
@@ -51,6 +51,6 @@ OpenScreenShot は Safari では使えません。同じ Mac に Chrome、Firefo
 
 - 記事や領収書のページを読める形で残すには、Safari で **File** > **Print** > **PDF** を使います。
 - カードやグラフなど、ページの一部の画像には Web インスペクタの **Capture Screenshot** を使います。
-- 注釈を付けられるページ全体の画像や、画面上の見た目どおりのページの PDF が必要な場合は、Mac の別のブラウザで OpenScreenShot を使います。PDF のレイアウトの比較は[スクリーンショットを PDF にするガイド](/ja/blog/save-screenshot-as-pdf/)で、名前の付け方と保存については[ページの見た目をコピーとして保存する方法](/ja/use-cases/archive-web-pages/)で説明しています。
+- 注釈を付けられるページ全体の画像や、画面上の見た目どおりのページの PDF が必要な場合は、Mac の別のブラウザで One Frame を使います。PDF のレイアウトの比較は[スクリーンショットを PDF にするガイド](/ja/blog/save-screenshot-as-pdf/)で、名前の付け方と保存については[ページの見た目をコピーとして保存する方法](/ja/use-cases/archive-web-pages/)で説明しています。
 
 そのほかの質問については、[サポートと既知の制限事項](/ja/support/)を参照してください。

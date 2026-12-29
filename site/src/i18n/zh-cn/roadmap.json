@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "路线图 — OpenScreenShot",
-    "description": "OpenScreenShot 路线图——这款开源 Chrome / Firefox 截图扩展计划中的功能与想法。一切保持 100% 本地：没有服务器，没有账号。"
+    "title": "路线图 — One Frame",
+    "description": "One Frame 路线图——这款开源 Chrome / Firefox 截图扩展计划中的功能与想法。一切保持 100% 本地：没有服务器，没有账号。"
   },
   "doc": {
     "label": "已发布与探索中",
@@ -129,7 +129,7 @@
         {
           "name": "截取桌面窗口或整个屏幕",
           "status": "out",
-          "note": "它需要 <code>desktopCapture</code> 权限，会在安装时增加“捕获屏幕内容”的警告，并在每次截图时弹出 Chrome 的选择器。OpenScreenShot 的 <code>host_permissions</code> 是空的，保持这一点比这个功能更有价值。"
+          "note": "它需要 <code>desktopCapture</code> 权限，会在安装时增加“捕获屏幕内容”的警告，并在每次截图时弹出 Chrome 的选择器。One Frame 的 <code>host_permissions</code> 是空的，保持这一点比这个功能更有价值。"
         }
       ]
     }

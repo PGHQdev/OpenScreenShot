@@ -1,11 +1,11 @@
 ---
 title: Come fare uno screenshot a pagina intera in Arc
-description: Esegui il comando Capture Full Page di Arc su macOS per salvare un PNG, scopri cosa Arc non documenta e usa OpenScreenShot dal Chrome Web Store.
+description: Esegui il comando Capture Full Page di Arc su macOS per salvare un PNG, scopri cosa Arc non documenta e usa One Frame dal Chrome Web Store.
 order: 8
 published: 2026-10-09
 ---
 
-Arc per macOS ha un comando **Capture Full Page** (cattura pagina intera). Premi `Cmd+T` per aprire la Command Bar, digita `Capture Full Page` e selezionalo. Arc scarica un PNG dell’intera pagina nella posizione di download predefinita. La guida di Arc documenta questo comando solo per macOS. OpenScreenShot funziona anche in Arc: Arc è un browser Chromium e installa le estensioni dal Chrome Web Store.
+Arc per macOS ha un comando **Capture Full Page** (cattura pagina intera). Premi `Cmd+T` per aprire la Command Bar, digita `Capture Full Page` e selezionalo. Arc scarica un PNG dell’intera pagina nella posizione di download predefinita. La guida di Arc documenta questo comando solo per macOS. One Frame funziona anche in Arc: Arc è un browser Chromium e installa le estensioni dal Chrome Web Store.
 
 ## Metodo integrato
 
@@ -28,22 +28,22 @@ Per uno screenshot con stile, attiva la [Developer Mode](https://resources.arc.n
 - **Contenitori di scorrimento interni.** Alcuni sviluppatori segnalano che le catture a pagina intera in Chromium, Firefox e WebKit mostrano solo un’altezza di schermo di un pannello che scorre dentro una struttura ad altezza fissa. Controlla le web app e i siti di documentazione con un riquadro dei contenuti scorrevole.
 - **Scorrimento infinito.** Un feed che continua a caricare non ha una vera fine. La cattura contiene solo ciò che si è caricato prima dell’avvio.
 
-## Con OpenScreenShot
+## Con One Frame
 
-OpenScreenShot scorre la pagina una schermata alla volta e unisce le parti in un’unica immagine. Le intestazioni fisse vengono catturate una sola volta in cima, e funzionano anche le pagine che fanno scorrere un elemento interno. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
+One Frame scorre la pagina una schermata alla volta e unisce le parti in un’unica immagine. Le intestazioni fisse vengono catturate una sola volta in cima, e funzionano anche le pagine che fanno scorrere un elemento interno. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
 
-1. Apri la [scheda di OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Arc e aggiungi l’estensione. Arc descrive le installazioni dal Chrome Web Store in [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
-2. Fissa l’icona di OpenScreenShot.
+1. Apri la [scheda di One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Arc e aggiungi l’estensione. Arc descrive le installazioni dal Chrome Web Store in [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
+2. Fissa l’icona di One Frame.
 3. Apri la pagina e clicca l’icona, oppure premi `⌘⇧S`. Con le impostazioni predefinite parte una cattura a pagina intera e il risultato si apre nell’editor.
 4. Controlla la parte iniziale, la parte finale e ogni barra di navigazione fissa.
 5. Clicca **Salva immagine** e scegli PNG, JPEG, WebP o PDF, oppure clicca **Copia**.
 
-Se l’icona apre un menu, seleziona **Pagina intera**; l’impostazione **Modalità Express con un clic** controlla questo comportamento. Per dare stile alla cattura in OpenScreenShot, apri il pannello **Beautify** nell’editor: aggiunge spaziatura, angoli arrotondati, un’ombra e uno sfondo sfumato, in tinta unita o trasparente, e la cornice arriva in ogni esportazione. Il [riferimento delle modalità di cattura](/it/docs/#modes) e il [riferimento dell’esportazione](/it/docs/#export) elencano ogni opzione.
+Se l’icona apre un menu, seleziona **Pagina intera**; l’impostazione **Modalità Express con un clic** controlla questo comportamento. Per dare stile alla cattura in One Frame, apri il pannello **Beautify** nell’editor: aggiunge spaziatura, angoli arrotondati, un’ombra e uno sfondo sfumato, in tinta unita o trasparente, e la cornice arriva in ogni esportazione. Il [riferimento delle modalità di cattura](/it/docs/#modes) e il [riferimento dell’esportazione](/it/docs/#export) elencano ogni opzione.
 
 ## Quale usare
 
 - Usa **Capture Full Page** in Arc su macOS per un PNG rapido di una pagina che fa scorrere l’intera finestra.
-- Usa OpenScreenShot sulle pagine che fanno scorrere un pannello interno, o quando vuoi annotare, oscurare o salvare la cattura in PDF, come nella [revisione del design](/it/use-cases/design-review/).
-- Usa il pannello **Beautify** di OpenScreenShot per un’immagine con stile, con spaziatura e sfondo a tua scelta, come negli [screenshot per i social media](/it/use-cases/social-media/).
+- Usa One Frame sulle pagine che fanno scorrere un pannello interno, o quando vuoi annotare, oscurare o salvare la cattura in PDF, come nella [revisione del design](/it/use-cases/design-review/).
+- Usa il pannello **Beautify** di One Frame per un’immagine con stile, con spaziatura e sfondo a tua scelta, come negli [screenshot per i social media](/it/use-cases/social-media/).
 
 La [guida per Chrome](/it/full-page-screenshot/chrome/) confronta la cattura dei DevTools di Chrome con l’estensione, e la [guida per Brave](/it/full-page-screenshot/brave/) tratta un altro browser Chromium con uno strumento integrato. Per le pagine che bloccano le estensioni, come le impostazioni del browser, consulta [assistenza e limitazioni note](/it/support/).

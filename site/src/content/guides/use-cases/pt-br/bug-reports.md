@@ -5,12 +5,12 @@ order: 1
 published: 2026-10-09
 ---
 
-Para um relatório de bug, capture só a parte da página que mostra o problema, marque o que está errado e oculte tudo o que for privado antes de colar a imagem na issue. No OpenScreenShot, use **Região selecionada** ou **Capturar elemento** para a captura, as ferramentas **Seta** e **Número do passo** para as marcações, e **Desfoque** com o preenchimento **Sólido** para ocultar dados. Coloque a URL, o navegador e os passos para reproduzir no texto da issue, porque a captura mostra o conteúdo da página sem a barra de endereços.
+Para um relatório de bug, capture só a parte da página que mostra o problema, marque o que está errado e oculte tudo o que for privado antes de colar a imagem na issue. No One Frame, use **Região selecionada** ou **Capturar elemento** para a captura, as ferramentas **Seta** e **Número do passo** para as marcações, e **Desfoque** com o preenchimento **Sólido** para ocultar dados. Coloque a URL, o navegador e os passos para reproduzir no texto da issue, porque a captura mostra o conteúdo da página sem a barra de endereços.
 
 ## Capturar e marcar um bug passo a passo
 
 1. Abra a página e leve-a ao estado com o problema. Feche os banners que escondem o problema.
-2. Clique com o botão direito na página, abra o submenu **OpenScreenShot** e escolha **Região selecionada** ou **Capturar elemento**. Com as configurações padrão, um clique no ícone da barra de ferramentas captura a página inteira.
+2. Clique com o botão direito na página, abra o submenu **One Frame** e escolha **Região selecionada** ou **Capturar elemento**. Com as configurações padrão, um clique no ícone da barra de ferramentas captura a página inteira.
 3. Para uma região, arraste um retângulo em volta do problema com interface suficiente ao redor para identificar onde ele está. Pressione `Enter` para confirmar. Para um elemento, passe o mouse até o cartão, a tabela ou o formulário que você quer ficar contornado, depois clique ou pressione `Enter`.
 4. No **Editor**, adicione uma **Seta** (`A`) no detalhe quebrado. Adicione um **Número do passo** (`S`) para cada ação quando o bug precisa de vários cliques para ser reproduzido.
 5. Selecione **Desfoque** (`B`), escolha **Sólido** em **Ocultação** e cubra tokens de acesso, endereços de e-mail, nomes de contas e nomes de hosts internos.

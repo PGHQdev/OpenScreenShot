@@ -1,11 +1,11 @@
 ---
 title: 如何在 Microsoft Edge 中截取整页截图
-description: 用 Edge 内置的 Screenshot 工具或 DevTools 命令截取整个页面，了解其局限，并从 Chrome 应用商店 安装 OpenScreenShot。
+description: 用 Edge 内置的 Screenshot 工具或 DevTools 命令截取整个页面，了解其局限，并从 Chrome 应用商店 安装 One Frame。
 order: 2
 published: 2026-10-09
 ---
 
-Microsoft Edge 内置 Screenshot（屏幕截图）工具，它以前名为 Web capture（网页捕获）。按 `Ctrl+Shift+S`，选择 **Capture full page**（捕获整页），然后复制截图或将其保存到你的设备。OpenScreenShot 同样可在 Edge 中使用：Edge 是 Chromium 浏览器，在你允许来自其他应用商店的扩展后，即可从 Chrome 应用商店 安装它。
+Microsoft Edge 内置 Screenshot（屏幕截图）工具，它以前名为 Web capture（网页捕获）。按 `Ctrl+Shift+S`，选择 **Capture full page**（捕获整页），然后复制截图或将其保存到你的设备。One Frame 同样可在 Edge 中使用：Edge 是 Chromium 浏览器，在你允许来自其他应用商店的扩展后，即可从 Chrome 应用商店 安装它。
 
 ## 内置方法
 
@@ -29,22 +29,22 @@ Edge 也有 Chromium 的 DevTools 截图功能。打开 DevTools，开启设备�
 - **懒加载**：标记为 `loading="lazy"` 的图片只在你滚动到附近时才加载。请先把页面滚动一遍再截图，否则图片中的部分区域可能是空白。
 - **吸顶页头**：滚动并拼接多个部分的截图工具会重复所有停留在屏幕上的元素。请检查图片中是否有页头出现了不止一次。
 
-## 使用 OpenScreenShot
+## 使用 One Frame
 
-OpenScreenShot 滚动页面，分段截取，再把各部分拼接成一张图片。固定页头只在顶部截取一次，滚动内部元素的页面也能正常截取。高度超过 32,000 设备像素的页面最多保存为六张图片。
+One Frame 滚动页面，分段截取，再把各部分拼接成一张图片。固定页头只在顶部截取一次，滚动内部元素的页面也能正常截取。高度超过 32,000 设备像素的页面最多保存为六张图片。
 
-1. 在 Edge 中打开 [OpenScreenShot 商店页面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)。Edge 询问时，选择 **Allow extensions from other stores**（允许来自其他应用商店的扩展），然后添加扩展。Microsoft 在其[扩展帮助](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)中说明了这一步。
-2. 把 OpenScreenShot 图标固定到工具栏。
+1. 在 Edge 中打开 [One Frame 商店页面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)。Edge 询问时，选择 **Allow extensions from other stores**（允许来自其他应用商店的扩展），然后添加扩展。Microsoft 在其[扩展帮助](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)中说明了这一步。
+2. 把 One Frame 图标固定到工具栏。
 3. 打开页面并点击图标。在默认设置下，整页截图立即开始，结果在编辑器中打开。
 4. 检查顶部、底部以及所有在滚动时加载的区块。
 5. 点击**保存图片**并选择 PNG、JPEG、WebP 或 PDF，或点击**复制**。
 
-OpenScreenShot 的整页快捷键是 `Ctrl+Shift+S`，与 Edge 的 Screenshot 工具按键相同。如果按下后打开的是 Edge 的工具，请改为点击图标，或通过截图菜单中的**快捷键**链接设置其他按键。[截图模式参考](/zh-cn/docs/#modes)列出了其他模式。
+One Frame 的整页快捷键是 `Ctrl+Shift+S`，与 Edge 的 Screenshot 工具按键相同。如果按下后打开的是 Edge 的工具，请改为点击图标，或通过截图菜单中的**快捷键**链接设置其他按键。[截图模式参考](/zh-cn/docs/#modes)列出了其他模式。
 
 ## 如何选择
 
 - 对于为整个窗口滚动的页面，如需快速截图并画几笔，请使用 Edge 的 Screenshot 工具。
-- 当页面滚动内部面板、你需要导出 PDF、JPEG 或 WebP，或者需要步骤编号和纯色遮盖时，请使用 OpenScreenShot，例如[帮助文档和教程](/zh-cn/use-cases/documentation/)或[客服回复](/zh-cn/use-cases/customer-support/)。
+- 当页面滚动内部面板、你需要导出 PDF、JPEG 或 WebP，或者需要步骤编号和纯色遮盖时，请使用 One Frame，例如[帮助文档和教程](/zh-cn/use-cases/documentation/)或[客服回复](/zh-cn/use-cases/customer-support/)。
 - 当管理员关闭了 Screenshot 工具，而你又无法安装扩展时，请使用 DevTools 截图。
 
-[导出参考](/zh-cn/docs/#export)介绍了文件格式和缩放比例。对于浏览器设置等 OpenScreenShot 无法截取的页面，请参阅[支持与已知限制](/zh-cn/support/)。
+[导出参考](/zh-cn/docs/#export)介绍了文件格式和缩放比例。对于浏览器设置等 One Frame 无法截取的页面，请参阅[支持与已知限制](/zh-cn/support/)。

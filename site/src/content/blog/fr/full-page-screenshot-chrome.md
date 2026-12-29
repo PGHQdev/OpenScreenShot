@@ -1,20 +1,20 @@
 ---
 title: Comment faire une capture de page entière dans Chrome
-description: Capturez une page web défilante entière avec OpenScreenShot, vérifiez le résultat et exportez-le en image ou en PDF.
+description: Capturez une page web défilante entière avec One Frame, vérifiez le résultat et exportez-le en image ou en PDF.
 audience: everyday
 order: 1
 published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Pour faire une capture de page entière avec OpenScreenShot, ouvrez la page web et cliquez sur l’icône de l’extension dans la barre d’outils. Avec les réglages par défaut, la capture démarre immédiatement et l’image terminée s’ouvre dans l’éditeur. L’extension fait défiler la page et assemble les sections capturées en une seule image.
+Pour faire une capture de page entière avec One Frame, ouvrez la page web et cliquez sur l’icône de l’extension dans la barre d’outils. Avec les réglages par défaut, la capture démarre immédiatement et l’image terminée s’ouvre dans l’éditeur. L’extension fait défiler la page et assemble les sections capturées en une seule image.
 
 ## Capturer la page étape par étape
 
-1. Installez [OpenScreenShot depuis le Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) et épinglez son icône dans la barre d’outils.
+1. Installez [One Frame depuis le Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) et épinglez son icône dans la barre d’outils.
 2. Ouvrez la page à capturer. Fermez les bannières ou les boîtes de dialogue que vous ne voulez pas dans l’image.
 3. Attendez que le contenu nécessaire se charge. Sur les pages dont les images se chargent à la demande, faites défiler le contenu utile avant de commencer.
-4. Cliquez sur l’icône OpenScreenShot. Restez sur l’onglet pendant que la capture se termine.
+4. Cliquez sur l’icône One Frame. Restez sur l’onglet pendant que la capture se termine.
 5. Examinez l’image dans l’éditeur, en particulier la première et la dernière section et toute navigation fixe.
 6. Cliquez sur **Enregistrer l’image** et choisissez PNG, JPEG, WebP ou PDF dans la boîte **Exporter**.
 
@@ -32,7 +32,7 @@ Si le clic sur l’icône ouvre plutôt le sélecteur de modes, choisissez **Pag
 
 Une capture de page entière enregistre la page telle qu’elle est rendue. Ce n’est pas un export de tout ce qu’un site pourrait finir par charger. Les fils infinis, les listes virtualisées, le contenu en mouvement et les zones de défilement intégrées peuvent rendre cette différence visible.
 
-OpenScreenShot gère les en-têtes fixes et les zones de défilement imbriquées, mais une page qui remplace son contenu pendant le défilement peut quand même produire un résultat incomplet. Laissez la page se stabiliser, chargez la section utile, puis réessayez. Pour un fil qui s’allonge sans fin, capturez plutôt la zone importante. Les pages internes du navigateur et d’autres surfaces protégées peuvent bloquer la capture par une extension ; consultez [l’assistance et les limites connues](/fr/support/).
+One Frame gère les en-têtes fixes et les zones de défilement imbriquées, mais une page qui remplace son contenu pendant le défilement peut quand même produire un résultat incomplet. Laissez la page se stabiliser, chargez la section utile, puis réessayez. Pour un fil qui s’allonge sans fin, capturez plutôt la zone importante. Les pages internes du navigateur et d’autres surfaces protégées peuvent bloquer la capture par une extension ; consultez [l’assistance et les limites connues](/fr/support/).
 
 ## Choisir un export adapté à la destination
 

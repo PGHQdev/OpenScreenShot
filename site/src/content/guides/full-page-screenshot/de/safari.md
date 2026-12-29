@@ -5,7 +5,7 @@ order: 4
 published: 2026-10-09
 ---
 
-Safari auf dem Mac hat keinen Befehl für Ganzseiten-Screenshots. Die nächstliegende integrierte Option ist ein PDF: Wähle **File** („Ablage“) > **Print** („Drucken“), klicke unten im Dialog auf **PDF** und speichere die Datei. Für eine Bilddatei kann der Web-Inspektor von Safari ein Element der Seite aufnehmen. OpenScreenShot hat keine Safari-Version. Safari installiert Safari-Web-Erweiterungen aus dem Mac App Store und kann keine Pakete aus dem Chrome Web Store oder von Firefox Add-ons installieren. Auf einem Mac können Chrome, Firefox, Edge und andere Browser OpenScreenShot ausführen.
+Safari auf dem Mac hat keinen Befehl für Ganzseiten-Screenshots. Die nächstliegende integrierte Option ist ein PDF: Wähle **File** („Ablage“) > **Print** („Drucken“), klicke unten im Dialog auf **PDF** und speichere die Datei. Für eine Bilddatei kann der Web-Inspektor von Safari ein Element der Seite aufnehmen. One Frame hat keine Safari-Version. Safari installiert Safari-Web-Erweiterungen aus dem Mac App Store und kann keine Pakete aus dem Chrome Web Store oder von Firefox Add-ons installieren. Auf einem Mac können Chrome, Firefox, Edge und andere Browser One Frame ausführen.
 
 ## Integrierte Methode
 
@@ -36,11 +36,11 @@ Apple dokumentiert nicht, ob eine Aufnahme von `<html>` den Inhalt unterhalb des
 - **Innere Scroll-Container.** Entwickler berichten, dass automatisierte Ganzseiten-Aufnahmen in WebKit, der Engine unter Safari, nur eine Bildschirmhöhe zeigen, wenn eine Seite einen Bereich in einer Hülle mit fester Höhe scrollt. Prüfe so gebaute Seiten sorgfältig.
 - **Fixierte Kopfzeilen.** Prüfe das Ergebnis auf eine Kopfzeile, die fehlt, sich wiederholt oder an der falschen Stelle steht.
 
-## Mit OpenScreenShot
+## Mit One Frame
 
-OpenScreenShot ist für Safari nicht verfügbar. Hast du Chrome, Firefox, Edge, Brave, Opera, Vivaldi oder Arc auf demselben Mac, öffne die Seite dort und nutze die Erweiterung. Chrome und die anderen Chromium-Browser installieren sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox installiert sie von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+One Frame ist für Safari nicht verfügbar. Hast du Chrome, Firefox, Edge, Brave, Opera, Vivaldi oder Arc auf demselben Mac, öffne die Seite dort und nutze die Erweiterung. Chrome und die anderen Chromium-Browser installieren sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox installiert sie von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 
-1. Installiere OpenScreenShot im anderen Browser und hefte das Symbol an die Symbolleiste an.
+1. Installiere One Frame im anderen Browser und hefte das Symbol an die Symbolleiste an.
 2. Öffne die Seite und klicke auf das Symbol. In Chrome startet auch `⌘⇧S` eine Ganzseiten-Aufnahme.
 3. Prüfe das Ergebnis im Editor.
 4. Klicke auf **Bild speichern** und wähle PNG, JPEG, WebP oder PDF.
@@ -51,6 +51,6 @@ Die Erweiterung scrollt die Seite, setzt die Teile zu einem Bild zusammen und se
 
 - Nutze **File** > **Print** > **PDF** in Safari, um eine lesbare Kopie eines Artikels oder einer Belegseite zu behalten.
 - Nutze **Capture Screenshot** im Web-Inspektor für ein Bild eines Teils einer Seite, etwa einer Karte oder eines Diagramms.
-- Nutze OpenScreenShot in einem anderen Browser auf deinem Mac für ein Ganzseiten-Bild, das du markieren kannst, oder für ein PDF der Seite, wie sie auf dem Bildschirm aussieht. Die [Anleitung für Screenshots als PDF](/de/blog/save-screenshot-as-pdf/) vergleicht PDF-Layouts, und [eine visuelle Kopie einer Seite speichern](/de/use-cases/archive-web-pages/) behandelt Benennung und Ablage.
+- Nutze One Frame in einem anderen Browser auf deinem Mac für ein Ganzseiten-Bild, das du markieren kannst, oder für ein PDF der Seite, wie sie auf dem Bildschirm aussieht. Die [Anleitung für Screenshots als PDF](/de/blog/save-screenshot-as-pdf/) vergleicht PDF-Layouts, und [eine visuelle Kopie einer Seite speichern](/de/use-cases/archive-web-pages/) behandelt Benennung und Ablage.
 
 Für andere Fragen siehe [Support und bekannte Einschränkungen](/de/support/).

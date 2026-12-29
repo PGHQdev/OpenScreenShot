@@ -1,6 +1,6 @@
 ---
 title: ページ全体のスクリーンショット拡張機能を比較（2026 年）
-description: OpenScreenShot、GoFullPage など 6 つの拡張機能を価格、ソース、権限、注釈、PDF、録画で比較。ブラウザ内蔵ツールも紹介。
+description: One Frame、GoFullPage など 6 つの拡張機能を価格、ソース、権限、注釈、PDF、録画で比較。ブラウザ内蔵ツールも紹介。
 audience: everyday
 order: 7
 published: 2026-10-09
@@ -8,13 +8,13 @@ published: 2026-10-09
 
 ページ全体のスクリーンショットがたまにしか必要ない場合は、Chrome DevTools、Microsoft Edge、Firefox に組み込まれたツールで、インストールせずにページ全体をキャプチャできます。ページをよくキャプチャする場合は、以下の拡張機能を比べてください。無料で使える範囲、インストール時に求めるサイトへのアクセス権、動画を録画できるか、ソースが公開されているかが異なります。各セクションに、そのツールが向いている人を記載しています。
 
-OpenScreenShot は私たちの製品です。ほかのツールのほうが合うケースも記載しています。すべての情報は 2026年10月9日時点のもので、各セクションにリンクしたストアの掲載ページ、拡張機能のマニフェスト、提供元のページに基づいています。このページは機能を比較するもので、ツールを順位付けするものではありません。
+One Frame は私たちの製品です。ほかのツールのほうが合うケースも記載しています。すべての情報は 2026年10月9日時点のもので、各セクションにリンクしたストアの掲載ページ、拡張機能のマニフェスト、提供元のページに基づいています。このページは機能を比較するもので、ツールを順位付けするものではありません。
 
 ## ツールの一覧
 
 | ツール                | 価格                                        | オープンソース                          | インストール時の全サイトへのアクセス | 注釈は無料？                             | PDF                                  | 録画                       |
 | --------------------- | ------------------------------------------- | --------------------------------------- | ------------------------------------ | ---------------------------------------- | ------------------------------------ | -------------------------- |
-| OpenScreenShot        | 無料                                        | はい、MIT                               | いいえ                               | はい                                     | はい                                 | タブのみ、Chrome 版        |
+| One Frame             | 無料                                        | はい、MIT                               | いいえ                               | はい                                     | はい                                 | タブのみ、Chrome 版        |
 | GoFullPage            | 無料。Premium は年 $12                      | いいえ                                  | いいえ                               | いいえ、Premium                          | はい。スマートなページ分割は Premium | いいえ                     |
 | FullPage Capture      | 無料。Pro は年 $19                          | いいえ                                  | はい                                 | はい                                     | はい。検索可能な PDF は Pro          | いいえ                     |
 | Awesome Screenshot    | 無料プラン。有料は月 $5 から                | ソースは非公開                          | はい                                 | 基本ツール。全ツールは有料プラン         | はい                                 | デスクトップ、タブ、カメラ |
@@ -26,9 +26,9 @@ OpenScreenShot は私たちの製品です。ほかのツールのほうが合�
 
 「インストール時の全サイトへのアクセス」は、拡張機能を追加するときに、すべてのウェブサイトへのホスト権限を求めることを意味します。Chrome はこの要求を「Read and change all your data on all websites」（すべてのウェブサイト上のデータの読み取りと変更）と表示します。
 
-## OpenScreenShot
+## One Frame
 
-[OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) は無料で、有料プランはありません。[ソースは GitHub](https://github.com/pghqdev/OpenScreenShot) で MIT ライセンスのもと公開しています。Chrome ウェブストア と [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) で入手できます。ツールバーのアイコンをワンクリックすると、ページ全体のキャプチャが始まります。表示領域、選択範囲、要素の各モードは、右クリックメニューとキーボード ショートカットから使えます。[キャプチャ モード](/ja/docs/#modes)をご覧ください。
+[One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) は無料で、有料プランはありません。[ソースは GitHub](https://github.com/pghqdev/OpenScreenShot) で MIT ライセンスのもと公開しています。Chrome ウェブストア と [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) で入手できます。ツールバーのアイコンをワンクリックすると、ページ全体のキャプチャが始まります。表示領域、選択範囲、要素の各モードは、右クリックメニューとキーボード ショートカットから使えます。[キャプチャ モード](/ja/docs/#modes)をご覧ください。
 
 エディタには、図形、矢印、テキスト、手順番号、不透明な塗りつぶしを含むぼかし、Spotlight、切り抜き、Cut があります。書き出し形式は PNG、JPEG、WebP、PDF で、PDF は 1 ページにまとめるか、A4 または Letter に合わせるか、複数ページに分割できます。インストール時にホスト権限は求めません。Chrome 版は[タブを録画](/ja/docs/#record)して MP4 または WebM で書き出せます。初めて録画するとき、Chrome がタブキャプチャの許可を求めます。Firefox 版はスクリーンショットのみに対応しています。
 
@@ -90,11 +90,11 @@ Safari、Brave、Opera、Vivaldi、Arc については、[ブラウザ別のガ�
 ## どれを選ぶか
 
 - **1 ページだけ、今すぐ、インストールなしで:** お使いのブラウザに組み込まれたツール。
-- **無料の注釈と PDF、インストール時の全サイトへのアクセスなし、読めるソース:** OpenScreenShot。
+- **無料の注釈と PDF、インストール時の全サイトへのアクセスなし、読めるソース:** One Frame。
 - **注釈なしのワンクリック キャプチャ:** GoFullPage の無料版。
 - **検索可能な PDF や一括キャプチャ:** FullPage Capture Pro または FireShot Pro。
 - **チーム向けの共有リンクとデスクトップ録画:** Awesome Screenshot または FuseBase Pro。
 - **デスクトップ アプリのスクリーンショット:** デスクトップ ツール。[あらゆるプラットフォーム向けのオープンソース スクリーンショット ツール](/ja/blog/open-source-screenshot-tools/)をご覧ください。
 - **スクリプトや CI からのスクリーンショット:** [開発者向けのウェブサイト スクリーンショット ツール](/ja/blog/website-screenshot-tools-for-developers/)をご覧ください。
 
-これらのツールはどれも、無限スクロールのフィードや遅延読み込みの画像をうまく扱えないことがあります。キャプチャの確認方法は [Chrome でページ全体をキャプチャするガイド](/ja/blog/full-page-screenshot-chrome/)で説明しています。OpenScreenShot、GoFullPage、FullPage Capture を並べて比べるには、[比較ページ](/ja/compare/)をご覧ください。
+これらのツールはどれも、無限スクロールのフィードや遅延読み込みの画像をうまく扱えないことがあります。キャプチャの確認方法は [Chrome でページ全体をキャプチャするガイド](/ja/blog/full-page-screenshot-chrome/)で説明しています。One Frame、GoFullPage、FullPage Capture を並べて比べるには、[比較ページ](/ja/compare/)をご覧ください。

@@ -7,7 +7,7 @@
     },
     {
       "q": "Funziona sulle pagine chrome:// e delle estensioni?",
-      "a": "<p>No. Le impostazioni del browser, le pagine delle estensioni e gli store dei browser sono protetti. OpenScreenShot mostra un errore quando una pagina non può essere catturata. Usalo sulle normali pagine web.</p>",
+      "a": "<p>No. Le impostazioni del browser, le pagine delle estensioni e gli store dei browser sono protetti. One Frame mostra un errore quando una pagina non può essere catturata. Usalo sulle normali pagine web.</p>",
       "home": true
     },
     {

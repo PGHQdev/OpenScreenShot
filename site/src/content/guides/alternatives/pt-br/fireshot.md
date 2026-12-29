@@ -1,17 +1,17 @@
 ---
 title: 'Alternativa ao FireShot: editor grátis no navegador e código aberto'
-description: FireShot vs. OpenScreenShot. Os dois capturam páginas inteiras localmente. O OpenScreenShot tem código aberto, um editor grátis no navegador e gravação de abas.
+description: FireShot vs. One Frame. Os dois capturam páginas inteiras localmente. O One Frame tem código aberto, um editor grátis no navegador e gravação de abas.
 order: 4
 published: 2026-10-09
 ---
 
-Mude para o OpenScreenShot se você quer anotar e desfocar capturas de página inteira no navegador de graça, em qualquer sistema operacional que rode o Chrome ou o Firefox, com um código que você pode ler. Fique com o FireShot se você precisa de PDFs com links que funcionam, capturas em lote ou automatizadas, ou dos extras do FireShot Pro, como a exportação avançada em PDF e um histórico de capturas. O OpenScreenShot salva o PDF como imagem, então o texto não pode ser pesquisado e os links não funcionam. Ele captura apenas páginas web e não captura janelas do desktop nem a tela inteira.
+Mude para o One Frame se você quer anotar e desfocar capturas de página inteira no navegador de graça, em qualquer sistema operacional que rode o Chrome ou o Firefox, com um código que você pode ler. Fique com o FireShot se você precisa de PDFs com links que funcionam, capturas em lote ou automatizadas, ou dos extras do FireShot Pro, como a exportação avançada em PDF e um histórico de capturas. O One Frame salva o PDF como imagem, então o texto não pode ser pesquisado e os links não funcionam. Ele captura apenas páginas web e não captura janelas do desktop nem a tela inteira.
 
-O OpenScreenShot é o nosso produto. As informações sobre o FireShot nesta página são de 9 de outubro de 2026 e vêm da [página na Chrome Web Store](https://chromewebstore.google.com/detail/mcbpblocgmgfnpjjppndjkmgjaogfceg), do [site](https://getfireshot.com/), da [página de compra](https://getfireshot.com/buy.php), da [página do complemento para Firefox](https://addons.mozilla.org/en-US/firefox/addon/fireshot/) e do manifesto da versão 2.1.4.18 obtido no servidor de atualizações do Google.
+O One Frame é o nosso produto. As informações sobre o FireShot nesta página são de 9 de outubro de 2026 e vêm da [página na Chrome Web Store](https://chromewebstore.google.com/detail/mcbpblocgmgfnpjjppndjkmgjaogfceg), do [site](https://getfireshot.com/), da [página de compra](https://getfireshot.com/buy.php), da [página do complemento para Firefox](https://addons.mozilla.org/en-US/firefox/addon/fireshot/) e do manifesto da versão 2.1.4.18 obtido no servidor de atualizações do Google.
 
-## FireShot e OpenScreenShot lado a lado
+## FireShot e One Frame lado a lado
 
-|                              | FireShot                                                                                                     | OpenScreenShot                                                        |
+|                              | FireShot                                                                                                     | One Frame                                                             |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
 | Preço                        | Grátis (Lite); o Pro custa $39,95 por ano ou $99,95 uma vez por uma licença vitalícia para dois dispositivos | Grátis, sem plano pago                                                |
 | Código aberto                | Não (licença própria)                                                                                        | Sim, MIT                                                              |
@@ -24,9 +24,9 @@ O OpenScreenShot é o nosso produto. As informações sobre o FireShot nesta pá
 
 ## O que continua igual
 
-As capturas ficam no dispositivo nas duas ferramentas. O site do FireShot diz “100% local captures keep your work private and offline-safe” (capturas 100% locais mantêm seu trabalho privado e seguro offline). O OpenScreenShot processa as capturas no seu navegador e não faz upload delas. Nenhuma das duas pede acesso a todos os sites na instalação no Chrome.
+As capturas ficam no dispositivo nas duas ferramentas. O site do FireShot diz “100% local captures keep your work private and offline-safe” (capturas 100% locais mantêm seu trabalho privado e seguro offline). O One Frame processa as capturas no seu navegador e não faz upload delas. Nenhuma das duas pede acesso a todos os sites na instalação no Chrome.
 
-Você continua com a captura de página inteira de páginas longas e a exportação em PNG, JPEG e PDF. O OpenScreenShot também salva em WebP.
+Você continua com a captura de página inteira de páginas longas e a exportação em PNG, JPEG e PDF. O One Frame também salva em WebP.
 
 ## O que muda
 
@@ -34,15 +34,15 @@ O editor roda em uma aba do navegador, então funciona da mesma forma em todos o
 
 O PDF funciona de outra forma. Clique em **Salvar imagem** para abrir o diálogo **Exportar** e escolha **PDF**. **Inteira** gera uma página do tamanho da imagem. **A4** ou **Carta** com **Dividir em várias páginas** divide uma captura longa com 5 mm de sobreposição. O PDF guarda a captura como imagem, então não tem links clicáveis nem texto selecionável. Se você envia PDFs em que os leitores seguem links, o FireShot atende melhor a essa tarefa.
 
-O OpenScreenShot não tem captura em lote, histórico de capturas nem upload para e-mail ou OneNote. Ele tem **Capturar elemento**, o painel **Beautify** para uma imagem com moldura e, no Chrome, gravação de abas com zoom nos cliques e exportação em MP4.
+O One Frame não tem captura em lote, histórico de capturas nem upload para e-mail ou OneNote. Ele tem **Capturar elemento**, o painel **Beautify** para uma imagem com moldura e, no Chrome, gravação de abas com zoom nos cliques e exportação em MP4.
 
-O manifesto do FireShot para Chrome exige `nativeMessaging`, que permite à extensão falar com um programa instalado no seu computador. O OpenScreenShot não usa programa nativo. O Chrome pede a permissão opcional de captura de aba só na primeira vez que você clica em **Gravar**.
+O manifesto do FireShot para Chrome exige `nativeMessaging`, que permite à extensão falar com um programa instalado no seu computador. O One Frame não usa programa nativo. O Chrome pede a permissão opcional de captura de aba só na primeira vez que você clica em **Gravar**.
 
-O complemento do FireShot para Firefox teve a última atualização em 5 de junho de 2023 e pede acesso aos seus dados em todos os sites. A versão do OpenScreenShot para Firefox não pede acesso a sites na instalação e só faz capturas de tela.
+O complemento do FireShot para Firefox teve a última atualização em 5 de junho de 2023 e pede acesso aos seus dados em todos os sites. A versão do One Frame para Firefox não pede acesso a sites na instalação e só faz capturas de tela.
 
 ## Como mudar
 
-1. Instale o OpenScreenShot pela [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 2. Fixe o ícone na barra de ferramentas.
 3. Clique no ícone em uma página longa. Com o **Modo Express de um clique** padrão, isso inicia uma captura de **Página inteira** e abre o **Editor**.
 4. Defina **Após capturar** em **Configurações**. Escolha **Baixar** para salvar cada captura direto na sua pasta de downloads como PNG, ou **Copiar** para colá-la na hora.

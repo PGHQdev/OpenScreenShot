@@ -1,13 +1,13 @@
 ---
 title: 从命令行截取网站截图
-description: 用 OpenScreenShot CLI 以固定视口、整页截图或输出二进制到 stdout 的方式保存 PNG 截图。
+description: 用 One Frame CLI 以固定视口、整页截图或输出二进制到 stdout 的方式保存 PNG 截图。
 audience: developers
 order: 4
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-OpenScreenShot CLI 使用本地安装的 Chrome 兼容浏览器，把网页截取为 PNG。它是独立于浏览器扩展的另一个软件包。安装 Node.js、pnpm 和 Chrome 后，运行：
+One Frame CLI 使用本地安装的 Chrome 兼容浏览器，把网页截取为 PNG。它是独立于浏览器扩展的另一个软件包。安装 Node.js、pnpm 和 Chrome 后，运行：
 
 ```sh
 pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
@@ -76,7 +76,7 @@ pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format
 
 遮盖参数同样适用于 `--cloud`。Cloud 服务器会在返回图片之前绘制黑色方块。遮盖需要 PNG 输出；如果某个选择器没有匹配任何元素，截图会失败，不会返回图片。
 
-在 Cloud 模式下，URL 和选项会发送到 OpenScreenShot Cloud，页面在其服务器上渲染；请参阅 [Cloud 隐私政策](https://cloud.openscreenshot.app/privacy)。本地模式不会向 OpenScreenShot 发送任何内容。免费套餐每月提供 100 次截图，无需绑卡，失败的截图不计费。其他套餐见[价格页面](https://cloud.openscreenshot.app/pricing)，所有选项见 [API 文档](https://cloud.openscreenshot.app/docs)。
+在 Cloud 模式下，URL 和选项会发送到 OpenScreenShot Cloud，页面在其服务器上渲染；请参阅 [Cloud 隐私政策](https://cloud.openscreenshot.app/privacy)。本地模式不会向 One Frame 发送任何内容。免费套餐每月提供 100 次截图，无需绑卡，失败的截图不计费。其他套餐见[价格页面](https://cloud.openscreenshot.app/pricing)，所有选项见 [API 文档](https://cloud.openscreenshot.app/docs)。
 
 ## 解决常见故障
 

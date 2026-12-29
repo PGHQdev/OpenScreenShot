@@ -5,12 +5,12 @@ order: 1
 published: 2026-10-09
 ---
 
-For a bug report, capture only the part of the page that shows the problem, mark what is wrong, and hide anything private before you paste the image into the issue. In OpenScreenShot, use **Selected Region** or **Capture element** for the capture, the **Arrow** and **Step number** tools for the marks, and **Blur** with the **Solid** fill for redaction. Put the URL, browser, and reproduction steps in the issue text, because the screenshot shows the page content without the address bar.
+For a bug report, capture only the part of the page that shows the problem, mark what is wrong, and hide anything private before you paste the image into the issue. In One Frame, use **Selected Region** or **Capture element** for the capture, the **Arrow** and **Step number** tools for the marks, and **Blur** with the **Solid** fill for redaction. Put the URL, browser, and reproduction steps in the issue text, because the screenshot shows the page content without the address bar.
 
 ## Capture and mark a bug step by step
 
 1. Open the page and bring it to the broken state. Dismiss banners that hide the problem.
-2. Right-click the page, open the **OpenScreenShot** submenu, and choose **Selected Region** or **Capture element**. With the default settings, a click on the toolbar icon captures the full page instead.
+2. Right-click the page, open the **One Frame** submenu, and choose **Selected Region** or **Capture element**. With the default settings, a click on the toolbar icon captures the full page instead.
 3. For a region, drag a rectangle around the problem with enough surrounding interface to identify where it is. Press `Enter` to confirm. For an element, hover until the card, table, or form you want is outlined, then click or press `Enter`.
 4. In the **Editor**, add an **Arrow** (`A`) at the broken detail. Add a **Step number** (`S`) for each action when the bug needs several clicks to reproduce.
 5. Select **Blur** (`B`), choose **Solid** under **Hide area**, and cover access tokens, email addresses, account names, and internal hostnames.

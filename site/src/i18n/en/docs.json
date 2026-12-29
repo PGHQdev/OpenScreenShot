@@ -1,31 +1,31 @@
 {
   "meta": {
-    "title": "OpenScreenShot Docs: Install, Capture, Annotate, Export, Record",
-    "description": "Install OpenScreenShot in Chrome or Firefox, capture full-page, region, or element screenshots, annotate, export PNG, JPEG, WebP, or PDF, record a tab, and script the CLI."
+    "title": "One Frame Docs: Install, Capture, Annotate, Export, Record",
+    "description": "Install One Frame in Chrome or Firefox, capture full-page, region, or element screenshots, annotate, export PNG, JPEG, WebP, or PDF, record a tab, and script the CLI."
   },
   "doc": {
     "label": "Install · Capture · Annotate · Export",
     "heading": "Documentation",
-    "lead": "How to install and use OpenScreenShot, the open-source screenshot, annotation, and tab recording extension for Chrome and Firefox."
+    "lead": "How to install and use One Frame, the open-source screenshot, annotation, and tab recording extension for Chrome and Firefox."
   },
   "tocHead": "On this page",
   "install": {
     "heading": "Install",
-    "intro": "OpenScreenShot is on the Chrome Web Store and on Firefox Add-ons. The steps below are for Chrome; in Firefox, install from <a href=\"https://addons.mozilla.org/firefox/addon/openscreenshot/\" target=\"_blank\" rel=\"noopener\">Firefox Add-ons</a> and pin the icon the same way.",
+    "intro": "One Frame is on the Chrome Web Store and on Firefox Add-ons. The steps below are for Chrome; in Firefox, install from <a href=\"https://addons.mozilla.org/firefox/addon/openscreenshot/\" target=\"_blank\" rel=\"noopener\">Firefox Add-ons</a> and pin the icon the same way.",
     "steps": [
-      "Open the <a href=\"{storeUrl}\" target=\"_blank\" rel=\"noopener\">OpenScreenShot listing</a> in Chrome.",
+      "Open the <a href=\"{storeUrl}\" target=\"_blank\" rel=\"noopener\">One Frame listing</a> in Chrome.",
       "Click <strong>Add to Chrome</strong>.",
       "Accept the permissions. The extension needs the active tab and permission to run its capture script there.",
-      "Pin the OpenScreenShot icon to your toolbar. By default, clicking it starts a full-page capture. Right-click the icon for other capture modes and Settings."
+      "Pin the One Frame icon to your toolbar. By default, clicking it starts a full-page capture. Right-click the icon for other capture modes and Settings."
     ]
   },
   "capture": {
     "heading": "Capture a screenshot",
-    "intro": "Click the OpenScreenShot icon in your toolbar and the full page capture starts — no menu in the way. Everything runs locally in your browser. There are four ways to start a capture:",
+    "intro": "Click the One Frame icon in your toolbar and the full page capture starts — no menu in the way. Everything runs locally in your browser. There are four ways to start a capture:",
     "ways": [
       "<strong>The toolbar icon</strong> — one click captures the full page. Turn <strong>One-click Express mode</strong> off in settings to get the mode picker popup back; right-click the icon for the other modes and settings.",
       "<strong>A keyboard shortcut</strong> — <kbd>Ctrl+Shift+S</kbd> for the full page, <kbd>Alt+Shift+V</kbd> for the visible area, <kbd>Ctrl+Shift+E</kbd> for a region. On macOS these are <kbd>⌘⇧S</kbd>, <kbd>⌥⇧V</kbd>, and <kbd>⌘⇧E</kbd>. Capture element has no default key. Set or change any of them at <code>chrome://extensions/shortcuts</code>.",
-      "<strong>The right-click menu</strong> — the OpenScreenShot submenu on any page offers the same four modes and Settings.",
+      "<strong>The right-click menu</strong> — the One Frame submenu on any page offers the same four modes and Settings.",
       "<strong>Repeat region</strong> — the popup footer and the right-click menu re-capture the last region rectangle. Both items appear once you have selected a region."
     ],
     "delay": "The <strong>Delay</strong> row in the popup holds a capture for 3, 5, or 10 seconds, and the toolbar badge counts down. Use it for hover states, dropdown menus, and tooltips that close the moment you click somewhere else."
@@ -104,7 +104,7 @@
     "intro": "Tab recording is supported in the Chrome build; the Firefox build currently supports screenshots only. Click <strong>Record</strong> in the popup to open the recording tab beside your page. Once a recording is running, press <kbd>Alt+Shift+X</kbd> to stop it from any tab. The first time you record, Chrome shows one permission prompt for tab capture.",
     "start": {
       "title": "Start a recording",
-      "p1": "The recording tab shows a picture of your page and a live view of your camera. Turn on <strong>Mic</strong>, <strong>Tab audio</strong>, or <strong>Webcam</strong> there; your browser’s own permission prompt appears in that tab. Drag across the picture to record only part of the page, or keep <strong>Whole tab</strong>. Click <strong>Start recording</strong>, and OpenScreenShot switches to your page.",
+      "p1": "The recording tab shows a picture of your page and a live view of your camera. Turn on <strong>Mic</strong>, <strong>Tab audio</strong>, or <strong>Webcam</strong> there; your browser’s own permission prompt appears in that tab. Drag across the picture to record only part of the page, or keep <strong>Whole tab</strong>. Click <strong>Start recording</strong>, and One Frame switches to your page.",
       "p2": "If a recording navigates to a different site, click tracking needs the optional “Record across sites” permission (see <a href=\"#settings\">Settings</a>) to follow it there. Without that permission the toolbar badge turns amber, and zoom and click effects stop for the rest of the video. The video itself keeps recording."
     },
     "bar": {
@@ -159,7 +159,7 @@
   },
   "privacy": {
     "heading": "Privacy",
-    "body1": "OpenScreenShot processes everything locally in your browser. Captures are stored in Chrome local storage and are not uploaded to any server. Recordings, cursor logs, and mic/webcam streams stay in IndexedDB on your device until you delete them. The extension has no analytics, no telemetry, and no third-party services.",
+    "body1": "One Frame processes everything locally in your browser. Captures are stored in Chrome local storage and are not uploaded to any server. Recordings, cursor logs, and mic/webcam streams stay in IndexedDB on your device until you delete them. The extension has no analytics, no telemetry, and no third-party services.",
     "body2": "See the <a href=\"/privacy/\">Privacy Policy</a> for the full details."
   },
   "support": {
@@ -167,7 +167,7 @@
     "body": "See the <a href=\"/support/\">Support &amp; FAQ</a> page for common questions and known limitations. If you need more help, open an issue on <a href=\"{repoUrl}/issues\" target=\"_blank\" rel=\"noopener\">GitHub</a>."
   },
   "cta": {
-    "heading": "Install OpenScreenShot",
+    "heading": "Install One Frame",
     "body": "Free, open-source, and private. Available on the Chrome Web Store."
   }
 }

@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "전체 페이지 스크린샷 & 화면 녹화 - OpenScreenShot",
+    "message": "전체 페이지 스크린샷 & 화면 녹화 - One Frame",
     "description": "Extension name shown in Chrome UI."
   },
   "extNameFirefox": {
-    "message": "전체 페이지 스크린샷 - OpenScreenShot",
+    "message": "전체 페이지 스크린샷 - One Frame",
     "description": "Extension name in the Firefox build, which takes screenshots only and has no recorder."
   },
   "extDesc": {
@@ -772,11 +772,11 @@
     "description": "Setup page: one-line assurance under the trust pills."
   },
   "setupPinTitle": {
-    "message": "OpenScreenShot 고정",
+    "message": "One Frame 고정",
     "description": "Popup: nudge to pin the extension, shown while it is not on the toolbar."
   },
   "setupPinSub": {
-    "message": "위의 🧩를 클릭한 다음, OpenScreenShot 옆의 📌를 클릭하세요.",
+    "message": "위의 🧩를 클릭한 다음, One Frame 옆의 📌를 클릭하세요.",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
   "setupFromRecord": {
@@ -1750,7 +1750,7 @@
     "description": "Editor: heading shown over the empty-state overlay."
   },
   "editorCaptureHint": {
-    "message": "OpenScreenShot으로 페이지를 캡처하면 여기에 열려요.",
+    "message": "One Frame으로 페이지를 캡처하면 여기에 열려요.",
     "description": "Editor: empty-state body text."
   },
   "editorDropHint": {
@@ -1762,7 +1762,7 @@
     "description": "Editor: empty-state button that opens the popup."
   },
   "editorOpenExtensionIcon": {
-    "message": "툴바에서 OpenScreenShot 아이콘을 클릭하세요.",
+    "message": "툴바에서 One Frame 아이콘을 클릭하세요.",
     "description": "Editor: empty-state fallback text shown when openPopup() fails."
   },
   "editorReplaceImage": {
@@ -2114,7 +2114,7 @@
     }
   },
   "editorPinWindowTitle": {
-    "message": "고정된 캡처 (편집하는 대로 업데이트) — OpenScreenShot",
+    "message": "고정된 캡처 (편집하는 대로 업데이트) — One Frame",
     "description": "Editor: the pinned floating window’s document title."
   },
   "editorPinnedCaptureAlt": {
@@ -2571,7 +2571,7 @@
     "description": "Toolbar popup shown on browser-restricted pages."
   },
   "restrictedInstructions": {
-    "message": "샘플 페이지를 연 다음 새 탭에서 OpenScreenShot 아이콘을 클릭하세요.",
+    "message": "샘플 페이지를 연 다음 새 탭에서 One Frame 아이콘을 클릭하세요.",
     "description": "Toolbar popup shown on browser-restricted pages."
   },
   "restrictedSample": {
@@ -2598,7 +2598,7 @@
     "message": "Help diagnose this capture error"
   },
   "captureReportBody": {
-    "message": "Review the details, then send an anonymous error report to help improve OpenScreenShot."
+    "message": "Review the details, then send an anonymous error report to help improve One Frame."
   },
   "captureReportDetails": {
     "message": "Technical details (optional)"
@@ -2666,11 +2666,11 @@
     "description": "Recording control tab: camera preview placeholder while the camera opens."
   },
   "ctlCameraBlocked": {
-    "message": "OpenScreenShot의 카메라가 차단되어 있어요. 카메라 없이 녹화가 계속돼요.",
+    "message": "One Frame의 카메라가 차단되어 있어요. 카메라 없이 녹화가 계속돼요.",
     "description": "Recording control tab: camera preview placeholder when the camera is blocked or missing."
   },
   "ctlMicBlocked": {
-    "message": "OpenScreenShot의 마이크가 차단되어 있어요. 마이크 없이 녹화가 계속돼요.",
+    "message": "One Frame의 마이크가 차단되어 있어요. 마이크 없이 녹화가 계속돼요.",
     "description": "Recording control tab: note when the microphone is blocked or missing."
   },
   "ctlFixPermissions": {
@@ -2720,7 +2720,7 @@
     "description": "Recording control tab: button that switches to the tab being recorded."
   },
   "ctlNoTarget": {
-    "message": "녹화할 탭에서 툴바의 OpenScreenShot 아이콘으로 이 페이지를 여세요.",
+    "message": "녹화할 탭에서 툴바의 One Frame 아이콘으로 이 페이지를 여세요.",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
   },
   "captureReportIncludePage": {

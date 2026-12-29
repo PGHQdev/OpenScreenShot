@@ -18,7 +18,7 @@
     },
     {
       "name": "contextMenus",
-      "why": "Fügt dem Rechtsklick-Menü der Seite ein OpenScreenShot-Untermenü hinzu, als zweiten Weg, eine Aufnahme zu starten. Die Erweiterung liest nur, welchen Menüpunkt du angeklickt hast."
+      "why": "Fügt dem Rechtsklick-Menü der Seite ein One Frame-Untermenü hinzu, als zweiten Weg, eine Aufnahme zu starten. Die Erweiterung liest nur, welchen Menüpunkt du angeklickt hast."
     },
     {
       "name": "clipboardWrite",

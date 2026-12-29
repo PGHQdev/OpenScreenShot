@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "网页整页截图和录屏 - OpenScreenShot",
+    "message": "网页整页截图和录屏 - One Frame",
     "description": "Extension name shown in Chrome UI."
   },
   "extNameFirefox": {
-    "message": "网页整页截图 - OpenScreenShot",
+    "message": "网页整页截图 - One Frame",
     "description": "Extension name in the Firefox build, which takes screenshots only and has no recorder."
   },
   "extDesc": {
@@ -772,11 +772,11 @@
     "description": "Setup page: one-line assurance under the trust pills."
   },
   "setupPinTitle": {
-    "message": "固定 OpenScreenShot",
+    "message": "固定 One Frame",
     "description": "Popup: nudge to pin the extension, shown while it is not on the toolbar."
   },
   "setupPinSub": {
-    "message": "点击上方的 🧩，再点击 OpenScreenShot 旁边的 📌。",
+    "message": "点击上方的 🧩，再点击 One Frame 旁边的 📌。",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
   "setupFromRecord": {
@@ -1750,7 +1750,7 @@
     "description": "Editor: heading shown over the empty-state overlay."
   },
   "editorCaptureHint": {
-    "message": "用 OpenScreenShot 截取一个页面，它就会在这里打开。",
+    "message": "用 One Frame 截取一个页面，它就会在这里打开。",
     "description": "Editor: empty-state body text."
   },
   "editorDropHint": {
@@ -1762,7 +1762,7 @@
     "description": "Editor: empty-state button that opens the popup."
   },
   "editorOpenExtensionIcon": {
-    "message": "点击工具栏中的 OpenScreenShot 图标。",
+    "message": "点击工具栏中的 One Frame 图标。",
     "description": "Editor: empty-state fallback text shown when openPopup() fails."
   },
   "editorReplaceImage": {
@@ -2114,7 +2114,7 @@
     }
   },
   "editorPinWindowTitle": {
-    "message": "已固定的截图（随编辑实时更新）- OpenScreenShot",
+    "message": "已固定的截图（随编辑实时更新）- One Frame",
     "description": "Editor: the pinned floating window’s document title."
   },
   "editorPinnedCaptureAlt": {
@@ -2571,7 +2571,7 @@
     "description": "Toolbar popup shown on browser-restricted pages."
   },
   "restrictedInstructions": {
-    "message": "打开示例页面，然后在新标签页中点击 OpenScreenShot 图标。",
+    "message": "打开示例页面，然后在新标签页中点击 One Frame 图标。",
     "description": "Toolbar popup shown on browser-restricted pages."
   },
   "restrictedSample": {
@@ -2598,7 +2598,7 @@
     "message": "Help diagnose this capture error"
   },
   "captureReportBody": {
-    "message": "Review the details, then send an anonymous error report to help improve OpenScreenShot."
+    "message": "Review the details, then send an anonymous error report to help improve One Frame."
   },
   "captureReportDetails": {
     "message": "Technical details (optional)"
@@ -2666,11 +2666,11 @@
     "description": "Recording control tab: camera preview placeholder while the camera opens."
   },
   "ctlCameraBlocked": {
-    "message": "OpenScreenShot 的摄像头已被阻止。录制将在没有摄像头的情况下继续。",
+    "message": "One Frame 的摄像头已被阻止。录制将在没有摄像头的情况下继续。",
     "description": "Recording control tab: camera preview placeholder when the camera is blocked or missing."
   },
   "ctlMicBlocked": {
-    "message": "OpenScreenShot 的麦克风已被阻止。录制将在没有麦克风的情况下继续。",
+    "message": "One Frame 的麦克风已被阻止。录制将在没有麦克风的情况下继续。",
     "description": "Recording control tab: note when the microphone is blocked or missing."
   },
   "ctlFixPermissions": {
@@ -2720,7 +2720,7 @@
     "description": "Recording control tab: button that switches to the tab being recorded."
   },
   "ctlNoTarget": {
-    "message": "请在要录制的标签页上，通过工具栏中的 OpenScreenShot 图标打开此页面。",
+    "message": "请在要录制的标签页上，通过工具栏中的 One Frame 图标打开此页面。",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
   },
   "captureReportIncludePage": {

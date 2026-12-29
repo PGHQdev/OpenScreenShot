@@ -18,7 +18,7 @@
     },
     {
       "name": "contextMenus",
-      "why": "在页面右键菜单中添加一个 OpenScreenShot 子菜单，作为发起截图的第二种方式。扩展只读取你点击了哪个菜单项。"
+      "why": "在页面右键菜单中添加一个 One Frame 子菜单，作为发起截图的第二种方式。扩展只读取你点击了哪个菜单项。"
     },
     {
       "name": "clipboardWrite",

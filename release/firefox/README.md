@@ -65,7 +65,7 @@ Add-ons Manager → gear menu → Manage Extension Shortcuts; the popup links to
    the page address in an error report. Screenshots and history stay local, and
    private windows are not saved. Firefox does not automatically open the hosted
    welcome or uninstall pages.
-5. The approved listing is [OpenScreenShot on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+5. The approved listing is [One Frame on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
    Website install buttons point to this listing.
 6. Create [AMO API credentials](https://addons.mozilla.org/developers/addon/api/key/)
    and set GitHub secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`. Set repository

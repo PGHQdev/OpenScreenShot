@@ -5,7 +5,7 @@ order: 4
 published: 2026-10-09
 ---
 
-O Safari no Mac não tem comando de captura de página inteira. A opção nativa mais próxima é um PDF: escolha **Arquivo** > **Imprimir**, clique em **PDF** na parte de baixo do diálogo e salve o arquivo. Para um arquivo de imagem, o Web Inspector do Safari pode capturar um elemento da página. O OpenScreenShot não tem versão para Safari. O Safari instala Safari Web Extensions pela Mac App Store e não pode instalar pacotes da Chrome Web Store nem complementos do Firefox. No Mac, o Chrome, o Firefox, o Edge e outros navegadores podem rodar o OpenScreenShot.
+O Safari no Mac não tem comando de captura de página inteira. A opção nativa mais próxima é um PDF: escolha **Arquivo** > **Imprimir**, clique em **PDF** na parte de baixo do diálogo e salve o arquivo. Para um arquivo de imagem, o Web Inspector do Safari pode capturar um elemento da página. O One Frame não tem versão para Safari. O Safari instala Safari Web Extensions pela Mac App Store e não pode instalar pacotes da Chrome Web Store nem complementos do Firefox. No Mac, o Chrome, o Firefox, o Edge e outros navegadores podem rodar o One Frame.
 
 ## Método nativo
 
@@ -36,11 +36,11 @@ A Apple não documenta se uma captura de `<html>` inclui o conteúdo abaixo da p
 - **Contêineres de rolagem internos.** Desenvolvedores relatam que capturas automatizadas de página inteira no WebKit, o motor por trás do Safari, mostram só a altura de uma tela quando uma página rola um painel dentro de uma estrutura de altura fixa. Confira com cuidado as páginas feitas dessa forma.
 - **Cabeçalhos fixos.** Confira se no resultado um cabeçalho falta, se repete ou está no lugar errado.
 
-## Com o OpenScreenShot
+## Com o One Frame
 
-O OpenScreenShot não está disponível para Safari. Se você tem o Chrome, o Firefox, o Edge, o Brave, o Opera, o Vivaldi ou o Arc no mesmo Mac, abra a página nele e use a extensão. O Chrome e os outros navegadores Chromium a instalam pela [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). O Firefox a instala pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+O One Frame não está disponível para Safari. Se você tem o Chrome, o Firefox, o Edge, o Brave, o Opera, o Vivaldi ou o Arc no mesmo Mac, abra a página nele e use a extensão. O Chrome e os outros navegadores Chromium a instalam pela [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). O Firefox a instala pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 
-1. Instale o OpenScreenShot no outro navegador e fixe o ícone dele na barra de ferramentas.
+1. Instale o One Frame no outro navegador e fixe o ícone dele na barra de ferramentas.
 2. Abra a página e clique no ícone. No Chrome, `⌘⇧S` também inicia uma captura de página inteira.
 3. Confira o resultado no editor.
 4. Clique em **Salvar imagem** e escolha PNG, JPEG, WebP ou PDF.
@@ -51,6 +51,6 @@ A extensão rola a página, costura as partes em uma única imagem e coloca os c
 
 - Use **Arquivo** > **Imprimir** > **PDF** no Safari para guardar uma cópia legível de um artigo ou de uma página de recibo.
 - Use **Capture Screenshot** do Web Inspector para uma imagem de uma parte da página, como um cartão ou um gráfico.
-- Use o OpenScreenShot em outro navegador no seu Mac para uma imagem da página inteira que você pode marcar, ou para um PDF da página como ela aparece na tela. O [guia de captura para PDF](/pt-br/blog/save-screenshot-as-pdf/) compara layouts de PDF, e [como salvar uma cópia visual de uma página](/pt-br/use-cases/archive-web-pages/) cobre nomes de arquivo e armazenamento.
+- Use o One Frame em outro navegador no seu Mac para uma imagem da página inteira que você pode marcar, ou para um PDF da página como ela aparece na tela. O [guia de captura para PDF](/pt-br/blog/save-screenshot-as-pdf/) compara layouts de PDF, e [como salvar uma cópia visual de uma página](/pt-br/use-cases/archive-web-pages/) cobre nomes de arquivo e armazenamento.
 
 Para outras dúvidas, veja [suporte e limitações conhecidas](/pt-br/support/).

@@ -1,17 +1,17 @@
 ---
 title: 'Alternativa ao Snagit: captura grátis de páginas web no navegador'
-description: Snagit vs. OpenScreenShot. Se você só captura páginas web, o OpenScreenShot faz página inteira, marcações, desfoque, PDF e gravação de abas grátis no Chrome.
+description: Snagit vs. One Frame. Se você só captura páginas web, o One Frame faz página inteira, marcações, desfoque, PDF e gravação de abas grátis no Chrome.
 order: 9
 published: 2026-10-09
 ---
 
-Mude para o OpenScreenShot se a maior parte do que você captura com o Snagit são páginas web: ele faz captura de página inteira, marcações, ocultação de dados, exportação em PDF e gravação de abas no navegador, de graça e sem login. Fique com o Snagit se você captura aplicativos de desktop, janelas de programas ou a tela inteira. O Snagit é um aplicativo de desktop para Windows e macOS, e o OpenScreenShot captura apenas páginas web no navegador, por decisão de projeto. O Snagit também grava o som do sistema e a tela inteira, rola dentro de janelas de programas e oferece o Smart Redact, que pode desfocar ou bloquear e-mails, números de telefone e dados de cartão de crédito. O OpenScreenShot não tem nenhum desses recursos.
+Mude para o One Frame se a maior parte do que você captura com o Snagit são páginas web: ele faz captura de página inteira, marcações, ocultação de dados, exportação em PDF e gravação de abas no navegador, de graça e sem login. Fique com o Snagit se você captura aplicativos de desktop, janelas de programas ou a tela inteira. O Snagit é um aplicativo de desktop para Windows e macOS, e o One Frame captura apenas páginas web no navegador, por decisão de projeto. O Snagit também grava o som do sistema e a tela inteira, rola dentro de janelas de programas e oferece o Smart Redact, que pode desfocar ou bloquear e-mails, números de telefone e dados de cartão de crédito. O One Frame não tem nenhum desses recursos.
 
-O OpenScreenShot é o nosso produto. As informações sobre o Snagit nesta página são de 9 de outubro de 2026 e vêm da [página do Snagit](https://www.techsmith.com/snagit/) da TechSmith, da [página da loja](https://www.techsmith.com/store/snagit) e do [artigo de suporte sobre preços de assinatura](https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025).
+O One Frame é o nosso produto. As informações sobre o Snagit nesta página são de 9 de outubro de 2026 e vêm da [página do Snagit](https://www.techsmith.com/snagit/) da TechSmith, da [página da loja](https://www.techsmith.com/store/snagit) e do [artigo de suporte sobre preços de assinatura](https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025).
 
-## Snagit e OpenScreenShot lado a lado
+## Snagit e One Frame lado a lado
 
-|                              | Snagit                                                                         | OpenScreenShot                                                                                                      |
+|                              | Snagit                                                                         | One Frame                                                                                                           |
 | ---------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | Preço                        | Assinatura anual por usuário; sem novas licenças perpétuas desde o Snagit 2025 | Grátis, sem plano pago                                                                                              |
 | Código aberto                | Não                                                                            | Sim, MIT                                                                                                            |
@@ -33,7 +33,7 @@ Você continua com a exportação em PDF e a cópia para a área de transferênc
 
 ## O que muda
 
-No OpenScreenShot, você cobre cada item privado por conta própria. Escolha **Desfoque** (`B`) e o preenchimento **Sólido** em **Ocultação**, depois arraste sobre cada item. O Sólido cobre a área por completo na exportação. O [guia de ocultação](/pt-br/blog/redact-screenshot/) mostra como conferir o arquivo salvo.
+No One Frame, você cobre cada item privado por conta própria. Escolha **Desfoque** (`B`) e o preenchimento **Sólido** em **Ocultação**, depois arraste sobre cada item. O Sólido cobre a área por completo na exportação. O [guia de ocultação](/pt-br/blog/redact-screenshot/) mostra como conferir o arquivo salvo.
 
 A gravação cobre uma aba do navegador no Chrome. Clique em **Gravar** no popup, ative **Mic**, **Som da aba** ou **Webcam** e grave a aba inteira ou uma área que você arrasta. O editor de gravação adiciona um zoom de 2x em cada clique e exporta em MP4 ou WebM. Não há som do sistema de outros aplicativos nem gravação da tela inteira. Veja a [referência de gravação](/pt-br/docs/#record).
 
@@ -41,11 +41,11 @@ As capturas ficam no seu dispositivo, e não há conta nem biblioteca na nuvem. 
 
 ## Como mudar
 
-1. Instale o OpenScreenShot pela [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Instale o One Frame pela [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou pelo [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 2. Fixe o ícone na barra de ferramentas.
 3. Clique no ícone em uma página longa. Com o **Modo Express de um clique** padrão, isso inicia uma captura de **Página inteira** e abre o **Editor**.
 4. Defina **Após capturar** em **Configurações**: **Editor** para anotar, **Copiar** para colar na hora ou **Baixar** para salvar um PNG.
 5. Defina um **Nome do arquivo** com tokens como `{date}` e `{title}`.
-6. Se você mantém o Snagit para o trabalho no desktop, confira se as teclas dele não entram em conflito com o OpenScreenShot. No Chrome, você pode mudar as teclas da extensão em `chrome://extensions/shortcuts`.
+6. Se você mantém o Snagit para o trabalho no desktop, confira se as teclas dele não entram em conflito com o One Frame. No Chrome, você pode mudar as teclas da extensão em `chrome://extensions/shortcuts`.
 
 Para artigos de ajuda com números de passo, veja [capturas de tela para documentação](/pt-br/use-cases/documentation/). Para notas de revisão sobre uma página, veja [como capturar uma página para revisão de design](/pt-br/use-cases/design-review/). Para uma ferramenta grátis que também cobre a captura do desktop, veja a página [alternativa ao Lightshot](/pt-br/alternatives/lightshot/).

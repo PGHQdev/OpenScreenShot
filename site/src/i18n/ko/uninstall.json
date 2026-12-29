@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "떠나기 전에 — OpenScreenShot",
+    "title": "떠나기 전에 — One Frame",
     "description": "평가는 다른 사람들이 앱을 발견하는 데, 피드백은 앱을 개선하는 데 도움이 됩니다."
   },
-  "heading": "OpenScreenShot을 사용해 주셔서 감사합니다.",
+  "heading": "One Frame을 사용해 주셔서 감사합니다.",
   "lead": "평가는 다른 사람들이 앱을 발견하는 데, 피드백은 앱을 개선하는 데 도움이 됩니다.",
   "broken": {
     "heading": "무엇을 개선하면 좋을까요?",
@@ -12,7 +12,7 @@
     "contactLabel": "답장을 원하시면 이메일 주소 (선택)",
     "cta": "의견 보내기",
     "failed": "보내지 못했습니다. 이 주소로 보내 주세요:",
-    "thanks": "피드백 감사합니다. OpenScreenShot을 개선하는 데 도움이 됩니다.",
+    "thanks": "피드백 감사합니다. One Frame을 개선하는 데 도움이 됩니다.",
     "replyToggle": "답변을 원하시나요?"
   }
 }

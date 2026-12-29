@@ -1,16 +1,16 @@
 {
   "meta": {
-    "title": "Boas-vindas — OpenScreenShot",
-    "description": "O OpenScreenShot está instalado. Clique no ícone da barra de ferramentas e faça sua primeira captura de página inteira, aqui mesmo."
+    "title": "Boas-vindas — One Frame",
+    "description": "O One Frame está instalado. Clique no ícone da barra de ferramentas e faça sua primeira captura de página inteira, aqui mesmo."
   },
   "eyebrow": "Instalado",
   "headline": "Pronto. Clique no ícone.",
-  "body": "O OpenScreenShot captura a página inteira com um clique. Sem conta. Nada sai desta máquina. Experimente agora mesmo nesta página.",
-  "primary": "Clique no ícone do OpenScreenShot na barra de ferramentas.",
+  "body": "O One Frame captura a página inteira com um clique. Sem conta. Nada sai desta máquina. Experimente agora mesmo nesta página.",
+  "primary": "Clique no ícone do One Frame na barra de ferramentas.",
   "secondary": "Ou pressione Ctrl+Shift+S (Cmd+Shift+S no Mac).",
-  "pinTitle": "Fixe o OpenScreenShot",
-  "pinFirefox": "Clique em 🧩, abra o menu ao lado de OpenScreenShot e escolha “Fixar na barra de ferramentas”.",
-  "pinSub": "Clique no 🧩 ali em cima e depois no 📌 ao lado do OpenScreenShot.",
+  "pinTitle": "Fixe o One Frame",
+  "pinFirefox": "Clique em 🧩, abra o menu ao lado de One Frame e escolha “Fixar na barra de ferramentas”.",
+  "pinSub": "Clique no 🧩 ali em cima e depois no 📌 ao lado do One Frame.",
   "quartetHeading": "O que você acabou de adicionar.",
   "bandHeading": "A página inteira.",
   "bandBody": "Páginas longas rolam e se juntam em uma só imagem. Cabeçalhos fixos aparecem uma vez, contêineres aninhados são tratados, e o rodapé entra.",

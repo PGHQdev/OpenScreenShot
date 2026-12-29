@@ -18,7 +18,7 @@
     },
     {
       "name": "contextMenus",
-      "why": "Aggiunge un sottomenu OpenScreenShot al menu del tasto destro della pagina, come secondo modo per avviare una cattura. L'estensione legge solo quale voce di menu hai cliccato."
+      "why": "Aggiunge un sottomenu One Frame al menu del tasto destro della pagina, come secondo modo per avviare una cattura. L'estensione legge solo quale voce di menu hai cliccato."
     },
     {
       "name": "clipboardWrite",

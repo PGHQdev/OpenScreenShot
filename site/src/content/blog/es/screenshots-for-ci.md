@@ -1,13 +1,13 @@
 ---
 title: Captura sitios web para CI y revisiones de versión
-description: Crea artefactos PNG repetibles con la CLI de OpenScreenShot y entiende qué puede verificar una captura en un pipeline de compilación.
+description: Crea artefactos PNG repetibles con la CLI de One Frame y entiende qué puede verificar una captura en un pipeline de compilación.
 audience: developers
 order: 6
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-Usa la CLI de OpenScreenShot en CI para guardar un PNG de una aplicación en ejecución y revisarlo. Prepara un navegador compatible con Chrome, inicia la aplicación, espera a que esté lista y luego captura una URL y un viewport fijos. Sube el archivo resultante con el mecanismo de artefactos de tu proveedor de CI.
+Usa la CLI de One Frame en CI para guardar un PNG de una aplicación en ejecución y revisarlo. Prepara un navegador compatible con Chrome, inicia la aplicación, espera a que esté lista y luego captura una URL y un viewport fijos. Sube el archivo resultante con el mecanismo de artefactos de tu proveedor de CI.
 
 ## Haz que el entorno sea repetible
 
@@ -37,7 +37,7 @@ La CLI espera a que la red esté inactiva durante la navegación, pero eso no ga
 
 ## Una imagen capturada no es una prueba visual superada
 
-El comando puede terminar con éxito después de capturar un error del servidor o una pantalla de carga. Trata el PNG como un artefacto de revisión. Un sistema de regresión visual también necesita una referencia base, un método de comparación de imágenes, umbrales y un proceso para aceptar los cambios intencionados; la CLI de OpenScreenShot no ofrece esas piezas.
+El comando puede terminar con éxito después de capturar un error del servidor o una pantalla de carga. Trata el PNG como un artefacto de revisión. Un sistema de regresión visual también necesita una referencia base, un método de comparación de imágenes, umbrales y un proceso para aceptar los cambios intencionados; la CLI de One Frame no ofrece esas piezas.
 
 Una captura estrecha es una comprobación útil del diseño responsive, pero no es emulación de dispositivos móviles. Del mismo modo, una captura no verifica interacciones, accesibilidad ni el comportamiento de una API. Mantén las comprobaciones relevantes de la aplicación junto al paso de captura.
 

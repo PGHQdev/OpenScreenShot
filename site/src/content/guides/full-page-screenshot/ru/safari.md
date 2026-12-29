@@ -5,7 +5,7 @@ order: 4
 published: 2026-10-09
 ---
 
-В Safari на Mac нет команды для скриншота всей страницы. Ближайший встроенный вариант — PDF: выберите **File** > **Print** (Файл > Напечатать), нажмите **PDF** внизу диалога и сохраните файл. Для файла изображения Web Inspector в Safari может снять один элемент страницы. Версии OpenScreenShot для Safari нет. Safari устанавливает Safari Web Extensions из Mac App Store и не может устанавливать пакеты из Chrome Web Store или дополнения Firefox. На Mac OpenScreenShot работает в Chrome, Firefox, Edge и других браузерах.
+В Safari на Mac нет команды для скриншота всей страницы. Ближайший встроенный вариант — PDF: выберите **File** > **Print** (Файл > Напечатать), нажмите **PDF** внизу диалога и сохраните файл. Для файла изображения Web Inspector в Safari может снять один элемент страницы. Версии One Frame для Safari нет. Safari устанавливает Safari Web Extensions из Mac App Store и не может устанавливать пакеты из Chrome Web Store или дополнения Firefox. На Mac One Frame работает в Chrome, Firefox, Edge и других браузерах.
 
 ## Встроенный способ
 
@@ -36,11 +36,11 @@ Apple не описывает, включает ли снимок `<html>` со�
 - **Внутренние области прокрутки.** Разработчики сообщают, что автоматические снимки всей страницы в WebKit, движке Safari, показывают только одну высоту экрана, когда страница прокручивает панель внутри оболочки фиксированной высоты. Проверяйте такие страницы внимательно.
 - **Закреплённые шапки.** Проверьте результат: шапка может отсутствовать, повторяться или стоять не на своём месте.
 
-## С OpenScreenShot
+## С One Frame
 
-OpenScreenShot недоступен для Safari. Если на том же Mac есть Chrome, Firefox, Edge, Brave, Opera, Vivaldi или Arc, откройте страницу там и используйте расширение. Chrome и другие браузеры на Chromium устанавливают его из [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox устанавливает его из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+One Frame недоступен для Safari. Если на том же Mac есть Chrome, Firefox, Edge, Brave, Opera, Vivaldi или Arc, откройте страницу там и используйте расширение. Chrome и другие браузеры на Chromium устанавливают его из [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox устанавливает его из [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 
-1. Установите OpenScreenShot в другом браузере и закрепите его значок на панели инструментов.
+1. Установите One Frame в другом браузере и закрепите его значок на панели инструментов.
 2. Откройте страницу и нажмите на значок. В Chrome съёмку всей страницы также запускает `⌘⇧S`.
 3. Проверьте результат в редакторе.
 4. Нажмите **Сохранить изображение** и выберите PNG, JPEG, WebP или PDF.
@@ -51,6 +51,6 @@ OpenScreenShot недоступен для Safari. Если на том же Mac
 
 - Используйте **File** > **Print** > **PDF** в Safari, чтобы сохранить читаемую копию статьи или страницы с чеком.
 - Используйте **Capture Screenshot** в Web Inspector для изображения одной части страницы, например карточки или графика.
-- Используйте OpenScreenShot в другом браузере на Mac для изображения всей страницы, которое можно разметить, или для PDF страницы в том виде, в каком она выглядит на экране. [Руководство по сохранению скриншота в PDF](/ru/blog/save-screenshot-as-pdf/) сравнивает раскладки PDF, а [сохранение визуальной копии страницы](/ru/use-cases/archive-web-pages/) описывает имена файлов и хранение.
+- Используйте One Frame в другом браузере на Mac для изображения всей страницы, которое можно разметить, или для PDF страницы в том виде, в каком она выглядит на экране. [Руководство по сохранению скриншота в PDF](/ru/blog/save-screenshot-as-pdf/) сравнивает раскладки PDF, а [сохранение визуальной копии страницы](/ru/use-cases/archive-web-pages/) описывает имена файлов и хранение.
 
 По другим вопросам см. [поддержку и известные ограничения](/ru/support/).

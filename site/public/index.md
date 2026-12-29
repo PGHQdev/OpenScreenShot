@@ -1,4 +1,4 @@
-# OpenScreenShot
+# One Frame
 
 Free, open-source full page screenshot tool for Chrome and Firefox — full-page (scroll-and-stitch), visible-area, region, and element capture with annotation and PDF export, plus tab recording in Chrome with a timeline editor and MP4 or WebM export. 100% local and private: works fully offline, screenshots and recordings never leave the device.
 

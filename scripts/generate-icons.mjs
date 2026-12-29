@@ -92,8 +92,8 @@ for (const size of [192, 512]) {
 }
 
 const manifest = {
-  name: 'OpenScreenShot',
-  short_name: 'OpenScreenShot',
+  name: 'One Frame',
+  short_name: 'One Frame',
   start_url: '/',
   display: 'standalone',
   background_color: '#ffffff',

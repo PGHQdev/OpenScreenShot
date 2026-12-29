@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "Скриншот всей страницы и запись экрана - OpenScreenShot",
+    "message": "Скриншот всей страницы и запись экрана - One Frame",
     "description": "Extension name shown in Chrome UI."
   },
   "extNameFirefox": {
-    "message": "Скриншот всей страницы - OpenScreenShot",
+    "message": "Скриншот всей страницы - One Frame",
     "description": "Extension name in the Firefox build, which takes screenshots only and has no recorder."
   },
   "extDesc": {
@@ -772,11 +772,11 @@
     "description": "Setup page: one-line assurance under the trust pills."
   },
   "setupPinTitle": {
-    "message": "Закрепите OpenScreenShot",
+    "message": "Закрепите One Frame",
     "description": "Popup: nudge to pin the extension, shown while it is not on the toolbar."
   },
   "setupPinSub": {
-    "message": "Нажмите 🧩 вверху, затем 📌 рядом с OpenScreenShot.",
+    "message": "Нажмите 🧩 вверху, затем 📌 рядом с One Frame.",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
   "setupFromRecord": {
@@ -1750,7 +1750,7 @@
     "description": "Editor: heading shown over the empty-state overlay."
   },
   "editorCaptureHint": {
-    "message": "Снимите страницу через OpenScreenShot — она откроется здесь.",
+    "message": "Снимите страницу через One Frame — она откроется здесь.",
     "description": "Editor: empty-state body text."
   },
   "editorDropHint": {
@@ -1762,7 +1762,7 @@
     "description": "Editor: empty-state button that opens the popup."
   },
   "editorOpenExtensionIcon": {
-    "message": "Нажмите значок OpenScreenShot на панели инструментов.",
+    "message": "Нажмите значок One Frame на панели инструментов.",
     "description": "Editor: empty-state fallback text shown when openPopup() fails."
   },
   "editorReplaceImage": {
@@ -2114,7 +2114,7 @@
     }
   },
   "editorPinWindowTitle": {
-    "message": "Закреплённый снимок (обновляется по мере правок) — OpenScreenShot",
+    "message": "Закреплённый снимок (обновляется по мере правок) — One Frame",
     "description": "Editor: the pinned floating window’s document title."
   },
   "editorPinnedCaptureAlt": {
@@ -2571,7 +2571,7 @@
     "description": "Toolbar popup shown on browser-restricted pages."
   },
   "restrictedInstructions": {
-    "message": "Откройте пример страницы, затем нажмите значок OpenScreenShot в новой вкладке.",
+    "message": "Откройте пример страницы, затем нажмите значок One Frame в новой вкладке.",
     "description": "Toolbar popup shown on browser-restricted pages."
   },
   "restrictedSample": {
@@ -2598,7 +2598,7 @@
     "message": "Help diagnose this capture error"
   },
   "captureReportBody": {
-    "message": "Review the details, then send an anonymous error report to help improve OpenScreenShot."
+    "message": "Review the details, then send an anonymous error report to help improve One Frame."
   },
   "captureReportDetails": {
     "message": "Technical details (optional)"
@@ -2666,11 +2666,11 @@
     "description": "Recording control tab: camera preview placeholder while the camera opens."
   },
   "ctlCameraBlocked": {
-    "message": "Камера заблокирована для OpenScreenShot. Запись продолжится без неё.",
+    "message": "Камера заблокирована для One Frame. Запись продолжится без неё.",
     "description": "Recording control tab: camera preview placeholder when the camera is blocked or missing."
   },
   "ctlMicBlocked": {
-    "message": "Микрофон заблокирован для OpenScreenShot. Запись продолжится без него.",
+    "message": "Микрофон заблокирован для One Frame. Запись продолжится без него.",
     "description": "Recording control tab: note when the microphone is blocked or missing."
   },
   "ctlFixPermissions": {
@@ -2720,7 +2720,7 @@
     "description": "Recording control tab: button that switches to the tab being recorded."
   },
   "ctlNoTarget": {
-    "message": "Откройте эту страницу значком OpenScreenShot на панели инструментов, находясь на вкладке, которую нужно записать.",
+    "message": "Откройте эту страницу значком One Frame на панели инструментов, находясь на вкладке, которую нужно записать.",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
   },
   "captureReportIncludePage": {

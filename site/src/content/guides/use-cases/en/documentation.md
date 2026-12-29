@@ -5,7 +5,7 @@ order: 3
 published: 2026-10-09
 ---
 
-For help docs and tutorials, capture each screen the same way, number the actions, and export every image at the same width. In OpenScreenShot, set an exact pixel width under **Scale** in the **Export** dialog, add **Step number** badges for each action, and use **Spotlight** to point readers at the right control. A filename template such as `Docs/{title}` saves each image into a folder inside Downloads.
+For help docs and tutorials, capture each screen the same way, number the actions, and export every image at the same width. In One Frame, set an exact pixel width under **Scale** in the **Export** dialog, add **Step number** badges for each action, and use **Spotlight** to point readers at the right control. A filename template such as `Docs/{title}` saves each image into a folder inside Downloads.
 
 ## Make a tutorial screenshot step by step
 

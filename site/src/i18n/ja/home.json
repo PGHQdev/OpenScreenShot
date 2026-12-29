@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Chrome・Firefox 向けページ全体のスクリーンショット — OpenScreenShot",
+    "title": "Chrome・Firefox 向けページ全体のスクリーンショット — One Frame",
     "description": "Chrome と Firefox でページ全体をスクリーンショット。注釈を付けて画像や PDF として保存できます。すべての処理はデバイス上で完結。無料・オープンソースで、アカウントは不要です。"
   },
   "hero": {
@@ -14,19 +14,19 @@
   "tabs": {
     "capture": {
       "label": "キャプチャ",
-      "alt": "Chrome のウェブページ上に開いた OpenScreenShot のポップアップと、その横に並ぶページ全体の PNG。ヘッダーからフッターまで写っている。"
+      "alt": "Chrome のウェブページ上に開いた One Frame のポップアップと、その横に並ぶページ全体の PNG。ヘッダーからフッターまで写っている。"
     },
     "annotate": {
       "label": "注釈",
-      "alt": "ツール レール、カラー パレット、線幅コントロールを備えた OpenScreenShot のエディタ。opentechcheck.com のフルページ キャプチャに四角形と矢印が描かれている。"
+      "alt": "ツール レール、カラー パレット、線幅コントロールを備えた One Frame のエディタ。opentechcheck.com のフルページ キャプチャに四角形と矢印が描かれている。"
     },
     "export": {
       "label": "書き出し",
-      "alt": "OpenScreenShot エディタの書き出しダイアログ。PNG が選択され、その横に JPEG、WebP、PDF、倍率の行、幅の入力欄、ファイル名の入力欄が並んでいる。"
+      "alt": "One Frame エディタの書き出しダイアログ。PNG が選択され、その横に JPEG、WebP、PDF、倍率の行、幅の入力欄、ファイル名の入力欄が並んでいる。"
     },
     "record": {
       "label": "録画",
-      "alt": "OpenScreenShot のレコーダー。プレビューに録画したページ、カーソルとタブ音量のコントロール、2x のズーム ブロックが 2 つ置かれたタイムラインが表示されている。"
+      "alt": "One Frame のレコーダー。プレビューに録画したページ、カーソルとタブ音量のコントロール、2x のズーム ブロックが 2 つ置かれたタイムラインが表示されている。"
     },
     "cli": {
       "label": "CLI & MCP",
@@ -98,7 +98,7 @@
     "recordFold": "録画用の任意の権限",
     "micFine": "マイクやカメラを有効にする前に、ブラウザが許可を求めます。音声と映像はローカルで処理されます。",
     "moreFine": "保存と権限について詳しくは、<a href=\"/privacy/\">プライバシーポリシー</a>をご覧ください。",
-    "compareLine": "OpenScreenShot、GoFullPage、FullPage Capture を比較"
+    "compareLine": "One Frame、GoFullPage、FullPage Capture を比較"
   },
   "cli": {
     "eyebrow": "開発者向け",
@@ -135,7 +135,7 @@
     "steps": [
       {
         "title": "ブラウザに追加",
-        "body": "Chrome ウェブストアまたは Firefox Add-ons から OpenScreenShot をインストールします。アカウントは不要です。"
+        "body": "Chrome ウェブストアまたは Firefox Add-ons から One Frame をインストールします。アカウントは不要です。"
       },
       {
         "title": "ページをキャプチャ",

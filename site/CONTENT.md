@@ -38,7 +38,7 @@ translations under the same slug. In a translation, prefix internal page links
 with the locale (`/de/docs/`); JSON dictionaries keep them locale-less.
 
 Comparison pages name competitors. Date every fact about another product,
-link the vendor's own page for it, disclose that OpenScreenShot is ours, and
+link the vendor's own page for it, disclose that One Frame is ours, and
 say who should not switch. Leave out anything you could not verify.
 
 Start with a direct answer, then show the steps, expected output, and important

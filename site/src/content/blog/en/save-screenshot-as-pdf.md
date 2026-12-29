@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-To save a screenshot as a PDF in OpenScreenShot, open the capture in the editor, click **Save image** to open the **Export** dialog, and select **PDF**. The **PDF** button in the top bar saves one in a single click with your saved PDF settings: A4, portrait, and multiple pages until you change them in the dialog. Choose a single image page, an A4 or Letter layout, or a multipage export according to how the document will be read.
+To save a screenshot as a PDF in One Frame, open the capture in the editor, click **Save image** to open the **Export** dialog, and select **PDF**. The **PDF** button in the top bar saves one in a single click with your saved PDF settings: A4, portrait, and multiple pages until you change them in the dialog. Choose a single image page, an A4 or Letter layout, or a multipage export according to how the document will be read.
 
 ## Capture and prepare the screenshot
 
@@ -29,11 +29,11 @@ Use a standard paper size when the screenshot needs to fit a document or be prin
 
 ### Multiple pages
 
-A multipage export splits the capture into page-sized sections. OpenScreenShot includes a 5 mm overlap between sections to help readers follow content across a break. Inspect those breaks: the exporter works with an image, so it cannot reorganize paragraphs like a word processor.
+A multipage export splits the capture into page-sized sections. One Frame includes a 5 mm overlap between sections to help readers follow content across a break. Inspect those breaks: the exporter works with an image, so it cannot reorganize paragraphs like a word processor.
 
 ## Is the PDF text searchable?
 
-OpenScreenShot exports the screenshot as image content in a PDF. It does not turn the screenshot into selectable text or add an OCR text layer. If you need searchable text or accessible document structure, use the website’s own document export when available, or a separate OCR workflow.
+One Frame exports the screenshot as image content in a PDF. It does not turn the screenshot into selectable text or add an OCR text layer. If you need searchable text or accessible document structure, use the website’s own document export when available, or a separate OCR workflow.
 
 A screenshot PDF is useful when the visible appearance matters: an interface review, a bug report, or a visual record. The browser’s print-to-PDF workflow can produce a different layout because websites may apply print styles. Choose based on whether you need the rendered screen or the site’s printable document.
 

@@ -46,8 +46,8 @@ const structuredData = {
       mainEntityOfPage: url,
       datePublished: published,
       dateModified: modified ?? published,
-      author: { '@type': 'Organization', name: 'OpenScreenShot', url: Astro.site?.href },
-      publisher: { '@type': 'Organization', name: 'OpenScreenShot', url: Astro.site?.href },
+      author: { '@type': 'Organization', name: 'One Frame', url: Astro.site?.href },
+      publisher: { '@type': 'Organization', name: 'One Frame', url: Astro.site?.href },
     },
     {
       '@type': 'BreadcrumbList',
@@ -61,7 +61,7 @@ const structuredData = {
 };
 ---
 
-<Base title={`${title} — OpenScreenShot`} description={description} path={path} locale={locale} pageType="article" availableLocales={availableLocales}
+<Base title={`${title} — One Frame`} description={description} path={path} locale={locale} pageType="article" availableLocales={availableLocales}
   navLinks={[{ href: localizePath(locale, '/docs/'), label: c.nav.docs }, { href: blogPath, label: b.label }, { href: localizePath(locale, '/support/'), label: c.nav.support }]}>
   <script slot="head" type="application/ld+json" set:html={ld(structuredData)} />
   <article class="doc container">
@@ -70,7 +70,7 @@ const structuredData = {
       <h1>{title}</h1>
       <p class="doc-lead">{description}</p>
       <p class="doc-fine">
-        {b.byline} <a href="https://github.com/pghqdev/OpenScreenShot">OpenScreenShot</a>
+        {b.byline} <a href="https://github.com/pghqdev/OpenScreenShot">One Frame</a>
         · {b.published} <time datetime={published}>{showDate(published)}</time>
         {modified && <> · {b.updated} <time datetime={modified}>{showDate(modified)}</time></>}
       </p>

@@ -1,4 +1,4 @@
-# Privacy Policy for OpenScreenShot
+# Privacy Policy for One Frame
 
 The canonical, always-reachable copy is published at
 **<https://openscreenshot.app/privacy/>**. That URL is the one given to the Chrome
@@ -8,7 +8,7 @@ Web Store, because it does not depend on GitHub being up.
 
 ## Data collection
 
-OpenScreenShot does **not** collect usage data automatically, and it has no analytics and no account. Screenshots, recordings, and settings stay on your device.
+One Frame does **not** collect usage data automatically, and it has no analytics and no account. Screenshots, recordings, and settings stay on your device.
 
 Two things can leave the device, and only because you send them:
 
@@ -27,7 +27,7 @@ The extension requires the following permissions, each with a narrow purpose:
 | `scripting`                      | Inject small, self-contained functions into the captured tab: measure the page height and scroll it during a full-page capture, draw the drag-to-select overlay for a region capture, and write an image to the clipboard in quick mode. |
 | `storage` (+ `unlimitedStorage`) | Keep your settings on the device, hold the capture the editor page loads, remember the last region rectangle, and save an in-progress editing draft so a closed or crashed tab does not lose your annotations.                           |
 | `downloads`                      | Save an export from the editor, or a quick-mode capture, to your downloads folder. The extension never reads, searches, or opens your download history.                                                                                  |
-| `contextMenus`                   | Add one OpenScreenShot submenu to the page right-click menu, as a second way to start a capture. The extension reads only which menu item you clicked.                                                                                   |
+| `contextMenus`                   | Add one One Frame submenu to the page right-click menu, as a second way to start a capture. The extension reads only which menu item you clicked.                                                                                        |
 | `clipboardWrite`                 | Copy a screenshot to your clipboard, from the editor's Copy button or from quick mode. The extension only ever writes the screenshot you just captured or exported. It never reads what is already on your clipboard.                    |
 | `offscreen`                      | Run the screen-recording engine in a hidden document. `MediaRecorder` capture and the crash-safe IndexedDB chunk writes need a page context a service worker does not have. Always present; it adds no install-time warning.             |
 
@@ -96,7 +96,7 @@ rather write to us directly, the page shows <support@openscreenshot.app>.
 
 ## Third-party services
 
-OpenScreenShot does not use any third-party analytics, advertising, or data-processing services. PDF export is handled by a small writer built into the extension (`src/editor/pdf-writer.ts`), so exporting a PDF makes no network request either.
+One Frame does not use any third-party analytics, advertising, or data-processing services. PDF export is handled by a small writer built into the extension (`src/editor/pdf-writer.ts`), so exporting a PDF makes no network request either.
 
 ## Changes to this policy
 

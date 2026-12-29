@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Privacy Policy — OpenScreenShot",
-    "description": "OpenScreenShot non raccoglie dati automaticamente. L’estensione non ha account né analisi. Le catture restano sul tuo dispositivo."
+    "title": "Privacy Policy — One Frame",
+    "description": "One Frame non raccoglie dati automaticamente. L’estensione non ha account né analisi. Le catture restano sul tuo dispositivo."
   },
   "label": "Zero raccolta dati",
   "heading": "Privacy Policy",
-  "lead": "OpenScreenShot non raccoglie dati automaticamente. L’estensione non ha account né analisi. Le catture restano sul tuo dispositivo.",
+  "lead": "One Frame non raccoglie dati automaticamente. L’estensione non ha account né analisi. Le catture restano sul tuo dispositivo.",
   "updated": "Ultimo aggiornamento: dicembre 2026",
-  "callout": "<strong>Nessuna raccolta automatica.</strong> OpenScreenShot non raccoglie, memorizza, trasmette né condivide dati personali o di utilizzo in modo automatico. Le eccezioni sono una segnalazione di errore che invii tu dopo una cattura non riuscita e il feedback che scrivi nella pagina di disinstallazione, descritti sotto.",
+  "callout": "<strong>Nessuna raccolta automatica.</strong> One Frame non raccoglie, memorizza, trasmette né condivide dati personali o di utilizzo in modo automatico. Le eccezioni sono una segnalazione di errore che invii tu dopo una cattura non riuscita e il feedback che scrivi nella pagina di disinstallazione, descritti sotto.",
   "howItWorks": {
     "heading": "Come funziona",
     "body": "Cattura, composizione, annotazioni, registrazione ed esportazione avvengono nel browser. Catture e registrazioni restano sul dispositivo. L’estensione non fa richieste di rete di propria iniziativa, tranne la segnalazione di errore che scegli di inviare. Non dichiara permessi host permanenti, quindi non ha accesso in background ai siti che visiti. Le catture recenti possono restare sul dispositivo, con indirizzo e titolo della pagina. Le finestre private non vengono salvate. Nelle impostazioni puoi disattivare e cancellare quella cronologia."
@@ -23,7 +23,7 @@
   },
   "thirdParty": {
     "heading": "Servizi di terze parti",
-    "body": "OpenScreenShot non usa analytics, pubblicità né servizi di elaborazione dati di terze parti. L'esportazione PDF è gestita da un piccolo writer integrato nell'estensione, quindi anche esportare un PDF non fa alcuna richiesta di rete."
+    "body": "One Frame non usa analytics, pubblicità né servizi di elaborazione dati di terze parti. L'esportazione PDF è gestita da un piccolo writer integrato nell'estensione, quindi anche esportare un PDF non fa alcuna richiesta di rete."
   },
   "uninstall": {
     "heading": "Installazione e disinstallazione",

@@ -1,11 +1,11 @@
 ---
 title: Como fazer uma captura de página inteira no Opera
-description: A ferramenta Snapshot do Opera salva a página inteira só em PDF. Veja os passos e os limites, e como capturar a página inteira em imagem com o OpenScreenShot.
+description: A ferramenta Snapshot do Opera salva a página inteira só em PDF. Veja os passos e os limites, e como capturar a página inteira em imagem com o One Frame.
 order: 6
 published: 2026-10-09
 ---
 
-A ferramenta Snapshot nativa do Opera captura uma seleção ou a área visível como imagem, e a página inteira só como PDF. Pressione `Shift+Ctrl+5` (`Shift+Cmd+2` no macOS) e selecione **Save page as PDF** (salvar página como PDF). Para um arquivo de imagem da página inteira, instale o OpenScreenShot. O Opera é um navegador Chromium e o instala pela Chrome Web Store depois que você adiciona o complemento **Install Chrome Extensions** do Opera.
+A ferramenta Snapshot nativa do Opera captura uma seleção ou a área visível como imagem, e a página inteira só como PDF. Pressione `Shift+Ctrl+5` (`Shift+Cmd+2` no macOS) e selecione **Save page as PDF** (salvar página como PDF). Para um arquivo de imagem da página inteira, instale o One Frame. O Opera é um navegador Chromium e o instala pela Chrome Web Store depois que você adiciona o complemento **Install Chrome Extensions** do Opera.
 
 ## Método nativo
 
@@ -24,23 +24,23 @@ O Snapshot tem duas opções de imagem. **Capture Full Screen** (capturar tela i
 - **Carregamento lento.** Imagens marcadas com `loading="lazy"` só carregam quando você rola até perto delas. Role a página antes de salvá-la, ou partes podem ficar em branco.
 - **Rolagem infinita.** Um feed que continua carregando não tem fim de verdade. Qualquer captura contém só o que carregou antes de você começar.
 
-## Com o OpenScreenShot
+## Com o One Frame
 
-O OpenScreenShot rola a página, captura-a em partes e costura as partes em uma única imagem. Os cabeçalhos fixos são capturados uma vez no topo, e páginas que rolam um elemento interno também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
+O One Frame rola a página, captura-a em partes e costura as partes em uma única imagem. Os cabeçalhos fixos são capturados uma vez no topo, e páginas que rolam um elemento interno também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
 
 1. Adicione o complemento **Install Chrome Extensions** pelo Opera add-ons. O Opera explica isso em [Using add-ons from Chrome in Opera](https://blogs.opera.com/tips-and-tricks/2021/10/using-addons-from-chrome-in-opera/).
-2. Abra a [página do OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) e adicione a extensão.
-3. Fixe o ícone do OpenScreenShot na barra de ferramentas.
+2. Abra a [página do One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) e adicione a extensão.
+3. Fixe o ícone do One Frame na barra de ferramentas.
 4. Abra a página e clique no ícone, ou pressione `Ctrl+Shift+S` (`⌘⇧S` no macOS). Com as configurações padrão, uma captura de página inteira começa e o resultado abre no editor.
 5. Confira o topo, o fim e qualquer navegação fixa.
 6. Clique em **Salvar imagem** e escolha PNG, JPEG, WebP ou PDF, ou clique em **Copiar**.
 
-Se o ícone abrir um menu, selecione **Página inteira**; a configuração **Modo Express de um clique** controla isso. Um PDF do OpenScreenShot guarda a captura como imagem, então ele se parece com a página na tela, mas o texto não pode ser pesquisado nem selecionado. Em **Tamanho da página**, **Inteira** gera uma página do tamanho da imagem, e **A4** ou **Carta** pode dividir uma captura longa em várias páginas. O [guia de captura para PDF](/pt-br/blog/save-screenshot-as-pdf/) compara esses layouts.
+Se o ícone abrir um menu, selecione **Página inteira**; a configuração **Modo Express de um clique** controla isso. Um PDF do One Frame guarda a captura como imagem, então ele se parece com a página na tela, mas o texto não pode ser pesquisado nem selecionado. Em **Tamanho da página**, **Inteira** gera uma página do tamanho da imagem, e **A4** ou **Carta** pode dividir uma captura longa em várias páginas. O [guia de captura para PDF](/pt-br/blog/save-screenshot-as-pdf/) compara esses layouts.
 
 ## Qual usar
 
 - Use **Save page as PDF** do Snapshot para um PDF rápido da página inteira sem instalar nada.
 - Use as opções de imagem do Snapshot para a área visível ou uma seleção com algumas marcas.
-- Use o OpenScreenShot para um PNG, JPEG ou WebP da página inteira, para páginas que rolam um painel interno ou para um PDF igual à tela, como em [revisão de design](/pt-br/use-cases/design-review/) ou em uma [cópia salva de uma página](/pt-br/use-cases/archive-web-pages/).
+- Use o One Frame para um PNG, JPEG ou WebP da página inteira, para páginas que rolam um painel interno ou para um PDF igual à tela, como em [revisão de design](/pt-br/use-cases/design-review/) ou em uma [cópia salva de uma página](/pt-br/use-cases/archive-web-pages/).
 
 A [referência de modos de captura](/pt-br/docs/#modes) e a [referência de exportação](/pt-br/docs/#export) listam todas as opções. O [guia do Vivaldi](/pt-br/full-page-screenshot/vivaldi/) cobre outro navegador Chromium com a sua própria ferramenta de captura. Para páginas que bloqueiam extensões, como as configurações do navegador, veja [suporte e limitações conhecidas](/pt-br/support/).

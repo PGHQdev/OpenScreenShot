@@ -1,13 +1,13 @@
 ---
 title: Haz capturas de sitios web desde la línea de comandos
-description: Usa la CLI de OpenScreenShot para guardar capturas PNG con un viewport fijo, de página completa o como salida binaria a stdout.
+description: Usa la CLI de One Frame para guardar capturas PNG con un viewport fijo, de página completa o como salida binaria a stdout.
 audience: developers
 order: 4
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-La CLI de OpenScreenShot captura una página web como PNG con un navegador compatible con Chrome instalado en tu equipo. Es un paquete aparte de la extensión del navegador. Con Node.js, pnpm y Chrome instalados, ejecuta:
+La CLI de One Frame captura una página web como PNG con un navegador compatible con Chrome instalado en tu equipo. Es un paquete aparte de la extensión del navegador. Con Node.js, pnpm y Chrome instalados, ejecuta:
 
 ```sh
 pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
@@ -76,7 +76,7 @@ Con `--cloud`, `--format` acepta `png`, `jpeg`, `webp`, `pdf`, `html` y `markdow
 
 Las opciones para ocultar datos también funcionan con `--cloud`. El servidor de Cloud dibuja los recuadros negros antes de devolver la imagen. La ocultación necesita salida PNG, y un selector que no coincide con nada hace fallar la captura sin imagen.
 
-En modo Cloud, la URL y las opciones van a OpenScreenShot Cloud, y la página se renderiza en sus servidores; consulta la [política de privacidad de Cloud](https://cloud.openscreenshot.app/privacy). El modo local no envía nada a OpenScreenShot. El plan gratuito incluye 100 capturas al mes sin tarjeta, y las capturas fallidas son gratis. La [página de precios](https://cloud.openscreenshot.app/pricing) muestra los demás planes, y la [documentación de la API](https://cloud.openscreenshot.app/docs) cubre todas las opciones.
+En modo Cloud, la URL y las opciones van a OpenScreenShot Cloud, y la página se renderiza en sus servidores; consulta la [política de privacidad de Cloud](https://cloud.openscreenshot.app/privacy). El modo local no envía nada a One Frame. El plan gratuito incluye 100 capturas al mes sin tarjeta, y las capturas fallidas son gratis. La [página de precios](https://cloud.openscreenshot.app/pricing) muestra los demás planes, y la [documentación de la API](https://cloud.openscreenshot.app/docs) cubre todas las opciones.
 
 ## Resuelve los fallos más comunes
 

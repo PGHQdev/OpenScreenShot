@@ -1,13 +1,13 @@
 ---
 title: Cattura screenshot di siti web per la CI e le revisioni dei rilasci
-description: Crea artefatti PNG ripetibili con la CLI di OpenScreenShot e capisci cosa può verificare una cattura di screenshot in una pipeline di build.
+description: Crea artefatti PNG ripetibili con la CLI di One Frame e capisci cosa può verificare una cattura di screenshot in una pipeline di build.
 audience: developers
 order: 6
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-Usa la CLI di OpenScreenShot nella CI per salvare un PNG di un’applicazione in esecuzione da rivedere. Predisponi un browser compatibile con Chrome, avvia l’applicazione, aspetta che sia pronta, poi cattura un URL e una viewport fissi. Carica il file risultante con il meccanismo degli artefatti del tuo fornitore di CI.
+Usa la CLI di One Frame nella CI per salvare un PNG di un’applicazione in esecuzione da rivedere. Predisponi un browser compatibile con Chrome, avvia l’applicazione, aspetta che sia pronta, poi cattura un URL e una viewport fissi. Carica il file risultante con il meccanismo degli artefatti del tuo fornitore di CI.
 
 ## Rendi l’ambiente ripetibile
 
@@ -37,7 +37,7 @@ La CLI aspetta l’inattività della rete durante la navigazione, ma questo non 
 
 ## Un’immagine catturata non è un test visivo superato
 
-Il comando può uscire con successo dopo aver fatto lo screenshot di un errore del server o di una schermata di caricamento. Tratta il PNG come un artefatto da rivedere. Un sistema di regressione visiva ha bisogno anche di una baseline, di un metodo di confronto delle immagini, di soglie e di un processo per accettare le modifiche volute; la CLI di OpenScreenShot non fornisce questi elementi.
+Il comando può uscire con successo dopo aver fatto lo screenshot di un errore del server o di una schermata di caricamento. Tratta il PNG come un artefatto da rivedere. Un sistema di regressione visiva ha bisogno anche di una baseline, di un metodo di confronto delle immagini, di soglie e di un processo per accettare le modifiche volute; la CLI di One Frame non fornisce questi elementi.
 
 Uno screenshot stretto è un utile controllo del layout responsive, ma non è un’emulazione di dispositivi mobili. Allo stesso modo, uno screenshot non verifica interazioni, accessibilità o comportamento delle API. Mantieni i controlli pertinenti dell’applicazione accanto al passaggio di cattura.
 

@@ -1,11 +1,11 @@
 ---
 title: Cómo hacer una captura de página completa en Firefox
-description: Captura una página entera con Screenshots de Firefox o el comando :screenshot, revisa los límites de tamaño y usa el complemento OpenScreenShot.
+description: Captura una página entera con Screenshots de Firefox o el comando :screenshot, revisa los límites de tamaño y usa el complemento One Frame.
 order: 3
 published: 2026-10-09
 ---
 
-Firefox tiene una herramienta de captura integrada, Screenshots. Pulsa `Ctrl+Shift+S` (`Cmd+Shift+S` en macOS), selecciona **Save full page** (guardar página completa) y, después, selecciona **Download** (descargar) para guardar un PNG o **Copy** (copiar) para poner la imagen en el portapapeles. El complemento OpenScreenShot para Firefox añade un editor para flechas, texto y ocultación de datos, y exporta a PNG, JPEG, WebP o PDF.
+Firefox tiene una herramienta de captura integrada, Screenshots. Pulsa `Ctrl+Shift+S` (`Cmd+Shift+S` en macOS), selecciona **Save full page** (guardar página completa) y, después, selecciona **Download** (descargar) para guardar un PNG o **Copy** (copiar) para poner la imagen en el portapapeles. El complemento One Frame para Firefox añade un editor para flechas, texto y ocultación de datos, y exporta a PNG, JPEG, WebP o PDF.
 
 ## Método integrado
 
@@ -29,22 +29,22 @@ Las DevTools de Firefox ofrecen una segunda vía. Abre la consola web y escribe 
 - **Desplazamiento infinito.** Un feed que carga más contenido al desplazarte no tiene un final real. La captura contiene solo lo que se cargó antes de empezar.
 - **Cabeceras fijas.** Revisa la parte superior y la parte central de la imagen en busca de una cabecera que falte, se repita o esté en el lugar equivocado antes de compartirla.
 
-## Con OpenScreenShot
+## Con One Frame
 
-La versión de OpenScreenShot para Firefox solo hace capturas de pantalla. La grabación de pestañas está en la versión para Chrome. Su modo de página completa desplaza la página, la captura por partes y une las partes en una imagen, con las cabeceras fijas colocadas una vez arriba. Las páginas que desplazan un elemento interno en lugar de la ventana también funcionan.
+La versión de One Frame para Firefox solo hace capturas de pantalla. La grabación de pestañas está en la versión para Chrome. Su modo de página completa desplaza la página, la captura por partes y une las partes en una imagen, con las cabeceras fijas colocadas una vez arriba. Las páginas que desplazan un elemento interno en lugar de la ventana también funcionan.
 
-1. Instala [OpenScreenShot desde Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) y fija su icono en la barra de herramientas.
+1. Instala [One Frame desde Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) y fija su icono en la barra de herramientas.
 2. Abre la página y desplázate por ella una vez para que se carguen las imágenes con carga diferida, y vuelve arriba.
-3. Haz clic en el icono de OpenScreenShot y elige **Página completa** si se abre el menú de modos.
+3. Haz clic en el icono de One Frame y elige **Página completa** si se abre el menú de modos.
 4. Revisa el resultado en el editor, sobre todo la parte superior, la parte inferior y cualquier navegación fija.
 5. Haz clic en **Guardar imagen** y elige PNG, JPEG, WebP o PDF, o haz clic en **Copiar**.
 
-Firefox usa `Ctrl+Shift+S` para su propia herramienta Screenshots, así que haz clic en el icono de la barra de herramientas cuando quieras usar OpenScreenShot. La [referencia de modos de captura](/es/docs/#modes) describe cada modo, y la [referencia de exportación](/es/docs/#export) trata los formatos y la escala.
+Firefox usa `Ctrl+Shift+S` para su propia herramienta Screenshots, así que haz clic en el icono de la barra de herramientas cuando quieras usar One Frame. La [referencia de modos de captura](/es/docs/#modes) describe cada modo, y la [referencia de exportación](/es/docs/#export) trata los formatos y la escala.
 
 ## Cuál usar
 
 - Usa Firefox Screenshots para un PNG rápido de una página que desplaza la ventana entera y cabe dentro del límite de tamaño.
 - Usa el comando `:screenshot --fullpage` cuando ya trabajas en la consola web.
-- Usa OpenScreenShot para páginas que desplazan un panel interno, y para capturas que quieres marcar o guardar como PDF, como en los [informes de errores](/es/use-cases/bug-reports/) o en una [copia guardada de una página](/es/use-cases/archive-web-pages/).
+- Usa One Frame para páginas que desplazan un panel interno, y para capturas que quieres marcar o guardar como PDF, como en los [informes de errores](/es/use-cases/bug-reports/) o en una [copia guardada de una página](/es/use-cases/archive-web-pages/).
 
-La [guía de Chrome](/es/full-page-screenshot/chrome/) y la [guía de Edge](/es/full-page-screenshot/edge/) tratan la misma tarea en navegadores Chromium, donde OpenScreenShot también puede grabar pestañas. Para páginas que bloquean las extensiones, como los ajustes de Firefox, consulta [soporte y limitaciones conocidas](/es/support/).
+La [guía de Chrome](/es/full-page-screenshot/chrome/) y la [guía de Edge](/es/full-page-screenshot/edge/) tratan la misma tarea en navegadores Chromium, donde One Frame también puede grabar pestañas. Para páginas que bloquean las extensiones, como los ajustes de Firefox, consulta [soporte y limitaciones conocidas](/es/support/).

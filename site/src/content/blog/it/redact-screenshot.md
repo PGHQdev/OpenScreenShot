@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Per le informazioni che non devono essere visibili in uno screenshot condiviso, usa lo strumento **Sfocatura** di OpenScreenShot in modalità riempimento opaco. Copri tutta l’area sensibile, esporta l’immagine finita e apri il file esportato per verificare il risultato. Una sfocatura morbida è un effetto visivo; un riempimento opaco è la scelta più chiara per nascondere il testo.
+Per le informazioni che non devono essere visibili in uno screenshot condiviso, usa lo strumento **Sfocatura** di One Frame in modalità riempimento opaco. Copri tutta l’area sensibile, esporta l’immagine finita e apri il file esportato per verificare il risultato. Una sfocatura morbida è un effetto visivo; un riempimento opaco è la scelta più chiara per nascondere il testo.
 
 ## Oscura uno screenshot passo per passo
 
@@ -30,7 +30,7 @@ L’area che selezioni conta comunque. Un indirizzo email o un token coperto sol
 
 Modificare lo screenshot non significa che l’immagine sorgente originale o la bozza locale siano state cancellate. Le annotazioni restano modificabili mentre lavori. Condividi l’immagine esportata che hai controllato, e gestisci a parte le catture originali o le bozze se contengono informazioni che non ti serve più conservare.
 
-OpenScreenShot elabora in locale le catture e le modifiche dell’estensione. Questo descrive il flusso di cattura e modifica; il servizio su cui poi carichi l’immagine esportata ha le sue regole di archiviazione e condivisione. Vedi l’[informativa sulla privacy](/it/privacy/) per il trattamento dei dati da parte dell’estensione.
+One Frame elabora in locale le catture e le modifiche dell’estensione. Questo descrive il flusso di cattura e modifica; il servizio su cui poi carichi l’immagine esportata ha le sue regole di archiviazione e condivisione. Vedi l’[informativa sulla privacy](/it/privacy/) per il trattamento dei dati da parte dell’estensione.
 
 ## E se mi serve un PDF?
 

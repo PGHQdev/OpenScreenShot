@@ -1,11 +1,11 @@
 ---
 title: Come fare uno screenshot a pagina intera in Vivaldi
-description: Cattura un’intera pagina in PNG o JPEG con lo strumento Capture di Vivaldi, conosci il suo limite di 30.000 pixel e usa OpenScreenShot dal Chrome Web Store.
+description: Cattura un’intera pagina in PNG o JPEG con lo strumento Capture di Vivaldi, conosci il suo limite di 30.000 pixel e usa One Frame dal Chrome Web Store.
 order: 7
 published: 2026-10-09
 ---
 
-Vivaldi ha uno strumento Capture integrato. Clicca l’icona della fotocamera nella Status Bar, seleziona **Full Page** (pagina intera), scegli PNG, JPEG o gli appunti e clicca **Capture** (cattura). Le catture Full Page si fermano a 30.000 pixel. OpenScreenShot funziona anche in Vivaldi: Vivaldi è un browser Chromium e installa le estensioni dal Chrome Web Store.
+Vivaldi ha uno strumento Capture integrato. Clicca l’icona della fotocamera nella Status Bar, seleziona **Full Page** (pagina intera), scegli PNG, JPEG o gli appunti e clicca **Capture** (cattura). Le catture Full Page si fermano a 30.000 pixel. One Frame funziona anche in Vivaldi: Vivaldi è un browser Chromium e installa le estensioni dal Chrome Web Store.
 
 ## Metodo integrato
 
@@ -29,12 +29,12 @@ L’[elenco delle scorciatoie da tastiera di Vivaldi](https://help.vivaldi.com/d
 - **Contenitori di scorrimento interni.** Alcuni sviluppatori segnalano che le catture a pagina intera in Chromium, Firefox e WebKit mostrano solo un’altezza di schermo di un pannello che scorre dentro una struttura ad altezza fissa. Vivaldi non documenta il suo comportamento in questo caso, quindi controlla le web app e i siti di documentazione con un riquadro dei contenuti scorrevole.
 - **Annotazioni.** Vivaldi non documenta strumenti di disegno o annotazione per le catture. Per aggiungere frecce o testo, apri il file in un’altra app.
 
-## Con OpenScreenShot
+## Con One Frame
 
-OpenScreenShot scorre la pagina una schermata alla volta e unisce le parti in un’unica immagine. Le intestazioni fisse vengono catturate una sola volta in cima, e funzionano anche le pagine che fanno scorrere un elemento interno. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
+One Frame scorre la pagina una schermata alla volta e unisce le parti in un’unica immagine. Le intestazioni fisse vengono catturate una sola volta in cima, e funzionano anche le pagine che fanno scorrere un elemento interno. Una pagina più alta di 32.000 pixel del dispositivo viene salvata in un massimo di sei immagini.
 
-1. Apri la [scheda di OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Vivaldi e aggiungi l’estensione. Vivaldi descrive le installazioni dal Chrome Web Store nella sua [guida alle estensioni](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
-2. Fissa l’icona di OpenScreenShot alla barra degli strumenti.
+1. Apri la [scheda di One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Vivaldi e aggiungi l’estensione. Vivaldi descrive le installazioni dal Chrome Web Store nella sua [guida alle estensioni](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
+2. Fissa l’icona di One Frame alla barra degli strumenti.
 3. Apri la pagina e clicca l’icona, oppure premi `Ctrl+Shift+S` (`⌘⇧S` su macOS). Con le impostazioni predefinite parte una cattura a pagina intera e il risultato si apre nell’editor.
 4. Controlla la parte iniziale, la parte finale e ogni barra di navigazione fissa.
 5. Clicca **Salva immagine** e scegli PNG, JPEG, WebP o PDF, oppure clicca **Copia**.
@@ -44,7 +44,7 @@ Se l’icona apre un menu, seleziona **Pagina intera**; l’impostazione **Modal
 ## Quale usare
 
 - Usa lo strumento Capture di Vivaldi per un PNG o un JPEG di una pagina sotto i 30.000 pixel, soprattutto quando vuoi la cattura in una nota con il suo URL.
-- Usa OpenScreenShot per pagine più lunghe, pagine che fanno scorrere un pannello interno o catture che vuoi annotare o salvare in PDF, come nella [documentazione di aiuto e nei tutorial](/it/use-cases/documentation/) o nella [revisione del design](/it/use-cases/design-review/).
+- Usa One Frame per pagine più lunghe, pagine che fanno scorrere un pannello interno o catture che vuoi annotare o salvare in PDF, come nella [documentazione di aiuto e nei tutorial](/it/use-cases/documentation/) o nella [revisione del design](/it/use-cases/design-review/).
 - Associa una scorciatoia di Vivaldi se catturi spesso e non ti servono annotazioni.
 
 La [guida per Opera](/it/full-page-screenshot/opera/) e la [guida per Brave](/it/full-page-screenshot/brave/) trattano altri browser Chromium con propri strumenti di cattura. Per le pagine che bloccano le estensioni, come le impostazioni del browser, consulta [assistenza e limitazioni note](/it/support/).

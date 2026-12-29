@@ -7,7 +7,7 @@
     },
     {
       "q": "Funktioniert es auf chrome://- und Erweiterungsseiten?",
-      "a": "<p>Nein. Browsereinstellungen, Erweiterungsseiten und Browser-Stores sind geschützt. OpenScreenShot zeigt einen Fehler, wenn eine Seite nicht aufgenommen werden kann. Nutze es auf normalen Webseiten.</p>",
+      "a": "<p>Nein. Browsereinstellungen, Erweiterungsseiten und Browser-Stores sind geschützt. One Frame zeigt einen Fehler, wenn eine Seite nicht aufgenommen werden kann. Nutze es auf normalen Webseiten.</p>",
       "home": true
     },
     {

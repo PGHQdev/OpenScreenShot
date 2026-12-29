@@ -1,8 +1,8 @@
 {
   "label": "Blog e guide",
   "index": {
-    "title": "Guide agli screenshot per persone e sviluppatori — OpenScreenShot",
-    "description": "Impara la cattura a pagina intera, l'esportazione PDF e l'oscuramento degli screenshot, o automatizza screenshot PNG con la CLI e il server MCP di OpenScreenShot.",
+    "title": "Guide agli screenshot per persone e sviluppatori — One Frame",
+    "description": "Impara la cattura a pagina intera, l'esportazione PDF e l'oscuramento degli screenshot, o automatizza screenshot PNG con la CLI e il server MCP di One Frame.",
     "heading": "Rendi utili i tuoi screenshot.",
     "lead": "Cattura una pagina, spiega un problema o automatizza un flusso di lavoro ripetibile. Parti dall'attività che devi portare a termine."
   },

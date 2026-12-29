@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Ganzseiten-Screenshots für Chrome & Firefox — OpenScreenShot",
+    "title": "Ganzseiten-Screenshots für Chrome & Firefox — One Frame",
     "description": "Nimm Ganzseiten-Screenshots in Chrome und Firefox auf. Füge Anmerkungen hinzu und speichere sie als Bild oder PDF – alles auf deinem Gerät. Kostenlos und Open Source. Kein Konto erforderlich."
   },
   "hero": {
@@ -14,19 +14,19 @@
   "tabs": {
     "capture": {
       "label": "Aufnehmen",
-      "alt": "Das OpenScreenShot-Popup über einer Webseite in Chrome, daneben das PNG der ganzen Seite, vom Kopfbereich bis zur Fußzeile."
+      "alt": "Das One Frame-Popup über einer Webseite in Chrome, daneben das PNG der ganzen Seite, vom Kopfbereich bis zur Fußzeile."
     },
     "annotate": {
       "label": "Anmerken",
-      "alt": "Der OpenScreenShot-Editor mit Werkzeugleiste, Farbpalette und Linienstärke-Reglern, mit einer Ganzseiten-Aufnahme von opentechcheck.com samt Rechteck und Pfeil darauf."
+      "alt": "Der One Frame-Editor mit Werkzeugleiste, Farbpalette und Linienstärke-Reglern, mit einer Ganzseiten-Aufnahme von opentechcheck.com samt Rechteck und Pfeil darauf."
     },
     "export": {
       "label": "Exportieren",
-      "alt": "Der Export-Dialog im OpenScreenShot-Editor, mit ausgewähltem PNG, daneben JPEG, WebP und PDF, einer Skalierungszeile, einem Breitenfeld und einem Dateinamensfeld."
+      "alt": "Der Export-Dialog im One Frame-Editor, mit ausgewähltem PNG, daneben JPEG, WebP und PDF, einer Skalierungszeile, einem Breitenfeld und einem Dateinamensfeld."
     },
     "record": {
       "label": "Aufnahme",
-      "alt": "Der OpenScreenShot-Rekorder mit einer aufgenommenen Seite in der Vorschau, Cursor- und Tab-Lautstärkereglern und einer Zeitleiste mit zwei 2x-Zoom-Blöcken."
+      "alt": "Der One Frame-Rekorder mit einer aufgenommenen Seite in der Vorschau, Cursor- und Tab-Lautstärkereglern und einer Zeitleiste mit zwei 2x-Zoom-Blöcken."
     },
     "cli": {
       "label": "CLI & MCP",
@@ -98,7 +98,7 @@
     "recordFold": "Optionale Berechtigungen für Videoaufnahmen",
     "micFine": "Dein Browser fragt nach deiner Erlaubnis, bevor er Mikrofon oder Kamera aktiviert. Ton und Bild werden lokal verarbeitet.",
     "moreFine": "Details zu Speicherung und Berechtigungen findest du in der vollständigen <a href=\"/privacy/\">Datenschutzerklärung</a>.",
-    "compareLine": "OpenScreenShot, GoFullPage und FullPage Capture vergleichen"
+    "compareLine": "One Frame, GoFullPage und FullPage Capture vergleichen"
   },
   "cli": {
     "eyebrow": "Für Entwickler",
@@ -135,7 +135,7 @@
     "steps": [
       {
         "title": "Zum Browser hinzufügen",
-        "body": "Installiere OpenScreenShot aus dem Chrome Web Store oder von Firefox Add-ons. Du brauchst kein Konto."
+        "body": "Installiere One Frame aus dem Chrome Web Store oder von Firefox Add-ons. Du brauchst kein Konto."
       },
       {
         "title": "Eine Seite aufnehmen",

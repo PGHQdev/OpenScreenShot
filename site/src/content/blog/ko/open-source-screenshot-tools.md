@@ -1,20 +1,20 @@
 ---
 title: 모든 플랫폼을 위한 오픈 소스 스크린샷 도구
-description: '실행 환경별 오픈 소스 스크린샷 도구: 브라우저용 OpenScreenShot, Screenity와 ShareX, Flameshot, Playwright 등.'
+description: '실행 환경별 오픈 소스 스크린샷 도구: 브라우저용 One Frame, Screenity와 ShareX, Flameshot, Playwright 등.'
 audience: everyday
 order: 8
 published: 2026-10-09
 ---
 
-캡처할 대상이 어디에 있는지에 따라 오픈 소스 스크린샷 도구를 고르세요. Windows 화면에 있는 것이라면 무엇이든 ShareX를 사용하세요. Linux, macOS, Windows 데스크톱에는 Flameshot을 사용하세요. 웹페이지에는 OpenScreenShot이나 Firefox에 내장된 Screenshots 도구 같은 브라우저 도구를 사용하고, 스크립트에서 스크린샷을 찍으려면 shot-scraper, Playwright, Puppeteer를 사용하세요.
+캡처할 대상이 어디에 있는지에 따라 오픈 소스 스크린샷 도구를 고르세요. Windows 화면에 있는 것이라면 무엇이든 ShareX를 사용하세요. Linux, macOS, Windows 데스크톱에는 Flameshot을 사용하세요. 웹페이지에는 One Frame이나 Firefox에 내장된 Screenshots 도구 같은 브라우저 도구를 사용하고, 스크립트에서 스크린샷을 찍으려면 shot-scraper, Playwright, Puppeteer를 사용하세요.
 
-OpenScreenShot은 저희 제품입니다. 이 페이지는 OpenScreenShot이 맞지 않는 경우를 함께 설명하며, 도구의 순위를 매기지 않습니다. 모든 사실은 2026년 10월 9일 기준이며, 아래에 링크한 각 프로젝트의 저장소, 스토어 등록 정보, 공식 사이트를 근거로 합니다.
+One Frame은 저희 제품입니다. 이 페이지는 One Frame이 맞지 않는 경우를 함께 설명하며, 도구의 순위를 매기지 않습니다. 모든 사실은 2026년 10월 9일 기준이며, 아래에 링크한 각 프로젝트의 저장소, 스토어 등록 정보, 공식 사이트를 근거로 합니다.
 
 ## 어떤 도구가 어떤 플랫폼을 지원하나요
 
 | 도구                | 실행 환경                                               | 캡처 대상                              | 라이선스       | 전체 페이지     | 동영상                 |
 | ------------------- | ------------------------------------------------------- | -------------------------------------- | -------------- | --------------- | ---------------------- |
-| OpenScreenShot      | Chrome, Firefox                                         | 탭 안의 웹페이지                       | MIT            | 예              | 탭 녹화, Chrome 버전만 |
+| One Frame           | Chrome, Firefox                                         | 탭 안의 웹페이지                       | MIT            | 예              | 탭 녹화, Chrome 버전만 |
 | Screenity           | Chrome 및 Chrome 웹 스토어를 사용하는 Chromium 브라우저 | 탭, 영역, 데스크톱, 앱 창, 카메라 녹화 | GPL-3.0        | 문서화되지 않음 | 예                     |
 | ShareX              | Windows                                                 | 화면의 모든 것                         | GPL-3.0        | 스크롤 캡처     | 동영상과 GIF           |
 | Flameshot           | Linux, macOS, Windows                                   | 화면 영역                              | GPL-3.0        | 아니요          | 문서화되지 않음        |
@@ -25,13 +25,13 @@ OpenScreenShot은 저희 제품입니다. 이 페이지는 OpenScreenShot이 맞
 
 이 중 Android나 iOS에서 실행되는 도구는 없습니다. 브라우저 확장 프로그램은 자기 탭 안의 웹페이지만 봅니다. 데스크톱 앱은 화면 전체를 보지만 웹페이지가 어디서 끝나는지는 알지 못합니다.
 
-## 브라우저: OpenScreenShot
+## 브라우저: One Frame
 
-[OpenScreenShot](https://github.com/pghqdev/OpenScreenShot)은 [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)과 [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/)용 MIT 라이선스 확장 프로그램입니다. 전체 페이지, 보이는 영역, 선택 영역, 또는 요소 하나를 캡처합니다. 그다음 화살표, 도형, 텍스트, 단계 번호, 블러, 자르기가 있는 편집기를 열고 PNG, JPEG, WebP, PDF로 내보냅니다. 캡처와 편집은 브라우저 안에서 실행되며, 확장 프로그램은 스크린샷이나 녹화를 업로드하지 않습니다. 각 모드는 [문서](/ko/docs/)에서 다룹니다.
+[One Frame](https://github.com/pghqdev/OpenScreenShot)은 [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)과 [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/)용 MIT 라이선스 확장 프로그램입니다. 전체 페이지, 보이는 영역, 선택 영역, 또는 요소 하나를 캡처합니다. 그다음 화살표, 도형, 텍스트, 단계 번호, 블러, 자르기가 있는 편집기를 열고 PNG, JPEG, WebP, PDF로 내보냅니다. 캡처와 편집은 브라우저 안에서 실행되며, 확장 프로그램은 스크린샷이나 녹화를 업로드하지 않습니다. 각 모드는 [문서](/ko/docs/)에서 다룹니다.
 
 Chrome 버전은 선택적으로 마이크, 탭 오디오, 웹캠과 함께 [탭을 녹화](/ko/docs/#record)하고 MP4 또는 WebM으로 내보낼 수도 있습니다. Firefox 버전은 스크린샷만 찍습니다.
 
-필요한 대상이 브라우저 탭 밖에 있다면 OpenScreenShot은 맞지 않는 도구입니다. 데스크톱, 다른 앱, 브라우저 설정 페이지는 캡처할 수 없고, 화면 전체를 녹화하지도 않습니다.
+필요한 대상이 브라우저 탭 밖에 있다면 One Frame은 맞지 않는 도구입니다. 데스크톱, 다른 앱, 브라우저 설정 페이지는 캡처할 수 없고, 화면 전체를 녹화하지도 않습니다.
 
 ## 브라우저 녹화: Screenity
 
@@ -39,7 +39,7 @@ Chrome 버전은 선택적으로 마이크, 탭 오디오, 웹캠과 함께 [탭
 
 라이선스는 [GPL-3.0](https://github.com/alyssaxuu/screenity/blob/master/LICENSE)입니다. README에 따르면 버전 3.0.0부터 Manifest V3 버전에 맞춰 라이선스가 GPLv3로 바뀌었습니다. 확장 프로그램은 무료이며 로컬 녹화에는 로그인이 필요하지 않습니다. [Screenity Pro](https://screenity.io/pro)는 7일 체험 후 월 $10 또는 연 $120이며, 계정을 만들면 편집기, 링크 공유, EU 서버의 클라우드 호스팅을 추가합니다. README에 따르면 일부 코드 경로가 Screenity Pro에 연결되며, 이 경로는 Chrome 웹 스토어 버전에서만 활성화됩니다.
 
-Screenity는 설치 시 모든 웹사이트에 대한 접근을 요청합니다. 문서에 전체 페이지 스크린샷에 관한 설명은 없습니다. 데스크톱이나 다른 앱을 녹화해야 한다면 OpenScreenShot 대신 Screenity를 고르세요. [Screenity 대안](/ko/alternatives/screenity/)을 참고하세요.
+Screenity는 설치 시 모든 웹사이트에 대한 접근을 요청합니다. 문서에 전체 페이지 스크린샷에 관한 설명은 없습니다. 데스크톱이나 다른 앱을 녹화해야 한다면 One Frame 대신 Screenity를 고르세요. [Screenity 대안](/ko/alternatives/screenity/)을 참고하세요.
 
 ## Windows: ShareX
 
@@ -77,8 +77,8 @@ Firefox는 오픈 소스이며, Screenshots 도구는 설치가 필요 없습니
 
 - **Windows 화면의 모든 것, 스크롤 캡처 포함:** ShareX.
 - **Linux나 macOS의 화면 영역:** Flameshot.
-- **마크업과 PDF 내보내기가 필요한 웹페이지 전체:** OpenScreenShot, 또는 설치 없이 빠르게 캡처하려면 Firefox Screenshots.
+- **마크업과 PDF 내보내기가 필요한 웹페이지 전체:** One Frame, 또는 설치 없이 빠르게 캡처하려면 Firefox Screenshots.
 - **데스크톱이나 다른 앱의 녹화:** Screenity, 또는 Windows에서는 ShareX.
 - **스크립트나 CI에서 스크린샷:** shot-scraper, Playwright, Puppeteer.
 
-도구가 오픈 소스일 필요가 없다면 [전체 페이지 확장 프로그램 비교](/ko/blog/full-page-screenshot-extensions/)에서 GoFullPage, FireShot 등도 살펴보세요. [비교 페이지](/ko/compare/)는 OpenScreenShot, GoFullPage, FullPage Capture를 나란히 비교합니다.
+도구가 오픈 소스일 필요가 없다면 [전체 페이지 확장 프로그램 비교](/ko/blog/full-page-screenshot-extensions/)에서 GoFullPage, FireShot 등도 살펴보세요. [비교 페이지](/ko/compare/)는 One Frame, GoFullPage, FullPage Capture를 나란히 비교합니다.

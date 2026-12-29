@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Um in OpenScreenShot einen Screenshot als PDF zu speichern, öffnest du die Aufnahme im Editor, klickst auf **Bild speichern**, um den Dialog **Exportieren** zu öffnen, und wählst **PDF**. Die Schaltfläche **PDF** in der oberen Leiste speichert mit einem Klick ein PDF mit deinen gespeicherten PDF-Einstellungen: A4, Hochformat und mehrere Seiten, bis du sie im Dialog änderst. Wähle eine einzelne Bildseite, ein A4- oder Letter-Layout oder einen mehrseitigen Export, je nachdem, wie das Dokument gelesen wird.
+Um in One Frame einen Screenshot als PDF zu speichern, öffnest du die Aufnahme im Editor, klickst auf **Bild speichern**, um den Dialog **Exportieren** zu öffnen, und wählst **PDF**. Die Schaltfläche **PDF** in der oberen Leiste speichert mit einem Klick ein PDF mit deinen gespeicherten PDF-Einstellungen: A4, Hochformat und mehrere Seiten, bis du sie im Dialog änderst. Wähle eine einzelne Bildseite, ein A4- oder Letter-Layout oder einen mehrseitigen Export, je nachdem, wie das Dokument gelesen wird.
 
 ## Den Screenshot aufnehmen und vorbereiten
 
@@ -29,11 +29,11 @@ Nimm ein Standard-Papierformat, wenn der Screenshot in ein Dokument passen oder 
 
 ### Mehrere Seiten
 
-Ein mehrseitiger Export teilt die Aufnahme in Abschnitte von Seitengröße. OpenScreenShot fügt zwischen den Abschnitten 5 mm Überlappung ein, damit Leser Inhalten über einen Umbruch hinweg folgen können. Prüfe diese Umbrüche: Der Exporter arbeitet mit einem Bild und kann Absätze daher nicht wie eine Textverarbeitung neu anordnen.
+Ein mehrseitiger Export teilt die Aufnahme in Abschnitte von Seitengröße. One Frame fügt zwischen den Abschnitten 5 mm Überlappung ein, damit Leser Inhalten über einen Umbruch hinweg folgen können. Prüfe diese Umbrüche: Der Exporter arbeitet mit einem Bild und kann Absätze daher nicht wie eine Textverarbeitung neu anordnen.
 
 ## Ist der Text im PDF durchsuchbar?
 
-OpenScreenShot exportiert den Screenshot als Bildinhalt in einem PDF. Es macht den Screenshot nicht zu auswählbarem Text und fügt keine OCR-Textebene hinzu. Brauchst du durchsuchbaren Text oder eine barrierefreie Dokumentstruktur, nutze den eigenen Dokumentexport der Website, falls vorhanden, oder einen separaten OCR-Ablauf.
+One Frame exportiert den Screenshot als Bildinhalt in einem PDF. Es macht den Screenshot nicht zu auswählbarem Text und fügt keine OCR-Textebene hinzu. Brauchst du durchsuchbaren Text oder eine barrierefreie Dokumentstruktur, nutze den eigenen Dokumentexport der Website, falls vorhanden, oder einen separaten OCR-Ablauf.
 
 Ein Screenshot-PDF ist nützlich, wenn das sichtbare Erscheinungsbild zählt: bei einer Oberflächen-Review, einem Bug-Report oder einem visuellen Beleg. Der Drucken-als-PDF-Weg des Browsers kann ein anderes Layout ergeben, weil Websites Druckstile anwenden können. Entscheide danach, ob du den gerenderten Bildschirm oder das druckbare Dokument der Website brauchst.
 

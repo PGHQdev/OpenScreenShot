@@ -1,13 +1,13 @@
 ---
 title: Capture website screenshots for CI and release reviews
-description: Create repeatable PNG artifacts with the OpenScreenShot CLI and understand what a screenshot capture can verify in a build pipeline.
+description: Create repeatable PNG artifacts with the One Frame CLI and understand what a screenshot capture can verify in a build pipeline.
 audience: developers
 order: 6
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-Use the OpenScreenShot CLI in CI to save a PNG of a running application for review. Provision a Chrome-compatible browser, start the application, wait for it to become ready, then capture a fixed URL and viewport. Upload the resulting file using your CI provider’s artifact mechanism.
+Use the One Frame CLI in CI to save a PNG of a running application for review. Provision a Chrome-compatible browser, start the application, wait for it to become ready, then capture a fixed URL and viewport. Upload the resulting file using your CI provider’s artifact mechanism.
 
 ## Make the environment repeatable
 
@@ -37,7 +37,7 @@ The CLI waits for network idle during navigation, but that is not a guarantee th
 
 ## A captured image is not a passing visual test
 
-The command can exit successfully after taking a screenshot of a server error or a loading screen. Treat the PNG as a review artifact. A visual regression system also needs a baseline, an image comparison method, thresholds, and a process for accepting intended changes; OpenScreenShot’s CLI does not provide those pieces.
+The command can exit successfully after taking a screenshot of a server error or a loading screen. Treat the PNG as a review artifact. A visual regression system also needs a baseline, an image comparison method, thresholds, and a process for accepting intended changes; One Frame’s CLI does not provide those pieces.
 
 A narrow screenshot is a useful responsive layout check, but it is not mobile device emulation. Likewise, a screenshot does not verify interactions, accessibility, or API behavior. Keep the application’s relevant checks alongside the capture step.
 

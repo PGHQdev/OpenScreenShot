@@ -1,13 +1,13 @@
 ---
 title: Take website screenshots from the command line
-description: Use the OpenScreenShot CLI to save PNG screenshots with a fixed viewport, full-page capture, or binary output to stdout.
+description: Use the One Frame CLI to save PNG screenshots with a fixed viewport, full-page capture, or binary output to stdout.
 audience: developers
 order: 4
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-The OpenScreenShot CLI captures a webpage as a PNG using a locally installed Chrome-compatible browser. It is a separate package from the browser extension. With Node.js, pnpm, and Chrome installed, run:
+The One Frame CLI captures a webpage as a PNG using a locally installed Chrome-compatible browser. It is a separate package from the browser extension. With Node.js, pnpm, and Chrome installed, run:
 
 ```sh
 pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
@@ -76,7 +76,7 @@ With `--cloud`, `--format` accepts `png`, `jpeg`, `webp`, `pdf`, `html`, and `ma
 
 The redaction flags also work with `--cloud`. The Cloud server draws the black boxes before it returns the image. Redaction needs PNG output, and a selector that matches nothing fails the capture with no image.
 
-In Cloud mode, the URL and the options go to OpenScreenShot Cloud, and the page renders on its servers; see the [Cloud privacy policy](https://cloud.openscreenshot.app/privacy). Local mode sends nothing to OpenScreenShot. The free plan gives 100 captures per month with no card, and failed captures are free. The [pricing page](https://cloud.openscreenshot.app/pricing) lists the other plans, and the [API docs](https://cloud.openscreenshot.app/docs) cover every option.
+In Cloud mode, the URL and the options go to OpenScreenShot Cloud, and the page renders on its servers; see the [Cloud privacy policy](https://cloud.openscreenshot.app/privacy). Local mode sends nothing to One Frame. The free plan gives 100 captures per month with no card, and failed captures are free. The [pricing page](https://cloud.openscreenshot.app/pricing) lists the other plans, and the [API docs](https://cloud.openscreenshot.app/docs) cover every option.
 
 ## Resolve common failures
 

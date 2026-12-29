@@ -18,7 +18,7 @@
     },
     {
       "name": "contextMenus",
-      "why": "在網頁右鍵選單加入一個 OpenScreenShot 子選單，作為啟動擷取的第二種方式。擴充功能只讀取你點了哪個選單項目。"
+      "why": "在網頁右鍵選單加入一個 One Frame 子選單，作為啟動擷取的第二種方式。擴充功能只讀取你點了哪個選單項目。"
     },
     {
       "name": "clipboardWrite",

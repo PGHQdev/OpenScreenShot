@@ -1,17 +1,17 @@
 ---
 title: 'Snagit 대안: 브라우저에서 하는 무료 웹 페이지 캡처'
-description: Snagit vs OpenScreenShot. 웹 페이지만 캡처하면 OpenScreenShot이 Chrome에서 전체 페이지·표시·블러·PDF·탭 녹화를 무료로.
+description: Snagit vs One Frame. 웹 페이지만 캡처하면 One Frame이 Chrome에서 전체 페이지·표시·블러·PDF·탭 녹화를 무료로.
 order: 9
 published: 2026-10-09
 ---
 
-Snagit으로 캡처하는 대상이 대부분 웹 페이지라면 OpenScreenShot으로 바꾸세요. 브라우저 안에서 전체 페이지 캡처, 표시, 가리기, PDF 내보내기, 탭 녹화를 무료로, 로그인 없이 해요. 데스크톱 앱, 프로그램 창, 화면 전체를 캡처한다면 Snagit을 계속 쓰세요. Snagit은 Windows와 macOS용 데스크톱 앱이고, OpenScreenShot은 설계상 브라우저 안의 웹 페이지만 캡처해요. Snagit은 시스템 오디오와 전체 화면도 녹화하고, 프로그램 창 안에서 스크롤하며, 이메일, 전화번호, 신용카드 정보를 블러 처리하거나 가릴 수 있는 Smart Redact를 제공해요. OpenScreenShot에는 이 기능들이 없어요.
+Snagit으로 캡처하는 대상이 대부분 웹 페이지라면 One Frame으로 바꾸세요. 브라우저 안에서 전체 페이지 캡처, 표시, 가리기, PDF 내보내기, 탭 녹화를 무료로, 로그인 없이 해요. 데스크톱 앱, 프로그램 창, 화면 전체를 캡처한다면 Snagit을 계속 쓰세요. Snagit은 Windows와 macOS용 데스크톱 앱이고, One Frame은 설계상 브라우저 안의 웹 페이지만 캡처해요. Snagit은 시스템 오디오와 전체 화면도 녹화하고, 프로그램 창 안에서 스크롤하며, 이메일, 전화번호, 신용카드 정보를 블러 처리하거나 가릴 수 있는 Smart Redact를 제공해요. One Frame에는 이 기능들이 없어요.
 
-OpenScreenShot은 저희 제품이에요. 이 페이지의 Snagit 관련 사실은 2026년 10월 9일 기준이며, TechSmith의 [Snagit 페이지](https://www.techsmith.com/snagit/), [스토어 페이지](https://www.techsmith.com/store/snagit), [구독 가격에 관한 지원 문서](https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025)에서 가져왔어요.
+One Frame은 저희 제품이에요. 이 페이지의 Snagit 관련 사실은 2026년 10월 9일 기준이며, TechSmith의 [Snagit 페이지](https://www.techsmith.com/snagit/), [스토어 페이지](https://www.techsmith.com/store/snagit), [구독 가격에 관한 지원 문서](https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025)에서 가져왔어요.
 
-## Snagit과 OpenScreenShot 비교
+## Snagit과 One Frame 비교
 
-|                     | Snagit                                                    | OpenScreenShot                                                                           |
+|                     | Snagit                                                    | One Frame                                                                                |
 | ------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | 가격                | 사용자별 연간 구독. Snagit 2025부터 새 영구 라이선스 없음 | 무료, 유료 요금제 없음                                                                   |
 | 오픈 소스           | 아니요                                                    | 예, MIT                                                                                  |
@@ -33,7 +33,7 @@ PDF 내보내기와 클립보드 복사도 그대로예요. **이미지 저장**
 
 ## 달라지는 것
 
-OpenScreenShot에서는 개인 정보 항목을 하나씩 직접 덮어야 해요. **블러**(`B`)와 **가리기**의 **단색** 채우기를 고른 뒤 각 항목 위를 드래그하세요. 단색은 내보낸 결과에서 영역을 완전히 덮어요. [가리기 가이드](/ko/blog/redact-screenshot/)에서 저장된 파일을 확인하는 방법을 보여 줘요.
+One Frame에서는 개인 정보 항목을 하나씩 직접 덮어야 해요. **블러**(`B`)와 **가리기**의 **단색** 채우기를 고른 뒤 각 항목 위를 드래그하세요. 단색은 내보낸 결과에서 영역을 완전히 덮어요. [가리기 가이드](/ko/blog/redact-screenshot/)에서 저장된 파일을 확인하는 방법을 보여 줘요.
 
 녹화 범위는 Chrome의 브라우저 탭 하나예요. 팝업에서 **녹화**를 클릭하고, **마이크**, **탭 오디오**, **웹캠**을 켠 뒤 탭 전체나 드래그한 영역을 녹화하세요. 녹화 편집기는 클릭마다 2배 줌을 넣고, MP4나 WebM으로 내보내요. 다른 앱의 시스템 오디오와 전체 화면 녹화는 없어요. [녹화 레퍼런스](/ko/docs/#record)를 참고하세요.
 
@@ -41,11 +41,11 @@ OpenScreenShot에서는 개인 정보 항목을 하나씩 직접 덮어야 해�
 
 ## 바꾸는 방법
 
-1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에서 OpenScreenShot을 설치하세요.
+1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에서 One Frame을 설치하세요.
 2. 아이콘을 툴바에 고정하세요.
 3. 긴 페이지에서 아이콘을 클릭하세요. 기본값인 **원클릭 Express 모드**에서는 **전체 페이지** 캡처가 시작되고 **편집기**가 열려요.
 4. **설정**에서 **캡처 후**를 정하세요. 주석을 달려면 **편집기**, 바로 붙여넣으려면 **클립보드**, PNG를 저장하려면 **다운로드**를 고르세요.
 5. `{date}`와 `{title}` 같은 토큰으로 **파일 이름 템플릿**을 정하세요.
-6. 데스크톱 작업용으로 Snagit을 계속 쓴다면, 그 키가 OpenScreenShot과 겹치지 않는지 확인하세요. Chrome에서는 `chrome://extensions/shortcuts`에서 확장 프로그램의 키를 바꿀 수 있어요.
+6. 데스크톱 작업용으로 Snagit을 계속 쓴다면, 그 키가 One Frame과 겹치지 않는지 확인하세요. Chrome에서는 `chrome://extensions/shortcuts`에서 확장 프로그램의 키를 바꿀 수 있어요.
 
 단계 번호가 들어간 도움말 문서는 [문서용 스크린샷](/ko/use-cases/documentation/)을 참고하세요. 페이지에 리뷰 메모를 다는 방법은 [디자인 리뷰용 페이지 캡처](/ko/use-cases/design-review/)를 참고하세요. 데스크톱 캡처도 지원하는 무료 도구는 [Lightshot 대안](/ko/alternatives/lightshot/) 페이지를 참고하세요.

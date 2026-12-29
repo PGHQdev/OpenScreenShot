@@ -1,20 +1,20 @@
 ---
 title: あらゆるプラットフォーム向けのオープンソース スクリーンショット ツール
-description: OpenScreenShot、Screenity、ShareX、Flameshot、Playwright などのオープンソース ツールを動作環境別に紹介します。
+description: One Frame、Screenity、ShareX、Flameshot、Playwright などのオープンソース ツールを動作環境別に紹介します。
 audience: everyday
 order: 8
 published: 2026-10-09
 ---
 
-オープンソースのスクリーンショット ツールは、キャプチャする対象がどこにあるかで選びます。Windows の画面上のものなら ShareX を使います。Linux、macOS、Windows のデスクトップなら Flameshot を使います。ウェブページなら OpenScreenShot や Firefox に組み込まれた Screenshots ツールなどのブラウザ ツールを使い、スクリプトからのスクリーンショットには shot-scraper、Playwright、Puppeteer を使います。
+オープンソースのスクリーンショット ツールは、キャプチャする対象がどこにあるかで選びます。Windows の画面上のものなら ShareX を使います。Linux、macOS、Windows のデスクトップなら Flameshot を使います。ウェブページなら One Frame や Firefox に組み込まれた Screenshots ツールなどのブラウザ ツールを使い、スクリプトからのスクリーンショットには shot-scraper、Playwright、Puppeteer を使います。
 
-OpenScreenShot は私たちの製品です。このページでは OpenScreenShot が合わないケースも記載しており、ツールの順位付けはしていません。すべての情報は 2026年10月9日時点のもので、以下にリンクした各プロジェクトのリポジトリ、ストアの掲載ページ、公式サイトに基づいています。
+One Frame は私たちの製品です。このページでは One Frame が合わないケースも記載しており、ツールの順位付けはしていません。すべての情報は 2026年10月9日時点のもので、以下にリンクした各プロジェクトのリポジトリ、ストアの掲載ページ、公式サイトに基づいています。
 
 ## どのツールがどのプラットフォームに対応するか
 
 | ツール              | 動作環境                                                  | キャプチャ対象                                             | ライセンス     | ページ全体            | 動画                          |
 | ------------------- | --------------------------------------------------------- | ---------------------------------------------------------- | -------------- | --------------------- | ----------------------------- |
-| OpenScreenShot      | Chrome、Firefox                                           | タブ内のウェブページ                                       | MIT            | はい                  | タブの録画、Chrome 版のみ     |
+| One Frame           | Chrome、Firefox                                           | タブ内のウェブページ                                       | MIT            | はい                  | タブの録画、Chrome 版のみ     |
 | Screenity           | Chrome と、Chrome ウェブストア を使う Chromium 系ブラウザ | タブ、範囲、デスクトップ、アプリのウィンドウ、カメラの録画 | GPL-3.0        | 記載なし              | はい                          |
 | ShareX              | Windows                                                   | 画面上のあらゆるもの                                       | GPL-3.0        | スクロール キャプチャ | 動画と GIF                    |
 | Flameshot           | Linux、macOS、Windows                                     | 画面の範囲                                                 | GPL-3.0        | いいえ                | 記載なし                      |
@@ -25,13 +25,13 @@ OpenScreenShot は私たちの製品です。このページでは OpenScreenSho
 
 これらのツールはどれも Android や iOS では動作しません。ブラウザ拡張機能から見えるのは、そのタブ内のウェブページだけです。デスクトップ アプリは画面全体を見られますが、ウェブページがどこで終わるかはわかりません。
 
-## ブラウザ: OpenScreenShot
+## ブラウザ: One Frame
 
-[OpenScreenShot](https://github.com/pghqdev/OpenScreenShot) は、[Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) と [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) 向けの MIT ライセンスの拡張機能です。ページ全体、表示領域、選択範囲、1 つの要素をキャプチャできます。その後、矢印、図形、テキスト、手順番号、ぼかし、切り抜きを備えたエディタが開き、PNG、JPEG、WebP、PDF で書き出せます。キャプチャと編集はブラウザ内で実行され、拡張機能がスクリーンショットや録画をアップロードすることはありません。各モードは[ドキュメント](/ja/docs/)で説明しています。
+[One Frame](https://github.com/pghqdev/OpenScreenShot) は、[Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) と [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) 向けの MIT ライセンスの拡張機能です。ページ全体、表示領域、選択範囲、1 つの要素をキャプチャできます。その後、矢印、図形、テキスト、手順番号、ぼかし、切り抜きを備えたエディタが開き、PNG、JPEG、WebP、PDF で書き出せます。キャプチャと編集はブラウザ内で実行され、拡張機能がスクリーンショットや録画をアップロードすることはありません。各モードは[ドキュメント](/ja/docs/)で説明しています。
 
 Chrome 版では、任意でマイク、タブの音声、ウェブカメラを加えて[タブを録画](/ja/docs/#record)し、MP4 または WebM で書き出すこともできます。Firefox 版はスクリーンショットのみに対応しています。
 
-必要なものがブラウザのタブの外にある場合、OpenScreenShot は適していません。デスクトップ、ほかのアプリ、ブラウザの設定ページはキャプチャできず、画面全体の録画もできません。
+必要なものがブラウザのタブの外にある場合、One Frame は適していません。デスクトップ、ほかのアプリ、ブラウザの設定ページはキャプチャできず、画面全体の録画もできません。
 
 ## ブラウザでの録画: Screenity
 
@@ -39,7 +39,7 @@ Chrome 版では、任意でマイク、タブの音声、ウェブカメラを�
 
 ライセンスは [GPL-3.0](https://github.com/alyssaxuu/screenity/blob/master/LICENSE) です。README によると、バージョン 3.0.0 以降の Manifest V3 版でライセンスが GPLv3 に変わりました。拡張機能は無料で、ローカルでの録画にサインインは不要です。[Screenity Pro](https://screenity.io/pro) は 7 日間の試用期間の後に月 $10 または年 $120 で、アカウントを作成すると、エディタ、リンク共有、EU のサーバーでのクラウド ホスティングが加わります。README によると、一部のコードは Screenity Pro に接続し、それが有効になるのは Chrome ウェブストア 版だけです。
 
-Screenity はインストール時にすべてのウェブサイトへのアクセスを求めます。ドキュメントにページ全体のスクリーンショットの記載はありません。デスクトップやほかのアプリを録画する必要がある場合は、OpenScreenShot より Screenity を選んでください。[Screenity の代替ツール](/ja/alternatives/screenity/)をご覧ください。
+Screenity はインストール時にすべてのウェブサイトへのアクセスを求めます。ドキュメントにページ全体のスクリーンショットの記載はありません。デスクトップやほかのアプリを録画する必要がある場合は、One Frame より Screenity を選んでください。[Screenity の代替ツール](/ja/alternatives/screenity/)をご覧ください。
 
 ## Windows: ShareX
 
@@ -77,8 +77,8 @@ Firefox はオープンソースで、その Screenshots ツールはインス�
 
 - **Windows の画面上のあらゆるもの（スクロール キャプチャ付き）:** ShareX。
 - **Linux や macOS の画面の範囲:** Flameshot。
-- **注釈と PDF 書き出しに対応したウェブページ全体:** OpenScreenShot。インストールなしで手早くキャプチャするなら Firefox Screenshots。
+- **注釈と PDF 書き出しに対応したウェブページ全体:** One Frame。インストールなしで手早くキャプチャするなら Firefox Screenshots。
 - **デスクトップやほかのアプリの録画:** Screenity、または Windows なら ShareX。
 - **スクリプトや CI からのスクリーンショット:** shot-scraper、Playwright、Puppeteer。
 
-オープンソースである必要がない場合は、[ページ全体のスクリーンショット拡張機能の比較](/ja/blog/full-page-screenshot-extensions/)で GoFullPage、FireShot などを紹介しています。[比較ページ](/ja/compare/)では OpenScreenShot、GoFullPage、FullPage Capture を並べて比べています。
+オープンソースである必要がない場合は、[ページ全体のスクリーンショット拡張機能の比較](/ja/blog/full-page-screenshot-extensions/)で GoFullPage、FireShot などを紹介しています。[比較ページ](/ja/compare/)では One Frame、GoFullPage、FullPage Capture を並べて比べています。

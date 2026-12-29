@@ -2,7 +2,7 @@
 
 <img src="media/brand-mark.svg" alt="" width="88" height="88" />
 
-# OpenScreenShot
+# One Frame
 
 **The whole page. One click. Yours to keep.**
 
@@ -64,7 +64,7 @@ export as PNG, JPEG, WebP, or PDF, and record a tab. Everything runs on your dev
 
 <br />
 
-<img src="media/hero.jpg" alt="The OpenScreenShot popup open over a web page in Chrome, and beside it the full-page PNG of that page, from the header to the footer" width="860" />
+<img src="media/hero.jpg" alt="The One Frame popup open over a web page in Chrome, and beside it the full-page PNG of that page, from the header to the footer" width="860" />
 
 <sub>Chrome preview. Screenshot capture and editing are also available in Firefox.</sub>
 
@@ -284,4 +284,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) and the [roadmap](./ROADMAP.md).
 
 ## License
 
-[MIT](./LICENSE) © OpenScreenShot @PGHQdev
+[MIT](./LICENSE) © One Frame @PGHQdev

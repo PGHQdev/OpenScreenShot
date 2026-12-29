@@ -1,13 +1,13 @@
 ---
 title: Capturer des sites web pour la CI et les revues de version
-description: Créez des artefacts PNG reproductibles avec la CLI OpenScreenShot et comprenez ce qu’une capture peut vérifier dans un pipeline de build.
+description: Créez des artefacts PNG reproductibles avec la CLI One Frame et comprenez ce qu’une capture peut vérifier dans un pipeline de build.
 audience: developers
 order: 6
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-Utilisez la CLI OpenScreenShot en CI pour enregistrer un PNG d’une application en cours d’exécution en vue d’une revue. Installez un navigateur compatible Chrome, démarrez l’application, attendez qu’elle soit prête, puis capturez une URL et une zone d’affichage fixes. Téléversez le fichier obtenu avec le mécanisme d’artefacts de votre fournisseur de CI.
+Utilisez la CLI One Frame en CI pour enregistrer un PNG d’une application en cours d’exécution en vue d’une revue. Installez un navigateur compatible Chrome, démarrez l’application, attendez qu’elle soit prête, puis capturez une URL et une zone d’affichage fixes. Téléversez le fichier obtenu avec le mécanisme d’artefacts de votre fournisseur de CI.
 
 ## Rendre l’environnement reproductible
 
@@ -37,7 +37,7 @@ La CLI attend l’inactivité du réseau pendant la navigation, mais cela ne gar
 
 ## Une image capturée n’est pas un test visuel réussi
 
-La commande peut se terminer avec succès après avoir capturé une erreur serveur ou un écran de chargement. Traitez le PNG comme un artefact de revue. Un système de test de régression visuelle demande aussi une référence, une méthode de comparaison d’images, des seuils et un processus pour accepter les changements voulus ; la CLI d’OpenScreenShot ne fournit pas ces éléments.
+La commande peut se terminer avec succès après avoir capturé une erreur serveur ou un écran de chargement. Traitez le PNG comme un artefact de revue. Un système de test de régression visuelle demande aussi une référence, une méthode de comparaison d’images, des seuils et un processus pour accepter les changements voulus ; la CLI d’One Frame ne fournit pas ces éléments.
 
 Une capture étroite est une vérification utile de la mise en page responsive, mais ce n’est pas une émulation d’appareil mobile. De même, une capture ne vérifie ni les interactions, ni l’accessibilité, ni le comportement des API. Gardez les vérifications utiles de l’application à côté de l’étape de capture.
 

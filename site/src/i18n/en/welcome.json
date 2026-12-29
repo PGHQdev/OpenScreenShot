@@ -1,16 +1,16 @@
 {
   "meta": {
-    "title": "Welcome — OpenScreenShot",
-    "description": "OpenScreenShot is installed. Click the toolbar icon to take your first full-page capture, right here on this page."
+    "title": "Welcome — One Frame",
+    "description": "One Frame is installed. Click the toolbar icon to take your first full-page capture, right here on this page."
   },
   "eyebrow": "Installed",
   "headline": "You're in. Click the icon.",
-  "body": "OpenScreenShot captures the whole page in one click. No account. Nothing leaves this machine. Try it on this page right now.",
-  "primary": "Click the OpenScreenShot icon in the toolbar.",
+  "body": "One Frame captures the whole page in one click. No account. Nothing leaves this machine. Try it on this page right now.",
+  "primary": "Click the One Frame icon in the toolbar.",
   "secondary": "Or press Ctrl+Shift+S (Cmd+Shift+S on Mac).",
-  "pinTitle": "Pin OpenScreenShot",
-  "pinFirefox": "Click the 🧩, open the menu next to OpenScreenShot, then choose “Pin to Toolbar”.",
-  "pinSub": "Click the 🧩 up there, then the 📌 next to OpenScreenShot.",
+  "pinTitle": "Pin One Frame",
+  "pinFirefox": "Click the 🧩, open the menu next to One Frame, then choose “Pin to Toolbar”.",
+  "pinSub": "Click the 🧩 up there, then the 📌 next to One Frame.",
   "quartetHeading": "What you just added.",
   "bandHeading": "The whole page.",
   "bandBody": "Long pages scroll and stitch into one image. Sticky headers appear once, nested scrollers are handled, and the footer makes it in.",

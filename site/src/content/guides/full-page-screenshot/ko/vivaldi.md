@@ -1,11 +1,11 @@
 ---
 title: Vivaldi에서 전체 페이지 스크린샷 찍는 방법
-description: Vivaldi Capture로 전체 페이지를 PNG·JPEG로 캡처, 30,000픽셀 한도, Chrome 웹 스토어의 OpenScreenShot 사용법.
+description: Vivaldi Capture로 전체 페이지를 PNG·JPEG로 캡처, 30,000픽셀 한도, Chrome 웹 스토어의 One Frame 사용법.
 order: 7
 published: 2026-10-09
 ---
 
-Vivaldi에는 Capture 도구가 기본으로 있어요. 상태 표시줄의 카메라 아이콘을 클릭하고, **Full Page**(전체 페이지)를 선택하고, PNG, JPEG, 클립보드 중에서 고른 뒤 **Capture**(캡처)를 클릭하세요. Full Page 캡처는 30,000픽셀에서 멈춰요. OpenScreenShot도 Vivaldi에서 동작해요. Vivaldi는 Chromium 브라우저이고 Chrome 웹 스토어에서 확장 프로그램을 설치해요.
+Vivaldi에는 Capture 도구가 기본으로 있어요. 상태 표시줄의 카메라 아이콘을 클릭하고, **Full Page**(전체 페이지)를 선택하고, PNG, JPEG, 클립보드 중에서 고른 뒤 **Capture**(캡처)를 클릭하세요. Full Page 캡처는 30,000픽셀에서 멈춰요. One Frame도 Vivaldi에서 동작해요. Vivaldi는 Chromium 브라우저이고 Chrome 웹 스토어에서 확장 프로그램을 설치해요.
 
 ## 기본 제공 방법
 
@@ -29,12 +29,12 @@ Vivaldi는 캡처를 캡처 날짜와 페이지 URL이 들어간 새 메모로 N
 - **내부 스크롤 컨테이너.** 개발자들은 Chromium, Firefox, WebKit의 전체 페이지 캡처가 높이가 고정된 틀 안에서 스크롤되는 패널을 한 화면 높이만큼만 보여 준다고 보고해요. Vivaldi는 이 경우의 동작을 문서화하지 않으므로, 콘텐츠 창이 스크롤되는 웹 앱과 문서 사이트를 확인하세요.
 - **표시.** Vivaldi는 캡처용 그리기나 표시 도구를 문서화하지 않아요. 화살표나 텍스트를 넣으려면 파일을 다른 앱에서 여세요.
 
-## OpenScreenShot으로 캡처하기
+## One Frame으로 캡처하기
 
-OpenScreenShot은 페이지를 뷰포트 단위로 스크롤하면서 부분들을 하나의 이미지로 이어 붙여요. 고정 헤더는 맨 위에 한 번만 캡처되고, 내부 요소가 스크롤되는 페이지도 동작해요. 높이가 32,000 기기 픽셀을 넘는 페이지는 최대 여섯 개의 이미지로 저장돼요.
+One Frame은 페이지를 뷰포트 단위로 스크롤하면서 부분들을 하나의 이미지로 이어 붙여요. 고정 헤더는 맨 위에 한 번만 캡처되고, 내부 요소가 스크롤되는 페이지도 동작해요. 높이가 32,000 기기 픽셀을 넘는 페이지는 최대 여섯 개의 이미지로 저장돼요.
 
-1. Vivaldi에서 [OpenScreenShot 페이지](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)를 열고 확장 프로그램을 추가하세요. Vivaldi는 [확장 프로그램 도움말](https://help.vivaldi.com/desktop/appearance-customization/extensions/)에서 Chrome 웹 스토어 설치를 다뤄요.
-2. OpenScreenShot 아이콘을 툴바에 고정하세요.
+1. Vivaldi에서 [One Frame 페이지](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)를 열고 확장 프로그램을 추가하세요. Vivaldi는 [확장 프로그램 도움말](https://help.vivaldi.com/desktop/appearance-customization/extensions/)에서 Chrome 웹 스토어 설치를 다뤄요.
+2. One Frame 아이콘을 툴바에 고정하세요.
 3. 페이지를 열고 아이콘을 클릭하거나 `Ctrl+Shift+S`(macOS에서는 `⌘⇧S`)를 누르세요. 기본 설정에서는 전체 페이지 캡처가 시작되고 결과가 편집기에서 열려요.
 4. 맨 위, 맨 아래, 고정 내비게이션을 확인하세요.
 5. **이미지 저장**을 클릭하고 PNG, JPEG, WebP, PDF 중에서 고르거나, **복사**를 클릭하세요.
@@ -44,7 +44,7 @@ OpenScreenShot은 페이지를 뷰포트 단위로 스크롤하면서 부분들�
 ## 무엇을 쓸까
 
 - 30,000픽셀보다 짧은 페이지의 PNG나 JPEG가 필요하면 Vivaldi의 Capture 도구를 쓰세요. 캡처를 URL과 함께 메모에 넣고 싶을 때 특히 좋아요.
-- 더 긴 페이지, 내부 패널이 스크롤되는 페이지, 표시를 하거나 PDF로 저장하고 싶은 캡처에는 OpenScreenShot을 쓰세요. [도움말 문서와 튜토리얼](/ko/use-cases/documentation/)이나 [디자인 리뷰](/ko/use-cases/design-review/)가 그런 경우예요.
+- 더 긴 페이지, 내부 패널이 스크롤되는 페이지, 표시를 하거나 PDF로 저장하고 싶은 캡처에는 One Frame을 쓰세요. [도움말 문서와 튜토리얼](/ko/use-cases/documentation/)이나 [디자인 리뷰](/ko/use-cases/design-review/)가 그런 경우예요.
 - 자주 캡처하고 표시가 필요 없다면 Vivaldi 단축키를 지정하세요.
 
 [Opera 가이드](/ko/full-page-screenshot/opera/)와 [Brave 가이드](/ko/full-page-screenshot/brave/)에서 자체 캡처 도구가 있는 다른 Chromium 브라우저를 다뤄요. 브라우저 설정처럼 확장 프로그램을 막는 페이지는 [지원 및 알려진 제한 사항](/ko/support/)을 참고하세요.

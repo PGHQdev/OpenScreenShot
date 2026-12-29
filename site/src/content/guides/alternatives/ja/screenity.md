@@ -1,17 +1,17 @@
 ---
 title: 'Screenity の代替: スクリーンショットとタブ録画を 1 つの拡張機能で'
-description: Screenity と OpenScreenShot。どちらもオープンソース。OpenScreenShot はページ全体のキャプチャと PDF があり、導入時の全サイト権限が不要。
+description: Screenity と One Frame。どちらもオープンソース。One Frame はページ全体のキャプチャと PDF があり、導入時の全サイト権限が不要。
 order: 7
 published: 2026-10-09
 ---
 
-ブラウザのタブを録画し、ページ全体のスクリーンショットも撮るなら、その両方ができ、インストール時にすべてのウェブサイトへのアクセスを求めない 1 つのオープンソース拡張機能として、OpenScreenShot に切り替えてください。タブ以外も録画するなら、Screenity のままで構いません。Screenity は範囲、デスクトップ、任意のアプリのウィンドウ、カメラを録画でき、GIF での書き出しや Google Drive への保存もできます。OpenScreenShot が録画するのは 1 つのブラウザ タブで、デスクトップのウィンドウや画面全体はキャプチャしません。Screenity の有料の Pro プランでは、リンクでの共有とクラウドのホスティングも加わりますが、OpenScreenShot にはこれらはありません。
+ブラウザのタブを録画し、ページ全体のスクリーンショットも撮るなら、その両方ができ、インストール時にすべてのウェブサイトへのアクセスを求めない 1 つのオープンソース拡張機能として、One Frame に切り替えてください。タブ以外も録画するなら、Screenity のままで構いません。Screenity は範囲、デスクトップ、任意のアプリのウィンドウ、カメラを録画でき、GIF での書き出しや Google Drive への保存もできます。One Frame が録画するのは 1 つのブラウザ タブで、デスクトップのウィンドウや画面全体はキャプチャしません。Screenity の有料の Pro プランでは、リンクでの共有とクラウドのホスティングも加わりますが、One Frame にはこれらはありません。
 
-OpenScreenShot は私たちの製品です。このページの Screenity に関する情報は 2026年10月9日時点のもので、[GitHub リポジトリ](https://github.com/alyssaxuu/screenity)と[マニフェスト](https://github.com/alyssaxuu/screenity/blob/master/src/manifest.json)、[Chrome ウェブストア の掲載ページ](https://chromewebstore.google.com/detail/screenity-screen-recorder/kbbdabhdfibnancpjfhlkhafgdilcnji)、[Pro のページ](https://screenity.io/pro)、Chrome の[権限の警告一覧](https://developer.chrome.com/docs/extensions/reference/permissions-list)に基づいています。
+One Frame は私たちの製品です。このページの Screenity に関する情報は 2026年10月9日時点のもので、[GitHub リポジトリ](https://github.com/alyssaxuu/screenity)と[マニフェスト](https://github.com/alyssaxuu/screenity/blob/master/src/manifest.json)、[Chrome ウェブストア の掲載ページ](https://chromewebstore.google.com/detail/screenity-screen-recorder/kbbdabhdfibnancpjfhlkhafgdilcnji)、[Pro のページ](https://screenity.io/pro)、Chrome の[権限の警告一覧](https://developer.chrome.com/docs/extensions/reference/permissions-list)に基づいています。
 
-## Screenity と OpenScreenShot の比較
+## Screenity と One Frame の比較
 
-|                                 | Screenity                                                                          | OpenScreenShot                                                                  |
+|                                 | Screenity                                                                          | One Frame                                                                       |
 | ------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | 価格                            | 拡張機能は無料。Pro は月額 $10 または年額 $120、7 日間の試用あり                   | 無料。有料プランなし                                                            |
 | オープンソース                  | はい、GPL-3.0                                                                      | はい、MIT                                                                       |
@@ -25,19 +25,19 @@ OpenScreenShot は私たちの製品です。このページの Screenity に関
 
 ## 変わらないこと
 
-どちらの拡張機能もオープンソースで、どちらも無料の録画をサインインなしでデバイス上に保存します。OpenScreenShot では、ポップアップで**録画**をクリックし、**マイク**、**タブの音声**、**ウェブカメラ**を選びます。**タブ全体**のままにするか、プレビュー上をドラッグしてページの一部を録画します。タイマーと**一時停止**、**停止**、**キャンセル**のボタンは録画タブにあるため、動画に操作ボタンは写りません。どのタブからでも、`Alt+Shift+X` を押すと停止できます。
+どちらの拡張機能もオープンソースで、どちらも無料の録画をサインインなしでデバイス上に保存します。One Frame では、ポップアップで**録画**をクリックし、**マイク**、**タブの音声**、**ウェブカメラ**を選びます。**タブ全体**のままにするか、プレビュー上をドラッグしてページの一部を録画します。タイマーと**一時停止**、**停止**、**キャンセル**のボタンは録画タブにあるため、動画に操作ボタンは写りません。どのタブからでも、`Alt+Shift+X` を押すと停止できます。
 
 ## 変わること
 
 録画エディタは、カーソルでクリックしたすべての位置に 2 倍のズームを追加します。これらのズームの移動や削除、1.5 倍、2 倍、3 倍の手動ズームの追加、各セグメントの不要な部分の削除ができます。ウェブカメラは配置を選べる丸いバブルとして書き出しに入り、**Beautify** パネルで余白と背景を追加できます。書き出しでは、初期設定で MP4（H.264 と AAC）を、または WebM をレンダリングします。各操作は[録画のリファレンス](/ja/docs/#record)で説明しています。
 
-スクリーンショットも同じ拡張機能に含まれます。初期設定の**ワンクリック Express モード**では、ツールバーのアイコンをクリックすると**ページ全体**のキャプチャが始まります。スクリーンショット エディタにはマスク処理用の**ぼかし**の**塗りつぶし**があり、**画像を保存**で**書き出し**ダイアログが開いて PNG、JPEG、WebP、PDF で保存できます。OpenScreenShot は録画中にページに何も追加しないため、録画中にページ上に描画することはできません。注釈はスクリーンショットで使えます。
+スクリーンショットも同じ拡張機能に含まれます。初期設定の**ワンクリック Express モード**では、ツールバーのアイコンをクリックすると**ページ全体**のキャプチャが始まります。スクリーンショット エディタにはマスク処理用の**ぼかし**の**塗りつぶし**があり、**画像を保存**で**書き出し**ダイアログが開いて PNG、JPEG、WebP、PDF で保存できます。One Frame は録画中にページに何も追加しないため、録画中にページ上に描画することはできません。注釈はスクリーンショットで使えます。
 
-インストール時のアクセスは少なくなります。Screenity のマニフェストは `<all_urls>` を必須としており、Chrome の一覧では、`tabCapture` に "Read and change all your data on all websites"（すべてのウェブサイト上のすべてのデータの読み取りと変更）、`tabs` に "Read your browsing history"（閲覧履歴の読み取り）と表示されます。OpenScreenShot は `activeTab` でインストールされ、タブのキャプチャを求めるのは初めて**録画**をクリックしたときだけです。すべてのサイトへのアクセスを求めるのは、**サイトをまたいで録画**をオンにした場合だけです。これにより、タブが別のサイトに移動してもクリックの追跡が続きます。
+インストール時のアクセスは少なくなります。Screenity のマニフェストは `<all_urls>` を必須としており、Chrome の一覧では、`tabCapture` に "Read and change all your data on all websites"（すべてのウェブサイト上のすべてのデータの読み取りと変更）、`tabs` に "Read your browsing history"（閲覧履歴の読み取り）と表示されます。One Frame は `activeTab` でインストールされ、タブのキャプチャを求めるのは初めて**録画**をクリックしたときだけです。すべてのサイトへのアクセスを求めるのは、**サイトをまたいで録画**をオンにした場合だけです。これにより、タブが別のサイトに移動してもクリックの追跡が続きます。
 
 ## 切り替え方
 
-1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) から OpenScreenShot をインストールします。[Firefox 版](https://addons.mozilla.org/firefox/addon/openscreenshot/)はスクリーンショットだけに対応しています。
+1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) から One Frame をインストールします。[Firefox 版](https://addons.mozilla.org/firefox/addon/openscreenshot/)はスクリーンショットだけに対応しています。
 2. アイコンをツールバーに固定します。
 3. 最初のスクリーンショットを撮ります。ページでアイコンをクリックし、**エディタ**で結果を確認します。
 4. ポップアップで**録画**をクリックし、Chrome のタブのキャプチャの確認を許可します。短い録画をして書き出します。

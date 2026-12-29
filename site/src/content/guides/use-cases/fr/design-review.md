@@ -5,13 +5,13 @@ order: 2
 published: 2026-10-09
 ---
 
-Pour une revue de design, capturez toute la page avec **Page entière**, marquez les points sur lesquels vous voulez un retour, et partagez un PDF que les relecteurs lisent page par page. Dans OpenScreenShot, **Spotlight** assombrit tout ce qui est hors de la zone discutée, et **Texte** et **Flèche** ajoutent des notes. Utilisez **Capturer un élément** quand la revue porte sur un seul composant, comme une carte, un graphique ou un tableau.
+Pour une revue de design, capturez toute la page avec **Page entière**, marquez les points sur lesquels vous voulez un retour, et partagez un PDF que les relecteurs lisent page par page. Dans One Frame, **Spotlight** assombrit tout ce qui est hors de la zone discutée, et **Texte** et **Flèche** ajoutent des notes. Utilisez **Capturer un élément** quand la revue porte sur un seul composant, comme une carte, un graphique ou un tableau.
 
 ## Préparer une page pour une revue, étape par étape
 
 1. Ouvrez la page à la largeur de fenêtre à examiner. La capture montre la mise en page à la largeur actuelle : redimensionnez d’abord la fenêtre pour examiner un autre point de rupture.
 2. Faites défiler la page une fois pour charger les images en chargement différé, puis revenez en haut. Fermez les bandeaux de cookies et les widgets de chat qui ne font pas partie de la revue.
-3. Cliquez sur l’icône OpenScreenShot. Avec les paramètres par défaut, cela lance une capture **Page entière**. Laissez l’onglet en place jusqu’à l’ouverture de l’éditeur.
+3. Cliquez sur l’icône One Frame. Avec les paramètres par défaut, cela lance une capture **Page entière**. Laissez l’onglet en place jusqu’à l’ouverture de l’éditeur.
 4. Vérifiez la première et la dernière section, l’en-tête et chaque zone animée, comme un carrousel.
 5. Sélectionnez **Spotlight** (`O`) et faites glisser sur chaque zone que les relecteurs doivent regarder. Plusieurs découpes fusionnent en un seul calque assombri.
 6. Ajoutez une note **Texte** (`T`) à côté de chaque zone, et une **Flèche** (`A`) quand une note doit désigner un petit détail.
@@ -19,7 +19,7 @@ Pour une revue de design, capturez toute la page avec **Page entière**, marquez
 
 ## Capturer un seul composant
 
-Faites un clic droit sur la page, ouvrez le sous-menu **OpenScreenShot** et choisissez **Capturer un élément**. Survolez le composant jusqu’à ce qu’il soit entouré, puis cliquez ou appuyez sur `Enter` pour capturer ses limites. Appuyez sur `↑` pour sélectionner l’élément parent, par exemple la section qui contient une carte, et sur `←` ou `→` pour passer à un élément voisin.
+Faites un clic droit sur la page, ouvrez le sous-menu **One Frame** et choisissez **Capturer un élément**. Survolez le composant jusqu’à ce qu’il soit entouré, puis cliquez ou appuyez sur `Enter` pour capturer ses limites. Appuyez sur `↑` pour sélectionner l’élément parent, par exemple la section qui contient une carte, et sur `←` ou `→` pour passer à un élément voisin.
 
 Une capture d’élément donne une image serrée sans recadrage manuel, ce qui est utile pour comparer deux versions du même composant. Si l’élément n’est pas entièrement visible à l’écran, le sélecteur propose une capture pleine page à la place.
 

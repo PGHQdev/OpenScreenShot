@@ -1,6 +1,6 @@
 # Roadmap
 
-Planned features for OpenScreenShot. Everything here stays true to the extension's
+Planned features for One Frame. Everything here stays true to the extension's
 core promise: **100% local, no servers, no accounts, no new data collection.** The CLI
 and MCP server run locally by default and use OpenScreenShot Cloud only when you ask.
 Roadmap items are not commitments or dated promises — votes, feedback, and pull
@@ -107,9 +107,9 @@ remain browser-dependent.
 
 ## Out of scope
 
-| Feature                                       | Why                                                                                                                                                                                                                                                 |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Capturing desktop windows or the whole screen | Needs the `desktopCapture` permission, which adds a "capture content of your screen" install warning and a Chrome picker on every shot. OpenScreenShot ships with empty `host_permissions`, and keeping it that way is worth more than the feature. |
+| Feature                                       | Why                                                                                                                                                                                                                                            |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Capturing desktop windows or the whole screen | Needs the `desktopCapture` permission, which adds a "capture content of your screen" install warning and a Chrome picker on every shot. One Frame ships with empty `host_permissions`, and keeping it that way is worth more than the feature. |
 
 ## Recently shipped
 

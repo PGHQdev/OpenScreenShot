@@ -6,7 +6,7 @@ repeated here. Title max 45 characters; short description max 132.
 
 ## Title (45 chars max)
 
-Full Page Screenshot & Screen Recorder - OpenScreenShot
+Full Page Screenshot & Screen Recorder - One Frame
 
 ## Short description (132 chars max)
 
@@ -19,10 +19,10 @@ The full page screenshot you can actually audit.
 
 Click the icon. Get the entire scrolling page. Annotate, export PNG or PDF, done.
 
-OpenScreenShot is MIT-licensed, 100 percent private, and asks for no standing access to the sites you visit. No account, no watermark, no uploads, no telemetry. It works with Wi-Fi off. Read the source: https://github.com/pghqdev/OpenScreenShot
+One Frame is MIT-licensed, 100 percent private, and asks for no standing access to the sites you visit. No account, no watermark, no uploads, no telemetry. It works with Wi-Fi off. Read the source: https://github.com/pghqdev/OpenScreenShot
 
 HOW IT WORKS
-- Click the OpenScreenShot icon. The page scrolls and stitches itself into one image.
+- Click the One Frame icon. The page scrolls and stitches itself into one image.
 - Annotate with arrows, boxes, text, numbered steps, blur, and crop. All free.
 - Export PNG, JPEG, WebP, or PDF, or copy to the clipboard.
 - Right-click the page for visible-area or region capture, or to record the tab.
@@ -40,7 +40,7 @@ MORE (when you need it)
 - Tab recording with auto-zoom, trim, and WebM export. Optional, local, no account.
 - Keyboard: Ctrl or Cmd Shift S full page. Other shortcuts stay as they are today.
 
-OpenScreenShot is free and open source.
+One Frame is free and open source.
 Website: https://openscreenshot.app
 Source: https://github.com/pghqdev/OpenScreenShot
 Privacy: https://openscreenshot.app/privacy/

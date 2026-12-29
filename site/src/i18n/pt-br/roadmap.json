@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Roadmap — OpenScreenShot",
-    "description": "Roadmap do OpenScreenShot — recursos planejados e ideias para a extensão de captura de tela de código aberto para Chrome / Firefox. Tudo continua 100% local: sem servidores, sem contas."
+    "title": "Roadmap — One Frame",
+    "description": "Roadmap do One Frame — recursos planejados e ideias para a extensão de captura de tela de código aberto para Chrome / Firefox. Tudo continua 100% local: sem servidores, sem contas."
   },
   "doc": {
     "label": "Lançado e em estudo",
@@ -129,7 +129,7 @@
         {
           "name": "Capturar janelas do desktop ou a tela inteira",
           "status": "out",
-          "note": "Isso exige a permissão <code>desktopCapture</code>, que adiciona um aviso de instalação de “capturar o conteúdo da sua tela” e um seletor do Chrome a cada captura. O OpenScreenShot é distribuído com <code>host_permissions</code> vazio, e manter isso assim vale mais do que o recurso."
+          "note": "Isso exige a permissão <code>desktopCapture</code>, que adiciona um aviso de instalação de “capturar o conteúdo da sua tela” e um seletor do Chrome a cada captura. O One Frame é distribuído com <code>host_permissions</code> vazio, e manter isso assim vale mais do que o recurso."
         }
       ]
     }

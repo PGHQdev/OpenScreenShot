@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Capturas de página completa para Chrome y Firefox — OpenScreenShot",
+    "title": "Capturas de página completa para Chrome y Firefox — One Frame",
     "description": "Captura páginas completas en Chrome y Firefox. Añade anotaciones y guarda una imagen o un PDF, todo en tu dispositivo. Gratis y de código abierto. Sin cuenta."
   },
   "hero": {
@@ -14,19 +14,19 @@
   "tabs": {
     "capture": {
       "label": "Captura",
-      "alt": "El menú de OpenScreenShot abierto sobre una página web en Chrome y, a su lado, el PNG de la página completa, desde la cabecera hasta el pie."
+      "alt": "El menú de One Frame abierto sobre una página web en Chrome y, a su lado, el PNG de la página completa, desde la cabecera hasta el pie."
     },
     "annotate": {
       "label": "Anota",
-      "alt": "El editor de OpenScreenShot con su barra de herramientas, la paleta de colores y los controles de trazo, mostrando una captura de página completa de opentechcheck.com con un recuadro y una flecha dibujados encima."
+      "alt": "El editor de One Frame con su barra de herramientas, la paleta de colores y los controles de trazo, mostrando una captura de página completa de opentechcheck.com con un recuadro y una flecha dibujados encima."
     },
     "export": {
       "label": "Exporta",
-      "alt": "El diálogo de exportación del editor de OpenScreenShot, con PNG seleccionado, JPEG, WebP y PDF al lado, una fila de escala, un campo de ancho y un campo de nombre de archivo."
+      "alt": "El diálogo de exportación del editor de One Frame, con PNG seleccionado, JPEG, WebP y PDF al lado, una fila de escala, un campo de ancho y un campo de nombre de archivo."
     },
     "record": {
       "label": "Graba",
-      "alt": "La grabadora de OpenScreenShot con una página grabada en la vista previa, controles de cursor y de volumen de pestaña, y una línea de tiempo con dos bloques de zoom 2x."
+      "alt": "La grabadora de One Frame con una página grabada en la vista previa, controles de cursor y de volumen de pestaña, y una línea de tiempo con dos bloques de zoom 2x."
     },
     "cli": {
       "label": "CLI y MCP",
@@ -98,7 +98,7 @@
     "recordFold": "Permisos opcionales de grabación",
     "micFine": "Tu navegador pide permiso antes de activar el micrófono o la cámara. Su audio y vídeo se procesan en tu dispositivo.",
     "moreFine": "Lee la <a href=\"/privacy/\">política de privacidad</a> completa para conocer los detalles sobre almacenamiento y permisos.",
-    "compareLine": "Compara OpenScreenShot, GoFullPage y FullPage Capture"
+    "compareLine": "Compara One Frame, GoFullPage y FullPage Capture"
   },
   "cli": {
     "eyebrow": "Para desarrolladores",
@@ -135,7 +135,7 @@
     "steps": [
       {
         "title": "Añádelo a tu navegador",
-        "body": "Instala OpenScreenShot desde Chrome Web Store o Firefox Add-ons. No necesitas una cuenta."
+        "body": "Instala One Frame desde Chrome Web Store o Firefox Add-ons. No necesitas una cuenta."
       },
       {
         "title": "Captura una página",

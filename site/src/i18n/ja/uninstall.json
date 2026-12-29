@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "最後にひとつ — OpenScreenShot",
+    "title": "最後にひとつ — One Frame",
     "description": "評価はほかの方が見つけるきっかけに。フィードバックは改善のヒントになります。"
   },
-  "heading": "OpenScreenShot をお試しいただき、ありがとうございます。",
+  "heading": "One Frame をお試しいただき、ありがとうございます。",
   "lead": "評価はほかの方が見つけるきっかけに。フィードバックは改善のヒントになります。",
   "broken": {
     "heading": "改善できることはありますか？",
@@ -12,7 +12,7 @@
     "contactLabel": "返信が必要な場合はメールアドレス（任意）",
     "cta": "フィードバックを送る",
     "failed": "送信できませんでした。こちらへお願いします:",
-    "thanks": "フィードバックをありがとうございます。OpenScreenShot の改善に役立てます。",
+    "thanks": "フィードバックをありがとうございます。One Frame の改善に役立てます。",
     "replyToggle": "返信を希望しますか？"
   }
 }

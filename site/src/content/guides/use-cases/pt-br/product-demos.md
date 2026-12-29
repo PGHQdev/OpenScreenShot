@@ -5,7 +5,7 @@ order: 6
 published: 2026-10-09
 ---
 
-Para gravar uma demonstração curta de produto a partir de uma aba do navegador, use **Gravar** na extensão do OpenScreenShot para Chrome. Escolha a aba inteira ou parte dela, ative o microfone, o som da aba ou a webcam e grave a demonstração. Depois, o editor adiciona um zoom em cada clique, permite aparar a gravação e exporta um MP4. A versão para Firefox só faz capturas de tela e não tem gravador.
+Para gravar uma demonstração curta de produto a partir de uma aba do navegador, use **Gravar** na extensão do One Frame para Chrome. Escolha a aba inteira ou parte dela, ative o microfone, o som da aba ou a webcam e grave a demonstração. Depois, o editor adiciona um zoom em cada clique, permite aparar a gravação e exporta um MP4. A versão para Firefox só faz capturas de tela e não tem gravador.
 
 ## Gravar uma demonstração passo a passo
 
@@ -14,7 +14,7 @@ Para gravar uma demonstração curta de produto a partir de uma aba do navegador
 3. Clique em **Gravar** no popup. A aba de gravação abre ao lado da sua página. Na primeira vez, o Chrome pede uma vez permissão para capturar a aba.
 4. Ative **Mic**, **Som da aba** ou **Webcam** conforme necessário e aceite o pedido de permissão do navegador.
 5. Mantenha **Aba inteira** ou arraste sobre a imagem da sua página para gravar só uma parte.
-6. Clique em **Iniciar gravação**. O OpenScreenShot muda para a sua página. Faça a demonstração em ritmo constante, com cliques deliberados.
+6. Clique em **Iniciar gravação**. O One Frame muda para a sua página. Faça a demonstração em ritmo constante, com cliques deliberados.
 7. Pressione `Alt+Shift+X` para parar, ou volte à aba de gravação e clique em **Parar**. O editor de gravação abre na mesma aba.
 8. Ajuste os zooms, apare o início e o fim e clique em **Exportar MP4**.
 

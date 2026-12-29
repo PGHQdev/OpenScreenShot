@@ -1,13 +1,13 @@
 ---
 title: 從命令列擷取網站截圖
-description: 用 OpenScreenShot CLI 儲存 PNG 截圖，可設定固定可視區域、整頁擷取，或把二進位輸出寫到 stdout。
+description: 用 One Frame CLI 儲存 PNG 截圖，可設定固定可視區域、整頁擷取，或把二進位輸出寫到 stdout。
 audience: developers
 order: 4
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-OpenScreenShot CLI 使用本機安裝的 Chrome 相容瀏覽器，把網頁擷取成 PNG。它和瀏覽器擴充功能是不同的套件。安裝好 Node.js、pnpm 和 Chrome 後，執行：
+One Frame CLI 使用本機安裝的 Chrome 相容瀏覽器，把網頁擷取成 PNG。它和瀏覽器擴充功能是不同的套件。安裝好 Node.js、pnpm 和 Chrome 後，執行：
 
 ```sh
 pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
@@ -76,7 +76,7 @@ pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format
 
 遮蓋旗標也能搭配 `--cloud` 使用。Cloud 伺服器會在回傳圖片前畫上黑色方塊。遮蓋需要 PNG 輸出；如果有選擇器沒有對應到任何元素，擷取會失敗，也不會產生圖片。
 
-在 Cloud 模式下，網址和選項會傳送到 OpenScreenShot Cloud，頁面在它的伺服器上渲染；請參閱 [Cloud 隱私權政策](https://cloud.openscreenshot.app/privacy)。本機模式不會傳送任何資料給 OpenScreenShot。免費方案每月提供 100 次擷取，不需綁定信用卡，失敗的擷取不計費。其他方案請見[價格頁面](https://cloud.openscreenshot.app/pricing)，所有選項請見 [API 文件](https://cloud.openscreenshot.app/docs)。
+在 Cloud 模式下，網址和選項會傳送到 OpenScreenShot Cloud，頁面在它的伺服器上渲染；請參閱 [Cloud 隱私權政策](https://cloud.openscreenshot.app/privacy)。本機模式不會傳送任何資料給 One Frame。免費方案每月提供 100 次擷取，不需綁定信用卡，失敗的擷取不計費。其他方案請見[價格頁面](https://cloud.openscreenshot.app/pricing)，所有選項請見 [API 文件](https://cloud.openscreenshot.app/docs)。
 
 ## 解決常見的失敗
 

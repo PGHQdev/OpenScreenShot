@@ -1,11 +1,11 @@
 ---
 title: Comment faire une capture d’écran pleine page dans Vivaldi
-description: Capturez une page entière en PNG ou JPEG avec l’outil Capture de Vivaldi, limité à 30 000 pixels, et utilisez OpenScreenShot du Chrome Web Store.
+description: Capturez une page entière en PNG ou JPEG avec l’outil Capture de Vivaldi, limité à 30 000 pixels, et utilisez One Frame du Chrome Web Store.
 order: 7
 published: 2026-10-09
 ---
 
-Vivaldi a un outil Capture intégré. Cliquez sur l’icône d’appareil photo dans la barre d’état, sélectionnez **Full Page** (Page entière), choisissez PNG, JPEG ou le presse-papiers, puis cliquez sur **Capture** (Capturer). Les captures Full Page s’arrêtent à 30 000 pixels. OpenScreenShot fonctionne aussi dans Vivaldi : Vivaldi est un navigateur Chromium et installe les extensions depuis le Chrome Web Store.
+Vivaldi a un outil Capture intégré. Cliquez sur l’icône d’appareil photo dans la barre d’état, sélectionnez **Full Page** (Page entière), choisissez PNG, JPEG ou le presse-papiers, puis cliquez sur **Capture** (Capturer). Les captures Full Page s’arrêtent à 30 000 pixels. One Frame fonctionne aussi dans Vivaldi : Vivaldi est un navigateur Chromium et installe les extensions depuis le Chrome Web Store.
 
 ## Méthode intégrée
 
@@ -29,12 +29,12 @@ La [liste des raccourcis clavier de Vivaldi](https://help.vivaldi.com/desktop/sh
 - **Conteneurs à défilement interne.** Des développeurs signalent que les captures pleine page dans Chromium, Firefox et WebKit montrent une seule hauteur d’écran d’un panneau qui défile à l’intérieur d’un cadre de hauteur fixe. Vivaldi ne documente pas son comportement sur ce point : vérifiez donc les applications web et les sites de documentation dotés d’un panneau de contenu défilant.
 - **Annotation.** Vivaldi ne documente aucun outil de dessin ou d’annotation pour les captures. Pour ajouter des flèches ou du texte, ouvrez le fichier dans une autre application.
 
-## Avec OpenScreenShot
+## Avec One Frame
 
-OpenScreenShot fait défiler la page un écran à la fois et assemble les parties en une seule image. Les en-têtes fixes sont capturés une seule fois en haut, et les pages qui font défiler un élément interne fonctionnent aussi. Une page de plus de 32 000 pixels physiques de haut est enregistrée en six images au maximum.
+One Frame fait défiler la page un écran à la fois et assemble les parties en une seule image. Les en-têtes fixes sont capturés une seule fois en haut, et les pages qui font défiler un élément interne fonctionnent aussi. Une page de plus de 32 000 pixels physiques de haut est enregistrée en six images au maximum.
 
-1. Ouvrez la [fiche OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) dans Vivaldi et ajoutez l’extension. Vivaldi explique les installations depuis le Chrome Web Store dans son [aide sur les extensions](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
-2. Épinglez l’icône OpenScreenShot dans la barre d’outils.
+1. Ouvrez la [fiche One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) dans Vivaldi et ajoutez l’extension. Vivaldi explique les installations depuis le Chrome Web Store dans son [aide sur les extensions](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
+2. Épinglez l’icône One Frame dans la barre d’outils.
 3. Ouvrez la page et cliquez sur l’icône, ou appuyez sur `Ctrl+Shift+S` (`⌘⇧S` sur macOS). Avec les paramètres par défaut, une capture pleine page démarre et le résultat s’ouvre dans l’éditeur.
 4. Vérifiez le haut, le bas et toute navigation collante.
 5. Cliquez sur **Enregistrer l’image** et choisissez PNG, JPEG, WebP ou PDF, ou cliquez sur **Copier**.
@@ -44,7 +44,7 @@ Si l’icône ouvre un menu, sélectionnez **Page entière** ; le réglage **Mod
 ## Quelle méthode choisir
 
 - Utilisez l’outil Capture de Vivaldi pour un PNG ou un JPEG d’une page de moins de 30 000 pixels, en particulier quand vous voulez la capture dans une note avec son URL.
-- Utilisez OpenScreenShot pour les pages plus longues, les pages qui font défiler un panneau interne, ou les captures à annoter ou à enregistrer en PDF, comme pour la [documentation et les tutoriels](/fr/use-cases/documentation/) ou une [revue de design](/fr/use-cases/design-review/).
+- Utilisez One Frame pour les pages plus longues, les pages qui font défiler un panneau interne, ou les captures à annoter ou à enregistrer en PDF, comme pour la [documentation et les tutoriels](/fr/use-cases/documentation/) ou une [revue de design](/fr/use-cases/design-review/).
 - Associez un raccourci Vivaldi si vous capturez souvent et n’avez pas besoin d’annotation.
 
 Le [guide Opera](/fr/full-page-screenshot/opera/) et le [guide Brave](/fr/full-page-screenshot/brave/) traitent d’autres navigateurs Chromium dotés de leur propre outil de capture. Pour les pages qui bloquent les extensions, comme les paramètres du navigateur, consultez [support et limites connues](/fr/support/).

@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Per salvare uno screenshot come PDF in OpenScreenShot, apri la cattura nell’editor, clicca **Salva immagine** per aprire la finestra **Esporta** e seleziona **PDF**. Il pulsante **PDF** nella barra superiore ne salva uno con un solo clic usando le impostazioni PDF salvate: A4, verticale e più pagine, finché non le cambi nella finestra. Scegli una pagina a immagine singola, un layout A4 o Letter o un’esportazione su più pagine in base a come verrà letto il documento.
+Per salvare uno screenshot come PDF in One Frame, apri la cattura nell’editor, clicca **Salva immagine** per aprire la finestra **Esporta** e seleziona **PDF**. Il pulsante **PDF** nella barra superiore ne salva uno con un solo clic usando le impostazioni PDF salvate: A4, verticale e più pagine, finché non le cambi nella finestra. Scegli una pagina a immagine singola, un layout A4 o Letter o un’esportazione su più pagine in base a come verrà letto il documento.
 
 ## Cattura e prepara lo screenshot
 
@@ -29,11 +29,11 @@ Usa un formato carta standard quando lo screenshot deve entrare in un documento 
 
 ### Più pagine
 
-Un’esportazione su più pagine divide la cattura in sezioni della dimensione di una pagina. OpenScreenShot include una sovrapposizione di 5 mm tra le sezioni per aiutare chi legge a seguire il contenuto oltre l’interruzione. Controlla queste interruzioni: l’esportazione lavora su un’immagine, quindi non può riorganizzare i paragrafi come un programma di videoscrittura.
+Un’esportazione su più pagine divide la cattura in sezioni della dimensione di una pagina. One Frame include una sovrapposizione di 5 mm tra le sezioni per aiutare chi legge a seguire il contenuto oltre l’interruzione. Controlla queste interruzioni: l’esportazione lavora su un’immagine, quindi non può riorganizzare i paragrafi come un programma di videoscrittura.
 
 ## Il testo del PDF è ricercabile?
 
-OpenScreenShot esporta lo screenshot come immagine dentro un PDF. Non trasforma lo screenshot in testo selezionabile e non aggiunge un livello di testo OCR. Se ti servono testo ricercabile o una struttura del documento accessibile, usa l’esportazione di documenti del sito stesso quando c’è, o un flusso OCR separato.
+One Frame esporta lo screenshot come immagine dentro un PDF. Non trasforma lo screenshot in testo selezionabile e non aggiunge un livello di testo OCR. Se ti servono testo ricercabile o una struttura del documento accessibile, usa l’esportazione di documenti del sito stesso quando c’è, o un flusso OCR separato.
 
 Un PDF da screenshot è utile quando conta l’aspetto visibile: una revisione dell’interfaccia, una segnalazione di bug o una registrazione visiva. La stampa in PDF del browser può produrre un layout diverso, perché i siti web possono applicare stili di stampa. Scegli in base a se ti serve lo schermo così come appare o il documento stampabile del sito.
 

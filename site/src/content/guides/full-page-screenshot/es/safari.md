@@ -5,7 +5,7 @@ order: 4
 published: 2026-10-09
 ---
 
-Safari en el Mac no tiene ningún comando de captura de página completa. La opción integrada más parecida es un PDF: elige **File** > **Print** (Archivo > Imprimir), haz clic en **PDF** en la parte inferior del diálogo y guarda el archivo. Para un archivo de imagen, el Web Inspector de Safari puede capturar un elemento de la página. OpenScreenShot no tiene versión para Safari. Safari instala Safari Web Extensions desde la Mac App Store y no puede instalar paquetes de la Chrome Web Store ni complementos de Firefox. En un Mac, Chrome, Firefox, Edge y otros navegadores pueden ejecutar OpenScreenShot.
+Safari en el Mac no tiene ningún comando de captura de página completa. La opción integrada más parecida es un PDF: elige **File** > **Print** (Archivo > Imprimir), haz clic en **PDF** en la parte inferior del diálogo y guarda el archivo. Para un archivo de imagen, el Web Inspector de Safari puede capturar un elemento de la página. One Frame no tiene versión para Safari. Safari instala Safari Web Extensions desde la Mac App Store y no puede instalar paquetes de la Chrome Web Store ni complementos de Firefox. En un Mac, Chrome, Firefox, Edge y otros navegadores pueden ejecutar One Frame.
 
 ## Método integrado
 
@@ -36,11 +36,11 @@ Apple no documenta si una captura de `<html>` incluye el contenido que queda por
 - **Contenedores con desplazamiento interno.** Algunos desarrolladores informan de que las capturas automáticas de página completa en WebKit, el motor de Safari, muestran solo una pantalla de alto cuando una página desplaza un panel dentro de un contenedor de altura fija. Revisa con cuidado las páginas construidas así.
 - **Cabeceras fijas.** Revisa el resultado en busca de una cabecera que falte, se repita o esté en el lugar equivocado.
 
-## Con OpenScreenShot
+## Con One Frame
 
-OpenScreenShot no está disponible para Safari. Si tienes Chrome, Firefox, Edge, Brave, Opera, Vivaldi o Arc en el mismo Mac, abre allí la página y usa la extensión. Chrome y los demás navegadores Chromium la instalan desde la [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox la instala desde [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+One Frame no está disponible para Safari. Si tienes Chrome, Firefox, Edge, Brave, Opera, Vivaldi o Arc en el mismo Mac, abre allí la página y usa la extensión. Chrome y los demás navegadores Chromium la instalan desde la [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox la instala desde [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 
-1. Instala OpenScreenShot en el otro navegador y fija su icono en la barra de herramientas.
+1. Instala One Frame en el otro navegador y fija su icono en la barra de herramientas.
 2. Abre la página y haz clic en el icono. En Chrome, `⌘⇧S` también inicia una captura de página completa.
 3. Revisa el resultado en el editor.
 4. Haz clic en **Guardar imagen** y elige PNG, JPEG, WebP o PDF.
@@ -51,6 +51,6 @@ La extensión desplaza la página, une las partes en una imagen y coloca las cab
 
 - Usa **File** > **Print** > **PDF** en Safari para conservar una copia legible de un artículo o de una página de recibo.
 - Usa **Capture Screenshot** de Web Inspector para una imagen de una parte de una página, como una tarjeta o un gráfico.
-- Usa OpenScreenShot en otro navegador de tu Mac para una imagen de página completa que puedas marcar, o para un PDF de la página tal como se ve en pantalla. La [guía de captura a PDF](/es/blog/save-screenshot-as-pdf/) compara los diseños de PDF, y [guardar una copia visual de una página](/es/use-cases/archive-web-pages/) trata los nombres y el almacenamiento.
+- Usa One Frame en otro navegador de tu Mac para una imagen de página completa que puedas marcar, o para un PDF de la página tal como se ve en pantalla. La [guía de captura a PDF](/es/blog/save-screenshot-as-pdf/) compara los diseños de PDF, y [guardar una copia visual de una página](/es/use-cases/archive-web-pages/) trata los nombres y el almacenamiento.
 
 Para otras preguntas, consulta [soporte y limitaciones conocidas](/es/support/).

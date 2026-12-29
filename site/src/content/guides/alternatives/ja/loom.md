@@ -1,17 +1,17 @@
 ---
 title: 'Loom の代替: デバイス上にとどまるタブ録画'
-description: Loom と OpenScreenShot を比較。ウェブカメラ、マイク、自動ズーム付きでタブを録画し、MP4 をローカルで書き出し。アカウントも有料プランも不要です。
+description: Loom と One Frame を比較。ウェブカメラ、マイク、自動ズーム付きでタブを録画し、MP4 をローカルで書き出し。アカウントも有料プランも不要です。
 order: 8
 published: 2026-10-09
 ---
 
-Chrome でウェブアプリやページの操作説明を録画し、アカウントなしで自分のデバイスに MP4 ファイルを書き出したいなら、OpenScreenShot に切り替えてください。動画をリンクで共有するなら、Loom のままで構いません。Loom は各動画をホストし、ライブラリとチームのワークスペースを提供し、デスクトップ アプリとモバイル アプリも掲載しています。OpenScreenShot にはホスティングも共有リンクもないため、書き出したファイルは自分でアップロードするか添付します。録画できるのは 1 つのブラウザ タブだけで、Chrome でのみ使えます。デスクトップのウィンドウや画面全体はキャプチャしません。
+Chrome でウェブアプリやページの操作説明を録画し、アカウントなしで自分のデバイスに MP4 ファイルを書き出したいなら、One Frame に切り替えてください。動画をリンクで共有するなら、Loom のままで構いません。Loom は各動画をホストし、ライブラリとチームのワークスペースを提供し、デスクトップ アプリとモバイル アプリも掲載しています。One Frame にはホスティングも共有リンクもないため、書き出したファイルは自分でアップロードするか添付します。録画できるのは 1 つのブラウザ タブだけで、Chrome でのみ使えます。デスクトップのウィンドウや画面全体はキャプチャしません。
 
-OpenScreenShot は私たちの製品です。このページの Loom に関する情報は 2026年10月9日時点のもので、[料金ページ](https://www.loom.com/pricing)、[Chrome ウェブストア の掲載ページ](https://chromewebstore.google.com/detail/loom-%E2%80%93-screen-recorder-sc/liecbddmkiiihnedobmlmillhodjkdmb)、Atlassian の[アカウントのヘルプ ページ](https://support.atlassian.com/loom/docs/use-loom-with-an-atlassian-account)、Chrome の[権限の警告一覧](https://developer.chrome.com/docs/extensions/reference/permissions-list)に基づいています。
+One Frame は私たちの製品です。このページの Loom に関する情報は 2026年10月9日時点のもので、[料金ページ](https://www.loom.com/pricing)、[Chrome ウェブストア の掲載ページ](https://chromewebstore.google.com/detail/loom-%E2%80%93-screen-recorder-sc/liecbddmkiiihnedobmlmillhodjkdmb)、Atlassian の[アカウントのヘルプ ページ](https://support.atlassian.com/loom/docs/use-loom-with-an-atlassian-account)、Chrome の[権限の警告一覧](https://developer.chrome.com/docs/extensions/reference/permissions-list)に基づいています。
 
-## Loom と OpenScreenShot の比較
+## Loom と One Frame の比較
 
-|                                 | Loom                                                                                                                                                             | OpenScreenShot                                                  |
+|                                 | Loom                                                                                                                                                             | One Frame                                                       |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | 価格                            | Starter $0（動画 25 本、画面録画は最大 5 分）。Business は 1 ユーザーあたり月額 $18。Business + AI は 1 ユーザーあたり月額 $24 と掲載。Enterprise は要問い合わせ | 無料。有料プランなし                                            |
 | オープンソース                  | いいえ                                                                                                                                                           | はい、MIT                                                       |
@@ -26,23 +26,23 @@ Loom は 2023年11月から Atlassian の一部であり、Loom のアカウン�
 
 ## 変わらないこと
 
-ブラウザのツールバーから始める録画機能はそのまま使えます。OpenScreenShot のポップアップで**録画**をクリックし、**マイク**と**ウェブカメラ**をオンにして、**録画を開始**をクリックします。ウェブカメラは、配置を選べる丸いバブルとして書き出しに入ります。**タブの音声**でページの音を追加できます。
+ブラウザのツールバーから始める録画機能はそのまま使えます。One Frame のポップアップで**録画**をクリックし、**マイク**と**ウェブカメラ**をオンにして、**録画を開始**をクリックします。ウェブカメラは、配置を選べる丸いバブルとして書き出しに入ります。**タブの音声**でページの音を追加できます。
 
 ## 変わること
 
 動画はファイルになります。停止すると、同じタブで録画エディタが開きます。エディタはクリックごとに 2 倍のズームを追加するため、視聴者はクリックした場所が分かります。各ズームの調整や削除、1.5 倍、2 倍、3 倍のズームの追加、セグメントの不要な部分の削除ができます。書き出しでは、MP4（H.264 と AAC）または WebM のファイルをダウンロード フォルダにレンダリングします。そのファイルを自分の動画ホスト、チャット、チケットにアップロードします。各操作は[録画のリファレンス](/ja/docs/#record)で説明しています。
 
-録画はデバイス上にとどまります。OpenScreenShot は録画中に IndexedDB に保存し、セッションを削除するまで保持します。アナリティクスやテレメトリーはありません。詳しくは[プライバシーのセクション](/ja/docs/#privacy)を参照してください。
+録画はデバイス上にとどまります。One Frame は録画中に IndexedDB に保存し、セッションを削除するまで保持します。アナリティクスやテレメトリーはありません。詳しくは[プライバシーのセクション](/ja/docs/#privacy)を参照してください。
 
 対象は 1 つのタブです。**タブ全体**のままにするか、プレビュー上をドラッグしてページの一部を録画します。録画中にタブが別のサイトに移動する場合、クリックの追跡には**サイトをまたいで録画**が必要で、すべてのサイトへのアクセスを求めます。この権限がないと、動画の残りの部分ではズームとクリックの効果が止まりますが、動画の録画は続きます。
 
-インストール時のアクセスは少なくなります。Loom のマニフェストは `<all_urls>`、`tabCapture`、`desktopCapture` を必須としています。Chrome の一覧では、`tabCapture` に "Read and change all your data on all websites"（すべてのウェブサイト上のすべてのデータの読み取りと変更）、`desktopCapture` に "Capture content of your screen"（画面のコンテンツのキャプチャ）と表示されます。OpenScreenShot は `activeTab` でインストールされ、タブのキャプチャを求めるのは初めて**録画**をクリックしたときだけです。
+インストール時のアクセスは少なくなります。Loom のマニフェストは `<all_urls>`、`tabCapture`、`desktopCapture` を必須としています。Chrome の一覧では、`tabCapture` に "Read and change all your data on all websites"（すべてのウェブサイト上のすべてのデータの読み取りと変更）、`desktopCapture` に "Capture content of your screen"（画面のコンテンツのキャプチャ）と表示されます。One Frame は `activeTab` でインストールされ、タブのキャプチャを求めるのは初めて**録画**をクリックしたときだけです。
 
-OpenScreenShot はスクリーンショットも撮れます。初期設定の**ワンクリック Express モード**では、ツールバーのアイコンをクリックすると**ページ全体**のキャプチャが始まります。エディタには矢印、手順番号、**ぼかし**の**塗りつぶし**があります。
+One Frame はスクリーンショットも撮れます。初期設定の**ワンクリック Express モード**では、ツールバーのアイコンをクリックすると**ページ全体**のキャプチャが始まります。エディタには矢印、手順番号、**ぼかし**の**塗りつぶし**があります。
 
 ## 切り替え方
 
-1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) から OpenScreenShot をインストールします。[Firefox 版](https://addons.mozilla.org/firefox/addon/openscreenshot/)はスクリーンショットだけに対応しています。
+1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) から One Frame をインストールします。[Firefox 版](https://addons.mozilla.org/firefox/addon/openscreenshot/)はスクリーンショットだけに対応しています。
 2. アイコンをツールバーに固定します。
 3. ポップアップで**録画**をクリックし、Chrome のタブのキャプチャの確認を許可します。短い録画をしてから**書き出し**をクリックします。
 4. どのタブからでも、`Alt+Shift+X` を押すと録画を停止できます。

@@ -1,6 +1,6 @@
 ---
 title: Extensões de captura de página inteira comparadas (2026)
-description: 'OpenScreenShot, GoFullPage, FullPage Capture, Awesome Screenshot, FireShot e Nimbus/FuseBase: preço, código, permissões, anotação, PDF, vídeo e opções nativas.'
+description: 'One Frame, GoFullPage, FullPage Capture, Awesome Screenshot, FireShot e Nimbus/FuseBase: preço, código, permissões, anotação, PDF, vídeo e opções nativas.'
 audience: everyday
 order: 7
 published: 2026-10-09
@@ -8,13 +8,13 @@ published: 2026-10-09
 
 Se você precisa de uma captura de página inteira só de vez em quando, as ferramentas nativas do Chrome DevTools, do Microsoft Edge e do Firefox capturam uma página inteira sem instalar nada. Se você captura páginas com frequência, as extensões abaixo diferem no que é grátis, no acesso a sites que pedem na instalação, na gravação de vídeo e na disponibilidade pública do código-fonte. Cada seção diz para quem a ferramenta serve.
 
-O OpenScreenShot é nosso produto, e listamos os casos em que outra ferramenta serve melhor. Todos os fatos são de 9 de outubro de 2026 e vêm das páginas nas lojas, dos manifestos das extensões e das páginas dos fornecedores, com links em cada seção. Esta página compara recursos e não classifica as ferramentas.
+O One Frame é nosso produto, e listamos os casos em que outra ferramenta serve melhor. Todos os fatos são de 9 de outubro de 2026 e vêm das páginas nas lojas, dos manifestos das extensões e das páginas dos fornecedores, com links em cada seção. Esta página compara recursos e não classifica as ferramentas.
 
 ## As ferramentas em resumo
 
 | Ferramenta            | Preço                                                  | Código aberto                       | Acesso a todos os sites na instalação | Anotação grátis?                                        | PDF                                            | Gravação                    |
 | --------------------- | ------------------------------------------------------ | ----------------------------------- | ------------------------------------- | ------------------------------------------------------- | ---------------------------------------------- | --------------------------- |
-| OpenScreenShot        | Grátis                                                 | Sim, MIT                            | Não                                   | Sim                                                     | Sim                                            | Só abas, versão para Chrome |
+| One Frame             | Grátis                                                 | Sim, MIT                            | Não                                   | Sim                                                     | Sim                                            | Só abas, versão para Chrome |
 | GoFullPage            | Grátis; Premium por US$ 12 por ano                     | Não                                 | Não                                   | Não, Premium                                            | Sim; divisão inteligente de páginas no Premium | Não                         |
 | FullPage Capture      | Grátis; Pro por US$ 19 por ano                         | Não                                 | Sim                                   | Sim                                                     | Sim; PDF pesquisável no Pro                    | Não                         |
 | Awesome Screenshot    | Plano grátis; pagos a partir de US$ 5 por mês          | Sem código-fonte público            | Sim                                   | Ferramentas básicas; todas nos planos pagos             | Sim                                            | Desktop, aba, câmera        |
@@ -26,9 +26,9 @@ O OpenScreenShot é nosso produto, e listamos os casos em que outra ferramenta s
 
 “Acesso a todos os sites na instalação” significa que a extensão pede acesso de host a todos os sites quando você a adiciona. O Chrome mostra esse pedido como “Ler e alterar todos os seus dados em todos os sites”.
 
-## OpenScreenShot
+## One Frame
 
-O [OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) é grátis, não tem plano pago e publica o [código-fonte no GitHub](https://github.com/pghqdev/OpenScreenShot) sob a licença MIT. Ele está na Chrome Web Store e no [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). Um clique no ícone da barra de ferramentas inicia uma captura de página inteira; os modos de área visível, região selecionada e elemento ficam no menu do botão direito e nos atalhos de teclado. Veja os [modos de captura](/pt-br/docs/#modes).
+O [One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) é grátis, não tem plano pago e publica o [código-fonte no GitHub](https://github.com/pghqdev/OpenScreenShot) sob a licença MIT. Ele está na Chrome Web Store e no [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/). Um clique no ícone da barra de ferramentas inicia uma captura de página inteira; os modos de área visível, região selecionada e elemento ficam no menu do botão direito e nos atalhos de teclado. Veja os [modos de captura](/pt-br/docs/#modes).
 
 O editor inclui formas, setas, texto, números de passo, desfoque com preenchimento opaco, spotlight, recorte e corte. A exportação é em PNG, JPEG, WebP ou PDF em uma página, ajustado a A4 ou Letter, ou dividido em várias páginas. Ele não pede acesso de host na instalação. A versão para Chrome pode [gravar uma aba](/pt-br/docs/#record) em MP4 ou WebM; o Chrome pede permissão para capturar a aba na primeira gravação. A versão para Firefox só faz capturas de tela.
 
@@ -90,11 +90,11 @@ Para Safari, Brave, Opera, Vivaldi e Arc, veja os [guias por navegador](/pt-br/f
 ## Qual escolher
 
 - **Uma página, hoje, sem instalação:** a ferramenta nativa do seu navegador.
-- **Marcação e PDF grátis, sem acesso a todos os sites na instalação, código-fonte legível:** OpenScreenShot.
+- **Marcação e PDF grátis, sem acesso a todos os sites na instalação, código-fonte legível:** One Frame.
 - **Captura com um clique, sem marcação:** a versão grátis do GoFullPage.
 - **PDF pesquisável ou captura em lote:** FullPage Capture Pro ou FireShot Pro.
 - **Links de compartilhamento e gravação da área de trabalho para uma equipe:** Awesome Screenshot ou FuseBase Pro.
 - **Capturas de aplicativos de desktop:** uma ferramenta de desktop; veja [ferramentas de captura de código aberto para cada plataforma](/pt-br/blog/open-source-screenshot-tools/).
 - **Capturas a partir de um script ou de CI:** veja [ferramentas de captura de sites para desenvolvedores](/pt-br/blog/website-screenshot-tools-for-developers/).
 
-Todas essas ferramentas podem ter dificuldade com feeds infinitos e imagens de carregamento lento; o [guia de página inteira no Chrome](/pt-br/blog/full-page-screenshot-chrome/) explica como conferir uma captura. Para ver OpenScreenShot, GoFullPage e FullPage Capture lado a lado, veja a [página de comparação](/pt-br/compare/).
+Todas essas ferramentas podem ter dificuldade com feeds infinitos e imagens de carregamento lento; o [guia de página inteira no Chrome](/pt-br/blog/full-page-screenshot-chrome/) explica como conferir uma captura. Para ver One Frame, GoFullPage e FullPage Capture lado a lado, veja a [página de comparação](/pt-br/compare/).

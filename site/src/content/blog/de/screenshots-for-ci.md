@@ -1,13 +1,13 @@
 ---
 title: Website-Screenshots für CI und Release-Reviews aufnehmen
-description: Erzeuge wiederholbare PNG-Artefakte mit der OpenScreenShot-CLI und verstehe, was eine Screenshot-Aufnahme in einer Build-Pipeline prüfen kann.
+description: Erzeuge wiederholbare PNG-Artefakte mit der One Frame-CLI und verstehe, was eine Screenshot-Aufnahme in einer Build-Pipeline prüfen kann.
 audience: developers
 order: 6
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-Nutze die OpenScreenShot-CLI in CI, um ein PNG einer laufenden Anwendung zur Review zu speichern. Stelle einen Chrome-kompatiblen Browser bereit, starte die Anwendung, warte, bis sie bereit ist, und nimm dann eine feste URL mit festem Viewport auf. Lade die entstandene Datei über den Artefakt-Mechanismus deines CI-Anbieters hoch.
+Nutze die One Frame-CLI in CI, um ein PNG einer laufenden Anwendung zur Review zu speichern. Stelle einen Chrome-kompatiblen Browser bereit, starte die Anwendung, warte, bis sie bereit ist, und nimm dann eine feste URL mit festem Viewport auf. Lade die entstandene Datei über den Artefakt-Mechanismus deines CI-Anbieters hoch.
 
 ## Die Umgebung wiederholbar machen
 
@@ -37,7 +37,7 @@ Die CLI wartet während der Navigation auf Netzwerkruhe, doch das garantiert nic
 
 ## Ein aufgenommenes Bild ist kein bestandener visueller Test
 
-Der Befehl kann erfolgreich beendet werden, nachdem er einen Screenshot eines Serverfehlers oder eines Ladebildschirms aufgenommen hat. Behandle das PNG als Review-Artefakt. Ein System für visuelle Regressionstests braucht außerdem eine Baseline, eine Methode zum Bildvergleich, Schwellenwerte und einen Prozess, um beabsichtigte Änderungen zu akzeptieren; die CLI von OpenScreenShot liefert diese Teile nicht.
+Der Befehl kann erfolgreich beendet werden, nachdem er einen Screenshot eines Serverfehlers oder eines Ladebildschirms aufgenommen hat. Behandle das PNG als Review-Artefakt. Ein System für visuelle Regressionstests braucht außerdem eine Baseline, eine Methode zum Bildvergleich, Schwellenwerte und einen Prozess, um beabsichtigte Änderungen zu akzeptieren; die CLI von One Frame liefert diese Teile nicht.
 
 Ein schmaler Screenshot ist eine nützliche Prüfung des responsiven Layouts, aber keine Emulation eines Mobilgeräts. Ebenso prüft ein Screenshot weder Interaktionen noch Barrierefreiheit noch API-Verhalten. Behalte die relevanten Prüfungen der Anwendung neben dem Aufnahmeschritt.
 

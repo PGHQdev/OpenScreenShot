@@ -1,6 +1,6 @@
 ---
 title: 整頁截圖擴充功能比較（2026）
-description: 從價格、原始碼、權限、註解、PDF 和錄影比較 OpenScreenShot、GoFullPage 等 6 款擴充功能，並介紹瀏覽器內建工具。
+description: 從價格、原始碼、權限、註解、PDF 和錄影比較 One Frame、GoFullPage 等 6 款擴充功能，並介紹瀏覽器內建工具。
 audience: everyday
 order: 7
 published: 2026-10-09
@@ -8,13 +8,13 @@ published: 2026-10-09
 
 如果你只是偶爾需要整頁截圖，Chrome DevTools、Microsoft Edge 和 Firefox 內建的工具不用安裝任何東西就能擷取整個頁面。如果你經常擷取頁面，下面這些擴充功能的差別在於：哪些功能免費、安裝時要求哪些網站存取權、能不能錄影，以及原始碼是否公開。每一節都會說明該工具適合誰。
 
-OpenScreenShot 是我們的產品，我們也列出了其他工具更適合的情況。所有資訊截至 2026 年 10 月 9 日，來自商店頁面、擴充功能的 manifest 和廠商網頁，並在各節附上連結。本頁比較的是功能，不替這些工具排名。
+One Frame 是我們的產品，我們也列出了其他工具更適合的情況。所有資訊截至 2026 年 10 月 9 日，來自商店頁面、擴充功能的 manifest 和廠商網頁，並在各節附上連結。本頁比較的是功能，不替這些工具排名。
 
 ## 工具一覽
 
 | 工具                  | 價格                                    | 開放原始碼                  | 安裝時要求所有網站存取權 | 註解免費？                         | PDF                         | 錄影                |
 | --------------------- | --------------------------------------- | --------------------------- | ------------------------ | ---------------------------------- | --------------------------- | ------------------- |
-| OpenScreenShot        | 免費                                    | 是，MIT                     | 否                       | 是                                 | 是                          | 僅限分頁，Chrome 版 |
+| One Frame             | 免費                                    | 是，MIT                     | 否                       | 是                                 | 是                          | 僅限分頁，Chrome 版 |
 | GoFullPage            | 免費；Premium 每年 $12                  | 否                          | 否                       | 否，需 Premium                     | 是；智慧分頁需 Premium      | 否                  |
 | FullPage Capture      | 免費；Pro 每年 $19                      | 否                          | 是                       | 是                                 | 是；可搜尋 PDF 需 Pro       | 否                  |
 | Awesome Screenshot    | 免費方案；付費方案每月 $5 起            | 無公開原始碼                | 是                       | 基本工具；完整工具需付費方案       | 是                          | 桌面、分頁、攝影機  |
@@ -26,9 +26,9 @@ OpenScreenShot 是我們的產品，我們也列出了其他工具更適合的�
 
 「安裝時要求所有網站存取權」表示擴充功能在你加入時，就要求存取每個網站的主機權限。Chrome 會把這項要求顯示為「Read and change all your data on all websites」（讀取及變更你在所有網站上的所有資料）。
 
-## OpenScreenShot
+## One Frame
 
-[OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 免費、沒有付費方案，並以 MIT 授權在 [GitHub 上公開原始碼](https://github.com/pghqdev/OpenScreenShot)。它在 Chrome 線上應用程式商店和 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 都有上架。在工具列圖示上點一下即可開始整頁擷取；可見範圍、選取區域和元素模式在右鍵選單和鍵盤快速鍵中。請見[擷取模式](/zh-tw/docs/#modes)。
+[One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 免費、沒有付費方案，並以 MIT 授權在 [GitHub 上公開原始碼](https://github.com/pghqdev/OpenScreenShot)。它在 Chrome 線上應用程式商店和 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 都有上架。在工具列圖示上點一下即可開始整頁擷取；可見範圍、選取區域和元素模式在右鍵選單和鍵盤快速鍵中。請見[擷取模式](/zh-tw/docs/#modes)。
 
 編輯器包含形狀、箭頭、文字、步驟編號、可用不透明填滿的模糊、聚光、裁切和剪除。匯出格式為 PNG、JPEG、WebP，或 PDF（單頁、符合 A4 或 Letter，或分成多頁）。它在安裝時不要求任何主機存取權。Chrome 版可以把[分頁錄影](/zh-tw/docs/#record)存成 MP4 或 WebM；第一次錄影時，Chrome 會要求分頁擷取權限。Firefox 版只能截圖。
 
@@ -90,11 +90,11 @@ Safari、Brave、Opera、Vivaldi 和 Arc 請見[各瀏覽器指南](/zh-tw/full-
 ## 該選哪一個
 
 - **只要一頁、今天就要、不想安裝**：你瀏覽器的內建工具。
-- **免費標記和 PDF、安裝時不要求所有網站存取權、原始碼可讀**：OpenScreenShot。
+- **免費標記和 PDF、安裝時不要求所有網站存取權、原始碼可讀**：One Frame。
 - **一鍵擷取、不需要標記**：GoFullPage 的免費版。
 - **可搜尋的 PDF 或批次擷取**：FullPage Capture Pro 或 FireShot Pro。
 - **團隊用的分享連結和桌面錄影**：Awesome Screenshot 或 FuseBase Pro。
 - **桌面應用程式的截圖**：桌面工具；請見[適用各平台的開放原始碼截圖工具](/zh-tw/blog/open-source-screenshot-tools/)。
 - **從腳本或 CI 擷取截圖**：請見[給開發者的網站截圖工具](/zh-tw/blog/website-screenshot-tools-for-developers/)。
 
-這些工具處理無限捲動的動態和延遲載入的圖片時都可能遇到困難；[Chrome 整頁指南](/zh-tw/blog/full-page-screenshot-chrome/)說明如何檢查擷取結果。如需並排比較 OpenScreenShot、GoFullPage 和 FullPage Capture，請見[比較頁面](/zh-tw/compare/)。
+這些工具處理無限捲動的動態和延遲載入的圖片時都可能遇到困難；[Chrome 整頁指南](/zh-tw/blog/full-page-screenshot-chrome/)說明如何檢查擷取結果。如需並排比較 One Frame、GoFullPage 和 FullPage Capture，請見[比較頁面](/zh-tw/compare/)。

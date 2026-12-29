@@ -5,12 +5,12 @@ order: 7
 published: 2026-10-09
 ---
 
-Um ein Support-Ticket mit einem Screenshot zu beantworten, nimm den Bildschirm auf, den der Kunde sehen muss, nummeriere die Schritte, die er ausführen muss, verdecke Kundendaten und füge das Bild in deine Antwort ein. In OpenScreenShot kopiert die Aktion **Kopieren** eine Aufnahme, ohne den Editor zu öffnen, und **Schrittnummer**-Badges zeigen die Reihenfolge der Klicks. Um einen Screenshot zu markieren, den dir ein Kunde geschickt hat, füge ihn in den **Editor** ein oder ziehe ihn hinein.
+Um ein Support-Ticket mit einem Screenshot zu beantworten, nimm den Bildschirm auf, den der Kunde sehen muss, nummeriere die Schritte, die er ausführen muss, verdecke Kundendaten und füge das Bild in deine Antwort ein. In One Frame kopiert die Aktion **Kopieren** eine Aufnahme, ohne den Editor zu öffnen, und **Schrittnummer**-Badges zeigen die Reihenfolge der Klicks. Um einen Screenshot zu markieren, den dir ein Kunde geschickt hat, füge ihn in den **Editor** ein oder ziehe ihn hinein.
 
 ## Mit einem kommentierten Screenshot antworten, Schritt für Schritt
 
 1. Öffne den Bildschirm in deinem Produkt, der die Frage beantwortet, zum Beispiel eine Einstellungsseite.
-2. Klicke mit der rechten Maustaste auf die Seite, öffne das Untermenü **OpenScreenShot** und wähle **Ausschnitt** oder **Element erfassen**. Behalte genug von der Oberfläche, damit der Kunde dieselbe Stelle findet.
+2. Klicke mit der rechten Maustaste auf die Seite, öffne das Untermenü **One Frame** und wähle **Ausschnitt** oder **Element erfassen**. Behalte genug von der Oberfläche, damit der Kunde dieselbe Stelle findet.
 3. Füge im **Editor** auf jedem Bedienelement eine **Schrittnummer** (`S`) hinzu, in der Reihenfolge, in der der Kunde klickt.
 4. Wähle **Unschärfe** (`B`), wähle unter **Schwärzung** die Option **Deckend** und verdecke Namen, E-Mail-Adressen, Bestellnummern und Konto-IDs.
 5. Klicke auf **Kopieren** oder drücke `Ctrl+C` (`⌘C` auf macOS).

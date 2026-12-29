@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Full-Page Screenshots for Chrome & Firefox — OpenScreenShot",
+    "title": "Full-Page Screenshots for Chrome & Firefox — One Frame",
     "description": "Capture full-page screenshots in Chrome and Firefox. Annotate and save as an image or PDF, all on your device. Free and open source. No account required."
   },
   "hero": {
@@ -14,19 +14,19 @@
   "tabs": {
     "capture": {
       "label": "Capture",
-      "alt": "The OpenScreenShot popup open over a web page in Chrome, and beside it the full-page PNG of that page, from the header to the footer."
+      "alt": "The One Frame popup open over a web page in Chrome, and beside it the full-page PNG of that page, from the header to the footer."
     },
     "annotate": {
       "label": "Annotate",
-      "alt": "The OpenScreenShot editor with its tool rail, color palette and stroke controls, showing a full page capture of opentechcheck.com with a box and an arrow drawn on it."
+      "alt": "The One Frame editor with its tool rail, color palette and stroke controls, showing a full page capture of opentechcheck.com with a box and an arrow drawn on it."
     },
     "export": {
       "label": "Export",
-      "alt": "The export dialog in the OpenScreenShot editor, with PNG selected, JPEG, WebP and PDF beside it, a scale row, a width field and a filename field."
+      "alt": "The export dialog in the One Frame editor, with PNG selected, JPEG, WebP and PDF beside it, a scale row, a width field and a filename field."
     },
     "record": {
       "label": "Record",
-      "alt": "The OpenScreenShot recorder with a recorded page in the preview, cursor and tab volume controls, and a timeline with two 2x zoom blocks."
+      "alt": "The One Frame recorder with a recorded page in the preview, cursor and tab volume controls, and a timeline with two 2x zoom blocks."
     },
     "cli": {
       "label": "CLI & MCP",
@@ -98,7 +98,7 @@
     "recordFold": "Optional recording permissions",
     "micFine": "Your browser asks for permission before enabling the microphone or camera. Their audio and video are processed locally.",
     "moreFine": "Read the full <a href=\"/privacy/\">privacy policy</a> for details on storage and permissions.",
-    "compareLine": "Compare OpenScreenShot, GoFullPage, and FullPage Capture"
+    "compareLine": "Compare One Frame, GoFullPage, and FullPage Capture"
   },
   "cli": {
     "eyebrow": "For developers",
@@ -135,7 +135,7 @@
     "steps": [
       {
         "title": "Add it to your browser",
-        "body": "Install OpenScreenShot from the Chrome Web Store or Firefox Add-ons. No account is needed."
+        "body": "Install One Frame from the Chrome Web Store or Firefox Add-ons. No account is needed."
       },
       {
         "title": "Capture a page",

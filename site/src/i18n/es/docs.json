@@ -1,31 +1,31 @@
 {
   "meta": {
-    "title": "Documentación — OpenScreenShot",
-    "description": "Documentación de OpenScreenShot. Cómo instalar la extensión de Chrome de código abierto y capturar, anotar y exportar capturas de pantalla."
+    "title": "Documentación — One Frame",
+    "description": "Documentación de One Frame. Cómo instalar la extensión de Chrome de código abierto y capturar, anotar y exportar capturas de pantalla."
   },
   "doc": {
     "label": "Instalar · Capturar · Anotar · Exportar",
     "heading": "Documentación",
-    "lead": "Cómo instalar y usar OpenScreenShot, la extensión de capturas y anotaciones de código abierto para Chrome."
+    "lead": "Cómo instalar y usar One Frame, la extensión de capturas y anotaciones de código abierto para Chrome."
   },
   "tocHead": "En esta página",
   "install": {
     "heading": "Instalación",
-    "intro": "OpenScreenShot está disponible en la Chrome Web Store.",
+    "intro": "One Frame está disponible en la Chrome Web Store.",
     "steps": [
-      "Abre la <a href=\"{storeUrl}\" target=\"_blank\" rel=\"noopener\">ficha de OpenScreenShot</a> en Chrome.",
+      "Abre la <a href=\"{storeUrl}\" target=\"_blank\" rel=\"noopener\">ficha de One Frame</a> en Chrome.",
       "Haz clic en <strong>Añadir a Chrome</strong>.",
       "Acepta los permisos. La extensión necesita la pestaña activa y permiso para ejecutar en ella su script de captura.",
-      "El icono de OpenScreenShot aparece en tu barra de herramientas. Haz clic en él para abrir el menú."
+      "El icono de One Frame aparece en tu barra de herramientas. Haz clic en él para abrir el menú."
     ]
   },
   "capture": {
     "heading": "Hacer una captura",
-    "intro": "Haz clic en el icono de OpenScreenShot en la barra de herramientas y la captura de página completa comienza, sin menús de por medio. Todo se ejecuta localmente en tu navegador. Hay cuatro formas de iniciar una captura:",
+    "intro": "Haz clic en el icono de One Frame en la barra de herramientas y la captura de página completa comienza, sin menús de por medio. Todo se ejecuta localmente en tu navegador. Hay cuatro formas de iniciar una captura:",
     "ways": [
       "<strong>El icono de la barra de herramientas</strong>: un clic captura la página completa. Desactiva <strong>Modo Express de un clic</strong> en los ajustes para recuperar el selector de modos; con clic derecho en el icono tienes los demás modos y los ajustes.",
       "<strong>Un atajo de teclado</strong> — <kbd>Ctrl+Shift+S</kbd> para la página completa, <kbd>Alt+Shift+V</kbd> para el área visible, <kbd>Ctrl+Shift+E</kbd> para una región. En macOS son <kbd>⌘⇧S</kbd>, <kbd>⌥⇧V</kbd> y <kbd>⌘⇧E</kbd>. Capturar elemento no tiene tecla por defecto. Asigna o cambia cualquiera de ellos en <code>chrome://extensions/shortcuts</code>.",
-      "<strong>El menú contextual</strong>: el submenú de OpenScreenShot en cualquier página ofrece los mismos cuatro modos y los Ajustes.",
+      "<strong>El menú contextual</strong>: el submenú de One Frame en cualquier página ofrece los mismos cuatro modos y los Ajustes.",
       "<strong>Repetir región</strong> — el pie del menú y el menú del clic derecho vuelven a capturar el último rectángulo de región. Ambos elementos aparecen cuando ya has seleccionado una región."
     ],
     "delay": "La fila <strong>Retardo</strong> del menú retiene una captura durante 3, 5 o 10 segundos, y la insignia de la barra de herramientas cuenta atrás. Úsala para estados hover, menús desplegables y tooltips que se cierran en cuanto haces clic en otro sitio."
@@ -104,7 +104,7 @@
     "intro": "La grabación de pestañas está disponible en la versión para Chrome; la versión para Firefox solo admite capturas de pantalla por ahora. Haz clic en <strong>Grabar</strong> en la ventana emergente para abrir la pestaña de grabación junto a tu página. Mientras se graba, pulsa <kbd>Alt+Shift+X</kbd> para detenerla desde cualquier pestaña. La primera vez que grabas, Chrome muestra un aviso de permiso para capturar la pestaña.",
     "start": {
       "title": "Iniciar una grabación",
-      "p1": "La pestaña de grabación muestra una imagen de tu página y la vista en directo de tu cámara. Activa ahí <strong>Mic</strong>, <strong>Audio</strong> o <strong>Webcam</strong>; el aviso de permiso del navegador aparece en esa pestaña. Arrastra sobre la imagen para grabar solo una parte de la página, o deja <strong>Pestaña completa</strong>. Haz clic en <strong>Empezar a grabar</strong> y OpenScreenShot cambia a tu página.",
+      "p1": "La pestaña de grabación muestra una imagen de tu página y la vista en directo de tu cámara. Activa ahí <strong>Mic</strong>, <strong>Audio</strong> o <strong>Webcam</strong>; el aviso de permiso del navegador aparece en esa pestaña. Arrastra sobre la imagen para grabar solo una parte de la página, o deja <strong>Pestaña completa</strong>. Haz clic en <strong>Empezar a grabar</strong> y One Frame cambia a tu página.",
       "p2": "Si una grabación navega a otro sitio, el registro de clics necesita el permiso opcional «Grabar entre sitios» (consulta <a href=\"#settings\">Ajustes</a>) para seguirla. Sin ese permiso, la insignia de la barra se vuelve ámbar y el zoom y los efectos de clic se detienen durante el resto del vídeo. El vídeo sigue grabándose."
     },
     "bar": {
@@ -159,7 +159,7 @@
   },
   "privacy": {
     "heading": "Privacidad",
-    "body1": "OpenScreenShot lo procesa todo localmente en tu navegador. Las capturas se guardan en el almacenamiento local de Chrome y no se suben a ningún servidor. Las grabaciones, los registros del cursor y los flujos de micro y webcam permanecen en IndexedDB en tu dispositivo hasta que los eliminas. La extensión no tiene analíticas, ni telemetría, ni servicios de terceros.",
+    "body1": "One Frame lo procesa todo localmente en tu navegador. Las capturas se guardan en el almacenamiento local de Chrome y no se suben a ningún servidor. Las grabaciones, los registros del cursor y los flujos de micro y webcam permanecen en IndexedDB en tu dispositivo hasta que los eliminas. La extensión no tiene analíticas, ni telemetría, ni servicios de terceros.",
     "body2": "Consulta la <a href=\"/privacy/\">política de privacidad</a> para todos los detalles."
   },
   "support": {
@@ -167,7 +167,7 @@
     "body": "Consulta la página de <a href=\"/support/\">Soporte y FAQ</a> para preguntas frecuentes y limitaciones conocidas. Si necesitas más ayuda, abre una incidencia en <a href=\"{repoUrl}/issues\" target=\"_blank\" rel=\"noopener\">GitHub</a>."
   },
   "cta": {
-    "heading": "Instala OpenScreenShot",
+    "heading": "Instala One Frame",
     "body": "Gratis, de código abierto y privado. Disponible en la Chrome Web Store."
   }
 }

@@ -1,11 +1,11 @@
 ---
 title: Come fare uno screenshot a pagina intera in Firefox
-description: 'Cattura una pagina intera con lo strumento Screenshots integrato in Firefox o il comando :screenshot, verifica i limiti e usa il componente OpenScreenShot.'
+description: 'Cattura una pagina intera con lo strumento Screenshots integrato in Firefox o il comando :screenshot, verifica i limiti e usa il componente One Frame.'
 order: 3
 published: 2026-10-09
 ---
 
-Firefox ha uno strumento Screenshots integrato. Premi `Ctrl+Shift+S` (`Cmd+Shift+S` su macOS), seleziona **Save full page** (salva pagina intera), poi seleziona **Download** per salvare un PNG o **Copy** (copia) per mettere l’immagine negli appunti. Il componente aggiuntivo OpenScreenShot per Firefox aggiunge un editor per frecce, testo e oscuramento, ed esporta in PNG, JPEG, WebP o PDF.
+Firefox ha uno strumento Screenshots integrato. Premi `Ctrl+Shift+S` (`Cmd+Shift+S` su macOS), seleziona **Save full page** (salva pagina intera), poi seleziona **Download** per salvare un PNG o **Copy** (copia) per mettere l’immagine negli appunti. Il componente aggiuntivo One Frame per Firefox aggiunge un editor per frecce, testo e oscuramento, ed esporta in PNG, JPEG, WebP o PDF.
 
 ## Metodo integrato
 
@@ -29,22 +29,22 @@ I DevTools di Firefox offrono un secondo metodo. Apri la Web Console e digita `:
 - **Scorrimento infinito.** Un feed che carica altri contenuti mentre scorri non ha una vera fine. La cattura contiene solo ciò che si è caricato prima dell’avvio.
 - **Intestazioni fisse.** Prima di condividere l’immagine, controlla in cima e al centro se un’intestazione manca, è ripetuta o è nel posto sbagliato.
 
-## Con OpenScreenShot
+## Con One Frame
 
-La versione di OpenScreenShot per Firefox fa solo screenshot. La registrazione delle schede è nella versione per Chrome. La sua modalità a pagina intera scorre la pagina, la cattura in parti e unisce le parti in un’unica immagine, con le intestazioni fisse inserite una sola volta in cima. Funzionano anche le pagine che fanno scorrere un elemento interno invece della finestra.
+La versione di One Frame per Firefox fa solo screenshot. La registrazione delle schede è nella versione per Chrome. La sua modalità a pagina intera scorre la pagina, la cattura in parti e unisce le parti in un’unica immagine, con le intestazioni fisse inserite una sola volta in cima. Funzionano anche le pagine che fanno scorrere un elemento interno invece della finestra.
 
-1. Installa [OpenScreenShot da Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) e fissa la sua icona alla barra degli strumenti.
+1. Installa [One Frame da Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) e fissa la sua icona alla barra degli strumenti.
 2. Apri la pagina e scorrila una volta, così si caricano le immagini con caricamento differito, poi torna in cima.
-3. Clicca l’icona di OpenScreenShot e scegli **Pagina intera** se si apre il menu delle modalità.
+3. Clicca l’icona di One Frame e scegli **Pagina intera** se si apre il menu delle modalità.
 4. Controlla il risultato nell’editor, soprattutto la parte iniziale, la parte finale e ogni barra di navigazione fissa.
 5. Clicca **Salva immagine** e scegli PNG, JPEG, WebP o PDF, oppure clicca **Copia**.
 
-Firefox usa `Ctrl+Shift+S` per il proprio strumento Screenshots, quindi clicca l’icona nella barra degli strumenti quando vuoi usare OpenScreenShot. Il [riferimento delle modalità di cattura](/it/docs/#modes) descrive ogni modalità, e il [riferimento dell’esportazione](/it/docs/#export) descrive formati e scala.
+Firefox usa `Ctrl+Shift+S` per il proprio strumento Screenshots, quindi clicca l’icona nella barra degli strumenti quando vuoi usare One Frame. Il [riferimento delle modalità di cattura](/it/docs/#modes) descrive ogni modalità, e il [riferimento dell’esportazione](/it/docs/#export) descrive formati e scala.
 
 ## Quale usare
 
 - Usa Firefox Screenshots per un PNG rapido di una pagina che fa scorrere l’intera finestra e rientra nel limite di dimensione.
 - Usa il comando `:screenshot --fullpage` quando lavori già nella Web Console.
-- Usa OpenScreenShot per le pagine che fanno scorrere un pannello interno, e per le catture che vuoi annotare o salvare in PDF, come nelle [segnalazioni di bug](/it/use-cases/bug-reports/) o in una [copia salvata di una pagina](/it/use-cases/archive-web-pages/).
+- Usa One Frame per le pagine che fanno scorrere un pannello interno, e per le catture che vuoi annotare o salvare in PDF, come nelle [segnalazioni di bug](/it/use-cases/bug-reports/) o in una [copia salvata di una pagina](/it/use-cases/archive-web-pages/).
 
-La [guida per Chrome](/it/full-page-screenshot/chrome/) e la [guida per Edge](/it/full-page-screenshot/edge/) trattano la stessa attività nei browser Chromium, dove OpenScreenShot può anche registrare le schede. Per le pagine che bloccano le estensioni, come le impostazioni di Firefox, consulta [assistenza e limitazioni note](/it/support/).
+La [guida per Chrome](/it/full-page-screenshot/chrome/) e la [guida per Edge](/it/full-page-screenshot/edge/) trattano la stessa attività nei browser Chromium, dove One Frame può anche registrare le schede. Per le pagine che bloccano le estensioni, come le impostazioni di Firefox, consulta [assistenza e limitazioni note](/it/support/).

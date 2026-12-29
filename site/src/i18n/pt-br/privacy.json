@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Política de Privacidade — OpenScreenShot",
-    "description": "O OpenScreenShot não coleta dados automaticamente. A extensão não tem conta nem análise. As capturas ficam no seu dispositivo."
+    "title": "Política de Privacidade — One Frame",
+    "description": "O One Frame não coleta dados automaticamente. A extensão não tem conta nem análise. As capturas ficam no seu dispositivo."
   },
   "label": "Zero coleta de dados",
   "heading": "Política de Privacidade",
-  "lead": "O OpenScreenShot não coleta dados automaticamente. A extensão não tem conta nem análise. As capturas ficam no seu dispositivo.",
+  "lead": "O One Frame não coleta dados automaticamente. A extensão não tem conta nem análise. As capturas ficam no seu dispositivo.",
   "updated": "Última atualização: dezembro de 2026",
-  "callout": "<strong>Sem coleta automática.</strong> O OpenScreenShot não coleta, armazena, transmite nem compartilha dados pessoais ou de uso automaticamente. As exceções são um relato de erro que você envia depois de uma captura falhar e o feedback que você escreve na página de desinstalação, descritos abaixo.",
+  "callout": "<strong>Sem coleta automática.</strong> O One Frame não coleta, armazena, transmite nem compartilha dados pessoais ou de uso automaticamente. As exceções são um relato de erro que você envia depois de uma captura falhar e o feedback que você escreve na página de desinstalação, descritos abaixo.",
   "howItWorks": {
     "heading": "Como funciona",
     "body": "Captura, composição, anotações, gravação e exportação acontecem no navegador. Capturas e gravações ficam no dispositivo. A extensão não faz requisição de rede por conta própria, exceto o relato de erro que você escolhe enviar. Ela não declara permissões de host permanentes, então não tem acesso em segundo plano aos sites que você visita. As capturas recentes podem ficar no dispositivo, com o endereço e o título da página. Janelas privadas não são salvas. Nas configurações você pode desligar e limpar esse histórico."
@@ -23,7 +23,7 @@
   },
   "thirdParty": {
     "heading": "Serviços de terceiros",
-    "body": "O OpenScreenShot não usa serviços de terceiros de análise, publicidade ou processamento de dados. A exportação em PDF é feita por um pequeno gerador embutido na extensão, então exportar um PDF também não faz nenhuma requisição de rede."
+    "body": "O One Frame não usa serviços de terceiros de análise, publicidade ou processamento de dados. A exportação em PDF é feita por um pequeno gerador embutido na extensão, então exportar um PDF também não faz nenhuma requisição de rede."
   },
   "uninstall": {
     "heading": "Instalação e desinstalação",

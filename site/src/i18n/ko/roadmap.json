@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "로드맵 — OpenScreenShot",
-    "description": "OpenScreenShot 로드맵 — 오픈 소스 Chrome / Firefox 스크린샷 확장 프로그램의 계획된 기능과 아이디어. 모든 것이 100% 로컬로 남아요: 서버도, 계정도 없어요."
+    "title": "로드맵 — One Frame",
+    "description": "One Frame 로드맵 — 오픈 소스 Chrome / Firefox 스크린샷 확장 프로그램의 계획된 기능과 아이디어. 모든 것이 100% 로컬로 남아요: 서버도, 계정도 없어요."
   },
   "doc": {
     "label": "출시됨, 그리고 검토 중",
@@ -129,7 +129,7 @@
         {
           "name": "데스크톱 창이나 화면 전체 캡처",
           "status": "out",
-          "note": "이 기능에는 <code>desktopCapture</code> 권한이 필요한데, 설치 시 “화면의 콘텐츠 캡처” 경고가 붙고 촬영할 때마다 Chrome 선택창이 떠요. OpenScreenShot은 빈 <code>host_permissions</code>로 배포되고, 그 상태를 지키는 것이 이 기능보다 더 가치 있어요."
+          "note": "이 기능에는 <code>desktopCapture</code> 권한이 필요한데, 설치 시 “화면의 콘텐츠 캡처” 경고가 붙고 촬영할 때마다 Chrome 선택창이 떠요. One Frame은 빈 <code>host_permissions</code>로 배포되고, 그 상태를 지키는 것이 이 기능보다 더 가치 있어요."
         }
       ]
     }

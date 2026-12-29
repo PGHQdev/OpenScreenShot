@@ -1,17 +1,17 @@
 ---
 title: 'Alternative à Awesome Screenshot : des outils gratuits qui restent sur votre appareil'
-description: Awesome Screenshot vs OpenScreenShot. Annotation, flou, PDF, vidéo d’onglet gratuits en local, une offre gratuite, sans accès à tous les sites à l’installation.
+description: Awesome Screenshot vs One Frame. Annotation, flou, PDF, vidéo d’onglet gratuits en local, une offre gratuite, sans accès à tous les sites à l’installation.
 order: 3
 published: 2026-10-09
 ---
 
-Passez à OpenScreenShot si vous capturez et enregistrez dans le navigateur et voulez que tout reste sur votre appareil, avec tous les outils de l’éditeur gratuits et sans limite d’offre. Restez sur Awesome Screenshot si vous avez besoin de ses fonctions cloud : liens de partage, stockage cloud et enregistrement du bureau et de la caméra, jusqu’en 4K avec son offre Professional. OpenScreenShot n’a ni liens de partage ni cloud. Il enregistre un seul onglet du navigateur, dans Chrome uniquement, et il ne capture ni les fenêtres du bureau ni l’écran entier.
+Passez à One Frame si vous capturez et enregistrez dans le navigateur et voulez que tout reste sur votre appareil, avec tous les outils de l’éditeur gratuits et sans limite d’offre. Restez sur Awesome Screenshot si vous avez besoin de ses fonctions cloud : liens de partage, stockage cloud et enregistrement du bureau et de la caméra, jusqu’en 4K avec son offre Professional. One Frame n’a ni liens de partage ni cloud. Il enregistre un seul onglet du navigateur, dans Chrome uniquement, et il ne capture ni les fenêtres du bureau ni l’écran entier.
 
-OpenScreenShot est notre produit. Les informations sur Awesome Screenshot de cette page datent du 9 octobre 2026 et proviennent de sa [fiche sur le Chrome Web Store](https://chromewebstore.google.com/detail/nlipoenfbbikpbjkfpfillcgkoblgpmj), de sa [page de tarifs](https://www.awesomescreenshot.com/pricing), de sa [page de module Firefox](https://addons.mozilla.org/en-US/firefox/addon/screenshot-capture-annotate/) et du manifeste de la version 4.4.44 obtenu depuis le serveur de mise à jour de Google.
+One Frame est notre produit. Les informations sur Awesome Screenshot de cette page datent du 9 octobre 2026 et proviennent de sa [fiche sur le Chrome Web Store](https://chromewebstore.google.com/detail/nlipoenfbbikpbjkfpfillcgkoblgpmj), de sa [page de tarifs](https://www.awesomescreenshot.com/pricing), de sa [page de module Firefox](https://addons.mozilla.org/en-US/firefox/addon/screenshot-capture-annotate/) et du manifeste de la version 4.4.44 obtenu depuis le serveur de mise à jour de Google.
 
-## Awesome Screenshot et OpenScreenShot côte à côte
+## Awesome Screenshot et One Frame côte à côte
 
-|                                  | Awesome Screenshot                                                                                           | OpenScreenShot                                                                                |
+|                                  | Awesome Screenshot                                                                                           | One Frame                                                                                     |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
 | Prix                             | Offre gratuite ; Basic à partir de 5 $ par mois et Professional à partir de 6 $ par mois, facturés à l’année | Gratuit, sans offre payante                                                                   |
 | Open source                      | La fiche Firefox déclare MPL 2.0 ; nous n’avons trouvé aucun dépôt de code source public                     | Oui, MIT, avec code source public                                                             |
@@ -26,7 +26,7 @@ OpenScreenShot est notre produit. Les informations sur Awesome Screenshot de cet
 
 L’offre Free d’Awesome Screenshot indique jusqu’à 100 captures d’écran, l’annotation de base et jusqu’à 20 enregistrements en 720p. Ses enregistrements locaux permettent des captures illimitées et des vidéos de 5 minutes au maximum. Basic coûte 5 $ par mois facturés à l’année, ou 6 $ facturés au mois. Professional coûte 6 $ par mois facturés à l’année, ou 8 $ facturés au mois, avec des enregistrements illimités et jusqu’à la 4K.
 
-OpenScreenShot a une seule offre. Chaque mode de capture, chaque outil de l’éditeur et chaque format d’export est gratuit, et il n’y a aucun compte à créer.
+One Frame a une seule offre. Chaque mode de capture, chaque outil de l’éditeur et chaque format d’export est gratuit, et il n’y a aucun compte à créer.
 
 ## Ce que vous gardez
 
@@ -34,20 +34,20 @@ Vous gardez la capture pleine page, de la zone visible et d’une zone, ainsi qu
 
 ## Ce qui change
 
-Vos captures restent sur votre appareil. OpenScreenShot stocke les captures dans le stockage local du navigateur et les enregistrements dans IndexedDB, et ne les envoie pas en ligne. La section confidentialité d’Awesome Screenshot sur le Chrome Web Store déclare la collecte de « Website content » (contenu des sites web). Pour partager une capture OpenScreenShot, cliquez sur **Copier** et collez l’image, ou cliquez sur **Enregistrer l’image** et joignez le fichier. La [section confidentialité](/fr/docs/#privacy) donne les détails.
+Vos captures restent sur votre appareil. One Frame stocke les captures dans le stockage local du navigateur et les enregistrements dans IndexedDB, et ne les envoie pas en ligne. La section confidentialité d’Awesome Screenshot sur le Chrome Web Store déclare la collecte de « Website content » (contenu des sites web). Pour partager une capture One Frame, cliquez sur **Copier** et collez l’image, ou cliquez sur **Enregistrer l’image** et joignez le fichier. La [section confidentialité](/fr/docs/#privacy) donne les détails.
 
-L’accès demandé à l’installation est plus restreint. OpenScreenShot utilise `activeTab` pour un seul onglet à la fois. Chrome demande l’autorisation facultative de capture d’onglet la première fois que vous cliquez sur **Enregistrer**, et l’accès à tous les sites seulement si vous activez **Enregistrer partout**.
+L’accès demandé à l’installation est plus restreint. One Frame utilise `activeTab` pour un seul onglet à la fois. Chrome demande l’autorisation facultative de capture d’onglet la première fois que vous cliquez sur **Enregistrer**, et l’accès à tous les sites seulement si vous activez **Enregistrer partout**.
 
 L’enregistreur fonctionne sur un seul onglet. Cliquez sur **Enregistrer** dans le popup, choisissez **Micro**, **Audio onglet** ou **Webcam**, et gardez **Onglet entier** ou faites glisser pour enregistrer une partie de la page. Quand vous arrêtez, l’éditeur d’enregistrement ajoute un zoom 2x à chaque clic. Vous pouvez couper, placer la bulle webcam et exporter en MP4 ou WebM. Consultez la [référence de l’enregistrement](/fr/docs/#record).
 
 Pour le masquage, utilisez **Flou** (`B`) avec le remplissage **Uni**, qui couvre entièrement la zone dans l’export.
 
-## Comment passer à OpenScreenShot
+## Comment passer à One Frame
 
-1. Installez OpenScreenShot depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installez One Frame depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) ou depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 2. Épinglez l’icône dans la barre d’outils.
-3. Cliquez sur l’icône sur une longue page. Avec le **Mode Express en un clic** par défaut, cela lance une capture **Page entière** et ouvre l’**Éditeur**. Faites un clic droit sur la page et ouvrez le sous-menu **OpenScreenShot** pour **Zone visible**, **Zone sélectionnée** ou **Capturer un élément**.
+3. Cliquez sur l’icône sur une longue page. Avec le **Mode Express en un clic** par défaut, cela lance une capture **Page entière** et ouvre l’**Éditeur**. Faites un clic droit sur la page et ouvrez le sous-menu **One Frame** pour **Zone visible**, **Zone sélectionnée** ou **Capturer un élément**.
 4. Réglez **Après capture** dans les **Paramètres** : **Éditeur**, **Presse-papiers** ou **Télécharger**.
-5. Téléchargez depuis le stockage cloud d’Awesome Screenshot les captures et les vidéos à conserver avant d’arrêter de l’utiliser. Pour annoter une ancienne image, déposez-la sur l’éditeur OpenScreenShot.
+5. Téléchargez depuis le stockage cloud d’Awesome Screenshot les captures et les vidéos à conserver avant d’arrêter de l’utiliser. Pour annoter une ancienne image, déposez-la sur l’éditeur One Frame.
 
 Pour de courtes vidéos d’une fonctionnalité, consultez [vidéos de démonstration produit](/fr/use-cases/product-demos/). Pour les captures dans les réponses du support, consultez [captures d’écran pour le support client](/fr/use-cases/customer-support/). Si vous comparez des enregistreurs avec liens cloud, consultez l’[alternative à Loom](/fr/alternatives/loom/) et l’[alternative à Nimbus](/fr/alternatives/nimbus/).

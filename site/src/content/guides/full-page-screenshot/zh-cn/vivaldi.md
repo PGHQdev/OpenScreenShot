@@ -1,11 +1,11 @@
 ---
 title: 如何在 Vivaldi 中截取整页截图
-description: 用 Vivaldi 的 Capture 工具截取整页 PNG 或 JPEG，了解 30,000 像素上限，从 Chrome 应用商店 安装 OpenScreenShot。
+description: 用 Vivaldi 的 Capture 工具截取整页 PNG 或 JPEG，了解 30,000 像素上限，从 Chrome 应用商店 安装 One Frame。
 order: 7
 published: 2026-10-09
 ---
 
-Vivaldi 内置 Capture（截图）工具。点击状态栏中的相机图标，选择 **Full Page**（整页），选择 PNG、JPEG 或剪贴板，然后点击 **Capture**（截取）。Full Page 截图最多到 30,000 像素为止。OpenScreenShot 同样可在 Vivaldi 中使用：Vivaldi 是 Chromium 浏览器，可以从 Chrome 应用商店 安装扩展。
+Vivaldi 内置 Capture（截图）工具。点击状态栏中的相机图标，选择 **Full Page**（整页），选择 PNG、JPEG 或剪贴板，然后点击 **Capture**（截取）。Full Page 截图最多到 30,000 像素为止。One Frame 同样可在 Vivaldi 中使用：Vivaldi 是 Chromium 浏览器，可以从 Chrome 应用商店 安装扩展。
 
 ## 内置方法
 
@@ -29,12 +29,12 @@ Vivaldi 还可以把截图转为“笔记”面板中的一条新笔记，并附
 - **内部滚动容器**：有开发者反映，Chromium、Firefox 和 WebKit 中的整页截图，对于在固定高度外壳内滚动的面板，只显示一屏高度。Vivaldi 没有说明它在这方面的行为，因此请检查带有滚动内容窗格的网页应用和文档网站。
 - **标注**：Vivaldi 没有为截图说明任何绘图或标注工具。要添加箭头或文字，请在其他应用中打开文件。
 
-## 使用 OpenScreenShot
+## 使用 One Frame
 
-OpenScreenShot 逐个视口滚动页面，并把各部分拼接成一张图片。固定页头只在顶部截取一次，滚动内部元素的页面也能正常截取。高度超过 32,000 设备像素的页面最多保存为六张图片。
+One Frame 逐个视口滚动页面，并把各部分拼接成一张图片。固定页头只在顶部截取一次，滚动内部元素的页面也能正常截取。高度超过 32,000 设备像素的页面最多保存为六张图片。
 
-1. 在 Vivaldi 中打开 [OpenScreenShot 商店页面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)并添加扩展。Vivaldi 在其[扩展帮助](https://help.vivaldi.com/desktop/appearance-customization/extensions/)中介绍了如何从 Chrome 应用商店 安装。
-2. 把 OpenScreenShot 图标固定到工具栏。
+1. 在 Vivaldi 中打开 [One Frame 商店页面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)并添加扩展。Vivaldi 在其[扩展帮助](https://help.vivaldi.com/desktop/appearance-customization/extensions/)中介绍了如何从 Chrome 应用商店 安装。
+2. 把 One Frame 图标固定到工具栏。
 3. 打开页面并点击图标，或按 `Ctrl+Shift+S`（macOS 上为 `⌘⇧S`）。在默认设置下，整页截图立即开始，结果在编辑器中打开。
 4. 检查顶部、底部以及所有吸顶导航。
 5. 点击**保存图片**并选择 PNG、JPEG、WebP 或 PDF，或点击**复制**。
@@ -44,7 +44,7 @@ OpenScreenShot 逐个视口滚动页面，并把各部分拼接成一张图片�
 ## 如何选择
 
 - 对于 30,000 像素以内的页面，如需 PNG 或 JPEG，请使用 Vivaldi 的 Capture 工具，尤其是你想把截图连同网址存入笔记时。
-- 对于更长的页面、滚动内部面板的页面，或者需要标注或保存为 PDF 的截图，请使用 OpenScreenShot，例如[帮助文档和教程](/zh-cn/use-cases/documentation/)或[设计评审](/zh-cn/use-cases/design-review/)。
+- 对于更长的页面、滚动内部面板的页面，或者需要标注或保存为 PDF 的截图，请使用 One Frame，例如[帮助文档和教程](/zh-cn/use-cases/documentation/)或[设计评审](/zh-cn/use-cases/design-review/)。
 - 如果你经常截图且不需要标注，请映射一个 Vivaldi 快捷键。
 
 [Opera 指南](/zh-cn/full-page-screenshot/opera/)和 [Brave 指南](/zh-cn/full-page-screenshot/brave/)介绍了其他自带截图工具的 Chromium 浏览器。对于浏览器设置等阻止扩展的页面，请参阅[支持与已知限制](/zh-cn/support/)。

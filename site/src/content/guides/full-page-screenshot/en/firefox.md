@@ -1,6 +1,6 @@
 ---
 title: How to take a full-page screenshot in Firefox
-description: Capture a whole page with Firefox’s built-in Screenshots tool or the :screenshot command, check the size limits, and use the OpenScreenShot add-on.
+description: Capture a whole page with Firefox’s built-in Screenshots tool or the :screenshot command, check the size limits, and use the One Frame add-on.
 answer: 'Press Ctrl+Shift+S (Cmd+Shift+S on macOS), select Save full page, then Download or Copy.'
 builtIn: 'Yes'
 output: 'PNG or clipboard'
@@ -9,7 +9,7 @@ order: 3
 published: 2026-10-09
 ---
 
-Firefox has a built-in Screenshots tool. Press `Ctrl+Shift+S` (`Cmd+Shift+S` on macOS), select **Save full page**, then select **Download** to save a PNG or **Copy** to put the image on the clipboard. The OpenScreenShot add-on for Firefox adds an editor for arrows, text, and redaction, and exports to PNG, JPEG, WebP, or PDF.
+Firefox has a built-in Screenshots tool. Press `Ctrl+Shift+S` (`Cmd+Shift+S` on macOS), select **Save full page**, then select **Download** to save a PNG or **Copy** to put the image on the clipboard. The One Frame add-on for Firefox adds an editor for arrows, text, and redaction, and exports to PNG, JPEG, WebP, or PDF.
 
 ## Built-in method
 
@@ -33,22 +33,22 @@ Firefox DevTools has a second route. Open the Web Console and type `:screenshot 
 - **Infinite scroll.** A feed that loads more as you scroll has no true bottom. The capture holds only what loaded before you started.
 - **Sticky headers.** Check the top and the middle of the image for a header that is missing, repeated, or in the wrong place before you share it.
 
-## With OpenScreenShot
+## With One Frame
 
-The Firefox build of OpenScreenShot takes screenshots only. Tab recording is in the Chrome build. Its full-page mode scrolls the page, captures it in parts, and stitches the parts into one image, with fixed headers placed once at the top. Pages that scroll an inner element instead of the window work too.
+The Firefox build of One Frame takes screenshots only. Tab recording is in the Chrome build. Its full-page mode scrolls the page, captures it in parts, and stitches the parts into one image, with fixed headers placed once at the top. Pages that scroll an inner element instead of the window work too.
 
-1. Install [OpenScreenShot from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) and pin its icon to the toolbar.
+1. Install [One Frame from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) and pin its icon to the toolbar.
 2. Open the page and scroll through it once so lazy-loaded images load, then return to the top.
-3. Click the OpenScreenShot icon and choose **Full Page** if the mode menu opens.
+3. Click the One Frame icon and choose **Full Page** if the mode menu opens.
 4. Check the result in the editor, especially the top, the bottom, and any sticky navigation.
 5. Click **Save image** and choose PNG, JPEG, WebP, or PDF, or click **Copy**.
 
-Firefox uses `Ctrl+Shift+S` for its own Screenshots tool, so click the toolbar icon when you want OpenScreenShot. The [capture mode reference](/docs/#modes) describes each mode, and the [export reference](/docs/#export) covers formats and scale.
+Firefox uses `Ctrl+Shift+S` for its own Screenshots tool, so click the toolbar icon when you want One Frame. The [capture mode reference](/docs/#modes) describes each mode, and the [export reference](/docs/#export) covers formats and scale.
 
 ## Which to use
 
 - Use Firefox Screenshots for a quick PNG of a page that scrolls the whole window and fits inside the size limit.
 - Use the `:screenshot --fullpage` command when you already work in the Web Console.
-- Use OpenScreenShot for pages that scroll an inner panel, and for captures you want to mark up or save as PDF, as in [bug reports](/use-cases/bug-reports/) or a [saved copy of a page](/use-cases/archive-web-pages/).
+- Use One Frame for pages that scroll an inner panel, and for captures you want to mark up or save as PDF, as in [bug reports](/use-cases/bug-reports/) or a [saved copy of a page](/use-cases/archive-web-pages/).
 
-The [Chrome guide](/full-page-screenshot/chrome/) and the [Edge guide](/full-page-screenshot/edge/) cover the same task in Chromium browsers, where OpenScreenShot can also record tabs. For pages that block extensions, such as Firefox settings, see [support and known limitations](/support/).
+The [Chrome guide](/full-page-screenshot/chrome/) and the [Edge guide](/full-page-screenshot/edge/) cover the same task in Chromium browsers, where One Frame can also record tabs. For pages that block extensions, such as Firefox settings, see [support and known limitations](/support/).

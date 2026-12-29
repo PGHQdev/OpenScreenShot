@@ -5,7 +5,7 @@ order: 4
 published: 2026-10-09
 ---
 
-Mac 上的 Safari 沒有整頁截圖指令。最接近的內建選項是 PDF：選擇 **File** > **Print**（檔案 > 列印），點對話框底部的 **PDF**，然後儲存檔案。如果要圖片檔，Safari 的 Web Inspector（網頁檢閱器）可以擷取網頁中的單一元素。OpenScreenShot 沒有 Safari 版。Safari 從 Mac App Store 安裝 Safari Web Extensions，無法安裝 Chrome 線上應用程式商店或 Firefox 附加元件套件。在 Mac 上，Chrome、Firefox、Edge 和其他瀏覽器都能執行 OpenScreenShot。
+Mac 上的 Safari 沒有整頁截圖指令。最接近的內建選項是 PDF：選擇 **File** > **Print**（檔案 > 列印），點對話框底部的 **PDF**，然後儲存檔案。如果要圖片檔，Safari 的 Web Inspector（網頁檢閱器）可以擷取網頁中的單一元素。One Frame 沒有 Safari 版。Safari 從 Mac App Store 安裝 Safari Web Extensions，無法安裝 Chrome 線上應用程式商店或 Firefox 附加元件套件。在 Mac 上，Chrome、Firefox、Edge 和其他瀏覽器都能執行 One Frame。
 
 ## 內建方法
 
@@ -36,11 +36,11 @@ Apple 沒有記載擷取 `<html>` 時是否包含網頁可見部分以下的內�
 - **內部捲動容器。** 開發人員回報，在 WebKit（Safari 底層的引擎）中自動進行的整頁擷取，遇到在固定高度外框內捲動面板的網頁時，只會顯示一個畫面高度。對於以這種方式建構的網頁，請仔細檢查。
 - **黏性頁首。** 請檢查結果中的頁首是否遺漏、重複或位置錯誤。
 
-## 使用 OpenScreenShot
+## 使用 One Frame
 
-OpenScreenShot 沒有 Safari 版。如果同一台 Mac 上有 Chrome、Firefox、Edge、Brave、Opera、Vivaldi 或 Arc，請在那裡開啟網頁並使用擴充功能。Chrome 和其他 Chromium 瀏覽器從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)安裝。Firefox 從 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安裝。
+One Frame 沒有 Safari 版。如果同一台 Mac 上有 Chrome、Firefox、Edge、Brave、Opera、Vivaldi 或 Arc，請在那裡開啟網頁並使用擴充功能。Chrome 和其他 Chromium 瀏覽器從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)安裝。Firefox 從 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) 安裝。
 
-1. 在其他瀏覽器中安裝 OpenScreenShot，並把它的圖示固定到工具列。
+1. 在其他瀏覽器中安裝 One Frame，並把它的圖示固定到工具列。
 2. 開啟網頁並點圖示。在 Chrome 中，`⌘⇧S` 也能開始整頁擷取。
 3. 在編輯器中檢查結果。
 4. 點**儲存圖片**，然後選擇 PNG、JPEG、WebP 或 PDF。
@@ -51,6 +51,6 @@ OpenScreenShot 沒有 Safari 版。如果同一台 Mac 上有 Chrome、Firefox�
 
 - 要保存文章或收據頁面的可讀副本，請在 Safari 中使用 **File** > **Print** > **PDF**。
 - 要取得網頁某一部分（例如卡片或圖表）的圖片，請使用網頁檢閱器的 **Capture Screenshot**。
-- 要取得可加註解的整頁圖片，或與畫面外觀相同的網頁 PDF，請在 Mac 上的其他瀏覽器中使用 OpenScreenShot。[截圖轉 PDF 指南](/zh-tw/blog/save-screenshot-as-pdf/)比較 PDF 版面，[儲存網頁的視覺副本](/zh-tw/use-cases/archive-web-pages/)說明命名和儲存方式。
+- 要取得可加註解的整頁圖片，或與畫面外觀相同的網頁 PDF，請在 Mac 上的其他瀏覽器中使用 One Frame。[截圖轉 PDF 指南](/zh-tw/blog/save-screenshot-as-pdf/)比較 PDF 版面，[儲存網頁的視覺副本](/zh-tw/use-cases/archive-web-pages/)說明命名和儲存方式。
 
 其他問題請參閱[支援與已知限制](/zh-tw/support/)。

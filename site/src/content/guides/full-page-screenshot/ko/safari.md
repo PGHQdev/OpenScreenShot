@@ -5,7 +5,7 @@ order: 4
 published: 2026-10-09
 ---
 
-Mac의 Safari에는 전체 페이지 스크린샷 명령이 없어요. 가장 가까운 기본 옵션은 PDF예요. **File**(파일) > **Print**(프린트)를 선택하고, 대화상자 아래쪽의 **PDF**를 클릭한 뒤 파일을 저장하세요. 이미지 파일이 필요하면 Safari의 Web Inspector로 페이지의 요소 하나를 캡처할 수 있어요. OpenScreenShot에는 Safari 버전이 없어요. Safari는 Mac App Store에서 Safari Web Extensions를 설치하고, Chrome 웹 스토어나 Firefox 부가 기능 패키지는 설치할 수 없어요. Mac에서는 Chrome, Firefox, Edge와 그 밖의 브라우저로 OpenScreenShot을 실행할 수 있어요.
+Mac의 Safari에는 전체 페이지 스크린샷 명령이 없어요. 가장 가까운 기본 옵션은 PDF예요. **File**(파일) > **Print**(프린트)를 선택하고, 대화상자 아래쪽의 **PDF**를 클릭한 뒤 파일을 저장하세요. 이미지 파일이 필요하면 Safari의 Web Inspector로 페이지의 요소 하나를 캡처할 수 있어요. One Frame에는 Safari 버전이 없어요. Safari는 Mac App Store에서 Safari Web Extensions를 설치하고, Chrome 웹 스토어나 Firefox 부가 기능 패키지는 설치할 수 없어요. Mac에서는 Chrome, Firefox, Edge와 그 밖의 브라우저로 One Frame을 실행할 수 있어요.
 
 ## 기본 제공 방법
 
@@ -36,11 +36,11 @@ Apple은 `<html>` 캡처에 페이지의 보이는 부분 아래 콘텐츠가 �
 - **내부 스크롤 컨테이너.** 개발자들은 Safari의 엔진인 WebKit에서 자동화된 전체 페이지 캡처가, 높이가 고정된 틀 안의 패널이 스크롤되는 페이지를 한 화면 높이만큼만 보여 준다고 보고해요. 그렇게 만들어진 페이지는 주의해서 확인하세요.
 - **고정 헤더.** 결과에서 헤더가 빠지거나, 반복되거나, 엉뚱한 위치에 있지 않은지 확인하세요.
 
-## OpenScreenShot으로 캡처하기
+## One Frame으로 캡처하기
 
-OpenScreenShot은 Safari용으로 제공되지 않아요. 같은 Mac에 Chrome, Firefox, Edge, Brave, Opera, Vivaldi, Arc가 있다면 그 브라우저에서 페이지를 열고 확장 프로그램을 쓰세요. Chrome과 다른 Chromium 브라우저는 [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)에서 설치해요. Firefox는 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에서 설치해요.
+One Frame은 Safari용으로 제공되지 않아요. 같은 Mac에 Chrome, Firefox, Edge, Brave, Opera, Vivaldi, Arc가 있다면 그 브라우저에서 페이지를 열고 확장 프로그램을 쓰세요. Chrome과 다른 Chromium 브라우저는 [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)에서 설치해요. Firefox는 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에서 설치해요.
 
-1. 다른 브라우저에 OpenScreenShot을 설치하고 아이콘을 툴바에 고정하세요.
+1. 다른 브라우저에 One Frame을 설치하고 아이콘을 툴바에 고정하세요.
 2. 페이지를 열고 아이콘을 클릭하세요. Chrome에서는 `⌘⇧S`로도 전체 페이지 캡처가 시작돼요.
 3. 편집기에서 결과를 확인하세요.
 4. **이미지 저장**을 클릭하고 PNG, JPEG, WebP, PDF 중에서 고르세요.
@@ -51,6 +51,6 @@ OpenScreenShot은 Safari용으로 제공되지 않아요. 같은 Mac에 Chrome, 
 
 - 기사나 영수증 페이지를 읽기 좋은 사본으로 남기려면 Safari에서 **File** > **Print** > **PDF**를 쓰세요.
 - 카드나 차트 같은 페이지 일부의 이미지가 필요하면 Web Inspector의 **Capture Screenshot**을 쓰세요.
-- 표시를 할 수 있는 전체 페이지 이미지나, 화면에 보이는 그대로의 페이지 PDF가 필요하면 Mac의 다른 브라우저에서 OpenScreenShot을 쓰세요. [스크린샷 PDF 저장 가이드](/ko/blog/save-screenshot-as-pdf/)에서 PDF 레이아웃을 비교하고, [페이지의 시각적 사본 저장](/ko/use-cases/archive-web-pages/)에서 이름 짓기와 저장을 다뤄요.
+- 표시를 할 수 있는 전체 페이지 이미지나, 화면에 보이는 그대로의 페이지 PDF가 필요하면 Mac의 다른 브라우저에서 One Frame을 쓰세요. [스크린샷 PDF 저장 가이드](/ko/blog/save-screenshot-as-pdf/)에서 PDF 레이아웃을 비교하고, [페이지의 시각적 사본 저장](/ko/use-cases/archive-web-pages/)에서 이름 짓기와 저장을 다뤄요.
 
 그 밖의 질문은 [지원 및 알려진 제한 사항](/ko/support/)을 참고하세요.

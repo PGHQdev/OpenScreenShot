@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "ロードマップ — OpenScreenShot",
-    "description": "OpenScreenShot のロードマップ — オープンソースの Chrome / Firefox スクリーンショット拡張機能で計画中の機能とアイデア。すべて 100% ローカルのまま。サーバーもアカウントもありません。"
+    "title": "ロードマップ — One Frame",
+    "description": "One Frame のロードマップ — オープンソースの Chrome / Firefox スクリーンショット拡張機能で計画中の機能とアイデア。すべて 100% ローカルのまま。サーバーもアカウントもありません。"
   },
   "doc": {
     "label": "提供済みと検討中",
@@ -129,7 +129,7 @@
         {
           "name": "デスクトップ ウィンドウや画面全体のキャプチャ",
           "status": "out",
-          "note": "<code>desktopCapture</code> 権限が必要になり、インストール時に「画面のコンテンツをキャプチャ」という警告が付き、撮影のたびに Chrome のピッカーが表示されます。OpenScreenShot は <code>host_permissions</code> を空のまま提供しており、それを守ることのほうがこの機能より価値があります。"
+          "note": "<code>desktopCapture</code> 権限が必要になり、インストール時に「画面のコンテンツをキャプチャ」という警告が付き、撮影のたびに Chrome のピッカーが表示されます。One Frame は <code>host_permissions</code> を空のまま提供しており、それを守ることのほうがこの機能より価値があります。"
         }
       ]
     }

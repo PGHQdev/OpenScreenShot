@@ -5,7 +5,7 @@ order: 6
 published: 2026-10-09
 ---
 
-Pour enregistrer une courte démonstration produit depuis un onglet du navigateur, utilisez **Enregistrer** dans l’extension Chrome d’OpenScreenShot. Choisissez l’onglet entier ou une partie, activez le micro, l’audio de l’onglet ou la webcam, et enregistrez la démonstration. L’éditeur ajoute ensuite un zoom à chaque clic, vous permet de couper la prise et exporte un MP4. La version Firefox gère seulement les captures d’écran et n’a pas d’enregistreur.
+Pour enregistrer une courte démonstration produit depuis un onglet du navigateur, utilisez **Enregistrer** dans l’extension Chrome d’One Frame. Choisissez l’onglet entier ou une partie, activez le micro, l’audio de l’onglet ou la webcam, et enregistrez la démonstration. L’éditeur ajoute ensuite un zoom à chaque clic, vous permet de couper la prise et exporte un MP4. La version Firefox gère seulement les captures d’écran et n’a pas d’enregistreur.
 
 ## Enregistrer une démonstration, étape par étape
 
@@ -14,7 +14,7 @@ Pour enregistrer une courte démonstration produit depuis un onglet du navigateu
 3. Cliquez sur **Enregistrer** dans le popup. L’onglet d’enregistrement s’ouvre à côté de votre page. La première fois, Chrome demande une seule fois l’autorisation de capturer l’onglet.
 4. Activez **Micro**, **Audio onglet** ou **Webcam** selon vos besoins, et acceptez la demande d’autorisation de votre navigateur.
 5. Gardez **Onglet entier**, ou faites glisser sur l’image de votre page pour n’en enregistrer qu’une partie.
-6. Cliquez sur **Démarrer l’enregistrement**. OpenScreenShot passe à votre page. Faites la démonstration à un rythme régulier, avec des clics délibérés.
+6. Cliquez sur **Démarrer l’enregistrement**. One Frame passe à votre page. Faites la démonstration à un rythme régulier, avec des clics délibérés.
 7. Appuyez sur `Alt+Shift+X` pour arrêter, ou revenez à l’onglet d’enregistrement et cliquez sur **Arrêter**. L’éditeur d’enregistrement s’ouvre dans le même onglet.
 8. Ajustez les zooms, coupez le début et la fin, et cliquez sur **Exporter en MP4**.
 

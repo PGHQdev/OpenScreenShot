@@ -5,12 +5,12 @@ order: 7
 published: 2026-10-09
 ---
 
-Per rispondere a un ticket di assistenza con uno screenshot, cattura la schermata che il cliente deve vedere, numera i passi che deve seguire, nascondi i dati dei clienti e incolla l’immagine nella tua risposta. In OpenScreenShot, l’azione **Appunti** copia una cattura senza aprire l’editor, e i badge **Numero passo** mostrano l’ordine dei clic. Per annotare uno screenshot inviato da un cliente, incollalo o trascinalo nell’**Editor**.
+Per rispondere a un ticket di assistenza con uno screenshot, cattura la schermata che il cliente deve vedere, numera i passi che deve seguire, nascondi i dati dei clienti e incolla l’immagine nella tua risposta. In One Frame, l’azione **Appunti** copia una cattura senza aprire l’editor, e i badge **Numero passo** mostrano l’ordine dei clic. Per annotare uno screenshot inviato da un cliente, incollalo o trascinalo nell’**Editor**.
 
 ## Rispondi con uno screenshot annotato passo per passo
 
 1. Apri la schermata del tuo prodotto che risponde alla domanda, per esempio una pagina di impostazioni.
-2. Fai clic con il tasto destro sulla pagina, apri il sottomenu **OpenScreenShot** e scegli **Regione selezionata** o **Cattura elemento**. Includi abbastanza interfaccia perché il cliente trovi lo stesso punto.
+2. Fai clic con il tasto destro sulla pagina, apri il sottomenu **One Frame** e scegli **Regione selezionata** o **Cattura elemento**. Includi abbastanza interfaccia perché il cliente trovi lo stesso punto.
 3. Nell’**Editor**, aggiungi un **Numero passo** (`S`) su ogni controllo, nell’ordine in cui il cliente lo clicca.
 4. Seleziona **Sfocatura** (`B`), scegli **Pieno** in **Oscuramento** e copri nomi, indirizzi email, numeri d’ordine e ID account.
 5. Clicca **Copia**, oppure premi `Ctrl+C` (`⌘C` su macOS).

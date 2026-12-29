@@ -7,7 +7,7 @@
     },
     {
       "q": "Fonctionne-t-elle sur les pages chrome:// et les pages d’extensions ?",
-      "a": "<p>Non. Les paramètres du navigateur, les pages d’extensions et les boutiques de navigateurs sont protégés. OpenScreenShot affiche une erreur lorsqu’une page ne peut pas être capturée. Utilisez l’extension sur des pages web ordinaires.</p>",
+      "a": "<p>Non. Les paramètres du navigateur, les pages d’extensions et les boutiques de navigateurs sont protégés. One Frame affiche une erreur lorsqu’une page ne peut pas être capturée. Utilisez l’extension sur des pages web ordinaires.</p>",
       "home": true
     },
     {

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Feuille de route — OpenScreenShot",
-    "description": "Feuille de route d’OpenScreenShot — fonctionnalités prévues et pistes explorées pour l’extension de capture d’écran open source pour Chrome / Firefox. Tout reste 100 % local : ni serveurs, ni comptes."
+    "title": "Feuille de route — One Frame",
+    "description": "Feuille de route d’One Frame — fonctionnalités prévues et pistes explorées pour l’extension de capture d’écran open source pour Chrome / Firefox. Tout reste 100 % local : ni serveurs, ni comptes."
   },
   "doc": {
     "label": "Livré et à l’étude",
@@ -129,7 +129,7 @@
         {
           "name": "Capturer des fenêtres du bureau ou l’écran entier",
           "status": "out",
-          "note": "Cela exige l’autorisation <code>desktopCapture</code>, qui ajoute un avertissement « capturer le contenu de votre écran » à l’installation et un sélecteur Chrome à chaque prise. OpenScreenShot est livré avec des <code>host_permissions</code> vides, et le rester vaut plus que la fonctionnalité."
+          "note": "Cela exige l’autorisation <code>desktopCapture</code>, qui ajoute un avertissement « capturer le contenu de votre écran » à l’installation et un sélecteur Chrome à chaque prise. One Frame est livré avec des <code>host_permissions</code> vides, et le rester vaut plus que la fonctionnalité."
         }
       ]
     }

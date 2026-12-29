@@ -5,7 +5,7 @@ order: 6
 published: 2026-10-09
 ---
 
-Per registrare una breve demo di un prodotto da una scheda del browser, usa **Registra** nell’estensione Chrome di OpenScreenShot. Scegli l’intera scheda o una sua parte, attiva il microfono, l’audio della scheda o la webcam e registra la demo. L’editor aggiunge poi uno zoom a ogni clic, ti permette di tagliare la ripresa ed esporta un MP4. La versione per Firefox supporta solo gli screenshot e non ha il registratore.
+Per registrare una breve demo di un prodotto da una scheda del browser, usa **Registra** nell’estensione Chrome di One Frame. Scegli l’intera scheda o una sua parte, attiva il microfono, l’audio della scheda o la webcam e registra la demo. L’editor aggiunge poi uno zoom a ogni clic, ti permette di tagliare la ripresa ed esporta un MP4. La versione per Firefox supporta solo gli screenshot e non ha il registratore.
 
 ## Registra una demo passo per passo
 
@@ -14,7 +14,7 @@ Per registrare una breve demo di un prodotto da una scheda del browser, usa **Re
 3. Clicca **Registra** nel popup. La scheda di registrazione si apre accanto alla tua pagina. La prima volta, Chrome chiede una sola volta il permesso di catturare la scheda.
 4. Attiva **Mic**, **Audio scheda** o **Webcam** secondo necessità, e consenti la richiesta di permesso del browser.
 5. Lascia **Scheda intera**, oppure trascina sull’immagine della tua pagina per registrarne solo una parte.
-6. Clicca **Avvia la registrazione**. OpenScreenShot passa alla tua pagina. Esegui la demo a ritmo costante, con clic decisi.
+6. Clicca **Avvia la registrazione**. One Frame passa alla tua pagina. Esegui la demo a ritmo costante, con clic decisi.
 7. Premi `Alt+Shift+X` per fermare, oppure torna alla scheda di registrazione e clicca **Stop**. L’editor di registrazione si apre nella stessa scheda.
 8. Regola gli zoom, taglia l’inizio e la fine e clicca **Esporta MP4**.
 

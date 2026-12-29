@@ -1,11 +1,11 @@
 ---
 title: So nimmst du in Arc einen Ganzseiten-Screenshot auf
-description: Nutze den Arc-Befehl Capture Full Page auf macOS für ein PNG, kenne die Lücken in Arcs Dokumentation und nutze OpenScreenShot aus dem Chrome Web Store.
+description: Nutze den Arc-Befehl Capture Full Page auf macOS für ein PNG, kenne die Lücken in Arcs Dokumentation und nutze One Frame aus dem Chrome Web Store.
 order: 8
 published: 2026-10-09
 ---
 
-Arc für macOS hat einen Befehl **Capture Full Page**. Drücke `Cmd+T`, um die Command Bar zu öffnen, tippe `Capture Full Page` und wähle den Befehl aus. Arc lädt ein PNG der ganzen Seite in deinen Standard-Download-Ordner herunter. Die Arc-Hilfe dokumentiert diesen Befehl nur für macOS. OpenScreenShot funktioniert auch in Arc: Arc ist ein Chromium-Browser und installiert Erweiterungen aus dem Chrome Web Store.
+Arc für macOS hat einen Befehl **Capture Full Page**. Drücke `Cmd+T`, um die Command Bar zu öffnen, tippe `Capture Full Page` und wähle den Befehl aus. Arc lädt ein PNG der ganzen Seite in deinen Standard-Download-Ordner herunter. Die Arc-Hilfe dokumentiert diesen Befehl nur für macOS. One Frame funktioniert auch in Arc: Arc ist ein Chromium-Browser und installiert Erweiterungen aus dem Chrome Web Store.
 
 ## Integrierte Methode
 
@@ -28,22 +28,22 @@ Für einen gestalteten Screenshot schalte den [Developer Mode](https://resources
 - **Innere Scroll-Container.** Entwickler berichten, dass Ganzseiten-Aufnahmen in Chromium, Firefox und WebKit nur eine Bildschirmhöhe eines Bereichs zeigen, der in einer Hülle mit fester Höhe scrollt. Prüfe Web-Apps und Dokumentationsseiten mit scrollendem Inhaltsbereich.
 - **Infinite Scroll.** Ein Feed, der immer weiter lädt, hat kein echtes Ende. Die Aufnahme enthält nur, was vor dem Start geladen war.
 
-## Mit OpenScreenShot
+## Mit One Frame
 
-OpenScreenShot scrollt die Seite Viewport für Viewport und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen werden einmal oben aufgenommen, und Seiten, die ein inneres Element scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
+One Frame scrollt die Seite Viewport für Viewport und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen werden einmal oben aufgenommen, und Seiten, die ein inneres Element scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
 
-1. Öffne den [OpenScreenShot-Eintrag](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Arc und füge die Erweiterung hinzu. Arc beschreibt Installationen aus dem Chrome Web Store in [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
-2. Hefte das OpenScreenShot-Symbol an.
+1. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Arc und füge die Erweiterung hinzu. Arc beschreibt Installationen aus dem Chrome Web Store in [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
+2. Hefte das One Frame-Symbol an.
 3. Öffne die Seite und klicke auf das Symbol oder drücke `⌘⇧S`. Mit den Standardeinstellungen startet eine Ganzseiten-Aufnahme, und das Ergebnis öffnet sich im Editor.
 4. Prüfe den Anfang, das Ende und jede fixierte Navigation.
 5. Klicke auf **Bild speichern** und wähle PNG, JPEG, WebP oder PDF, oder klicke auf **Kopieren**.
 
-Öffnet das Symbol ein Menü, wähle **Ganze Seite**; die Einstellung **Ein-Klick-Express-Modus** steuert das. Um die Aufnahme in OpenScreenShot zu gestalten, öffne im Editor den Bereich **Beautify**: Er fügt Abstand, abgerundete Ecken, einen Schatten und einen Verlaufs-, Vollfarb- oder transparenten Hintergrund hinzu, und der Rahmen geht in jeden Export mit ein. Die [Übersicht der Aufnahmemodi](/de/docs/#modes) und die [Export-Übersicht](/de/docs/#export) listen alle Optionen auf.
+Öffnet das Symbol ein Menü, wähle **Ganze Seite**; die Einstellung **Ein-Klick-Express-Modus** steuert das. Um die Aufnahme in One Frame zu gestalten, öffne im Editor den Bereich **Beautify**: Er fügt Abstand, abgerundete Ecken, einen Schatten und einen Verlaufs-, Vollfarb- oder transparenten Hintergrund hinzu, und der Rahmen geht in jeden Export mit ein. Die [Übersicht der Aufnahmemodi](/de/docs/#modes) und die [Export-Übersicht](/de/docs/#export) listen alle Optionen auf.
 
 ## Was du nutzen solltest
 
 - Nutze **Capture Full Page** in Arc auf macOS für ein schnelles PNG einer Seite, die das ganze Fenster scrollt.
-- Nutze OpenScreenShot auf Seiten, die einen inneren Bereich scrollen, oder wenn du die Aufnahme markieren, schwärzen oder als PDF speichern willst, wie beim [Design-Review](/de/use-cases/design-review/).
-- Nutze den Bereich **Beautify** von OpenScreenShot für ein gestaltetes Bild mit eigenem Abstand und Hintergrund, wie bei [Screenshots für Social Media](/de/use-cases/social-media/).
+- Nutze One Frame auf Seiten, die einen inneren Bereich scrollen, oder wenn du die Aufnahme markieren, schwärzen oder als PDF speichern willst, wie beim [Design-Review](/de/use-cases/design-review/).
+- Nutze den Bereich **Beautify** von One Frame für ein gestaltetes Bild mit eigenem Abstand und Hintergrund, wie bei [Screenshots für Social Media](/de/use-cases/social-media/).
 
 Die [Chrome-Anleitung](/de/full-page-screenshot/chrome/) vergleicht die DevTools-Aufnahme von Chrome mit der Erweiterung, und die [Brave-Anleitung](/de/full-page-screenshot/brave/) behandelt einen weiteren Chromium-Browser mit integriertem Tool. Für Seiten, die Erweiterungen blockieren, etwa Browsereinstellungen, siehe [Support und bekannte Einschränkungen](/de/support/).

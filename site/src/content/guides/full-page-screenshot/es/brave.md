@@ -1,11 +1,11 @@
 ---
 title: Cómo hacer una captura de página completa en Brave
-description: Activa el botón de captura de Brave en la barra de herramientas y captura una página completa como PNG, revisa los límites y usa OpenScreenShot.
+description: Activa el botón de captura de Brave en la barra de herramientas y captura una página completa como PNG, revisa los límites y usa One Frame.
 order: 5
 published: 2026-10-09
 ---
 
-Brave 1.94 y versiones posteriores tienen una herramienta de captura integrada. Activa el botón de captura en `brave://settings/appearance`, haz clic en él y selecciona **Full page** (página completa). En Brave 1.96 y versiones posteriores, se abre una vista previa en la que descargas un PNG o copias la imagen. OpenScreenShot también funciona en Brave: Brave es un navegador Chromium e instala extensiones desde la Chrome Web Store.
+Brave 1.94 y versiones posteriores tienen una herramienta de captura integrada. Activa el botón de captura en `brave://settings/appearance`, haz clic en él y selecciona **Full page** (página completa). En Brave 1.96 y versiones posteriores, se abre una vista previa en la que descargas un PNG o copias la imagen. One Frame también funciona en Brave: Brave es un navegador Chromium e instala extensiones desde la Chrome Web Store.
 
 ## Método integrado
 
@@ -29,22 +29,22 @@ La vista previa ofrece **Download** y **Copy to clipboard**. Para añadir flecha
 - **Contenedores con desplazamiento interno.** Chromium calcula el tamaño de la captura a partir del tamaño de desplazamiento propio de la página. Cuando una página desplaza un panel dentro de un contenedor de altura fija, la captura muestra solo una pantalla de alto de ese panel.
 - **Desplazamiento infinito.** Un feed que sigue cargando no tiene un final real. La captura contiene solo lo que se cargó antes de empezar.
 
-## Con OpenScreenShot
+## Con One Frame
 
-OpenScreenShot desplaza la página de pantalla en pantalla y une las partes en una imagen. Las cabeceras fijas se capturan una vez arriba, y las páginas que desplazan un elemento interno también funcionan. Una página de más de 32.000 píxeles de dispositivo de alto se guarda en hasta seis imágenes.
+One Frame desplaza la página de pantalla en pantalla y une las partes en una imagen. Las cabeceras fijas se capturan una vez arriba, y las páginas que desplazan un elemento interno también funcionan. Una página de más de 32.000 píxeles de dispositivo de alto se guarda en hasta seis imágenes.
 
-1. Abre la [ficha de OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) en Brave y añade la extensión. Brave explica la instalación desde la Chrome Web Store en [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
-2. Fija el icono de OpenScreenShot en la barra de herramientas.
+1. Abre la [ficha de One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) en Brave y añade la extensión. Brave explica la instalación desde la Chrome Web Store en [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
+2. Fija el icono de One Frame en la barra de herramientas.
 3. Abre la página y haz clic en el icono. Con los ajustes por defecto, empieza una captura de página completa y el resultado se abre en el editor.
 4. Revisa la parte superior, la parte inferior y cualquier navegación fija.
 5. Haz clic en **Guardar imagen** y elige PNG, JPEG, WebP o PDF, o haz clic en **Copiar**.
 
-El atajo de página completa de OpenScreenShot es `Ctrl+Shift+S` (`⌘⇧S` en macOS), las mismas teclas que la herramienta de captura de Brave. Si las teclas abren la herramienta de Brave, haz clic en el icono, o asigna otra tecla con el enlace **Atajos** del menú de captura. Si el icono abre un menú, selecciona **Página completa**; el ajuste **Modo Express de un clic** controla este comportamiento.
+El atajo de página completa de One Frame es `Ctrl+Shift+S` (`⌘⇧S` en macOS), las mismas teclas que la herramienta de captura de Brave. Si las teclas abren la herramienta de Brave, haz clic en el icono, o asigna otra tecla con el enlace **Atajos** del menú de captura. Si el icono abre un menú, selecciona **Página completa**; el ajuste **Modo Express de un clic** controla este comportamiento.
 
 ## Cuál usar
 
 - Usa el botón **Full page** de Brave para un PNG rápido de una página que desplaza la ventana entera.
-- Usa OpenScreenShot para páginas que desplazan un panel interno, para exportar a PDF, JPEG o WebP, o para marcar la captura y ocultar datos antes de compartirla, como en los [informes de errores](/es/use-cases/bug-reports/).
-- Usa el panel **Beautify** de OpenScreenShot cuando la captura va a una publicación: añade relleno, esquinas redondeadas, una sombra y un fondo. Consulta [capturas para redes sociales](/es/use-cases/social-media/).
+- Usa One Frame para páginas que desplazan un panel interno, para exportar a PDF, JPEG o WebP, o para marcar la captura y ocultar datos antes de compartirla, como en los [informes de errores](/es/use-cases/bug-reports/).
+- Usa el panel **Beautify** de One Frame cuando la captura va a una publicación: añade relleno, esquinas redondeadas, una sombra y un fondo. Consulta [capturas para redes sociales](/es/use-cases/social-media/).
 
 La [referencia de modos de captura](/es/docs/#modes) y la [referencia de exportación](/es/docs/#export) enumeran todas las opciones. La [guía de Chrome](/es/full-page-screenshot/chrome/) trata la captura de DevTools, que Brave también tiene. Para páginas que bloquean las extensiones, como los ajustes del navegador, consulta [soporte y limitaciones conocidas](/es/support/).

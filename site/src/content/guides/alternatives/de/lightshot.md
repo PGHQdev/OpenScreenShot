@@ -1,17 +1,17 @@
 ---
 title: 'Lightshot-Alternative: Ganzseiten-Aufnahme ohne öffentlichen Upload'
-description: Lightshot vs. OpenScreenShot. Ganzseiten-Aufnahme, Unschärfe und PDF-Export im Browser, mit Dateien, die auf deinem Gerät bleiben, und ohne prnt.sc-Links.
+description: Lightshot vs. One Frame. Ganzseiten-Aufnahme, Unschärfe und PDF-Export im Browser, mit Dateien, die auf deinem Gerät bleiben, und ohne prnt.sc-Links.
 order: 6
 published: 2026-10-09
 ---
 
-Wechsle zu OpenScreenShot, wenn du in Chrome oder Firefox Screenshots von Webseiten aufnimmst und Ganzseiten-Aufnahme, Unschärfe und PDF-Export willst, mit Dateien, die auf deinem Gerät bleiben. Bleib bei Lightshot, wenn du andere Apps oder deinen ganzen Desktop aufnimmst: Lightshot hat Desktop-Apps für Windows und Mac, und OpenScreenShot nimmt nur Webseiten im Browser auf. Bleib auch dabei, wenn du auf die sofortigen Kurzlinks angewiesen bist. OpenScreenShot hat keinen Upload-Dienst, du teilst eine Aufnahme also, indem du sie einfügst oder die Datei anhängst.
+Wechsle zu One Frame, wenn du in Chrome oder Firefox Screenshots von Webseiten aufnimmst und Ganzseiten-Aufnahme, Unschärfe und PDF-Export willst, mit Dateien, die auf deinem Gerät bleiben. Bleib bei Lightshot, wenn du andere Apps oder deinen ganzen Desktop aufnimmst: Lightshot hat Desktop-Apps für Windows und Mac, und One Frame nimmt nur Webseiten im Browser auf. Bleib auch dabei, wenn du auf die sofortigen Kurzlinks angewiesen bist. One Frame hat keinen Upload-Dienst, du teilst eine Aufnahme also, indem du sie einfügst oder die Datei anhängst.
 
-OpenScreenShot ist unser Produkt. Die Angaben zu Lightshot auf dieser Seite haben den Stand vom 9. Oktober 2026 und stammen aus dem [Eintrag im Chrome Web Store](https://chromewebstore.google.com/detail/mbniclmhobmnbdlbpiphghaielnnpgdp), der [Website](https://app.prntscr.com/en/index.html), der [Seite bei Firefox Add-ons](https://addons.mozilla.org/firefox/addon/lightshot/) und dem Manifest der Version 7.0.1 vom Update-Server von Google.
+One Frame ist unser Produkt. Die Angaben zu Lightshot auf dieser Seite haben den Stand vom 9. Oktober 2026 und stammen aus dem [Eintrag im Chrome Web Store](https://chromewebstore.google.com/detail/mbniclmhobmnbdlbpiphghaielnnpgdp), der [Website](https://app.prntscr.com/en/index.html), der [Seite bei Firefox Add-ons](https://addons.mozilla.org/firefox/addon/lightshot/) und dem Manifest der Version 7.0.1 vom Update-Server von Google.
 
-## Lightshot und OpenScreenShot im Vergleich
+## Lightshot und One Frame im Vergleich
 
-|                                      | Lightshot                                                                                    | OpenScreenShot                                                        |
+|                                      | Lightshot                                                                                    | One Frame                                                             |
 | ------------------------------------ | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | Preis                                | Kostenlos                                                                                    | Kostenlos                                                             |
 | Open Source                          | Nein (eigene Lizenz)                                                                         | Ja, MIT                                                               |
@@ -29,7 +29,7 @@ Die Chrome-Erweiterung von Lightshot wurde zuletzt am 23. Juli 2024 aktualisiert
 
 Lightshot kann einen Screenshot zu prnt.sc hochladen und dir einen Kurzlink geben. Um einen Upload anzusehen, ist kein Konto nötig. 2021 [berichtete Kaspersky](https://www.kaspersky.com/blog/cryptoscam-in-lightshot/39224/), dass die URLs fortlaufend waren, sodass ein geändertes Zeichen ein anderes Bild öffnen konnte, und dass „Anyone can see published screenshots without authentication“ (jeder veröffentlichte Screenshots ohne Authentifizierung sehen kann). [AIN.UA berichtete](https://en.ain.ua/2021/09/08/lightshot-allows-people-to-view-screenshots-of-other-users) im selben Jahr über dasselbe Problem. Wir haben nicht geprüft, ob das 2026 noch zutrifft.
 
-OpenScreenShot hat keinen Upload-Schritt. Es verarbeitet und speichert Aufnahmen in deinem Browser, und eine exportierte Datei landet in deinem Download-Ordner. Niemand sieht eine Aufnahme, bevor du sie irgendwo einfügst oder anhängst. Der [Abschnitt zum Datenschutz](/de/docs/#privacy) enthält die Details.
+One Frame hat keinen Upload-Schritt. Es verarbeitet und speichert Aufnahmen in deinem Browser, und eine exportierte Datei landet in deinem Download-Ordner. Niemand sieht eine Aufnahme, bevor du sie irgendwo einfügst oder anhängst. Der [Abschnitt zum Datenschutz](/de/docs/#privacy) enthält die Details.
 
 ## Was bleibt
 
@@ -43,14 +43,14 @@ Du kannst mehr von einer Seite aufnehmen. **Ganze Seite** scrollt und setzt die 
 
 Der Editor ergänzt **Unschärfe** (`B`) mit weicher Unschärfe, Mosaik oder der Füllung **Deckend**, die private Daten vollständig verdeckt. **Schrittnummer**-Badges zählen von selbst hoch. Klicke auf **Bild speichern**, um den Dialog **Exportieren** zu öffnen und PNG, JPEG, WebP oder PDF zu speichern.
 
-Der Zugriff bei der Installation ist kleiner. OpenScreenShot nutzt `activeTab` für jeweils einen Tab und kann keine Browser-Einstellungsseiten, Erweiterungsseiten oder etwas außerhalb des Browsers aufnehmen. Für eine Desktop-App oder ein anderes Programmfenster brauchst du weiterhin ein Desktop-Tool.
+Der Zugriff bei der Installation ist kleiner. One Frame nutzt `activeTab` für jeweils einen Tab und kann keine Browser-Einstellungsseiten, Erweiterungsseiten oder etwas außerhalb des Browsers aufnehmen. Für eine Desktop-App oder ein anderes Programmfenster brauchst du weiterhin ein Desktop-Tool.
 
 ## So wechselst du
 
-1. Installiere OpenScreenShot aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Installiere One Frame aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 2. Hefte das Symbol an die Symbolleiste an.
 3. Probiere eine erste Aufnahme. Ein Klick auf das Symbol startet mit dem standardmäßigen **Ein-Klick-Express-Modus** eine Aufnahme mit **Ganze Seite**. Für einen Bereich nutze `Ctrl+Shift+E` oder das Rechtsklick-Menü.
 4. Lege **Nach Screenshot** in den **Einstellungen** fest: **Kopieren** zum sofortigen Einfügen, **Editor** zum Anmerken oder **Speichern**, um ein PNG zu speichern.
-5. Behältst du eine Desktop-Screenshot-App für andere Programme, stelle sicher, dass sie nicht dieselben Tasten wie OpenScreenShot nutzt. In Chrome kannst du die Tasten der Erweiterung unter `chrome://extensions/shortcuts` ändern.
+5. Behältst du eine Desktop-Screenshot-App für andere Programme, stelle sicher, dass sie nicht dieselben Tasten wie One Frame nutzt. In Chrome kannst du die Tasten der Erweiterung unter `chrome://extensions/shortcuts` ändern.
 
 Für schnelle Bilder in Support-Antworten siehe [Screenshots für den Kundensupport](/de/use-cases/customer-support/). Für Beiträge siehe [Screenshots für Social Media](/de/use-cases/social-media/). Brauchst du Desktop-Aufnahmen, zeigt die Seite zur [Snagit-Alternative](/de/alternatives/snagit/), was ein Desktop-Tool abdeckt.

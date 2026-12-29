@@ -1,6 +1,6 @@
 ---
 title: How to take a full-page screenshot in Arc
-description: Run Arc’s Capture Full Page command on macOS to save a PNG, know what Arc leaves undocumented, and use OpenScreenShot from the Chrome Web Store.
+description: Run Arc’s Capture Full Page command on macOS to save a PNG, know what Arc leaves undocumented, and use One Frame from the Chrome Web Store.
 answer: 'On macOS, press Cmd+T, type Capture Full Page, and select it. Arc downloads a PNG.'
 builtIn: 'Yes, macOS only'
 output: 'PNG'
@@ -9,7 +9,7 @@ order: 8
 published: 2026-10-09
 ---
 
-Arc for macOS has a **Capture Full Page** command. Press `Cmd+T` to open the Command Bar, type `Capture Full Page`, and select it. Arc downloads a PNG of the whole page to your default download location. Arc’s help documents this command for macOS only. OpenScreenShot also works in Arc: Arc is a Chromium browser and installs extensions from the Chrome Web Store.
+Arc for macOS has a **Capture Full Page** command. Press `Cmd+T` to open the Command Bar, type `Capture Full Page`, and select it. Arc downloads a PNG of the whole page to your default download location. Arc’s help documents this command for macOS only. One Frame also works in Arc: Arc is a Chromium browser and installs extensions from the Chrome Web Store.
 
 ## Built-in method
 
@@ -32,22 +32,22 @@ For a styled screenshot, turn on [Developer Mode](https://resources.arc.net/hc/e
 - **Inner scroll containers.** Developers report that full-page captures in Chromium, Firefox, and WebKit show only one screen height of a panel that scrolls inside a fixed-height shell. Check web apps and docs sites with a scrolling content pane.
 - **Infinite scroll.** A feed that keeps loading has no true bottom. The capture holds only what loaded before you started.
 
-## With OpenScreenShot
+## With One Frame
 
-OpenScreenShot scrolls the page one viewport at a time and stitches the parts into one image. Fixed headers are captured once at the top, and pages that scroll an inner element work too. A page taller than 32,000 device pixels is saved as up to six images.
+One Frame scrolls the page one viewport at a time and stitches the parts into one image. Fixed headers are captured once at the top, and pages that scroll an inner element work too. A page taller than 32,000 device pixels is saved as up to six images.
 
-1. Open the [OpenScreenShot listing](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Arc and add the extension. Arc covers Chrome Web Store installs in [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
-2. Pin the OpenScreenShot icon.
+1. Open the [One Frame listing](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Arc and add the extension. Arc covers Chrome Web Store installs in [Extensions in Arc](https://resources.arc.net/hc/en-us/articles/19434259167767-Extensions-in-Arc-How-to-Import-Add-Open).
+2. Pin the One Frame icon.
 3. Open the page and click the icon, or press `⌘⇧S`. With the default settings, a full-page capture starts and the result opens in the editor.
 4. Check the top, the bottom, and any sticky navigation.
 5. Click **Save image** and choose PNG, JPEG, WebP, or PDF, or click **Copy**.
 
-If the icon opens a menu, select **Full Page**; the **One-click Express mode** setting controls this. To style the capture in OpenScreenShot, open the **Frame** panel in the editor: it adds padding, rounded corners, a shadow, and a gradient, solid, or transparent background, and the frame travels into every export. The [capture mode reference](/docs/#modes) and the [export reference](/docs/#export) list every option.
+If the icon opens a menu, select **Full Page**; the **One-click Express mode** setting controls this. To style the capture in One Frame, open the **Frame** panel in the editor: it adds padding, rounded corners, a shadow, and a gradient, solid, or transparent background, and the frame travels into every export. The [capture mode reference](/docs/#modes) and the [export reference](/docs/#export) list every option.
 
 ## Which to use
 
 - Use **Capture Full Page** in Arc on macOS for a quick PNG of a page that scrolls the whole window.
-- Use OpenScreenShot on pages that scroll an inner panel, or when you want to mark up, redact, or save the capture as PDF, as in [design review](/use-cases/design-review/).
-- Use OpenScreenShot’s **Frame** panel for a styled image with your own padding and background, as in [screenshots for social media](/use-cases/social-media/).
+- Use One Frame on pages that scroll an inner panel, or when you want to mark up, redact, or save the capture as PDF, as in [design review](/use-cases/design-review/).
+- Use One Frame’s **Frame** panel for a styled image with your own padding and background, as in [screenshots for social media](/use-cases/social-media/).
 
 The [Chrome guide](/full-page-screenshot/chrome/) compares Chrome’s DevTools capture with the extension, and the [Brave guide](/full-page-screenshot/brave/) covers another Chromium browser with a built-in tool. For pages that block extensions, such as browser settings, see [support and known limitations](/support/).

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Chrome 및 Firefox용 전체 페이지 스크린샷 — OpenScreenShot",
+    "title": "Chrome 및 Firefox용 전체 페이지 스크린샷 — One Frame",
     "description": "Chrome과 Firefox에서 전체 페이지를 캡처하세요. 주석을 추가하고 이미지나 PDF로 저장하는 모든 작업이 기기에서 처리됩니다. 무료 오픈 소스이며 계정이 필요하지 않습니다."
   },
   "hero": {
@@ -14,19 +14,19 @@
   "tabs": {
     "capture": {
       "label": "캡처",
-      "alt": "Chrome의 웹 페이지 위에 열린 OpenScreenShot 팝업과, 그 옆에 놓인 페이지 전체 PNG. 헤더부터 푸터까지 담겨 있어요."
+      "alt": "Chrome의 웹 페이지 위에 열린 One Frame 팝업과, 그 옆에 놓인 페이지 전체 PNG. 헤더부터 푸터까지 담겨 있어요."
     },
     "annotate": {
       "label": "주석",
-      "alt": "도구 레일, 색상 팔레트, 선 굵기 컨트롤이 있는 OpenScreenShot 편집기. opentechcheck.com의 전체 페이지 캡처 위에 사각형과 화살표가 그려져 있어요."
+      "alt": "도구 레일, 색상 팔레트, 선 굵기 컨트롤이 있는 One Frame 편집기. opentechcheck.com의 전체 페이지 캡처 위에 사각형과 화살표가 그려져 있어요."
     },
     "export": {
       "label": "내보내기",
-      "alt": "OpenScreenShot 편집기의 내보내기 대화상자. PNG가 선택되어 있고 옆에 JPEG, WebP, PDF가 있으며, 배율 행, 너비 입력란, 파일 이름 입력란이 보여요."
+      "alt": "One Frame 편집기의 내보내기 대화상자. PNG가 선택되어 있고 옆에 JPEG, WebP, PDF가 있으며, 배율 행, 너비 입력란, 파일 이름 입력란이 보여요."
     },
     "record": {
       "label": "녹화",
-      "alt": "미리보기에 녹화된 페이지가 있는 OpenScreenShot 레코더. 커서와 탭 볼륨 컨트롤, 2배 줌 블록 두 개가 있는 타임라인이 보여요."
+      "alt": "미리보기에 녹화된 페이지가 있는 One Frame 레코더. 커서와 탭 볼륨 컨트롤, 2배 줌 블록 두 개가 있는 타임라인이 보여요."
     },
     "cli": {
       "label": "CLI & MCP",
@@ -98,7 +98,7 @@
     "recordFold": "선택적 녹화 권한",
     "micFine": "브라우저는 마이크나 카메라를 켜기 전에 권한을 요청합니다. 음성과 영상은 로컬에서 처리됩니다.",
     "moreFine": "저장 및 권한에 관한 자세한 내용은 전체 <a href=\"/privacy/\">개인정보 처리방침</a>을 확인하세요.",
-    "compareLine": "OpenScreenShot, GoFullPage, FullPage Capture 비교"
+    "compareLine": "One Frame, GoFullPage, FullPage Capture 비교"
   },
   "cli": {
     "eyebrow": "개발자용",
@@ -135,7 +135,7 @@
     "steps": [
       {
         "title": "브라우저에 추가",
-        "body": "Chrome 웹 스토어나 Firefox Add-ons에서 OpenScreenShot을 설치하세요. 계정이 필요하지 않습니다."
+        "body": "Chrome 웹 스토어나 Firefox Add-ons에서 One Frame을 설치하세요. 계정이 필요하지 않습니다."
       },
       {
         "title": "페이지 캡처",

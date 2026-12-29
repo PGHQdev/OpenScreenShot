@@ -6,7 +6,7 @@
   "default_locale": "en",
   "minimum_chrome_version": "116",
   "action": {
-    "default_title": "OpenScreenShot",
+    "default_title": "One Frame",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

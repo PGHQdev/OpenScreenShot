@@ -5,7 +5,7 @@ order: 4
 published: 2026-10-09
 ---
 
-To share a screenshot on social media, crop it to the part that makes your point, hide personal details, add a frame, and export it at a size that stays sharp. In OpenScreenShot, use **Crop** to trim, **Blur** with the **Solid** fill to hide details, and the **Frame** panel for padding, rounded corners, a shadow, and a background. Then export a PNG at 200 % or at an exact pixel width.
+To share a screenshot on social media, crop it to the part that makes your point, hide personal details, add a frame, and export it at a size that stays sharp. In One Frame, use **Crop** to trim, **Blur** with the **Solid** fill to hide details, and the **Frame** panel for padding, rounded corners, a shadow, and a background. Then export a PNG at 200 % or at an exact pixel width.
 
 ## Prepare a screenshot for a post step by step
 

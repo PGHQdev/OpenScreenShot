@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Para guardar una captura como PDF en OpenScreenShot, abre la captura en el editor, haz clic en **Guardar imagen** para abrir el diálogo **Exportar** y elige **PDF**. El botón **PDF** de la barra superior guarda uno con un solo clic usando tus ajustes de PDF guardados: A4, vertical y varias páginas, hasta que los cambies en el diálogo. Elige una sola página de imagen, un formato A4 o Carta, o una exportación de varias páginas según cómo se vaya a leer el documento.
+Para guardar una captura como PDF en One Frame, abre la captura en el editor, haz clic en **Guardar imagen** para abrir el diálogo **Exportar** y elige **PDF**. El botón **PDF** de la barra superior guarda uno con un solo clic usando tus ajustes de PDF guardados: A4, vertical y varias páginas, hasta que los cambies en el diálogo. Elige una sola página de imagen, un formato A4 o Carta, o una exportación de varias páginas según cómo se vaya a leer el documento.
 
 ## Captura y prepara la imagen
 
@@ -29,11 +29,11 @@ Usa un tamaño de papel estándar cuando la captura tiene que encajar en un docu
 
 ### Varias páginas
 
-Una exportación de varias páginas divide la captura en secciones del tamaño de una página. OpenScreenShot incluye un solape de 5 mm entre secciones para que el lector siga el contenido a través de un corte. Revisa esos cortes: el exportador trabaja con una imagen, así que no puede reorganizar párrafos como un procesador de textos.
+Una exportación de varias páginas divide la captura en secciones del tamaño de una página. One Frame incluye un solape de 5 mm entre secciones para que el lector siga el contenido a través de un corte. Revisa esos cortes: el exportador trabaja con una imagen, así que no puede reorganizar párrafos como un procesador de textos.
 
 ## ¿Se puede buscar el texto del PDF?
 
-OpenScreenShot exporta la captura como contenido de imagen dentro de un PDF. No convierte la captura en texto seleccionable ni añade una capa de texto OCR. Si necesitas texto con búsqueda o una estructura de documento accesible, usa la exportación de documentos del propio sitio web cuando exista, o un flujo de OCR aparte.
+One Frame exporta la captura como contenido de imagen dentro de un PDF. No convierte la captura en texto seleccionable ni añade una capa de texto OCR. Si necesitas texto con búsqueda o una estructura de documento accesible, usa la exportación de documentos del propio sitio web cuando exista, o un flujo de OCR aparte.
 
 Un PDF de captura es útil cuando importa el aspecto visible: una revisión de interfaz, un informe de error o un registro visual. Imprimir a PDF desde el navegador puede dar un formato distinto, porque los sitios web pueden aplicar estilos de impresión. Elige según necesites la pantalla renderizada o el documento imprimible del sitio.
 

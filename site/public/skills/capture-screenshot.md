@@ -1,6 +1,6 @@
 ---
 name: capture-screenshot
-description: Capture a PNG screenshot of any public web page locally, via the open-source OpenScreenShot CLI or MCP server.
+description: Capture a PNG screenshot of any public web page locally, via the open-source One Frame CLI or MCP server.
 ---
 
 # capture-screenshot

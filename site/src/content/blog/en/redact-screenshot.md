@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-For information that must not be visible in a shared screenshot, use OpenScreenShot’s **Blur** tool with its opaque fill mode. Cover the entire sensitive area, export the finished image, and open that exported file to verify the result. A soft blur is a visual effect; an opaque fill is the clearer choice for hiding text.
+For information that must not be visible in a shared screenshot, use One Frame’s **Blur** tool with its opaque fill mode. Cover the entire sensitive area, export the finished image, and open that exported file to verify the result. A soft blur is a visual effect; an opaque fill is the clearer choice for hiding text.
 
 ## Redact a screenshot step by step
 
@@ -30,7 +30,7 @@ The area you select still matters. A partly covered email address or token is pa
 
 Editing the screenshot does not mean the original source image or local draft has been erased. Annotations remain editable while you work. Share the exported image you checked, and manage any original captures or drafts separately if they contain information you no longer need to keep.
 
-OpenScreenShot processes extension captures and edits locally. That describes the capture and editing workflow; the service you later upload the exported image to has its own storage and sharing behavior. See the [privacy policy](/privacy/) for the extension’s data handling.
+One Frame processes extension captures and edits locally. That describes the capture and editing workflow; the service you later upload the exported image to has its own storage and sharing behavior. See the [privacy policy](/privacy/) for the extension’s data handling.
 
 ## What if I need a PDF?
 

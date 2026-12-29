@@ -1,20 +1,20 @@
 ---
 title: Como fazer uma captura de página inteira no Chrome
-description: Capture uma página web inteira com rolagem usando o OpenScreenShot, confira o resultado e exporte como imagem ou PDF.
+description: Capture uma página web inteira com rolagem usando o One Frame, confira o resultado e exporte como imagem ou PDF.
 audience: everyday
 order: 1
 published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Para fazer uma captura de página inteira com o OpenScreenShot, abra a página web e clique no ícone da extensão na barra de ferramentas. Com as configurações padrão, a captura começa na hora e a imagem final abre no editor. A extensão rola a página e junta as seções capturadas em uma única imagem.
+Para fazer uma captura de página inteira com o One Frame, abra a página web e clique no ícone da extensão na barra de ferramentas. Com as configurações padrão, a captura começa na hora e a imagem final abre no editor. A extensão rola a página e junta as seções capturadas em uma única imagem.
 
 ## Capture a página passo a passo
 
-1. Instale o [OpenScreenShot pela Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) e fixe o ícone dele na barra de ferramentas.
+1. Instale o [One Frame pela Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) e fixe o ícone dele na barra de ferramentas.
 2. Abra a página que você quer capturar. Feche os banners ou as caixas de diálogo que você não quer na imagem.
 3. Espere o conteúdo de que você precisa carregar. Em páginas com imagens de carregamento lento, role pelo conteúdo relevante antes de começar.
-4. Clique no ícone do OpenScreenShot. Deixe a aba como está enquanto a captura termina.
+4. Clique no ícone do One Frame. Deixe a aba como está enquanto a captura termina.
 5. Inspecione a imagem no editor, principalmente a primeira e a última seção e qualquer navegação fixa.
 6. Clique em **Salvar imagem** e escolha PNG, JPEG, WebP ou PDF no diálogo **Exportar**.
 
@@ -32,7 +32,7 @@ Se o clique no ícone abrir o seletor de modos, selecione **Página inteira**. A
 
 Uma captura de página inteira registra a página como ela está renderizada. Ela não é uma exportação de tudo o que um site poderia carregar com o tempo. Feeds infinitos, listas virtualizadas, conteúdo em movimento e áreas de rolagem incorporadas podem deixar essa diferença visível.
 
-O OpenScreenShot lida com cabeçalhos fixos e áreas de rolagem aninhadas, mas uma página que substitui o conteúdo durante a rolagem ainda pode gerar um resultado incompleto. Deixe a página estabilizar, carregue a seção relevante e tente de novo. Para um feed que cresce sem fim, capture a região importante. Páginas internas do navegador e outras áreas protegidas podem bloquear a captura por extensões; veja [suporte e limitações conhecidas](/pt-br/support/).
+O One Frame lida com cabeçalhos fixos e áreas de rolagem aninhadas, mas uma página que substitui o conteúdo durante a rolagem ainda pode gerar um resultado incompleto. Deixe a página estabilizar, carregue a seção relevante e tente de novo. Para um feed que cresce sem fim, capture a região importante. Páginas internas do navegador e outras áreas protegidas podem bloquear a captura por extensões; veja [suporte e limitações conhecidas](/pt-br/support/).
 
 ## Escolha uma exportação que sirva ao destino
 

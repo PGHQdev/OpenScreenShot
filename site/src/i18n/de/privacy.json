@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Datenschutzerklärung — OpenScreenShot",
-    "description": "OpenScreenShot sammelt nichts automatisch. Die Erweiterung hat keine Konten und keine Analytics. Aufnahmen bleiben auf deinem Gerät."
+    "title": "Datenschutzerklärung — One Frame",
+    "description": "One Frame sammelt nichts automatisch. Die Erweiterung hat keine Konten und keine Analytics. Aufnahmen bleiben auf deinem Gerät."
   },
   "label": "Null Datensammlung",
   "heading": "Datenschutzerklärung",
-  "lead": "OpenScreenShot sammelt nichts automatisch. Die Erweiterung hat keine Konten und keine Analytics. Aufnahmen bleiben auf deinem Gerät.",
+  "lead": "One Frame sammelt nichts automatisch. Die Erweiterung hat keine Konten und keine Analytics. Aufnahmen bleiben auf deinem Gerät.",
   "updated": "Zuletzt aktualisiert: Dezember 2026",
-  "callout": "<strong>Keine automatische Datensammlung.</strong> OpenScreenShot sammelt, speichert, überträgt oder teilt keine personenbezogenen oder Nutzungsdaten automatisch. Die Ausnahmen sind ein Fehlerbericht, den du nach einer fehlgeschlagenen Aufnahme selbst sendest, und Feedback, das du auf der Deinstallationsseite selbst schreibst — unten beschrieben.",
+  "callout": "<strong>Keine automatische Datensammlung.</strong> One Frame sammelt, speichert, überträgt oder teilt keine personenbezogenen oder Nutzungsdaten automatisch. Die Ausnahmen sind ein Fehlerbericht, den du nach einer fehlgeschlagenen Aufnahme selbst sendest, und Feedback, das du auf der Deinstallationsseite selbst schreibst — unten beschrieben.",
   "howItWorks": {
     "heading": "So funktioniert es",
     "body": "Seitenaufnahme, Bildmontage, Anmerkungen, Bildschirmaufnahme und Export laufen in deinem Browser. Aufnahmen und Aufzeichnungen bleiben auf deinem Gerät. Die Erweiterung stellt von sich aus keine Netzwerkanfrage, außer einem Fehlerbericht, den du nach einer fehlgeschlagenen Aufnahme selbst sendest. Sie deklariert keine dauerhaften Host-Berechtigungen und hat keinen Hintergrundzugriff auf die Websites, die du besuchst. Die letzten Aufnahmen können auf dem Gerät bleiben, mit Seitenadresse und Titel. Private Fenster werden nicht gespeichert. In den Einstellungen kannst du den Verlauf abschalten und löschen."
@@ -23,7 +23,7 @@
   },
   "thirdParty": {
     "heading": "Drittanbieterdienste",
-    "body": "OpenScreenShot nutzt keine Analytics-, Werbe- oder Datenverarbeitungsdienste von Drittanbietern. Den PDF-Export übernimmt ein kleiner Writer, der in die Erweiterung eingebaut ist; auch ein PDF-Export stellt keine Netzwerkanfrage."
+    "body": "One Frame nutzt keine Analytics-, Werbe- oder Datenverarbeitungsdienste von Drittanbietern. Den PDF-Export übernimmt ein kleiner Writer, der in die Erweiterung eingebaut ist; auch ein PDF-Export stellt keine Netzwerkanfrage."
   },
   "uninstall": {
     "heading": "Installation und Deinstallation",

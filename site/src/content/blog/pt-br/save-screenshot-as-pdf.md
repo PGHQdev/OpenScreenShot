@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Para salvar uma captura de tela como PDF no OpenScreenShot, abra a captura no editor, clique em **Salvar imagem** para abrir o diálogo **Exportar** e selecione **PDF**. O botão **PDF** na barra superior salva um PDF com um clique, usando suas configurações de PDF salvas: A4, retrato e várias páginas, até você alterá-las no diálogo. Escolha uma página de imagem única, um layout A4 ou Letter ou uma exportação em várias páginas, de acordo com a forma como o documento será lido.
+Para salvar uma captura de tela como PDF no One Frame, abra a captura no editor, clique em **Salvar imagem** para abrir o diálogo **Exportar** e selecione **PDF**. O botão **PDF** na barra superior salva um PDF com um clique, usando suas configurações de PDF salvas: A4, retrato e várias páginas, até você alterá-las no diálogo. Escolha uma página de imagem única, um layout A4 ou Letter ou uma exportação em várias páginas, de acordo com a forma como o documento será lido.
 
 ## Capture e prepare a captura de tela
 
@@ -29,11 +29,11 @@ Use um tamanho de papel padrão quando a captura precisa caber em um documento o
 
 ### Várias páginas
 
-Uma exportação em várias páginas divide a captura em seções do tamanho de uma página. O OpenScreenShot inclui uma sobreposição de 5 mm entre as seções para ajudar o leitor a acompanhar o conteúdo em cada quebra. Inspecione essas quebras: o exportador trabalha com uma imagem, então ele não reorganiza parágrafos como um processador de texto.
+Uma exportação em várias páginas divide a captura em seções do tamanho de uma página. O One Frame inclui uma sobreposição de 5 mm entre as seções para ajudar o leitor a acompanhar o conteúdo em cada quebra. Inspecione essas quebras: o exportador trabalha com uma imagem, então ele não reorganiza parágrafos como um processador de texto.
 
 ## O texto do PDF é pesquisável?
 
-O OpenScreenShot exporta a captura como imagem dentro de um PDF. Ele não transforma a captura em texto selecionável nem adiciona uma camada de texto OCR. Se você precisa de texto pesquisável ou de uma estrutura de documento acessível, use a exportação de documentos do próprio site quando ela existir, ou um fluxo de OCR separado.
+O One Frame exporta a captura como imagem dentro de um PDF. Ele não transforma a captura em texto selecionável nem adiciona uma camada de texto OCR. Se você precisa de texto pesquisável ou de uma estrutura de documento acessível, use a exportação de documentos do próprio site quando ela existir, ou um fluxo de OCR separado.
 
 Um PDF de captura de tela é útil quando a aparência visível importa: uma revisão de interface, um relatório de bug ou um registro visual. O fluxo de imprimir como PDF do navegador pode gerar um layout diferente, porque os sites podem aplicar estilos de impressão. Escolha conforme a sua necessidade: a tela renderizada ou o documento para impressão do site.
 

@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Privacy Policy — OpenScreenShot",
-    "description": "OpenScreenShot does not collect data automatically. No analytics, no telemetry, no accounts. Captures stay in your browser unless you send an optional error report."
+    "title": "Privacy Policy — One Frame",
+    "description": "One Frame does not collect data automatically. No analytics, no telemetry, no accounts. Captures stay in your browser unless you send an optional error report."
   },
   "label": "No automatic collection",
   "heading": "Privacy Policy",
-  "lead": "OpenScreenShot does not collect data automatically. The extension has no accounts and no analytics. Captures stay on your device.",
+  "lead": "One Frame does not collect data automatically. The extension has no accounts and no analytics. Captures stay on your device.",
   "updated": "Last updated: December 2026",
-  "callout": "<strong>No automatic data collection.</strong> OpenScreenShot does not collect, store, transmit, or share personal or usage data automatically. The exceptions are an error report you choose to send after a failed capture, and feedback you choose to send from the uninstall page — described below.",
+  "callout": "<strong>No automatic data collection.</strong> One Frame does not collect, store, transmit, or share personal or usage data automatically. The exceptions are an error report you choose to send after a failed capture, and feedback you choose to send from the uninstall page — described below.",
   "howItWorks": {
     "heading": "How it works",
     "body": "Page capture, image compositing, annotation editing, screen recording, and export run in your browser. Screenshots and recordings stay on your device. The extension makes no network request of its own except an error report you choose to send after a failed capture, described below. It declares no standing host permissions, so it has no background access to any website you visit. Recent captures can be kept on the device, with the page address and title, so you can reopen them. Private windows are not saved. Settings let you turn that history off and clear it, including editor drafts."
@@ -23,7 +23,7 @@
   },
   "thirdParty": {
     "heading": "Third-party services",
-    "body": "OpenScreenShot uses no third-party analytics, advertising, or data-processing services. PDF export is handled by a small writer built into the extension, so exporting a PDF makes no network request either."
+    "body": "One Frame uses no third-party analytics, advertising, or data-processing services. PDF export is handled by a small writer built into the extension, so exporting a PDF makes no network request either."
   },
   "uninstall": {
     "heading": "Install and uninstall",

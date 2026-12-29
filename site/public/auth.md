@@ -1,6 +1,6 @@
 # auth.md
 
-OpenScreenShot's agent tooling runs **locally** on your machine by default. Local
+One Frame's agent tooling runs **locally** on your machine by default. Local
 use needs no authentication. The operator's own machine is the trust boundary.
 
 OpenScreenShot Cloud (https://cloud.openscreenshot.app) is a separate, optional

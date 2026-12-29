@@ -5,7 +5,7 @@ order: 4
 published: 2026-10-09
 ---
 
-Safari sur Mac n’a pas de commande de capture d’écran pleine page. L’option intégrée la plus proche est un PDF : choisissez **File** (Fichier) > **Print** (Imprimer), cliquez sur **PDF** en bas de la boîte de dialogue et enregistrez le fichier. Pour un fichier image, le Web Inspector de Safari peut capturer un élément de la page. OpenScreenShot n’a pas de version Safari. Safari installe les Safari Web Extensions depuis le Mac App Store et ne peut pas installer les paquets du Chrome Web Store ni les modules Firefox. Sur un Mac, Chrome, Firefox, Edge et d’autres navigateurs peuvent exécuter OpenScreenShot.
+Safari sur Mac n’a pas de commande de capture d’écran pleine page. L’option intégrée la plus proche est un PDF : choisissez **File** (Fichier) > **Print** (Imprimer), cliquez sur **PDF** en bas de la boîte de dialogue et enregistrez le fichier. Pour un fichier image, le Web Inspector de Safari peut capturer un élément de la page. One Frame n’a pas de version Safari. Safari installe les Safari Web Extensions depuis le Mac App Store et ne peut pas installer les paquets du Chrome Web Store ni les modules Firefox. Sur un Mac, Chrome, Firefox, Edge et d’autres navigateurs peuvent exécuter One Frame.
 
 ## Méthode intégrée
 
@@ -36,11 +36,11 @@ Apple ne documente pas si une capture de `<html>` inclut le contenu sous la part
 - **Conteneurs à défilement interne.** Des développeurs signalent que les captures pleine page automatisées dans WebKit, le moteur de Safari, montrent une seule hauteur d’écran quand une page fait défiler un panneau à l’intérieur d’un cadre de hauteur fixe. Vérifiez avec soin les pages construites de cette façon.
 - **En-têtes collants.** Vérifiez dans le résultat qu’aucun en-tête n’est manquant, répété ou mal placé.
 
-## Avec OpenScreenShot
+## Avec One Frame
 
-OpenScreenShot n’est pas disponible pour Safari. Si vous avez Chrome, Firefox, Edge, Brave, Opera, Vivaldi ou Arc sur le même Mac, ouvrez la page dans ce navigateur et utilisez l’extension. Chrome et les autres navigateurs Chromium l’installent depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox l’installe depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+One Frame n’est pas disponible pour Safari. Si vous avez Chrome, Firefox, Edge, Brave, Opera, Vivaldi ou Arc sur le même Mac, ouvrez la page dans ce navigateur et utilisez l’extension. Chrome et les autres navigateurs Chromium l’installent depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox l’installe depuis [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 
-1. Installez OpenScreenShot dans l’autre navigateur et épinglez son icône dans la barre d’outils.
+1. Installez One Frame dans l’autre navigateur et épinglez son icône dans la barre d’outils.
 2. Ouvrez la page et cliquez sur l’icône. Dans Chrome, `⌘⇧S` lance aussi une capture pleine page.
 3. Vérifiez le résultat dans l’éditeur.
 4. Cliquez sur **Enregistrer l’image** et choisissez PNG, JPEG, WebP ou PDF.
@@ -51,6 +51,6 @@ L’extension fait défiler la page, assemble les parties en une seule image et 
 
 - Utilisez **File** (Fichier) > **Print** (Imprimer) > **PDF** dans Safari pour garder une copie lisible d’un article ou d’une page de reçu.
 - Utilisez **Capture Screenshot** (Prendre une capture d’écran) de Web Inspector pour une image d’une partie de page, comme une carte ou un graphique.
-- Utilisez OpenScreenShot dans un autre navigateur de votre Mac pour une image pleine page à annoter, ou pour un PDF de la page telle qu’elle apparaît à l’écran. Le [guide capture vers PDF](/fr/blog/save-screenshot-as-pdf/) compare les mises en page PDF, et [enregistrer une copie visuelle d’une page](/fr/use-cases/archive-web-pages/) traite du nommage et du stockage.
+- Utilisez One Frame dans un autre navigateur de votre Mac pour une image pleine page à annoter, ou pour un PDF de la page telle qu’elle apparaît à l’écran. Le [guide capture vers PDF](/fr/blog/save-screenshot-as-pdf/) compare les mises en page PDF, et [enregistrer une copie visuelle d’une page](/fr/use-cases/archive-web-pages/) traite du nommage et du stockage.
 
 Pour d’autres questions, consultez [support et limites connues](/fr/support/).

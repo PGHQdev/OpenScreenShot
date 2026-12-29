@@ -1,13 +1,13 @@
 ---
 title: Capture sites para CI e revisões de versão
-description: Crie artefatos PNG repetíveis com a CLI do OpenScreenShot e entenda o que uma captura de tela consegue verificar em um pipeline de build.
+description: Crie artefatos PNG repetíveis com a CLI do One Frame e entenda o que uma captura de tela consegue verificar em um pipeline de build.
 audience: developers
 order: 6
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-Use a CLI do OpenScreenShot na CI para salvar um PNG de um aplicativo em execução para revisão. Prepare um navegador compatível com Chrome, inicie o aplicativo, espere ele ficar pronto e depois capture uma URL e uma área de visualização fixas. Envie o arquivo gerado pelo mecanismo de artefatos do seu provedor de CI.
+Use a CLI do One Frame na CI para salvar um PNG de um aplicativo em execução para revisão. Prepare um navegador compatível com Chrome, inicie o aplicativo, espere ele ficar pronto e depois capture uma URL e uma área de visualização fixas. Envie o arquivo gerado pelo mecanismo de artefatos do seu provedor de CI.
 
 ## Torne o ambiente repetível
 
@@ -37,7 +37,7 @@ A CLI espera a rede ficar ociosa durante a navegação, mas isso não garante qu
 
 ## Uma imagem capturada não é um teste visual aprovado
 
-O comando pode terminar com sucesso depois de capturar um erro do servidor ou uma tela de carregamento. Trate o PNG como um artefato de revisão. Um sistema de regressão visual também precisa de uma referência, um método de comparação de imagens, limites de tolerância e um processo para aceitar as mudanças intencionais; a CLI do OpenScreenShot não oferece essas partes.
+O comando pode terminar com sucesso depois de capturar um erro do servidor ou uma tela de carregamento. Trate o PNG como um artefato de revisão. Um sistema de regressão visual também precisa de uma referência, um método de comparação de imagens, limites de tolerância e um processo para aceitar as mudanças intencionais; a CLI do One Frame não oferece essas partes.
 
 Uma captura estreita é uma verificação útil de layout responsivo, mas não é uma emulação de dispositivo móvel. Da mesma forma, uma captura de tela não verifica interações, acessibilidade nem o comportamento de APIs. Mantenha as verificações relevantes do aplicativo junto com a etapa de captura.
 

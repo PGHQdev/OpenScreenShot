@@ -1,6 +1,6 @@
 ---
 title: How to take a full-page screenshot in Vivaldi
-description: Capture a whole page with Vivaldi’s Capture tool as PNG or JPEG, know its 30,000-pixel limit, and use OpenScreenShot from the Chrome Web Store.
+description: Capture a whole page with Vivaldi’s Capture tool as PNG or JPEG, know its 30,000-pixel limit, and use One Frame from the Chrome Web Store.
 answer: 'Click the camera icon in the Status Bar, select Full Page, choose PNG or JPEG, and click Capture.'
 builtIn: 'Yes'
 output: 'PNG, JPEG, or clipboard'
@@ -9,7 +9,7 @@ order: 7
 published: 2026-10-09
 ---
 
-Vivaldi has a built-in Capture tool. Click the camera icon in the Status Bar, select **Full Page**, choose PNG, JPEG, or the clipboard, and click **Capture**. Full Page captures stop at 30,000 pixels. OpenScreenShot also works in Vivaldi: Vivaldi is a Chromium browser and installs extensions from the Chrome Web Store.
+Vivaldi has a built-in Capture tool. Click the camera icon in the Status Bar, select **Full Page**, choose PNG, JPEG, or the clipboard, and click **Capture**. Full Page captures stop at 30,000 pixels. One Frame also works in Vivaldi: Vivaldi is a Chromium browser and installs extensions from the Chrome Web Store.
 
 ## Built-in method
 
@@ -33,12 +33,12 @@ Vivaldi can also turn a capture into a new note in the Notes panel, with the cap
 - **Inner scroll containers.** Developers report that full-page captures in Chromium, Firefox, and WebKit show only one screen height of a panel that scrolls inside a fixed-height shell. Vivaldi does not document its behavior here, so check web apps and docs sites with a scrolling content pane.
 - **Markup.** Vivaldi documents no drawing or markup tools for captures. To add arrows or text, open the file in another app.
 
-## With OpenScreenShot
+## With One Frame
 
-OpenScreenShot scrolls the page one viewport at a time and stitches the parts into one image. Fixed headers are captured once at the top, and pages that scroll an inner element work too. A page taller than 32,000 device pixels is saved as up to six images.
+One Frame scrolls the page one viewport at a time and stitches the parts into one image. Fixed headers are captured once at the top, and pages that scroll an inner element work too. A page taller than 32,000 device pixels is saved as up to six images.
 
-1. Open the [OpenScreenShot listing](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Vivaldi and add the extension. Vivaldi covers Chrome Web Store installs in its [extensions help](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
-2. Pin the OpenScreenShot icon to the toolbar.
+1. Open the [One Frame listing](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Vivaldi and add the extension. Vivaldi covers Chrome Web Store installs in its [extensions help](https://help.vivaldi.com/desktop/appearance-customization/extensions/).
+2. Pin the One Frame icon to the toolbar.
 3. Open the page and click the icon, or press `Ctrl+Shift+S` (`⌘⇧S` on macOS). With the default settings, a full-page capture starts and the result opens in the editor.
 4. Check the top, the bottom, and any sticky navigation.
 5. Click **Save image** and choose PNG, JPEG, WebP, or PDF, or click **Copy**.
@@ -48,7 +48,7 @@ If the icon opens a menu, select **Full Page**; the **One-click Express mode** s
 ## Which to use
 
 - Use Vivaldi’s Capture tool for a PNG or JPEG of a page under 30,000 pixels, especially when you want the capture in a note with its URL.
-- Use OpenScreenShot for longer pages, pages that scroll an inner panel, or captures you want to mark up or save as PDF, as in [help docs and tutorials](/use-cases/documentation/) or [design review](/use-cases/design-review/).
+- Use One Frame for longer pages, pages that scroll an inner panel, or captures you want to mark up or save as PDF, as in [help docs and tutorials](/use-cases/documentation/) or [design review](/use-cases/design-review/).
 - Map a Vivaldi shortcut if you capture often and need no markup.
 
 The [Opera guide](/full-page-screenshot/opera/) and the [Brave guide](/full-page-screenshot/brave/) cover other Chromium browsers with their own capture tools. For pages that block extensions, such as browser settings, see [support and known limitations](/support/).

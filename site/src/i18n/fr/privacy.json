@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Politique de confidentialité — OpenScreenShot",
-    "description": "OpenScreenShot ne collecte rien automatiquement. L’extension n’a pas de compte ni d’analytique. Les captures restent sur votre appareil."
+    "title": "Politique de confidentialité — One Frame",
+    "description": "One Frame ne collecte rien automatiquement. L’extension n’a pas de compte ni d’analytique. Les captures restent sur votre appareil."
   },
   "label": "Zéro collecte de données",
   "heading": "Politique de confidentialité",
-  "lead": "OpenScreenShot ne collecte rien automatiquement. L’extension n’a pas de compte ni d’analytique. Les captures restent sur votre appareil.",
+  "lead": "One Frame ne collecte rien automatiquement. L’extension n’a pas de compte ni d’analytique. Les captures restent sur votre appareil.",
   "updated": "Dernière mise à jour : décembre 2026",
-  "callout": "<strong>Aucune collecte automatique.</strong> OpenScreenShot ne collecte, ne stocke, ne transmet ni ne partage de données personnelles ou d’usage automatiquement. Les exceptions sont un rapport d’erreur que vous envoyez après un échec de capture, et le retour que vous écrivez sur la page de désinstallation — décrits ci-dessous.",
+  "callout": "<strong>Aucune collecte automatique.</strong> One Frame ne collecte, ne stocke, ne transmet ni ne partage de données personnelles ou d’usage automatiquement. Les exceptions sont un rapport d’erreur que vous envoyez après un échec de capture, et le retour que vous écrivez sur la page de désinstallation — décrits ci-dessous.",
   "howItWorks": {
     "heading": "Comment ça marche",
     "body": "La capture, la composition, les annotations, l’enregistrement et l’export se font dans votre navigateur. Les captures et les enregistrements restent sur votre appareil. L’extension ne fait aucune requête réseau d’elle-même, sauf le rapport d’erreur que vous choisissez d’envoyer. Elle ne déclare aucune autorisation d’hôte permanente, donc aucun accès en arrière-plan aux sites visités. Les captures récentes peuvent rester sur l’appareil, avec l’adresse et le titre de la page. Les fenêtres privées ne sont pas enregistrées. Les réglages permettent de désactiver et d’effacer cet historique."
@@ -23,7 +23,7 @@
   },
   "thirdParty": {
     "heading": "Services tiers",
-    "body": "OpenScreenShot n’utilise aucun service tiers d’analytics, de publicité ou de traitement de données. L’export PDF repose sur un petit générateur intégré à l’extension : exporter un PDF ne fait donc aucune requête réseau non plus."
+    "body": "One Frame n’utilise aucun service tiers d’analytics, de publicité ou de traitement de données. L’export PDF repose sur un petit générateur intégré à l’extension : exporter un PDF ne fait donc aucune requête réseau non plus."
   },
   "uninstall": {
     "heading": "Installation et désinstallation",

@@ -1,7 +1,7 @@
 ---
 title: How to take a full-page screenshot in Safari
 description: Safari on the Mac has no full-page image capture. Save the whole page as a PDF, capture one element in Web Inspector, or use another browser.
-answer: 'No full-page image. Choose File > Print, click PDF, and save the page as a PDF. OpenScreenShot has no Safari version.'
+answer: 'No full-page image. Choose File > Print, click PDF, and save the page as a PDF. One Frame has no Safari version.'
 builtIn: 'No'
 output: 'PDF, print layout'
 limit: 'The PDF uses print layout, so it can differ from the page on screen.'
@@ -9,7 +9,7 @@ order: 4
 published: 2026-10-09
 ---
 
-Safari on the Mac has no full-page screenshot command. The closest built-in option is a PDF: choose **File** > **Print**, click **PDF** at the bottom of the dialog, and save the file. For an image file, Safari’s Web Inspector can capture one element of the page. OpenScreenShot has no Safari version. Safari installs Safari Web Extensions from the Mac App Store and cannot install Chrome Web Store or Firefox add-on packages. On a Mac, Chrome, Firefox, Edge, and other browsers can run OpenScreenShot.
+Safari on the Mac has no full-page screenshot command. The closest built-in option is a PDF: choose **File** > **Print**, click **PDF** at the bottom of the dialog, and save the file. For an image file, Safari’s Web Inspector can capture one element of the page. One Frame has no Safari version. Safari installs Safari Web Extensions from the Mac App Store and cannot install Chrome Web Store or Firefox add-on packages. On a Mac, Chrome, Firefox, Edge, and other browsers can run One Frame.
 
 ## Built-in method
 
@@ -40,11 +40,11 @@ Apple does not document whether a capture of `<html>` includes the content below
 - **Inner scroll containers.** Developers report that automated full-page captures in WebKit, the engine under Safari, show only one screen height when a page scrolls a panel inside a fixed-height shell. Check pages built that way with care.
 - **Sticky headers.** Check the result for a header that is missing, repeated, or in the wrong place.
 
-## With OpenScreenShot
+## With One Frame
 
-OpenScreenShot is not available for Safari. If you have Chrome, Firefox, Edge, Brave, Opera, Vivaldi, or Arc on the same Mac, open the page there and use the extension. Chrome and the other Chromium browsers install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox installs it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+One Frame is not available for Safari. If you have Chrome, Firefox, Edge, Brave, Opera, Vivaldi, or Arc on the same Mac, open the page there and use the extension. Chrome and the other Chromium browsers install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp). Firefox installs it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 
-1. Install OpenScreenShot in the other browser and pin its icon to the toolbar.
+1. Install One Frame in the other browser and pin its icon to the toolbar.
 2. Open the page and click the icon. In Chrome, `⌘⇧S` also starts a full-page capture.
 3. Check the result in the editor.
 4. Click **Save image** and choose PNG, JPEG, WebP, or PDF.
@@ -55,6 +55,6 @@ The extension scrolls the page, stitches the parts into one image, and places fi
 
 - Use **File** > **Print** > **PDF** in Safari to keep a readable copy of an article or a receipt page.
 - Use Web Inspector’s **Capture Screenshot** for an image of one part of a page, such as a card or a chart.
-- Use OpenScreenShot in another browser on your Mac for a full-page image you can mark up, or for a PDF of the page as it looks on screen. The [screenshot-to-PDF guide](/blog/save-screenshot-as-pdf/) compares PDF layouts, and [saving a visual copy of a page](/use-cases/archive-web-pages/) covers naming and storage.
+- Use One Frame in another browser on your Mac for a full-page image you can mark up, or for a PDF of the page as it looks on screen. The [screenshot-to-PDF guide](/blog/save-screenshot-as-pdf/) compares PDF layouts, and [saving a visual copy of a page](/use-cases/archive-web-pages/) covers naming and storage.
 
 For other questions, see [support and known limitations](/support/).

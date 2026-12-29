@@ -1,13 +1,13 @@
 ---
 title: 명령줄에서 웹사이트 스크린샷 찍기
-description: OpenScreenShot CLI로 고정 뷰포트, 전체 페이지 캡처, stdout 바이너리 출력으로 PNG 스크린샷을 저장하세요.
+description: One Frame CLI로 고정 뷰포트, 전체 페이지 캡처, stdout 바이너리 출력으로 PNG 스크린샷을 저장하세요.
 audience: developers
 order: 4
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-OpenScreenShot CLI는 로컬에 설치된 Chrome 호환 브라우저를 사용해 웹페이지를 PNG로 캡처합니다. 브라우저 확장 프로그램과는 별개의 패키지입니다. Node.js, pnpm, Chrome이 설치되어 있다면 다음을 실행하세요.
+One Frame CLI는 로컬에 설치된 Chrome 호환 브라우저를 사용해 웹페이지를 PNG로 캡처합니다. 브라우저 확장 프로그램과는 별개의 패키지입니다. Node.js, pnpm, Chrome이 설치되어 있다면 다음을 실행하세요.
 
 ```sh
 pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
@@ -76,7 +76,7 @@ pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format
 
 가리기 플래그도 `--cloud`와 함께 동작합니다. Cloud 서버는 이미지를 반환하기 전에 검은 상자를 그립니다. 가리기에는 PNG 출력이 필요하며, 아무 요소와도 일치하지 않는 선택자가 있으면 캡처가 실패하고 이미지가 나오지 않습니다.
 
-Cloud 모드에서는 URL과 옵션이 OpenScreenShot Cloud로 전송되고, 페이지는 Cloud 서버에서 렌더링됩니다. [Cloud 개인정보 처리방침](https://cloud.openscreenshot.app/privacy)을 참고하세요. 로컬 모드는 OpenScreenShot에 아무것도 보내지 않습니다. 무료 플랜은 카드 없이 월 100회 캡처를 제공하며, 실패한 캡처에는 요금이 붙지 않습니다. 다른 플랜은 [요금 페이지](https://cloud.openscreenshot.app/pricing)에, 모든 옵션은 [API 문서](https://cloud.openscreenshot.app/docs)에 있습니다.
+Cloud 모드에서는 URL과 옵션이 OpenScreenShot Cloud로 전송되고, 페이지는 Cloud 서버에서 렌더링됩니다. [Cloud 개인정보 처리방침](https://cloud.openscreenshot.app/privacy)을 참고하세요. 로컬 모드는 One Frame에 아무것도 보내지 않습니다. 무료 플랜은 카드 없이 월 100회 캡처를 제공하며, 실패한 캡처에는 요금이 붙지 않습니다. 다른 플랜은 [요금 페이지](https://cloud.openscreenshot.app/pricing)에, 모든 옵션은 [API 문서](https://cloud.openscreenshot.app/docs)에 있습니다.
 
 ## 자주 발생하는 실패 해결하기
 

@@ -116,9 +116,9 @@ jobs:
       - name: Create release
         uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
         with:
-          name: OpenScreenShot ${{ github.ref_name }}
+          name: One Frame ${{ github.ref_name }}
           body: |
-            **OpenScreenShot ${{ github.ref_name }}**
+            **One Frame ${{ github.ref_name }}**
 
             [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)
 

@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Para la información que no debe verse en una captura compartida, usa la herramienta **Desenfocar** de OpenScreenShot en su modo de relleno opaco. Tapa toda el área sensible, exporta la imagen terminada y abre ese archivo exportado para comprobar el resultado. Un desenfoque suave es un efecto visual; un relleno opaco es la opción más clara para ocultar texto.
+Para la información que no debe verse en una captura compartida, usa la herramienta **Desenfocar** de One Frame en su modo de relleno opaco. Tapa toda el área sensible, exporta la imagen terminada y abre ese archivo exportado para comprobar el resultado. Un desenfoque suave es un efecto visual; un relleno opaco es la opción más clara para ocultar texto.
 
 ## Oculta datos en una captura paso a paso
 
@@ -30,7 +30,7 @@ El área que seleccionas sigue importando. Una dirección de correo o un token t
 
 Editar la captura no significa que la imagen original o el borrador local se hayan borrado. Las anotaciones siguen siendo editables mientras trabajas. Comparte la imagen exportada que revisaste, y gestiona por separado las capturas originales o los borradores si contienen información que ya no necesitas conservar.
 
-OpenScreenShot procesa localmente las capturas y ediciones de la extensión. Eso describe el flujo de captura y edición; el servicio al que subas después la imagen exportada tiene su propio comportamiento de almacenamiento y uso compartido. Consulta la [política de privacidad](/es/privacy/) para ver cómo trata los datos la extensión.
+One Frame procesa localmente las capturas y ediciones de la extensión. Eso describe el flujo de captura y edición; el servicio al que subas después la imagen exportada tiene su propio comportamiento de almacenamiento y uso compartido. Consulta la [política de privacidad](/es/privacy/) para ver cómo trata los datos la extensión.
 
 ## ¿Y si necesito un PDF?
 

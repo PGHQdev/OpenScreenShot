@@ -1,13 +1,13 @@
 {
   "specVersion": "1.0",
   "host": {
-    "displayName": "OpenScreenShot",
+    "displayName": "One Frame",
     "identifier": "did:web:openscreenshot.app"
   },
   "entries": [
     {
       "identifier": "urn:air:openscreenshot.app:server:openscreenshot",
-      "displayName": "OpenScreenShot MCP server",
+      "displayName": "One Frame MCP server",
       "type": "application/mcp-server-card+json",
       "url": "https://openscreenshot.app/.well-known/mcp/server-card.json",
       "representativeQueries": [
@@ -28,13 +28,10 @@
     },
     {
       "identifier": "urn:air:openscreenshot.app:doc:llms",
-      "displayName": "OpenScreenShot site overview for agents",
+      "displayName": "One Frame site overview for agents",
       "type": "text/plain",
       "url": "https://openscreenshot.app/llms.txt",
-      "representativeQueries": [
-        "what is OpenScreenShot",
-        "what does the OpenScreenShot Chrome extension do"
-      ]
+      "representativeQueries": ["what is One Frame", "what does the One Frame Chrome extension do"]
     }
   ]
 }

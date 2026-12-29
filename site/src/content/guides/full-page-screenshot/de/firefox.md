@@ -1,11 +1,11 @@
 ---
 title: So nimmst du in Firefox einen Ganzseiten-Screenshot auf
-description: Nimm eine ganze Seite mit dem Screenshot-Tool von Firefox oder dem Befehl :screenshot auf, prüfe die Größengrenzen und nutze das Add-on OpenScreenShot.
+description: Nimm eine ganze Seite mit dem Screenshot-Tool von Firefox oder dem Befehl :screenshot auf, prüfe die Größengrenzen und nutze das Add-on One Frame.
 order: 3
 published: 2026-10-09
 ---
 
-Firefox hat ein integriertes Screenshot-Tool. Drücke `Ctrl+Shift+S` (`Cmd+Shift+S` auf macOS), wähle **Save full page** („Ganze Seite speichern“) und dann **Download**, um ein PNG zu speichern, oder **Copy** („Kopieren“), um das Bild in die Zwischenablage zu legen. Das Add-on OpenScreenShot für Firefox ergänzt einen Editor für Pfeile, Text und Schwärzung und exportiert als PNG, JPEG, WebP oder PDF.
+Firefox hat ein integriertes Screenshot-Tool. Drücke `Ctrl+Shift+S` (`Cmd+Shift+S` auf macOS), wähle **Save full page** („Ganze Seite speichern“) und dann **Download**, um ein PNG zu speichern, oder **Copy** („Kopieren“), um das Bild in die Zwischenablage zu legen. Das Add-on One Frame für Firefox ergänzt einen Editor für Pfeile, Text und Schwärzung und exportiert als PNG, JPEG, WebP oder PDF.
 
 ## Integrierte Methode
 
@@ -29,22 +29,22 @@ Die Firefox-DevTools bieten einen zweiten Weg. Öffne die Web-Konsole und tippe 
 - **Infinite Scroll.** Ein Feed, der beim Scrollen mehr lädt, hat kein echtes Ende. Die Aufnahme enthält nur, was vor dem Start geladen war.
 - **Fixierte Kopfzeilen.** Prüfe vor dem Teilen den Anfang und die Mitte des Bildes auf eine Kopfzeile, die fehlt, sich wiederholt oder an der falschen Stelle steht.
 
-## Mit OpenScreenShot
+## Mit One Frame
 
-Die Firefox-Version von OpenScreenShot nimmt nur Screenshots auf. Tab-Aufnahmen gibt es in der Chrome-Version. Ihr Ganzseiten-Modus scrollt die Seite, nimmt sie in Teilen auf und setzt die Teile zu einem Bild zusammen, mit fixierten Kopfzeilen einmal oben. Seiten, die ein inneres Element statt des Fensters scrollen, funktionieren auch.
+Die Firefox-Version von One Frame nimmt nur Screenshots auf. Tab-Aufnahmen gibt es in der Chrome-Version. Ihr Ganzseiten-Modus scrollt die Seite, nimmt sie in Teilen auf und setzt die Teile zu einem Bild zusammen, mit fixierten Kopfzeilen einmal oben. Seiten, die ein inneres Element statt des Fensters scrollen, funktionieren auch.
 
-1. Installiere [OpenScreenShot aus Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) und hefte das Symbol an die Symbolleiste an.
+1. Installiere [One Frame aus Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) und hefte das Symbol an die Symbolleiste an.
 2. Öffne die Seite und scrolle einmal durch, damit Bilder mit Lazy Loading laden, und kehre dann zum Anfang zurück.
-3. Klicke auf das OpenScreenShot-Symbol und wähle **Ganze Seite**, falls sich das Modusmenü öffnet.
+3. Klicke auf das One Frame-Symbol und wähle **Ganze Seite**, falls sich das Modusmenü öffnet.
 4. Prüfe das Ergebnis im Editor, besonders den Anfang, das Ende und jede fixierte Navigation.
 5. Klicke auf **Bild speichern** und wähle PNG, JPEG, WebP oder PDF, oder klicke auf **Kopieren**.
 
-Firefox nutzt `Ctrl+Shift+S` für sein eigenes Screenshot-Tool, klicke also auf das Symbol in der Symbolleiste, wenn du OpenScreenShot willst. Die [Übersicht der Aufnahmemodi](/de/docs/#modes) beschreibt jeden Modus, und die [Export-Übersicht](/de/docs/#export) behandelt Formate und Skalierung.
+Firefox nutzt `Ctrl+Shift+S` für sein eigenes Screenshot-Tool, klicke also auf das Symbol in der Symbolleiste, wenn du One Frame willst. Die [Übersicht der Aufnahmemodi](/de/docs/#modes) beschreibt jeden Modus, und die [Export-Übersicht](/de/docs/#export) behandelt Formate und Skalierung.
 
 ## Was du nutzen solltest
 
 - Nutze das Screenshot-Tool von Firefox für ein schnelles PNG einer Seite, die das ganze Fenster scrollt und in die Größengrenze passt.
 - Nutze den Befehl `:screenshot --fullpage`, wenn du ohnehin in der Web-Konsole arbeitest.
-- Nutze OpenScreenShot für Seiten, die einen inneren Bereich scrollen, und für Aufnahmen, die du markieren oder als PDF speichern willst, wie bei [Fehlerberichten](/de/use-cases/bug-reports/) oder einer [gespeicherten Kopie einer Seite](/de/use-cases/archive-web-pages/).
+- Nutze One Frame für Seiten, die einen inneren Bereich scrollen, und für Aufnahmen, die du markieren oder als PDF speichern willst, wie bei [Fehlerberichten](/de/use-cases/bug-reports/) oder einer [gespeicherten Kopie einer Seite](/de/use-cases/archive-web-pages/).
 
-Die [Chrome-Anleitung](/de/full-page-screenshot/chrome/) und die [Edge-Anleitung](/de/full-page-screenshot/edge/) behandeln dieselbe Aufgabe in Chromium-Browsern, in denen OpenScreenShot auch Tabs aufnehmen kann. Für Seiten, die Erweiterungen blockieren, etwa die Firefox-Einstellungen, siehe [Support und bekannte Einschränkungen](/de/support/).
+Die [Chrome-Anleitung](/de/full-page-screenshot/chrome/) und die [Edge-Anleitung](/de/full-page-screenshot/edge/) behandeln dieselbe Aufgabe in Chromium-Browsern, in denen One Frame auch Tabs aufnehmen kann. Für Seiten, die Erweiterungen blockieren, etwa die Firefox-Einstellungen, siehe [Support und bekannte Einschränkungen](/de/support/).

@@ -1,11 +1,11 @@
 ---
 title: Como fazer uma captura de página inteira no Microsoft Edge
-description: Capture uma página inteira com a ferramenta Screenshot do Edge ou com o comando do DevTools, conheça os limites e use o OpenScreenShot da Chrome Web Store.
+description: Capture uma página inteira com a ferramenta Screenshot do Edge ou com o comando do DevTools, conheça os limites e use o One Frame da Chrome Web Store.
 order: 2
 published: 2026-10-09
 ---
 
-O Microsoft Edge tem uma ferramenta de captura de tela nativa, antes chamada Web capture. Pressione `Ctrl+Shift+S`, selecione **Capture full page** (capturar a página inteira) e depois copie a captura ou salve-a no seu dispositivo. O OpenScreenShot também funciona no Edge: o Edge é um navegador Chromium e o instala pela Chrome Web Store depois que você permite extensões de outras lojas.
+O Microsoft Edge tem uma ferramenta de captura de tela nativa, antes chamada Web capture. Pressione `Ctrl+Shift+S`, selecione **Capture full page** (capturar a página inteira) e depois copie a captura ou salve-a no seu dispositivo. O One Frame também funciona no Edge: o Edge é um navegador Chromium e o instala pela Chrome Web Store depois que você permite extensões de outras lojas.
 
 ## Método nativo
 
@@ -29,22 +29,22 @@ O Edge também tem a captura do DevTools do Chromium. Abra o DevTools, ative a D
 - **Carregamento lento.** Imagens marcadas com `loading="lazy"` só carregam quando você rola até perto delas. Role a página antes de capturá-la, ou partes da imagem podem ficar em branco.
 - **Cabeçalhos fixos.** Uma ferramenta de captura que rola e junta várias partes repete qualquer elemento que fica na tela. Procure um cabeçalho que aparece mais de uma vez ao longo da imagem.
 
-## Com o OpenScreenShot
+## Com o One Frame
 
-O OpenScreenShot rola a página, captura-a em partes e costura as partes em uma única imagem. Os cabeçalhos fixos são capturados uma vez no topo, e páginas que rolam um elemento interno também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
+O One Frame rola a página, captura-a em partes e costura as partes em uma única imagem. Os cabeçalhos fixos são capturados uma vez no topo, e páginas que rolam um elemento interno também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
 
-1. Abra a [página do OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) no Edge. Quando o Edge perguntar, selecione **Allow extensions from other stores** (permitir extensões de outras lojas) e depois adicione a extensão. A Microsoft explica esse passo na [ajuda sobre extensões](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
-2. Fixe o ícone do OpenScreenShot na barra de ferramentas.
+1. Abra a [página do One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) no Edge. Quando o Edge perguntar, selecione **Allow extensions from other stores** (permitir extensões de outras lojas) e depois adicione a extensão. A Microsoft explica esse passo na [ajuda sobre extensões](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
+2. Fixe o ícone do One Frame na barra de ferramentas.
 3. Abra a página e clique no ícone. Com as configurações padrão, uma captura de página inteira começa e o resultado abre no editor.
 4. Confira o topo, o fim e qualquer seção que carrega conforme você rola.
 5. Clique em **Salvar imagem** e escolha PNG, JPEG, WebP ou PDF, ou clique em **Copiar**.
 
-O atalho de página inteira do OpenScreenShot é `Ctrl+Shift+S`, as mesmas teclas da ferramenta Screenshot do Edge. Se as teclas abrirem a ferramenta do Edge, clique no ícone, ou defina outra tecla pelo link **Atalhos** no menu de captura. A [referência de modos de captura](/pt-br/docs/#modes) lista os outros modos.
+O atalho de página inteira do One Frame é `Ctrl+Shift+S`, as mesmas teclas da ferramenta Screenshot do Edge. Se as teclas abrirem a ferramenta do Edge, clique no ícone, ou defina outra tecla pelo link **Atalhos** no menu de captura. A [referência de modos de captura](/pt-br/docs/#modes) lista os outros modos.
 
 ## Qual usar
 
 - Use a ferramenta Screenshot do Edge para uma captura rápida com algumas marcas de caneta, em uma página que rola a janela inteira.
-- Use o OpenScreenShot quando uma página rola um painel interno, quando você precisa exportar em PDF, JPEG ou WebP, ou quando precisa de números de passo e ocultação sólida, como em [documentação de ajuda e tutoriais](/pt-br/use-cases/documentation/) ou [respostas de suporte](/pt-br/use-cases/customer-support/).
+- Use o One Frame quando uma página rola um painel interno, quando você precisa exportar em PDF, JPEG ou WebP, ou quando precisa de números de passo e ocultação sólida, como em [documentação de ajuda e tutoriais](/pt-br/use-cases/documentation/) ou [respostas de suporte](/pt-br/use-cases/customer-support/).
 - Use a captura do DevTools quando o seu administrador desativou a ferramenta Screenshot e você não pode instalar extensões.
 
-A [referência de exportação](/pt-br/docs/#export) cobre formatos de arquivo e escala. Para páginas que o OpenScreenShot não pode capturar, como as configurações do navegador, veja [suporte e limitações conhecidas](/pt-br/support/).
+A [referência de exportação](/pt-br/docs/#export) cobre formatos de arquivo e escala. Para páginas que o One Frame não pode capturar, como as configurações do navegador, veja [suporte e limitações conhecidas](/pt-br/support/).

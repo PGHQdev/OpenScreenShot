@@ -1,11 +1,11 @@
 ---
 title: 'Como fazer uma captura de página inteira no Chrome: DevTools ou extensão'
-description: Use o comando Capture full size screenshot do DevTools do Chrome, veja onde ele falha e compare com uma captura de página inteira no OpenScreenShot.
+description: Use o comando Capture full size screenshot do DevTools do Chrome, veja onde ele falha e compare com uma captura de página inteira no One Frame.
 order: 1
 published: 2026-10-09
 ---
 
-O Chrome pode fazer uma captura de página inteira sem extensão, mas só pelo DevTools. Abra o DevTools, abra o Command Menu, digite `screenshot` e execute **Capture full size screenshot** (capturar a página em tamanho completo). O Chrome salva a página inteira como um arquivo PNG. Os menus normais do Chrome não têm item de captura de tela: a ajuda do Google lista Share, Send to your devices e Create QR code (compartilhar, enviar para seus dispositivos e criar QR code) em **Cast, save, and share** (transmitir, salvar e compartilhar). Para uma captura que você pode marcar, exportar em PDF ou fazer em uma página que rola dentro de um painel, instale o OpenScreenShot e clique no ícone dele.
+O Chrome pode fazer uma captura de página inteira sem extensão, mas só pelo DevTools. Abra o DevTools, abra o Command Menu, digite `screenshot` e execute **Capture full size screenshot** (capturar a página em tamanho completo). O Chrome salva a página inteira como um arquivo PNG. Os menus normais do Chrome não têm item de captura de tela: a ajuda do Google lista Share, Send to your devices e Create QR code (compartilhar, enviar para seus dispositivos e criar QR code) em **Cast, save, and share** (transmitir, salvar e compartilhar). Para uma captura que você pode marcar, exportar em PDF ou fazer em uma página que rola dentro de um painel, instale o One Frame e clique no ícone dele.
 
 ## Método nativo
 
@@ -27,28 +27,28 @@ Não há um atalho único para a sequência inteira. O Google não documenta fer
 - **Carregamento lento.** Imagens e frames marcados com `loading="lazy"` só carregam quando você rola até perto deles. Role a página antes de executar o comando, ou partes da imagem podem ficar em branco.
 - **Contêineres de rolagem internos.** O Chromium calcula o tamanho da captura a partir da rolagem da própria página. Quando uma página rola um painel dentro de uma estrutura de altura fixa, por exemplo um aplicativo web ou um site de documentação com um painel de conteúdo que rola, a captura mostra só a altura de uma tela desse painel.
 
-## Com o OpenScreenShot
+## Com o One Frame
 
-O OpenScreenShot rola a página uma janela de cada vez, captura cada parte e costura as partes em uma única imagem. Ele captura os cabeçalhos fixos na primeira parte e os coloca uma vez no topo. Páginas que rolam um elemento interno em vez da janela também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
+O One Frame rola a página uma janela de cada vez, captura cada parte e costura as partes em uma única imagem. Ele captura os cabeçalhos fixos na primeira parte e os coloca uma vez no topo. Páginas que rolam um elemento interno em vez da janela também funcionam. Uma página com mais de 32.000 pixels de dispositivo de altura é salva em até seis imagens.
 
-1. Instale o [OpenScreenShot pela Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) e fixe o ícone dele na barra de ferramentas.
+1. Instale o [One Frame pela Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) e fixe o ícone dele na barra de ferramentas.
 2. Abra a página e clique no ícone, ou pressione `Ctrl+Shift+S` (`⌘⇧S` no macOS).
 3. Confira o resultado no editor, principalmente o topo, o fim e qualquer navegação fixa.
 4. Clique em **Salvar imagem** e escolha PNG, JPEG, WebP ou PDF. **Copiar** e **PDF**, ao lado, concluem com um clique.
 
 Se um menu abrir em vez de uma captura, selecione **Página inteira**. A configuração **Modo Express de um clique** controla isso. O [guia de captura de página inteira no Chrome](/pt-br/blog/full-page-screenshot-chrome/) mostra a extensão passo a passo, incluindo seções que faltam ou se repetem. A [referência de modos de captura](/pt-br/docs/#modes) e a [referência de exportação](/pt-br/docs/#export) listam todas as opções.
 
-## DevTools e OpenScreenShot lado a lado
+## DevTools e One Frame lado a lado
 
-- **Início:** o DevTools precisa de dois atalhos e de um comando digitado. O OpenScreenShot precisa de um clique ou de um atalho.
-- **Saída:** o DevTools salva um PNG. O OpenScreenShot exporta em PNG, JPEG, WebP ou PDF, ou copia a imagem.
-- **Edição:** o DevTools não tem nenhuma. O OpenScreenShot abre um editor com setas, texto, números de passo, desfoque e recorte.
-- **Instalação:** o DevTools já está no Chrome. O OpenScreenShot é uma extensão com licença MIT que processa as capturas localmente.
+- **Início:** o DevTools precisa de dois atalhos e de um comando digitado. O One Frame precisa de um clique ou de um atalho.
+- **Saída:** o DevTools salva um PNG. O One Frame exporta em PNG, JPEG, WebP ou PDF, ou copia a imagem.
+- **Edição:** o DevTools não tem nenhuma. O One Frame abre um editor com setas, texto, números de passo, desfoque e recorte.
+- **Instalação:** o DevTools já está no Chrome. O One Frame é uma extensão com licença MIT que processa as capturas localmente.
 
 ## Qual usar
 
 - Use o DevTools para um PNG avulso de uma página comum em um computador em que você não pode adicionar extensões.
-- Use o OpenScreenShot para páginas que rolam um painel interno, páginas com cabeçalhos fixos e capturas que você quer marcar antes de compartilhar, como em [relatórios de bugs](/pt-br/use-cases/bug-reports/) ou [revisão de design](/pt-br/use-cases/design-review/).
+- Use o One Frame para páginas que rolam um painel interno, páginas com cabeçalhos fixos e capturas que você quer marcar antes de compartilhar, como em [relatórios de bugs](/pt-br/use-cases/bug-reports/) ou [revisão de design](/pt-br/use-cases/design-review/).
 - Use qualquer um dos dois também no Microsoft Edge; o [guia do Edge](/pt-br/full-page-screenshot/edge/) cobre a ferramenta de captura do próprio Edge.
 
 Se uma captura falhar em uma página do navegador como `chrome://settings`, veja [suporte e limitações conhecidas](/pt-br/support/).

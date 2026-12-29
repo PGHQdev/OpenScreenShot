@@ -5,12 +5,12 @@ order: 1
 published: 2026-10-09
 ---
 
-Pour un rapport de bug, capturez seulement la partie de la page qui montre le problème, marquez ce qui ne va pas, et masquez toute donnée privée avant de coller l’image dans le ticket. Dans OpenScreenShot, utilisez **Zone sélectionnée** ou **Capturer un élément** pour la capture, les outils **Flèche** et **Numéro d’étape** pour les marques, et **Flou** avec le remplissage **Uni** pour le masquage. Indiquez l’URL, le navigateur et les étapes de reproduction dans le texte du ticket : la capture montre le contenu de la page sans la barre d’adresse.
+Pour un rapport de bug, capturez seulement la partie de la page qui montre le problème, marquez ce qui ne va pas, et masquez toute donnée privée avant de coller l’image dans le ticket. Dans One Frame, utilisez **Zone sélectionnée** ou **Capturer un élément** pour la capture, les outils **Flèche** et **Numéro d’étape** pour les marques, et **Flou** avec le remplissage **Uni** pour le masquage. Indiquez l’URL, le navigateur et les étapes de reproduction dans le texte du ticket : la capture montre le contenu de la page sans la barre d’adresse.
 
 ## Capturer et marquer un bug, étape par étape
 
 1. Ouvrez la page et amenez-la dans l’état défaillant. Fermez les bandeaux qui cachent le problème.
-2. Faites un clic droit sur la page, ouvrez le sous-menu **OpenScreenShot** et choisissez **Zone sélectionnée** ou **Capturer un élément**. Avec les paramètres par défaut, un clic sur l’icône de la barre d’outils capture plutôt la page entière.
+2. Faites un clic droit sur la page, ouvrez le sous-menu **One Frame** et choisissez **Zone sélectionnée** ou **Capturer un élément**. Avec les paramètres par défaut, un clic sur l’icône de la barre d’outils capture plutôt la page entière.
 3. Pour une zone, tracez un rectangle autour du problème, avec assez d’interface autour pour savoir où il se trouve. Appuyez sur `Enter` pour confirmer. Pour un élément, survolez la page jusqu’à ce que la carte, le tableau ou le formulaire voulu soit entouré, puis cliquez ou appuyez sur `Enter`.
 4. Dans l’**Éditeur**, ajoutez une **Flèche** (`A`) sur le détail défaillant. Ajoutez un **Numéro d’étape** (`S`) pour chaque action quand le bug demande plusieurs clics pour être reproduit.
 5. Sélectionnez **Flou** (`B`), choisissez **Uni** sous **Masquage**, et couvrez les jetons d’accès, les adresses e-mail, les noms de compte et les noms d’hôte internes.

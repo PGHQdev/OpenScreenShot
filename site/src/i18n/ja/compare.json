@@ -1,15 +1,15 @@
 {
   "meta": {
-    "title": "OpenScreenShot vs GoFullPage vs FullPage Capture",
+    "title": "One Frame vs GoFullPage vs FullPage Capture",
     "description": "ページ全体のスクリーンショット拡張機能 3 つを事実に基づいて比較。ストアでの公開状況、オープンソース、常時のサイト アクセス、ワンクリック キャプチャ、無料の注釈、PDF、タブの録画。"
   },
   "label": "比較",
   "heading": "ページ全体を撮影できるスクリーンショット拡張機能を比較",
-  "lead": "GoFullPage は 2026年8月に削除された後、Chrome ウェブストア に復帰し、現在は Firefox 版も提供されていますが、そのコードは 2018 年から非公開です。OpenScreenShot は、自分で監査できるオープンソースのページ全体のスクリーンショット ツールです。FullPage Capture は、インストール時にすべてのウェブサイトへのアクセスを求めるクローズドな拡張機能です。",
+  "lead": "GoFullPage は 2026年8月に削除された後、Chrome ウェブストア に復帰し、現在は Firefox 版も提供されていますが、そのコードは 2018 年から非公開です。One Frame は、自分で監査できるオープンソースのページ全体のスクリーンショット ツールです。FullPage Capture は、インストール時にすべてのウェブサイトへのアクセスを求めるクローズドな拡張機能です。",
   "asOf": "2026年10月9日時点の情報です。各ストアの掲載ページ、各拡張機能のマニフェスト、各開発元のサイトに基づいています。GoFullPage が 2018 年から非公開のフォークであることは、同社の FAQ によるものです。",
   "columns": {
     "feature": "",
-    "oss": "OpenScreenShot",
+    "oss": "One Frame",
     "fpc": "FullPage Capture",
     "gfp": "GoFullPage"
   },

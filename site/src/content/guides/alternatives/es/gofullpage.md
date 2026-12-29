@@ -1,17 +1,17 @@
 ---
 title: 'Alternativa a GoFullPage: anotación gratuita y código abierto'
-description: GoFullPage frente a OpenScreenShot. OpenScreenShot ofrece anotación, desenfoque, recorte y PDF dividido en páginas gratis, y su código es público.
+description: GoFullPage frente a One Frame. One Frame ofrece anotación, desenfoque, recorte y PDF dividido en páginas gratis, y su código es público.
 order: 1
 published: 2026-10-09
 ---
 
-Cámbiate a OpenScreenShot si capturas páginas completas y después necesitas recortar, desenfocar, marcar o dividir un PDF en páginas: GoFullPage incluye esas funciones en su plan Premium de pago, y OpenScreenShot las incluye gratis. OpenScreenShot también tiene licencia MIT, así que puedes leer el código que se ejecuta en tus páginas. Quédate con GoFullPage si solo capturas y guardas páginas completas como imágenes o PDF sin editarlas. Su versión gratuita ya lo hace sin límite de capturas, y sus preguntas frecuentes enlazan una versión para Microsoft Edge Add-ons. OpenScreenShot no tiene ficha en Edge Add-ons, pero Edge puede instalarlo desde la Chrome Web Store. OpenScreenShot captura solo páginas web en el navegador; no captura ventanas del escritorio ni la pantalla entera.
+Cámbiate a One Frame si capturas páginas completas y después necesitas recortar, desenfocar, marcar o dividir un PDF en páginas: GoFullPage incluye esas funciones en su plan Premium de pago, y One Frame las incluye gratis. One Frame también tiene licencia MIT, así que puedes leer el código que se ejecuta en tus páginas. Quédate con GoFullPage si solo capturas y guardas páginas completas como imágenes o PDF sin editarlas. Su versión gratuita ya lo hace sin límite de capturas, y sus preguntas frecuentes enlazan una versión para Microsoft Edge Add-ons. One Frame no tiene ficha en Edge Add-ons, pero Edge puede instalarlo desde la Chrome Web Store. One Frame captura solo páginas web en el navegador; no captura ventanas del escritorio ni la pantalla entera.
 
-OpenScreenShot es nuestro producto. Los datos sobre GoFullPage de esta página son del 9 de octubre de 2026 y proceden de su [ficha en la Chrome Web Store](https://chromewebstore.google.com/detail/fdpohaocaechififmbbbbbknoalclacl), sus [preguntas frecuentes](https://gofullpage.com/faq), su [página de Premium](https://gofullpage.com/premium) y su [página de complemento de Firefox](https://addons.mozilla.org/en-US/firefox/addon/gofullpage-screenshot/).
+One Frame es nuestro producto. Los datos sobre GoFullPage de esta página son del 9 de octubre de 2026 y proceden de su [ficha en la Chrome Web Store](https://chromewebstore.google.com/detail/fdpohaocaechififmbbbbbknoalclacl), sus [preguntas frecuentes](https://gofullpage.com/faq), su [página de Premium](https://gofullpage.com/premium) y su [página de complemento de Firefox](https://addons.mozilla.org/en-US/firefox/addon/gofullpage-screenshot/).
 
-## GoFullPage y OpenScreenShot frente a frente
+## GoFullPage y One Frame frente a frente
 
-|                             | GoFullPage                                                                   | OpenScreenShot                                                         |
+|                             | GoFullPage                                                                   | One Frame                                                              |
 | --------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | Precio                      | Gratis; Premium cuesta 12 $ al año (sin impuestos), con una prueba de 7 días | Gratis, sin plan de pago                                               |
 | Código abierto              | No. Una bifurcación privada, desde 2018, de un proyecto MIT                  | Sí, MIT                                                                |
@@ -27,9 +27,9 @@ La [comparativa completa](/es/compare/) añade FullPage Capture a la misma tabla
 
 ## Lo que conservas
 
-La costumbre principal no cambia. Con los ajustes por defecto, un clic en el icono de OpenScreenShot en la barra de herramientas inicia una captura de **Página completa**. Esto es el **Modo Express de un clic**. La extensión desplaza la página, une las partes en una imagen y abre el resultado en el **Editor**. Las cabeceras fijas aparecen una vez arriba, y las páginas que desplazan un elemento interno también funcionan.
+La costumbre principal no cambia. Con los ajustes por defecto, un clic en el icono de One Frame en la barra de herramientas inicia una captura de **Página completa**. Esto es el **Modo Express de un clic**. La extensión desplaza la página, une las partes en una imagen y abre el resultado en el **Editor**. Las cabeceras fijas aparecen una vez arriba, y las páginas que desplazan un elemento interno también funcionan.
 
-Ninguna de las dos extensiones pide acceso a sitios al instalarse. OpenScreenShot usa `activeTab`, así que solo puede leer la pestaña que capturas, en el momento en que inicias la captura. Ambas guardan archivos PNG, JPEG y PDF. Ambas funcionan en Chrome y Firefox.
+Ninguna de las dos extensiones pide acceso a sitios al instalarse. One Frame usa `activeTab`, así que solo puede leer la pestaña que capturas, en el momento en que inicias la captura. Ambas guardan archivos PNG, JPEG y PDF. Ambas funcionan en Chrome y Firefox.
 
 ## Lo que cambia
 
@@ -39,16 +39,16 @@ El diseño del PDF también es gratis. Haz clic en **Guardar imagen** para abrir
 
 También tienes más modos de captura: **Área visible**, **Región** y **Capturar elemento**, que captura una tarjeta, una tabla o un gráfico con sus límites exactos. En Chrome, **Grabar** captura una pestaña como vídeo MP4 o WebM con zoom en cada clic. La primera grabación pide el permiso opcional de captura de pestañas.
 
-OpenScreenShot no añade sello de fecha ni de URL. Usa la plantilla de nombre de **Ajustes** con `{date}` y `{domain}` para guardar esa información en el nombre del archivo.
+One Frame no añade sello de fecha ni de URL. Usa la plantilla de nombre de **Ajustes** con `{date}` y `{domain}` para guardar esa información en el nombre del archivo.
 
 ## Cómo cambiar
 
-1. Instala OpenScreenShot desde la [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) o desde [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
+1. Instala One Frame desde la [Chrome Web Store](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) o desde [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/).
 2. Fija el icono en la barra de herramientas. Si GoFullPage está fijado en el mismo sitio, desfíjalo para hacer clic en el icono correcto.
-3. Abre una página larga y haz clic en el icono de OpenScreenShot. Revisa la parte superior, la parte inferior y cualquier cabecera fija en el **Editor**.
+3. Abre una página larga y haz clic en el icono de One Frame. Revisa la parte superior, la parte inferior y cualquier cabecera fija en el **Editor**.
 4. Configura **Tras capturar** en **Ajustes**. **Editor** abre cada captura para anotarla. **Descargar** guarda un PNG en tu carpeta de descargas sin abrir ninguna pestaña, algo parecido a la costumbre de capturar y guardar. **Portapapeles** copia la imagen.
 5. Para marcar una imagen que guardaste con GoFullPage, suelta el archivo en el editor o pégala con `Ctrl+V` (`⌘V` en macOS).
 
-Si un atajo de teclado no inicia una captura de OpenScreenShot, abre `chrome://extensions/shortcuts` y comprueba si otra extensión usa las mismas teclas.
+Si un atajo de teclado no inicia una captura de One Frame, abre `chrome://extensions/shortcuts` y comprueba si otra extensión usa las mismas teclas.
 
 Para guardar copias de páginas con nombres de archivo con fecha, consulta [guardar una copia visual de una página web](/es/use-cases/archive-web-pages/). Si quieres un PDF con enlaces en los que se puede hacer clic, compara la [alternativa a FireShot](/es/alternatives/fireshot/) y la [alternativa a FullPage Capture](/es/alternatives/fullpage-capture/).

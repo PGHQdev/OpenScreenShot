@@ -1,8 +1,8 @@
 {
   "label": "Blog & Anleitungen",
   "index": {
-    "title": "Screenshot-Anleitungen für Nutzer und Entwickler — OpenScreenShot",
-    "description": "Lerne Ganzseiten-Aufnahme, PDF-Export und das Schwärzen von Screenshots, oder automatisiere PNG-Screenshots mit der CLI und dem MCP-Server von OpenScreenShot.",
+    "title": "Screenshot-Anleitungen für Nutzer und Entwickler — One Frame",
+    "description": "Lerne Ganzseiten-Aufnahme, PDF-Export und das Schwärzen von Screenshots, oder automatisiere PNG-Screenshots mit der CLI und dem MCP-Server von One Frame.",
     "heading": "Mach Screenshots nützlich.",
     "lead": "Nimm eine Seite auf, erkläre ein Problem oder automatisiere einen wiederholbaren Ablauf. Beginne mit der Aufgabe, die du erledigen musst."
   },

@@ -1,20 +1,20 @@
 ---
 title: 適用各平台的開放原始碼截圖工具
-description: 依執行環境介紹 OpenScreenShot、Screenity、ShareX、Flameshot、Playwright 等開放原始碼截圖工具。
+description: 依執行環境介紹 One Frame、Screenity、ShareX、Flameshot、Playwright 等開放原始碼截圖工具。
 audience: everyday
 order: 8
 published: 2026-10-09
 ---
 
-請依你要擷取的東西在哪裡，來選擇開放原始碼截圖工具。Windows 螢幕上的任何東西，請用 ShareX。Linux、macOS 或 Windows 桌面，請用 Flameshot。網頁請用瀏覽器工具，例如 OpenScreenShot 或 Firefox 內建的 Screenshots 工具；要從腳本擷取截圖，請用 shot-scraper、Playwright 或 Puppeteer。
+請依你要擷取的東西在哪裡，來選擇開放原始碼截圖工具。Windows 螢幕上的任何東西，請用 ShareX。Linux、macOS 或 Windows 桌面，請用 Flameshot。網頁請用瀏覽器工具，例如 One Frame 或 Firefox 內建的 Screenshots 工具；要從腳本擷取截圖，請用 shot-scraper、Playwright 或 Puppeteer。
 
-OpenScreenShot 是我們的產品。本頁會說明它不適合的情況，也不替這些工具排名。所有資訊截至 2026 年 10 月 9 日，來自各專案的儲存庫、商店頁面或官方網站，連結附在下方。
+One Frame 是我們的產品。本頁會說明它不適合的情況，也不替這些工具排名。所有資訊截至 2026 年 10 月 9 日，來自各專案的儲存庫、商店頁面或官方網站，連結附在下方。
 
 ## 各工具涵蓋的平台
 
 | 工具                | 執行環境                                                   | 擷取對象                                   | 授權             | 整頁             | 影片                     |
 | ------------------- | ---------------------------------------------------------- | ------------------------------------------ | ---------------- | ---------------- | ------------------------ |
-| OpenScreenShot      | Chrome、Firefox                                            | 分頁中的網頁                               | MIT              | 是               | 分頁錄影，僅限 Chrome 版 |
+| One Frame           | Chrome、Firefox                                            | 分頁中的網頁                               | MIT              | 是               | 分頁錄影，僅限 Chrome 版 |
 | Screenity           | Chrome，以及使用 Chrome 線上應用程式商店的 Chromium 瀏覽器 | 錄製分頁、區域、桌面、應用程式視窗或攝影機 | GPL-3.0          | 文件未提及       | 是                       |
 | ShareX              | Windows                                                    | 螢幕上的任何東西                           | GPL-3.0          | 捲動擷取         | 影片與 GIF               |
 | Flameshot           | Linux、macOS、Windows                                      | 螢幕區域                                   | GPL-3.0          | 否               | 文件未提及               |
@@ -25,13 +25,13 @@ OpenScreenShot 是我們的產品。本頁會說明它不適合的情況，也�
 
 這些工具都不能在 Android 或 iOS 上執行。瀏覽器擴充功能只看得到它所在分頁中的網頁。桌面應用程式看得到整個螢幕，但不知道網頁在哪裡結束。
 
-## 瀏覽器：OpenScreenShot
+## 瀏覽器：One Frame
 
-[OpenScreenShot](https://github.com/pghqdev/OpenScreenShot) 是採用 MIT 授權的 [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 和 [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) 擴充功能。它可以擷取整個網頁、可見範圍、選取區域或單一元素。接著它會開啟編輯器，提供箭頭、形狀、文字、步驟編號、模糊和裁切，並匯出 PNG、JPEG、WebP 或 PDF。擷取和編輯都在你的瀏覽器中執行，擴充功能不會上傳你的截圖或錄影。[說明文件](/zh-tw/docs/)涵蓋每一種模式。
+[One Frame](https://github.com/pghqdev/OpenScreenShot) 是採用 MIT 授權的 [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) 和 [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/) 擴充功能。它可以擷取整個網頁、可見範圍、選取區域或單一元素。接著它會開啟編輯器，提供箭頭、形狀、文字、步驟編號、模糊和裁切，並匯出 PNG、JPEG、WebP 或 PDF。擷取和編輯都在你的瀏覽器中執行，擴充功能不會上傳你的截圖或錄影。[說明文件](/zh-tw/docs/)涵蓋每一種模式。
 
 Chrome 版也能[錄製分頁](/zh-tw/docs/#record)，可選擇加入麥克風、分頁音訊和視訊鏡頭，並匯出 MP4 或 WebM。Firefox 版只能截圖。
 
-如果你需要的東西在瀏覽器分頁之外，OpenScreenShot 就不是合適的工具。它無法擷取桌面、其他應用程式或瀏覽器設定頁面，也不能錄製整個螢幕。
+如果你需要的東西在瀏覽器分頁之外，One Frame 就不是合適的工具。它無法擷取桌面、其他應用程式或瀏覽器設定頁面，也不能錄製整個螢幕。
 
 ## 瀏覽器錄影：Screenity
 
@@ -39,7 +39,7 @@ Chrome 版也能[錄製分頁](/zh-tw/docs/#record)，可選擇加入麥克風�
 
 它的授權是 [GPL-3.0](https://github.com/alyssaxuu/screenity/blob/master/LICENSE)。README 說，從 3.0.0 版起，Manifest V3 版本的授權改為 GPLv3。這個擴充功能免費，本機錄影不需要登入。[Screenity Pro](https://screenity.io/pro) 在 7 天試用後每月 $10 或每年 $120，加入編輯器、連結分享和位於歐盟伺服器的雲端代管，需要帳號。README 說有些程式碼路徑會連到 Screenity Pro，而且只在 Chrome 線上應用程式商店版本中啟用。
 
-Screenity 在安裝時要求存取所有網站。它的文件沒有描述整頁截圖。當你需要錄製桌面或其他應用程式時，請選它而不是 OpenScreenShot；請見 [Screenity 替代方案](/zh-tw/alternatives/screenity/)。
+Screenity 在安裝時要求存取所有網站。它的文件沒有描述整頁截圖。當你需要錄製桌面或其他應用程式時，請選它而不是 One Frame；請見 [Screenity 替代方案](/zh-tw/alternatives/screenity/)。
 
 ## Windows：ShareX
 
@@ -77,8 +77,8 @@ Firefox 是開放原始碼軟體，它的 Screenshots 工具不需要安裝。�
 
 - **Windows 螢幕上的任何東西，需要捲動擷取**：ShareX。
 - **Linux 或 macOS 上的螢幕區域**：Flameshot。
-- **完整網頁，需要標記和 PDF 匯出**：OpenScreenShot；如果只想快速擷取、不想安裝，可用 Firefox Screenshots。
+- **完整網頁，需要標記和 PDF 匯出**：One Frame；如果只想快速擷取、不想安裝，可用 Firefox Screenshots。
 - **錄製桌面或其他應用程式**：Screenity，或 Windows 上的 ShareX。
 - **從腳本或 CI 擷取截圖**：shot-scraper、Playwright 或 Puppeteer。
 
-如果工具不需要開放原始碼，[整頁擴充功能比較](/zh-tw/blog/full-page-screenshot-extensions/)還加入了 GoFullPage、FireShot 等工具。[比較頁面](/zh-tw/compare/)把 OpenScreenShot、GoFullPage 和 FullPage Capture 並排比較。
+如果工具不需要開放原始碼，[整頁擴充功能比較](/zh-tw/blog/full-page-screenshot-extensions/)還加入了 GoFullPage、FireShot 等工具。[比較頁面](/zh-tw/compare/)把 One Frame、GoFullPage 和 FullPage Capture 並排比較。

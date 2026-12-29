@@ -1,20 +1,20 @@
 ---
 title: Open-source screenshot tools for every platform
-description: 'Open-source screenshot tools by platform: OpenScreenShot and Screenity in the browser, ShareX and Flameshot on the desktop, shot-scraper for scripts.'
+description: 'Open-source screenshot tools by platform: One Frame and Screenity in the browser, ShareX and Flameshot on the desktop, shot-scraper for scripts.'
 audience: everyday
 order: 8
 published: 2026-10-09
 ---
 
-Pick an open-source screenshot tool by where the thing you capture lives. For anything on a Windows screen, use ShareX. For Linux, macOS, or Windows desktops, use Flameshot. For web pages, use a browser tool such as OpenScreenShot or the Screenshots tool built into Firefox, and for screenshots from a script, use shot-scraper, Playwright, or Puppeteer.
+Pick an open-source screenshot tool by where the thing you capture lives. For anything on a Windows screen, use ShareX. For Linux, macOS, or Windows desktops, use Flameshot. For web pages, use a browser tool such as One Frame or the Screenshots tool built into Firefox, and for screenshots from a script, use shot-scraper, Playwright, or Puppeteer.
 
-OpenScreenShot is our product. This page says where it does not fit, and it does not rank the tools. All facts are as of 9 October 2026 and come from each project’s repository, store listing, or official site, linked below.
+One Frame is our product. This page says where it does not fit, and it does not rank the tools. All facts are as of 9 October 2026 and come from each project’s repository, store listing, or official site, linked below.
 
 ## Which tool covers which platform
 
 | Tool                | Runs on                                                    | Captures                                                  | License         | Full page         | Video                            |
 | ------------------- | ---------------------------------------------------------- | --------------------------------------------------------- | --------------- | ----------------- | -------------------------------- |
-| OpenScreenShot      | Chrome, Firefox                                            | Web pages in a tab                                        | MIT             | Yes               | Tab recording, Chrome build only |
+| One Frame           | Chrome, Firefox                                            | Web pages in a tab                                        | MIT             | Yes               | Tab recording, Chrome build only |
 | Screenity           | Chrome and Chromium browsers that use the Chrome Web Store | Recordings of a tab, area, desktop, app window, or camera | GPL-3.0         | Not documented    | Yes                              |
 | ShareX              | Windows                                                    | Anything on screen                                        | GPL-3.0         | Scrolling capture | Video and GIF                    |
 | Flameshot           | Linux, macOS, Windows                                      | A screen area                                             | GPL-3.0         | No                | Not documented                   |
@@ -25,13 +25,13 @@ OpenScreenShot is our product. This page says where it does not fit, and it does
 
 None of these tools runs on Android or iOS. A browser extension sees only the web page in its tab. A desktop app sees the whole screen but does not know where a web page ends.
 
-## In the browser: OpenScreenShot
+## In the browser: One Frame
 
-[OpenScreenShot](https://github.com/pghqdev/OpenScreenShot) is an MIT-licensed extension for [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) and [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/). It captures a full page, the visible area, a selected region, or one element. It then opens an editor with arrows, shapes, text, step numbers, blur, and crop, and exports PNG, JPEG, WebP, or PDF. Capture and editing run in your browser, and the extension does not upload your screenshots or recordings. The [documentation](/docs/) covers each mode.
+[One Frame](https://github.com/pghqdev/OpenScreenShot) is an MIT-licensed extension for [Chrome](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) and [Firefox](https://addons.mozilla.org/firefox/addon/openscreenshot/). It captures a full page, the visible area, a selected region, or one element. It then opens an editor with arrows, shapes, text, step numbers, blur, and crop, and exports PNG, JPEG, WebP, or PDF. Capture and editing run in your browser, and the extension does not upload your screenshots or recordings. The [documentation](/docs/) covers each mode.
 
 The Chrome build also [records a tab](/docs/#record) with optional microphone, tab audio, and webcam, and exports MP4 or WebM. The Firefox build takes screenshots only.
 
-OpenScreenShot is the wrong tool when the thing you need is outside a browser tab. It cannot capture the desktop, another app, or a browser settings page, and it does not record the whole screen.
+One Frame is the wrong tool when the thing you need is outside a browser tab. It cannot capture the desktop, another app, or a browser settings page, and it does not record the whole screen.
 
 ## Browser recording: Screenity
 
@@ -39,7 +39,7 @@ OpenScreenShot is the wrong tool when the thing you need is outside a browser ta
 
 The license is [GPL-3.0](https://github.com/alyssaxuu/screenity/blob/master/LICENSE). The README says the license changed to GPLv3 for the Manifest V3 version, from version 3.0.0. The extension is free and needs no sign-in for local recordings. [Screenity Pro](https://screenity.io/pro) costs $10 a month or $120 a year after a 7-day trial and adds an editor, link sharing, and cloud hosting on EU servers, with an account. The README says some code paths connect to Screenity Pro, and that they are active only in the Chrome Web Store version.
 
-Screenity asks for access to all websites at install. Its docs do not describe full-page screenshots. Pick it over OpenScreenShot when you need to record the desktop or another app; see [Screenity alternatives](/alternatives/screenity/).
+Screenity asks for access to all websites at install. Its docs do not describe full-page screenshots. Pick it over One Frame when you need to record the desktop or another app; see [Screenity alternatives](/alternatives/screenity/).
 
 ## Windows: ShareX
 
@@ -77,8 +77,8 @@ Our own MIT-licensed `openscreenshot` package adds a command-line tool and an MC
 
 - **Anything on a Windows screen, with scrolling capture:** ShareX.
 - **A screen area on Linux or macOS:** Flameshot.
-- **A full web page with markup and PDF export:** OpenScreenShot, or Firefox Screenshots for a quick capture with no install.
+- **A full web page with markup and PDF export:** One Frame, or Firefox Screenshots for a quick capture with no install.
 - **A recording of the desktop or another app:** Screenity, or ShareX on Windows.
 - **Screenshots from a script or CI:** shot-scraper, Playwright, or Puppeteer.
 
-If the tool does not need to be open source, the [full-page extension comparison](/blog/full-page-screenshot-extensions/) adds GoFullPage, FireShot, and others. The [comparison page](/compare/) puts OpenScreenShot, GoFullPage, and FullPage Capture side by side.
+If the tool does not need to be open source, the [full-page extension comparison](/blog/full-page-screenshot-extensions/) adds GoFullPage, FireShot, and others. The [comparison page](/compare/) puts One Frame, GoFullPage, and FullPage Capture side by side.

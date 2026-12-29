@@ -1,15 +1,15 @@
 {
   "meta": {
-    "title": "OpenScreenShot, GoFullPage и FullPage Capture: сравнение",
+    "title": "One Frame, GoFullPage и FullPage Capture: сравнение",
     "description": "Сравнение по фактам трёх расширений для скриншотов всей страницы: магазины, открытый код, доступ к сайтам, съёмка в один клик, аннотации, PDF, запись вкладки."
   },
   "label": "Сравнение",
-  "heading": "OpenScreenShot, GoFullPage и FullPage Capture",
-  "lead": "GoFullPage вернулся в Chrome Web Store после удаления в августе 2026 года и теперь выходит и для Firefox, но его код закрыт с 2018 года. OpenScreenShot — расширение для скриншотов всей страницы с открытым кодом, который можно проверить. FullPage Capture — закрытое расширение, которое при установке запрашивает доступ ко всем сайтам.",
+  "heading": "One Frame, GoFullPage и FullPage Capture",
+  "lead": "GoFullPage вернулся в Chrome Web Store после удаления в августе 2026 года и теперь выходит и для Firefox, но его код закрыт с 2018 года. One Frame — расширение для скриншотов всей страницы с открытым кодом, который можно проверить. FullPage Capture — закрытое расширение, которое при установке запрашивает доступ ко всем сайтам.",
   "asOf": "Факты на 9 окт. 2026 г. по страницам в магазинах, манифестам расширений и сайтам разработчиков. О закрытом форке GoFullPage с 2018 года сказано в его собственном FAQ.",
   "columns": {
     "feature": "",
-    "oss": "OpenScreenShot",
+    "oss": "One Frame",
     "fpc": "FullPage Capture",
     "gfp": "GoFullPage"
   },

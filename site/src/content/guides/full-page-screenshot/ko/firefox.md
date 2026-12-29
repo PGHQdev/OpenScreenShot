@@ -1,11 +1,11 @@
 ---
 title: Firefox에서 전체 페이지 스크린샷 찍는 방법
-description: Firefox Screenshots 도구나 :screenshot 명령으로 전체 페이지 캡처, 크기 한도 확인, OpenScreenShot 부가 기능 사용법.
+description: Firefox Screenshots 도구나 :screenshot 명령으로 전체 페이지 캡처, 크기 한도 확인, One Frame 부가 기능 사용법.
 order: 3
 published: 2026-10-09
 ---
 
-Firefox에는 Screenshots 도구가 기본으로 있어요. `Ctrl+Shift+S`(macOS에서는 `Cmd+Shift+S`)를 누르고 **Save full page**(전체 페이지 저장)를 선택한 뒤, **Download**(다운로드)를 선택해 PNG를 저장하거나 **Copy**(복사)를 선택해 이미지를 클립보드에 넣으세요. Firefox용 OpenScreenShot 부가 기능은 화살표, 텍스트, 가리기를 위한 편집기를 더하고, PNG, JPEG, WebP, PDF로 내보내요.
+Firefox에는 Screenshots 도구가 기본으로 있어요. `Ctrl+Shift+S`(macOS에서는 `Cmd+Shift+S`)를 누르고 **Save full page**(전체 페이지 저장)를 선택한 뒤, **Download**(다운로드)를 선택해 PNG를 저장하거나 **Copy**(복사)를 선택해 이미지를 클립보드에 넣으세요. Firefox용 One Frame 부가 기능은 화살표, 텍스트, 가리기를 위한 편집기를 더하고, PNG, JPEG, WebP, PDF로 내보내요.
 
 ## 기본 제공 방법
 
@@ -29,22 +29,22 @@ Firefox DevTools에는 두 번째 방법이 있어요. 웹 콘솔을 열고 `:sc
 - **무한 스크롤.** 스크롤할수록 더 불러오는 피드에는 진짜 끝이 없어요. 캡처에는 시작하기 전에 불러온 내용만 담겨요.
 - **고정 헤더.** 공유하기 전에 이미지의 맨 위와 중간에서 헤더가 빠지거나, 반복되거나, 엉뚱한 위치에 있지 않은지 확인하세요.
 
-## OpenScreenShot으로 캡처하기
+## One Frame으로 캡처하기
 
-OpenScreenShot의 Firefox 버전은 스크린샷만 찍어요. 탭 녹화는 Chrome 버전에 있어요. 전체 페이지 모드는 페이지를 스크롤하면서 부분별로 캡처하고, 부분들을 하나의 이미지로 이어 붙이며, 고정 헤더는 맨 위에 한 번만 넣어요. 창 대신 내부 요소가 스크롤되는 페이지도 동작해요.
+One Frame의 Firefox 버전은 스크린샷만 찍어요. 탭 녹화는 Chrome 버전에 있어요. 전체 페이지 모드는 페이지를 스크롤하면서 부분별로 캡처하고, 부분들을 하나의 이미지로 이어 붙이며, 고정 헤더는 맨 위에 한 번만 넣어요. 창 대신 내부 요소가 스크롤되는 페이지도 동작해요.
 
-1. [Firefox Add-ons에서 OpenScreenShot](https://addons.mozilla.org/firefox/addon/openscreenshot/)을 설치하고 아이콘을 툴바에 고정하세요.
+1. [Firefox Add-ons에서 One Frame](https://addons.mozilla.org/firefox/addon/openscreenshot/)을 설치하고 아이콘을 툴바에 고정하세요.
 2. 페이지를 열고 지연 로딩되는 이미지가 불러와지도록 한 번 끝까지 스크롤한 뒤 맨 위로 돌아가세요.
-3. OpenScreenShot 아이콘을 클릭하고, 모드 메뉴가 열리면 **전체 페이지**를 고르세요.
+3. One Frame 아이콘을 클릭하고, 모드 메뉴가 열리면 **전체 페이지**를 고르세요.
 4. 편집기에서 결과를 확인하세요. 특히 맨 위, 맨 아래, 고정 내비게이션을 보세요.
 5. **이미지 저장**을 클릭하고 PNG, JPEG, WebP, PDF 중에서 고르거나, **복사**를 클릭하세요.
 
-Firefox는 자체 Screenshots 도구에 `Ctrl+Shift+S`를 쓰므로, OpenScreenShot을 쓰려면 툴바 아이콘을 클릭하세요. [캡처 모드 레퍼런스](/ko/docs/#modes)에서 각 모드를 설명하고, [내보내기 레퍼런스](/ko/docs/#export)에서 형식과 배율을 다뤄요.
+Firefox는 자체 Screenshots 도구에 `Ctrl+Shift+S`를 쓰므로, One Frame을 쓰려면 툴바 아이콘을 클릭하세요. [캡처 모드 레퍼런스](/ko/docs/#modes)에서 각 모드를 설명하고, [내보내기 레퍼런스](/ko/docs/#export)에서 형식과 배율을 다뤄요.
 
 ## 무엇을 쓸까
 
 - 창 전체가 스크롤되고 크기 한도 안에 들어가는 페이지의 PNG를 빠르게 찍으려면 Firefox Screenshots를 쓰세요.
 - 이미 웹 콘솔에서 작업 중이라면 `:screenshot --fullpage` 명령을 쓰세요.
-- 내부 패널이 스크롤되는 페이지, 표시를 하거나 PDF로 저장하고 싶은 캡처에는 OpenScreenShot을 쓰세요. [버그 리포트](/ko/use-cases/bug-reports/)나 [페이지 사본 저장](/ko/use-cases/archive-web-pages/)이 그런 경우예요.
+- 내부 패널이 스크롤되는 페이지, 표시를 하거나 PDF로 저장하고 싶은 캡처에는 One Frame을 쓰세요. [버그 리포트](/ko/use-cases/bug-reports/)나 [페이지 사본 저장](/ko/use-cases/archive-web-pages/)이 그런 경우예요.
 
-[Chrome 가이드](/ko/full-page-screenshot/chrome/)와 [Edge 가이드](/ko/full-page-screenshot/edge/)에서 Chromium 브라우저에서의 같은 작업을 다뤄요. Chromium 브라우저에서는 OpenScreenShot으로 탭도 녹화할 수 있어요. Firefox 설정처럼 확장 프로그램을 막는 페이지는 [지원 및 알려진 제한 사항](/ko/support/)을 참고하세요.
+[Chrome 가이드](/ko/full-page-screenshot/chrome/)와 [Edge 가이드](/ko/full-page-screenshot/edge/)에서 Chromium 브라우저에서의 같은 작업을 다뤄요. Chromium 브라우저에서는 One Frame으로 탭도 녹화할 수 있어요. Firefox 설정처럼 확장 프로그램을 막는 페이지는 [지원 및 알려진 제한 사항](/ko/support/)을 참고하세요.

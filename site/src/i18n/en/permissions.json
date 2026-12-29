@@ -18,7 +18,7 @@
     },
     {
       "name": "contextMenus",
-      "why": "Add one OpenScreenShot submenu to the page right-click menu, as a second way to start a capture. The extension reads only which menu item you clicked."
+      "why": "Add one One Frame submenu to the page right-click menu, as a second way to start a capture. The extension reads only which menu item you clicked."
     },
     {
       "name": "clipboardWrite",

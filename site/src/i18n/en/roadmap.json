@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Roadmap — OpenScreenShot",
-    "description": "OpenScreenShot roadmap — planned features and ideas for the open-source Chrome / Firefox screenshot extension. Everything stays 100% local: no servers, no accounts."
+    "title": "Roadmap — One Frame",
+    "description": "One Frame roadmap — planned features and ideas for the open-source Chrome / Firefox screenshot extension. Everything stays 100% local: no servers, no accounts."
   },
   "doc": {
     "label": "Shipped and exploring",
@@ -129,7 +129,7 @@
         {
           "name": "Capturing desktop windows or the whole screen",
           "status": "out",
-          "note": "It needs the <code>desktopCapture</code> permission, which adds a “capture content of your screen” install warning and a Chrome picker on every shot. OpenScreenShot ships with empty <code>host_permissions</code>, and keeping it that way is worth more than the feature."
+          "note": "It needs the <code>desktopCapture</code> permission, which adds a “capture content of your screen” install warning and a Chrome picker on every shot. One Frame ships with empty <code>host_permissions</code>, and keeping it that way is worth more than the feature."
         }
       ]
     }

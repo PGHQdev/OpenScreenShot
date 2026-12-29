@@ -1,11 +1,11 @@
 ---
 title: 如何在 Firefox 中擷取整頁截圖
-description: 用 Firefox 內建的 Screenshots 工具或 :screenshot 指令擷取整個網頁，了解尺寸上限，並使用 OpenScreenShot 附加元件。
+description: 用 Firefox 內建的 Screenshots 工具或 :screenshot 指令擷取整個網頁，了解尺寸上限，並使用 One Frame 附加元件。
 order: 3
 published: 2026-10-09
 ---
 
-Firefox 有內建的 Screenshots 工具。按 `Ctrl+Shift+S`（macOS 上是 `Cmd+Shift+S`），選取 **Save full page**（儲存整頁），然後選取 **Download** 儲存 PNG，或選取 **Copy** 把圖片放到剪貼簿。Firefox 版的 OpenScreenShot 附加元件提供可加箭頭、文字和遮蔽的編輯器，並能匯出為 PNG、JPEG、WebP 或 PDF。
+Firefox 有內建的 Screenshots 工具。按 `Ctrl+Shift+S`（macOS 上是 `Cmd+Shift+S`），選取 **Save full page**（儲存整頁），然後選取 **Download** 儲存 PNG，或選取 **Copy** 把圖片放到剪貼簿。Firefox 版的 One Frame 附加元件提供可加箭頭、文字和遮蔽的編輯器，並能匯出為 PNG、JPEG、WebP 或 PDF。
 
 ## 內建方法
 
@@ -29,22 +29,22 @@ Firefox DevTools 還有第二種方法。開啟 Web Console（網頁主控台）
 - **無限捲動。** 捲動時會載入更多內容的動態沒有真正的底部。擷取只包含開始前已載入的內容。
 - **黏性頁首。** 分享前，請檢查圖片的頂端和中間，看看頁首是否遺漏、重複或位置錯誤。
 
-## 使用 OpenScreenShot
+## 使用 One Frame
 
-Firefox 版的 OpenScreenShot 只能擷取截圖。分頁錄影功能在 Chrome 版中。它的整頁模式會捲動網頁，分段擷取，再把各部分拼接成一張圖片，固定式頁首只在頂端放置一次。捲動的是內部元素而非視窗的網頁也可以。
+Firefox 版的 One Frame 只能擷取截圖。分頁錄影功能在 Chrome 版中。它的整頁模式會捲動網頁，分段擷取，再把各部分拼接成一張圖片，固定式頁首只在頂端放置一次。捲動的是內部元素而非視窗的網頁也可以。
 
-1. [從 Firefox Add-ons 安裝 OpenScreenShot](https://addons.mozilla.org/firefox/addon/openscreenshot/)，並把它的圖示固定到工具列。
+1. [從 Firefox Add-ons 安裝 One Frame](https://addons.mozilla.org/firefox/addon/openscreenshot/)，並把它的圖示固定到工具列。
 2. 開啟網頁並完整捲動一次，讓延遲載入的圖片載入，再回到頂端。
-3. 點 OpenScreenShot 圖示；如果開啟了模式選單，請選擇**整個網頁**。
+3. 點 One Frame 圖示；如果開啟了模式選單，請選擇**整個網頁**。
 4. 在編輯器中檢查結果，特別是頂端、底部和任何黏性導覽列。
 5. 點**儲存圖片**，然後選擇 PNG、JPEG、WebP 或 PDF，或點**複製**。
 
-Firefox 把 `Ctrl+Shift+S` 用於它自己的 Screenshots 工具，所以要使用 OpenScreenShot 時，請點工具列圖示。[擷取模式參考](/zh-tw/docs/#modes)說明各個模式，[匯出參考](/zh-tw/docs/#export)說明格式和縮放比例。
+Firefox 把 `Ctrl+Shift+S` 用於它自己的 Screenshots 工具，所以要使用 One Frame 時，請點工具列圖示。[擷取模式參考](/zh-tw/docs/#modes)說明各個模式，[匯出參考](/zh-tw/docs/#export)說明格式和縮放比例。
 
 ## 該用哪一個
 
 - 要為捲動整個視窗且不超過尺寸上限的網頁快速擷取 PNG，請使用 Firefox Screenshots。
 - 已經在使用 Web Console 時，請使用 `:screenshot --fullpage` 指令。
-- 對於捲動內部面板的網頁，以及要加註解或儲存為 PDF 的擷取，請使用 OpenScreenShot，例如[錯誤回報](/zh-tw/use-cases/bug-reports/)或[儲存網頁副本](/zh-tw/use-cases/archive-web-pages/)。
+- 對於捲動內部面板的網頁，以及要加註解或儲存為 PDF 的擷取，請使用 One Frame，例如[錯誤回報](/zh-tw/use-cases/bug-reports/)或[儲存網頁副本](/zh-tw/use-cases/archive-web-pages/)。
 
-[Chrome 指南](/zh-tw/full-page-screenshot/chrome/)和 [Edge 指南](/zh-tw/full-page-screenshot/edge/)說明在 Chromium 瀏覽器中完成同樣的工作，OpenScreenShot 在這些瀏覽器中還能錄製分頁。對於封鎖擴充功能的網頁（例如 Firefox 設定），請參閱[支援與已知限制](/zh-tw/support/)。
+[Chrome 指南](/zh-tw/full-page-screenshot/chrome/)和 [Edge 指南](/zh-tw/full-page-screenshot/edge/)說明在 Chromium 瀏覽器中完成同樣的工作，One Frame 在這些瀏覽器中還能錄製分頁。對於封鎖擴充功能的網頁（例如 Firefox 設定），請參閱[支援與已知限制](/zh-tw/support/)。

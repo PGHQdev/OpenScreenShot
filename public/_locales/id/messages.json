@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "Screenshot Halaman Penuh & Perekam Layar - OpenScreenShot",
+    "message": "Screenshot Halaman Penuh & Perekam Layar - One Frame",
     "description": "Extension name shown in Chrome UI."
   },
   "extNameFirefox": {
-    "message": "Screenshot Halaman Penuh - OpenScreenShot",
+    "message": "Screenshot Halaman Penuh - One Frame",
     "description": "Extension name in the Firefox build, which takes screenshots only and has no recorder."
   },
   "extDesc": {
@@ -116,11 +116,11 @@
     "description": "One-time editor note after the update that made a toolbar click capture the full page."
   },
   "setupPinTitle": {
-    "message": "Sematkan OpenScreenShot",
+    "message": "Sematkan One Frame",
     "description": "Popup: nudge to pin the extension, shown while it is not on the toolbar."
   },
   "setupPinSub": {
-    "message": "Klik 🧩 di atas, lalu 📌 di samping OpenScreenShot.",
+    "message": "Klik 🧩 di atas, lalu 📌 di samping One Frame.",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
   "editorCopyIdle": {

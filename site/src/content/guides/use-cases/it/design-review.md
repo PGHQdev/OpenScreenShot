@@ -5,13 +5,13 @@ order: 2
 published: 2026-10-09
 ---
 
-Per una revisione del design, cattura l’intera pagina con **Pagina intera**, segna i punti su cui vuoi un parere e condividi un PDF che i revisori possono leggere pagina per pagina. In OpenScreenShot, **Spotlight** scurisce tutto ciò che è fuori dall’area in discussione, e **Testo** e **Freccia** aggiungono note. Usa **Cattura elemento** quando la revisione riguarda un solo componente, come una scheda, un grafico o una tabella.
+Per una revisione del design, cattura l’intera pagina con **Pagina intera**, segna i punti su cui vuoi un parere e condividi un PDF che i revisori possono leggere pagina per pagina. In One Frame, **Spotlight** scurisce tutto ciò che è fuori dall’area in discussione, e **Testo** e **Freccia** aggiungono note. Usa **Cattura elemento** quando la revisione riguarda un solo componente, come una scheda, un grafico o una tabella.
 
 ## Prepara una pagina per la revisione passo per passo
 
 1. Apri la pagina alla larghezza di finestra che vuoi revisionare. La cattura mostra il layout alla larghezza corrente, quindi ridimensiona prima la finestra per revisionare un altro breakpoint.
 2. Scorri la pagina una volta, così si caricano le immagini con caricamento differito, poi torna in cima. Chiudi i banner dei cookie e i widget di chat che non fanno parte della revisione.
-3. Clicca l’icona di OpenScreenShot. Con le impostazioni predefinite, questo avvia una cattura **Pagina intera**. Lascia la scheda dove si trova finché non si apre l’editor.
+3. Clicca l’icona di One Frame. Con le impostazioni predefinite, questo avvia una cattura **Pagina intera**. Lascia la scheda dove si trova finché non si apre l’editor.
 4. Controlla la prima e l’ultima sezione, l’intestazione e ogni area in movimento, come un carosello.
 5. Seleziona **Spotlight** (`O`) e trascina su ogni area che vuoi far guardare ai revisori. Più ritagli si uniscono in un unico livello scurito.
 6. Aggiungi una nota di **Testo** (`T`) accanto a ogni area, e una **Freccia** (`A`) dove una nota deve indicare un piccolo dettaglio.
@@ -19,7 +19,7 @@ Per una revisione del design, cattura l’intera pagina con **Pagina intera**, s
 
 ## Cattura un singolo componente
 
-Fai clic con il tasto destro sulla pagina, apri il sottomenu **OpenScreenShot** e scegli **Cattura elemento**. Passa il puntatore sul componente finché non è evidenziato, poi clicca o premi `Enter` per catturarne i limiti. Premi `↑` per selezionare l’elemento padre, per esempio la sezione che contiene una scheda, e `←` o `→` per passare a un elemento vicino.
+Fai clic con il tasto destro sulla pagina, apri il sottomenu **One Frame** e scegli **Cattura elemento**. Passa il puntatore sul componente finché non è evidenziato, poi clicca o premi `Enter` per catturarne i limiti. Premi `↑` per selezionare l’elemento padre, per esempio la sezione che contiene una scheda, e `←` o `→` per passare a un elemento vicino.
 
 Una cattura di elemento produce un’immagine aderente senza ritaglio manuale, utile per confrontare due versioni dello stesso componente. Se l’elemento non è completamente visibile sullo schermo, il selettore propone invece una cattura a pagina intera.
 

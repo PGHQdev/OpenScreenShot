@@ -1,11 +1,11 @@
 ---
 title: Firefox でページ全体のスクリーンショットを撮る方法
-description: 'Firefox 標準のスクリーンショット ツールか :screenshot コマンドでページ全体を撮り、サイズ上限を確認し、OpenScreenShot アドオンを使います。'
+description: 'Firefox 標準のスクリーンショット ツールか :screenshot コマンドでページ全体を撮り、サイズ上限を確認し、One Frame アドオンを使います。'
 order: 3
 published: 2026-10-09
 ---
 
-Firefox にはスクリーンショット ツールが標準で入っています。`Ctrl+Shift+S`（macOS では `Cmd+Shift+S`）を押して **Save full page**（ページ全体を保存）を選び、**Download**（ダウンロード）で PNG を保存するか、**Copy**（コピー）で画像をクリップボードに入れます。Firefox 用の OpenScreenShot アドオンは、矢印、テキスト、マスク処理のためのエディタを追加し、PNG、JPEG、WebP、PDF で書き出します。
+Firefox にはスクリーンショット ツールが標準で入っています。`Ctrl+Shift+S`（macOS では `Cmd+Shift+S`）を押して **Save full page**（ページ全体を保存）を選び、**Download**（ダウンロード）で PNG を保存するか、**Copy**（コピー）で画像をクリップボードに入れます。Firefox 用の One Frame アドオンは、矢印、テキスト、マスク処理のためのエディタを追加し、PNG、JPEG、WebP、PDF で書き出します。
 
 ## 標準機能による方法
 
@@ -29,22 +29,22 @@ Firefox の DevTools には 2 つ目の方法があります。Web コンソー�
 - **無限スクロール。** スクロールに合わせて続きを読み込むフィードには、本当の末尾がありません。キャプチャに入るのは、開始前に読み込まれた分だけです。
 - **固定ヘッダー。** 共有する前に、画像の先頭と途中で、ヘッダーが欠けていないか、繰り返されていないか、ずれていないかを確認してください。
 
-## OpenScreenShot を使う場合
+## One Frame を使う場合
 
-Firefox 版の OpenScreenShot はスクリーンショットだけに対応しています。タブの録画は Chrome 版にあります。ページ全体のモードはページをスクロールし、部分ごとにキャプチャして 1 枚の画像につなぎ合わせ、固定ヘッダーを最上部に 1 回だけ配置します。ウィンドウの代わりに内側の要素がスクロールするページにも対応しています。
+Firefox 版の One Frame はスクリーンショットだけに対応しています。タブの録画は Chrome 版にあります。ページ全体のモードはページをスクロールし、部分ごとにキャプチャして 1 枚の画像につなぎ合わせ、固定ヘッダーを最上部に 1 回だけ配置します。ウィンドウの代わりに内側の要素がスクロールするページにも対応しています。
 
-1. [Firefox Add-ons から OpenScreenShot](https://addons.mozilla.org/firefox/addon/openscreenshot/) をインストールし、アイコンをツールバーに固定します。
+1. [Firefox Add-ons から One Frame](https://addons.mozilla.org/firefox/addon/openscreenshot/) をインストールし、アイコンをツールバーに固定します。
 2. ページを開き、遅延読み込みの画像が読み込まれるように一度最後までスクロールしてから、先頭に戻ります。
-3. OpenScreenShot のアイコンをクリックし、モードのメニューが開いた場合は**ページ全体**を選びます。
+3. One Frame のアイコンをクリックし、モードのメニューが開いた場合は**ページ全体**を選びます。
 4. エディタで結果を確認します。特に先頭、末尾、固定されたナビゲーションを確認してください。
 5. **画像を保存**をクリックして PNG、JPEG、WebP、PDF のいずれかを選ぶか、**コピー**をクリックします。
 
-Firefox は `Ctrl+Shift+S` を自身のスクリーンショット ツールに使っているため、OpenScreenShot を使うときはツールバーのアイコンをクリックしてください。各モードは[キャプチャ モードのリファレンス](/ja/docs/#modes)で、形式と倍率は[書き出しのリファレンス](/ja/docs/#export)で説明しています。
+Firefox は `Ctrl+Shift+S` を自身のスクリーンショット ツールに使っているため、One Frame を使うときはツールバーのアイコンをクリックしてください。各モードは[キャプチャ モードのリファレンス](/ja/docs/#modes)で、形式と倍率は[書き出しのリファレンス](/ja/docs/#export)で説明しています。
 
 ## どちらを使うか
 
 - ウィンドウ全体がスクロールし、サイズの上限に収まるページを手早く PNG にするには、Firefox のスクリーンショット ツールを使います。
 - すでに Web コンソールで作業している場合は、`:screenshot --fullpage` コマンドを使います。
-- 内側のパネルがスクロールするページや、注釈を付けたい、または PDF で保存したいキャプチャには OpenScreenShot を使います。たとえば[バグ報告](/ja/use-cases/bug-reports/)や[ページのコピーの保存](/ja/use-cases/archive-web-pages/)です。
+- 内側のパネルがスクロールするページや、注釈を付けたい、または PDF で保存したいキャプチャには One Frame を使います。たとえば[バグ報告](/ja/use-cases/bug-reports/)や[ページのコピーの保存](/ja/use-cases/archive-web-pages/)です。
 
-[Chrome のガイド](/ja/full-page-screenshot/chrome/)と [Edge のガイド](/ja/full-page-screenshot/edge/)では、Chromium ブラウザで同じ作業を行う方法を説明しています。Chromium ブラウザでは OpenScreenShot でタブを録画することもできます。Firefox の設定など、拡張機能をブロックするページについては、[サポートと既知の制限事項](/ja/support/)を参照してください。
+[Chrome のガイド](/ja/full-page-screenshot/chrome/)と [Edge のガイド](/ja/full-page-screenshot/edge/)では、Chromium ブラウザで同じ作業を行う方法を説明しています。Chromium ブラウザでは One Frame でタブを録画することもできます。Firefox の設定など、拡張機能をブロックするページについては、[サポートと既知の制限事項](/ja/support/)を参照してください。

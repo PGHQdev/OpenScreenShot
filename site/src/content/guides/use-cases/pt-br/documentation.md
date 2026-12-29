@@ -5,7 +5,7 @@ order: 3
 published: 2026-10-09
 ---
 
-Para documentação de ajuda e tutoriais, capture cada tela da mesma forma, numere as ações e exporte todas as imagens na mesma largura. No OpenScreenShot, defina uma largura exata em pixels em **Escala** no diálogo **Exportar**, adicione selos de **Número do passo** para cada ação e use **Spotlight** para mostrar ao leitor o controle certo. Um modelo de nome de arquivo como `Docs/{title}` salva cada imagem em uma pasta dentro de Downloads.
+Para documentação de ajuda e tutoriais, capture cada tela da mesma forma, numere as ações e exporte todas as imagens na mesma largura. No One Frame, defina uma largura exata em pixels em **Escala** no diálogo **Exportar**, adicione selos de **Número do passo** para cada ação e use **Spotlight** para mostrar ao leitor o controle certo. Um modelo de nome de arquivo como `Docs/{title}` salva cada imagem em uma pasta dentro de Downloads.
 
 ## Fazer uma captura para um tutorial passo a passo
 

@@ -1,11 +1,11 @@
 ---
 title: Comment faire une capture d’écran pleine page dans Firefox
-description: Capturez une page entière avec l’outil Screenshots intégré de Firefox ou la commande :screenshot, vérifiez les limites, et utilisez le module OpenScreenShot.
+description: Capturez une page entière avec l’outil Screenshots intégré de Firefox ou la commande :screenshot, vérifiez les limites, et utilisez le module One Frame.
 order: 3
 published: 2026-10-09
 ---
 
-Firefox a un outil Screenshots intégré. Appuyez sur `Ctrl+Shift+S` (`Cmd+Shift+S` sur macOS), sélectionnez **Save full page** (Enregistrer la page complète), puis **Download** (Télécharger) pour enregistrer un PNG, ou **Copy** (Copier) pour placer l’image dans le presse-papiers. Le module OpenScreenShot pour Firefox ajoute un éditeur pour les flèches, le texte et le masquage, et exporte en PNG, JPEG, WebP ou PDF.
+Firefox a un outil Screenshots intégré. Appuyez sur `Ctrl+Shift+S` (`Cmd+Shift+S` sur macOS), sélectionnez **Save full page** (Enregistrer la page complète), puis **Download** (Télécharger) pour enregistrer un PNG, ou **Copy** (Copier) pour placer l’image dans le presse-papiers. Le module One Frame pour Firefox ajoute un éditeur pour les flèches, le texte et le masquage, et exporte en PNG, JPEG, WebP ou PDF.
 
 ## Méthode intégrée
 
@@ -29,22 +29,22 @@ Les DevTools de Firefox offrent une deuxième méthode. Ouvrez la Console web et
 - **Défilement infini.** Un flux qui charge plus de contenu pendant le défilement n’a pas de vrai bas de page. La capture contient seulement ce qui était chargé avant de commencer.
 - **En-têtes collants.** Avant de partager l’image, vérifiez en haut et au milieu qu’aucun en-tête n’est manquant, répété ou mal placé.
 
-## Avec OpenScreenShot
+## Avec One Frame
 
-La version Firefox d’OpenScreenShot prend seulement des captures d’écran. L’enregistrement d’onglet est dans la version Chrome. Son mode pleine page fait défiler la page, la capture en plusieurs parties et assemble les parties en une seule image, avec les en-têtes fixes placés une seule fois en haut. Les pages qui font défiler un élément interne plutôt que la fenêtre fonctionnent aussi.
+La version Firefox d’One Frame prend seulement des captures d’écran. L’enregistrement d’onglet est dans la version Chrome. Son mode pleine page fait défiler la page, la capture en plusieurs parties et assemble les parties en une seule image, avec les en-têtes fixes placés une seule fois en haut. Les pages qui font défiler un élément interne plutôt que la fenêtre fonctionnent aussi.
 
-1. Installez [OpenScreenShot depuis Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) et épinglez son icône dans la barre d’outils.
+1. Installez [One Frame depuis Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) et épinglez son icône dans la barre d’outils.
 2. Ouvrez la page et faites-la défiler une fois pour charger les images en chargement différé, puis revenez en haut.
-3. Cliquez sur l’icône OpenScreenShot et choisissez **Page entière** si le menu des modes s’ouvre.
+3. Cliquez sur l’icône One Frame et choisissez **Page entière** si le menu des modes s’ouvre.
 4. Vérifiez le résultat dans l’éditeur, en particulier le haut, le bas et toute navigation collante.
 5. Cliquez sur **Enregistrer l’image** et choisissez PNG, JPEG, WebP ou PDF, ou cliquez sur **Copier**.
 
-Firefox utilise `Ctrl+Shift+S` pour son propre outil Screenshots : cliquez donc sur l’icône de la barre d’outils quand vous voulez OpenScreenShot. La [référence des modes de capture](/fr/docs/#modes) décrit chaque mode, et la [référence d’export](/fr/docs/#export) décrit les formats et l’échelle.
+Firefox utilise `Ctrl+Shift+S` pour son propre outil Screenshots : cliquez donc sur l’icône de la barre d’outils quand vous voulez One Frame. La [référence des modes de capture](/fr/docs/#modes) décrit chaque mode, et la [référence d’export](/fr/docs/#export) décrit les formats et l’échelle.
 
 ## Quelle méthode choisir
 
 - Utilisez Firefox Screenshots pour un PNG rapide d’une page qui fait défiler toute la fenêtre et qui respecte la limite de taille.
 - Utilisez la commande `:screenshot --fullpage` quand vous travaillez déjà dans la Console web.
-- Utilisez OpenScreenShot pour les pages qui font défiler un panneau interne, et pour les captures à annoter ou à enregistrer en PDF, comme pour les [rapports de bug](/fr/use-cases/bug-reports/) ou une [copie enregistrée d’une page](/fr/use-cases/archive-web-pages/).
+- Utilisez One Frame pour les pages qui font défiler un panneau interne, et pour les captures à annoter ou à enregistrer en PDF, comme pour les [rapports de bug](/fr/use-cases/bug-reports/) ou une [copie enregistrée d’une page](/fr/use-cases/archive-web-pages/).
 
-Le [guide Chrome](/fr/full-page-screenshot/chrome/) et le [guide Edge](/fr/full-page-screenshot/edge/) traitent de la même tâche dans les navigateurs Chromium, où OpenScreenShot peut aussi enregistrer des onglets. Pour les pages qui bloquent les extensions, comme les paramètres de Firefox, consultez [support et limites connues](/fr/support/).
+Le [guide Chrome](/fr/full-page-screenshot/chrome/) et le [guide Edge](/fr/full-page-screenshot/edge/) traitent de la même tâche dans les navigateurs Chromium, où One Frame peut aussi enregistrer des onglets. Pour les pages qui bloquent les extensions, comme les paramètres de Firefox, consultez [support et limites connues](/fr/support/).

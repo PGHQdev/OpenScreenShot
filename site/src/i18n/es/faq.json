@@ -7,7 +7,7 @@
     },
     {
       "q": "¿Funciona en páginas chrome:// y de extensiones?",
-      "a": "<p>No. La configuración del navegador, las páginas de extensiones y las tiendas de los navegadores tienen restricciones. OpenScreenShot muestra un error cuando una página no se puede capturar. Úsalo en páginas web normales.</p>",
+      "a": "<p>No. La configuración del navegador, las páginas de extensiones y las tiendas de los navegadores tienen restricciones. One Frame muestra un error cuando una página no se puede capturar. Úsalo en páginas web normales.</p>",
       "home": true
     },
     {

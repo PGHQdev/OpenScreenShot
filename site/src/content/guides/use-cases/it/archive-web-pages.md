@@ -5,13 +5,13 @@ order: 5
 published: 2026-10-09
 ---
 
-Per conservare una copia visiva di una pagina web, catturala con **Pagina intera** e salvala come PNG o PDF con la data e il sito nel nome del file. OpenScreenShot scorre la pagina, unisce le parti in un’unica immagine e salva il file sul tuo computer. Uno screenshot registra come appariva la pagina sul tuo schermo; non prova che la pagina fosse autentica o non modificata.
+Per conservare una copia visiva di una pagina web, catturala con **Pagina intera** e salvala come PNG o PDF con la data e il sito nel nome del file. One Frame scorre la pagina, unisce le parti in un’unica immagine e salva il file sul tuo computer. Uno screenshot registra come appariva la pagina sul tuo schermo; non prova che la pagina fosse autentica o non modificata.
 
 ## Salva una copia di una pagina passo per passo
 
 1. Apri le **Impostazioni** dal popup o dal menu del tasto destro dell’icona nella barra degli strumenti. Imposta **Modello nome file** su uno schema con `{date}` e `{domain}`, per esempio `Archive/{domain}/{date}_{title}`.
 2. Apri la pagina. Scorrila una volta, così si caricano le immagini e i commenti con caricamento differito, poi torna in cima.
-3. Clicca l’icona di OpenScreenShot. Con le impostazioni predefinite, questo avvia una cattura **Pagina intera** e apre il risultato nell’**Editor**.
+3. Clicca l’icona di One Frame. Con le impostazioni predefinite, questo avvia una cattura **Pagina intera** e apre il risultato nell’**Editor**.
 4. Controlla la parte iniziale, la parte finale e ogni sezione che si carica durante lo scorrimento.
 5. Clicca **Salva immagine**. Nella finestra **Esporta**, scegli **PNG** o **PDF**, controlla il nome del file e clicca **Esporta**.
 
@@ -49,6 +49,6 @@ Una cattura a pagina intera perde anche i contenuti che la pagina non ha mai mos
 
 ## Dove sono conservate le copie
 
-OpenScreenShot elabora le catture nel browser e le conserva nello spazio di archiviazione locale del tuo dispositivo. Non le carica su un server. I file esportati vanno nella cartella dei download. Restano sul tuo computer finché non li condividi o li carichi, e il servizio su cui li carichi ha le sue regole di conservazione. Consulta l’[informativa sulla privacy](/it/privacy/) per i dettagli.
+One Frame elabora le catture nel browser e le conserva nello spazio di archiviazione locale del tuo dispositivo. Non le carica su un server. I file esportati vanno nella cartella dei download. Restano sul tuo computer finché non li condividi o li carichi, e il servizio su cui li carichi ha le sue regole di conservazione. Consulta l’[informativa sulla privacy](/it/privacy/) per i dettagli.
 
 Il [riferimento delle impostazioni](/it/docs/#settings) descrive il modello del nome file. Per annotare una cattura per i colleghi, consulta [catturare una pagina per la revisione del design](/it/use-cases/design-review/).

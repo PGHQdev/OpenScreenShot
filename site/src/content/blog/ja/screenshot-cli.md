@@ -1,13 +1,13 @@
 ---
 title: コマンド ラインからウェブサイトのスクリーンショットを撮る
-description: OpenScreenShot CLI で、固定ビューポート、ページ全体、stdout へのバイナリ出力で PNG のスクリーンショットを保存します。
+description: One Frame CLI で、固定ビューポート、ページ全体、stdout へのバイナリ出力で PNG のスクリーンショットを保存します。
 audience: developers
 order: 4
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-OpenScreenShot CLI は、ローカルにインストールされた Chrome 互換ブラウザを使って、ウェブページを PNG としてキャプチャします。ブラウザ拡張機能とは別のパッケージです。Node.js、pnpm、Chrome がインストールされていれば、次を実行します。
+One Frame CLI は、ローカルにインストールされた Chrome 互換ブラウザを使って、ウェブページを PNG としてキャプチャします。ブラウザ拡張機能とは別のパッケージです。Node.js、pnpm、Chrome がインストールされていれば、次を実行します。
 
 ```sh
 pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
@@ -76,7 +76,7 @@ pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format
 
 墨消しのフラグも `--cloud` と一緒に使えます。Cloud のサーバーは、画像を返す前に黒い四角を描きます。墨消しには PNG 出力が必要です。どの要素にも一致しないセレクターがあると、キャプチャは失敗し、画像は返りません。
 
-Cloud モードでは、URL とオプションが OpenScreenShot Cloud に送られ、ページは Cloud のサーバーでレンダリングされます。詳しくは [Cloud のプライバシー ポリシー](https://cloud.openscreenshot.app/privacy)をご覧ください。ローカル モードでは OpenScreenShot に何も送信しません。無料プランでは、カード登録なしで月 100 回までキャプチャでき、失敗したキャプチャは課金されません。そのほかのプランは[料金ページ](https://cloud.openscreenshot.app/pricing)に、すべてのオプションは [API ドキュメント](https://cloud.openscreenshot.app/docs)にあります。
+Cloud モードでは、URL とオプションが OpenScreenShot Cloud に送られ、ページは Cloud のサーバーでレンダリングされます。詳しくは [Cloud のプライバシー ポリシー](https://cloud.openscreenshot.app/privacy)をご覧ください。ローカル モードでは One Frame に何も送信しません。無料プランでは、カード登録なしで月 100 回までキャプチャでき、失敗したキャプチャは課金されません。そのほかのプランは[料金ページ](https://cloud.openscreenshot.app/pricing)に、すべてのオプションは [API ドキュメント](https://cloud.openscreenshot.app/docs)にあります。
 
 ## よくある失敗を解決する
 

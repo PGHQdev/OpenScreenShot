@@ -1,17 +1,17 @@
 ---
 title: 'FullPage Capture 대안: 설치 시 모든 사이트 접근이 없는 오픈 소스'
-description: FullPage Capture vs OpenScreenShot. 둘 다 전체 페이지 캡처·주석 무료, OpenScreenShot은 오픈 소스에 설치 시 사이트 접근 없음.
+description: FullPage Capture vs One Frame. 둘 다 전체 페이지 캡처·주석 무료, One Frame은 오픈 소스에 설치 시 사이트 접근 없음.
 order: 2
 published: 2026-10-09
 ---
 
-코드를 읽어 볼 수 있고 설치할 때 모든 웹사이트 접근을 요청하지 않는 전체 페이지 스크린샷 확장 프로그램을 원한다면 OpenScreenShot으로 바꾸세요. FullPage Capture의 PDF 내보내기가 제공하는 기능이 필요하다면 FullPage Capture를 계속 쓰세요. 페이지 설명에 따르면 클릭할 수 있는 링크와 스마트 페이지 나눔이 있는 PDF를 만들고, Pro 요금제에서는 검색 가능한 PDF가 추가돼요. OpenScreenShot은 PDF를 이미지로 저장하므로 텍스트를 검색하거나 선택할 수 없고 링크가 동작하지 않아요. OpenScreenShot은 브라우저 안의 웹 페이지만 캡처해요. 데스크톱 창이나 화면 전체는 캡처하지 않아요.
+코드를 읽어 볼 수 있고 설치할 때 모든 웹사이트 접근을 요청하지 않는 전체 페이지 스크린샷 확장 프로그램을 원한다면 One Frame으로 바꾸세요. FullPage Capture의 PDF 내보내기가 제공하는 기능이 필요하다면 FullPage Capture를 계속 쓰세요. 페이지 설명에 따르면 클릭할 수 있는 링크와 스마트 페이지 나눔이 있는 PDF를 만들고, Pro 요금제에서는 검색 가능한 PDF가 추가돼요. One Frame은 PDF를 이미지로 저장하므로 텍스트를 검색하거나 선택할 수 없고 링크가 동작하지 않아요. One Frame은 브라우저 안의 웹 페이지만 캡처해요. 데스크톱 창이나 화면 전체는 캡처하지 않아요.
 
-OpenScreenShot은 저희 제품이에요. 이 페이지의 FullPage Capture 관련 사실은 2026년 10월 9일 기준이며, [Chrome 웹 스토어 페이지](https://chromewebstore.google.com/detail/ggacghlcchiiejclfdajbpkbjfgjhfol), [웹사이트](https://fullpagecapture.net/), Google 업데이트 서버의 버전 1.19.67 매니페스트에서 가져왔어요.
+One Frame은 저희 제품이에요. 이 페이지의 FullPage Capture 관련 사실은 2026년 10월 9일 기준이며, [Chrome 웹 스토어 페이지](https://chromewebstore.google.com/detail/ggacghlcchiiejclfdajbpkbjfgjhfol), [웹사이트](https://fullpagecapture.net/), Google 업데이트 서버의 버전 1.19.67 매니페스트에서 가져왔어요.
 
-## FullPage Capture와 OpenScreenShot 비교
+## FullPage Capture와 One Frame 비교
 
-|                     | FullPage Capture                                                         | OpenScreenShot                                                                 |
+|                     | FullPage Capture                                                         | One Frame                                                                      |
 | ------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
 | 가격                | 무료. Pro는 7일 체험 후 연 $19                                           | 무료, 유료 요금제 없음                                                         |
 | 오픈 소스           | 아니요                                                                   | 예, MIT                                                                        |
@@ -28,7 +28,7 @@ OpenScreenShot은 저희 제품이에요. 이 페이지의 FullPage Capture 관�
 
 FullPage Capture의 매니페스트는 `<all_urls>` 호스트 권한을 요구해요. 이 권한이 있는 확장 프로그램을 설치하면 Chrome이 "Read and change all your data on all websites"(모든 웹사이트에 있는 내 데이터 읽기 및 변경) 경고를 보여 줘요. 페이지에는 "No account, no analytics, no network requests. Files stay on your device,"(계정 없음, 분석 없음, 네트워크 요청 없음. 파일은 기기에 남아요)라고 적혀 있고, 웹사이트에는 "The extension makes zero network requests."(확장 프로그램은 네트워크 요청을 전혀 하지 않아요)라고 적혀 있어요. 저희는 이 확장 프로그램의 네트워크 동작을 테스트하지 않았고, 이 페이지는 그에 대해 아무것도 주장하지 않아요.
 
-OpenScreenShot은 호스트 권한을 요구하지 않아요. `activeTab`을 사용하며, 이 권한은 아이콘을 클릭하거나, 단축키를 누르거나, 오른쪽 클릭 메뉴에서 캡처를 고르는 순간 탭 하나에 대한 접근을 줘요. Chrome은 **녹화**를 처음 클릭할 때만 선택 사항인 탭 캡처 권한을 요청해요. 모든 사이트 접근은 **여러 사이트에서 녹화**를 켤 때만 요청해요. [개인정보 섹션](/ko/docs/#privacy)에서 캡처가 기기에 남는 방식을 설명해요.
+One Frame은 호스트 권한을 요구하지 않아요. `activeTab`을 사용하며, 이 권한은 아이콘을 클릭하거나, 단축키를 누르거나, 오른쪽 클릭 메뉴에서 캡처를 고르는 순간 탭 하나에 대한 접근을 줘요. Chrome은 **녹화**를 처음 클릭할 때만 선택 사항인 탭 캡처 권한을 요청해요. 모든 사이트 접근은 **여러 사이트에서 녹화**를 켤 때만 요청해요. [개인정보 섹션](/ko/docs/#privacy)에서 캡처가 기기에 남는 방식을 설명해요.
 
 ## 그대로인 것
 
@@ -40,11 +40,11 @@ OpenScreenShot은 호스트 권한을 요구하지 않아요. `activeTab`을 사
 
 PDF는 다르게 동작해요. **이미지 저장**을 클릭해 **내보내기** 대화상자를 열고, **PDF**를 고른 뒤, 이미지 크기에 맞춘 한 페이지에는 **전체**를, 아니면 **A4**나 **Letter**와 **여러 페이지로 나누기**를 선택하세요. 페이지가 5mm씩 겹쳐서 텍스트 줄이 중간에 잘리지 않아요. [스크린샷 PDF 저장 가이드](/ko/blog/save-screenshot-as-pdf/)에서 레이아웃을 비교해요.
 
-OpenScreenShot에는 일괄 캡처와 클라우드 업로드가 없어요. 대신 카드나 표 하나를 위한 **요소 캡처**, 여백·모서리·그림자·배경을 넣는 **Beautify** 패널, Chrome에서 MP4나 WebM으로 저장하는 탭 녹화가 있어요. 스크린샷은 Firefox에서도 동작해요.
+One Frame에는 일괄 캡처와 클라우드 업로드가 없어요. 대신 카드나 표 하나를 위한 **요소 캡처**, 여백·모서리·그림자·배경을 넣는 **Beautify** 패널, Chrome에서 MP4나 WebM으로 저장하는 탭 녹화가 있어요. 스크린샷은 Firefox에서도 동작해요.
 
 ## 바꾸는 방법
 
-1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에서 OpenScreenShot을 설치하세요.
+1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)나 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/)에서 One Frame을 설치하세요.
 2. 아이콘을 툴바에 고정하고, FullPage Capture가 같은 위치에 있다면 고정을 해제하세요.
 3. 긴 페이지를 열고 아이콘을 클릭하세요. **편집기**에서 결과를 확인하세요.
 4. **설정**에서 **캡처 후**를 정하세요. 주석을 달려면 **편집기**, 이미지를 바로 붙여넣으려면 **클립보드**, 탭을 열지 않고 PNG를 저장하려면 **다운로드**를 고르세요.

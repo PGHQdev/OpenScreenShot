@@ -5,12 +5,12 @@ order: 7
 published: 2026-10-09
 ---
 
-To answer a support ticket with a screenshot, capture the screen the customer needs to see, number the steps they must take, hide any customer data, and paste the image into your reply. In OpenScreenShot, the **Clipboard** action copies a capture without opening the editor, and **Step number** badges show the order of the clicks. To mark up a screenshot a customer sent you, paste or drop it into the **Editor**.
+To answer a support ticket with a screenshot, capture the screen the customer needs to see, number the steps they must take, hide any customer data, and paste the image into your reply. In One Frame, the **Clipboard** action copies a capture without opening the editor, and **Step number** badges show the order of the clicks. To mark up a screenshot a customer sent you, paste or drop it into the **Editor**.
 
 ## Reply with an annotated screenshot step by step
 
 1. Open the screen in your product that answers the question, for example a settings page.
-2. Right-click the page, open the **OpenScreenShot** submenu, and choose **Selected Region** or **Capture element**. Keep enough of the interface for the customer to find the same place.
+2. Right-click the page, open the **One Frame** submenu, and choose **Selected Region** or **Capture element**. Keep enough of the interface for the customer to find the same place.
 3. In the **Editor**, add a **Step number** (`S`) on each control in the order the customer clicks it.
 4. Select **Blur** (`B`), choose **Solid** under **Hide area**, and cover names, email addresses, order numbers, and account IDs.
 5. Click **Copy**, or press `Ctrl+C` (`⌘C` on macOS).

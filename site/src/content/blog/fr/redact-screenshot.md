@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Pour les informations qui ne doivent pas être visibles sur une capture partagée, utilisez l’outil **Flou** d’OpenScreenShot en mode aplat opaque. Couvrez toute la zone sensible, exportez l’image terminée, puis ouvrez le fichier exporté pour vérifier le résultat. Un flou doux est un effet visuel ; l’aplat opaque est le choix le plus clair pour cacher du texte.
+Pour les informations qui ne doivent pas être visibles sur une capture partagée, utilisez l’outil **Flou** d’One Frame en mode aplat opaque. Couvrez toute la zone sensible, exportez l’image terminée, puis ouvrez le fichier exporté pour vérifier le résultat. Un flou doux est un effet visuel ; l’aplat opaque est le choix le plus clair pour cacher du texte.
 
 ## Masquer une capture étape par étape
 
@@ -30,7 +30,7 @@ La zone sélectionnée compte toujours. Une adresse e-mail ou un jeton couvert e
 
 Modifier la capture ne signifie pas que l’image source d’origine ou le brouillon local ont été effacés. Les annotations restent modifiables pendant votre travail. Partagez l’image exportée que vous avez vérifiée, et gérez à part les captures d’origine ou les brouillons s’ils contiennent des informations que vous n’avez plus besoin de garder.
 
-OpenScreenShot traite en local les captures et les modifications faites dans l’extension. Cela décrit le processus de capture et de modification ; le service sur lequel vous téléversez ensuite l’image exportée a ses propres règles de stockage et de partage. Consultez la [politique de confidentialité](/fr/privacy/) pour le traitement des données par l’extension.
+One Frame traite en local les captures et les modifications faites dans l’extension. Cela décrit le processus de capture et de modification ; le service sur lequel vous téléversez ensuite l’image exportée a ses propres règles de stockage et de partage. Consultez la [politique de confidentialité](/fr/privacy/) pour le traitement des données par l’extension.
 
 ## Et si j’ai besoin d’un PDF ?
 

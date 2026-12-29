@@ -1,11 +1,11 @@
 ---
 title: 如何在 Microsoft Edge 中擷取整頁截圖
-description: 用 Edge 內建的螢幕擷取工具或 DevTools 指令擷取整個網頁，了解限制，並使用 Chrome 線上應用程式商店的 OpenScreenShot。
+description: 用 Edge 內建的螢幕擷取工具或 DevTools 指令擷取整個網頁，了解限制，並使用 Chrome 線上應用程式商店的 One Frame。
 order: 2
 published: 2026-10-09
 ---
 
-Microsoft Edge 有內建的 Screenshot（螢幕擷取）工具，以前稱為 Web capture（網頁擷取）。按 `Ctrl+Shift+S`，選取 **Capture full page**（擷取整頁），然後複製擷取內容或把它儲存到你的裝置。OpenScreenShot 在 Edge 中也能使用：Edge 是 Chromium 瀏覽器，只要你允許來自其他商店的擴充功能，就能從 Chrome 線上應用程式商店安裝它。
+Microsoft Edge 有內建的 Screenshot（螢幕擷取）工具，以前稱為 Web capture（網頁擷取）。按 `Ctrl+Shift+S`，選取 **Capture full page**（擷取整頁），然後複製擷取內容或把它儲存到你的裝置。One Frame 在 Edge 中也能使用：Edge 是 Chromium 瀏覽器，只要你允許來自其他商店的擴充功能，就能從 Chrome 線上應用程式商店安裝它。
 
 ## 內建方法
 
@@ -29,22 +29,22 @@ Edge 也有 Chromium 的 DevTools 擷取功能。開啟 DevTools，開啟 Device
 - **延遲載入。** 標記為 `loading="lazy"` 的圖片，只有在你捲動到附近時才會載入。擷取前請先捲動整個網頁，否則圖片的部分區域可能保持空白。
 - **黏性頁首。** 捲動並拼接多個部分的擷取工具，會重複任何停留在畫面上的元素。請查看圖片往下是否有出現不只一次的頁首。
 
-## 使用 OpenScreenShot
+## 使用 One Frame
 
-OpenScreenShot 會捲動網頁，分段擷取，再把各部分拼接成一張圖片。固定式頁首只會在頂端擷取一次，捲動內部元素的網頁也可以。高度超過 32,000 裝置像素的網頁會儲存成最多六張圖片。
+One Frame 會捲動網頁，分段擷取，再把各部分拼接成一張圖片。固定式頁首只會在頂端擷取一次，捲動內部元素的網頁也可以。高度超過 32,000 裝置像素的網頁會儲存成最多六張圖片。
 
-1. 在 Edge 中開啟 [OpenScreenShot 商店頁面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)。Edge 詢問時，選取 **Allow extensions from other stores**（允許來自其他商店的擴充功能），然後新增擴充功能。Microsoft 在它的[擴充功能說明](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)中解釋這個步驟。
-2. 把 OpenScreenShot 圖示固定到工具列。
+1. 在 Edge 中開啟 [One Frame 商店頁面](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp)。Edge 詢問時，選取 **Allow extensions from other stores**（允許來自其他商店的擴充功能），然後新增擴充功能。Microsoft 在它的[擴充功能說明](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)中解釋這個步驟。
+2. 把 One Frame 圖示固定到工具列。
 3. 開啟網頁並點圖示。在預設設定下，整頁擷取會開始，結果會在編輯器中開啟。
 4. 檢查頂端、底部，以及任何捲動時才載入的區塊。
 5. 點**儲存圖片**，然後選擇 PNG、JPEG、WebP 或 PDF，或點**複製**。
 
-OpenScreenShot 的整頁快速鍵是 `Ctrl+Shift+S`，與 Edge 螢幕擷取工具的按鍵相同。如果按鍵開啟的是 Edge 的工具，請改為點圖示，或用擷取選單中的**快速鍵**連結設定其他按鍵。[擷取模式參考](/zh-tw/docs/#modes)列出其他模式。
+One Frame 的整頁快速鍵是 `Ctrl+Shift+S`，與 Edge 螢幕擷取工具的按鍵相同。如果按鍵開啟的是 Edge 的工具，請改為點圖示，或用擷取選單中的**快速鍵**連結設定其他按鍵。[擷取模式參考](/zh-tw/docs/#modes)列出其他模式。
 
 ## 該用哪一個
 
 - 要在捲動整個視窗的網頁上快速擷取並加幾筆畫筆標記，請使用 Edge 的螢幕擷取工具。
-- 網頁捲動的是內部面板、需要匯出 PDF、JPEG 或 WebP，或需要步驟編號和實色遮蔽時，請使用 OpenScreenShot，例如[說明文件和教學](/zh-tw/use-cases/documentation/)或[支援回覆](/zh-tw/use-cases/customer-support/)。
+- 網頁捲動的是內部面板、需要匯出 PDF、JPEG 或 WebP，或需要步驟編號和實色遮蔽時，請使用 One Frame，例如[說明文件和教學](/zh-tw/use-cases/documentation/)或[支援回覆](/zh-tw/use-cases/customer-support/)。
 - 管理員關閉了螢幕擷取工具，而你又無法安裝擴充功能時，請使用 DevTools 擷取。
 
-[匯出參考](/zh-tw/docs/#export)說明檔案格式和縮放比例。對於 OpenScreenShot 無法擷取的網頁（例如瀏覽器設定），請參閱[支援與已知限制](/zh-tw/support/)。
+[匯出參考](/zh-tw/docs/#export)說明檔案格式和縮放比例。對於 One Frame 無法擷取的網頁（例如瀏覽器設定），請參閱[支援與已知限制](/zh-tw/support/)。

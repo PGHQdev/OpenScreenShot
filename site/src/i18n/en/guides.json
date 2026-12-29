@@ -2,14 +2,14 @@
   "sections": {
     "alternatives": {
       "label": "Alternatives",
-      "title": "Screenshot extension alternatives, compared — OpenScreenShot",
-      "description": "Factual comparisons of OpenScreenShot with other screenshot and recording tools: price, permissions, open source, and what each one does well.",
+      "title": "Screenshot extension alternatives, compared — One Frame",
+      "description": "Factual comparisons of One Frame with other screenshot and recording tools: price, permissions, open source, and what each one does well.",
       "heading": "Looking for an alternative?",
-      "lead": "Each page compares OpenScreenShot with one other tool on facts you can check: price, permissions, source code, and features. We make OpenScreenShot, so we link our sources."
+      "lead": "Each page compares One Frame with one other tool on facts you can check: price, permissions, source code, and features. We make One Frame, so we link our sources."
     },
     "full-page-screenshot": {
       "label": "Full-page screenshots by browser",
-      "title": "How to take a full-page screenshot in every browser — OpenScreenShot",
+      "title": "How to take a full-page screenshot in every browser — One Frame",
       "description": "Built-in full-page screenshot methods for Chrome, Edge, Firefox, Safari, Brave, Opera, Vivaldi, and Arc, with shortcuts, limits, and an extension option.",
       "heading": "Full-page screenshots, browser by browser.",
       "lead": "Each browser keeps its full-page capture in a different place. The answers below give the built-in path for each one, the table compares the limits, and each guide has the full steps and the extension option.",
@@ -22,11 +22,11 @@
         "output": "Output",
         "limit": "Known limit"
       },
-      "extension": "OpenScreenShot adds a full-page capture to Chrome, Edge, Firefox, Brave, Opera, Vivaldi, and Arc. It scrolls the page, keeps a fixed header once, handles a panel that scrolls inside the page, opens the result in an editor, and exports PNG, JPEG, WebP, or PDF. Everything runs on your device. The <a href=\"/docs/#modes\">capture mode reference</a> lists every option."
+      "extension": "One Frame adds a full-page capture to Chrome, Edge, Firefox, Brave, Opera, Vivaldi, and Arc. It scrolls the page, keeps a fixed header once, handles a panel that scrolls inside the page, opens the result in an editor, and exports PNG, JPEG, WebP, or PDF. Everything runs on your device. The <a href=\"/docs/#modes\">capture mode reference</a> lists every option."
     },
     "use-cases": {
       "label": "Use cases",
-      "title": "Screenshot workflows for real tasks — OpenScreenShot",
+      "title": "Screenshot workflows for real tasks — One Frame",
       "description": "Step-by-step screenshot workflows for bug reports, design reviews, documentation, and more, using a free local screenshot extension.",
       "heading": "Screenshots for the job at hand.",
       "lead": "A screenshot is only useful if the reader gets the point. These workflows show which capture mode, annotations, and export fit each task."

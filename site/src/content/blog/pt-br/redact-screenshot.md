@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Para informações que não podem aparecer em uma captura de tela compartilhada, use a ferramenta **Desfoque** do OpenScreenShot no modo de preenchimento opaco. Cubra toda a área sensível, exporte a imagem final e abra o arquivo exportado para conferir o resultado. Um desfoque suave é um efeito visual; o preenchimento opaco é a opção mais clara para ocultar texto.
+Para informações que não podem aparecer em uma captura de tela compartilhada, use a ferramenta **Desfoque** do One Frame no modo de preenchimento opaco. Cubra toda a área sensível, exporte a imagem final e abra o arquivo exportado para conferir o resultado. Um desfoque suave é um efeito visual; o preenchimento opaco é a opção mais clara para ocultar texto.
 
 ## Oculte dados em uma captura passo a passo
 
@@ -30,7 +30,7 @@ A área que você seleciona continua importando. Um endereço de e-mail ou token
 
 Editar a captura não significa que a imagem original ou o rascunho local foram apagados. As anotações continuam editáveis enquanto você trabalha. Compartilhe a imagem exportada que você conferiu, e gerencie à parte as capturas originais ou os rascunhos se eles contiverem informações que você não precisa mais guardar.
 
-O OpenScreenShot processa localmente as capturas e as edições da extensão. Isso descreve o fluxo de captura e edição; o serviço para onde você depois envia a imagem exportada tem suas próprias regras de armazenamento e compartilhamento. Veja a [política de privacidade](/pt-br/privacy/) para saber como a extensão trata os dados.
+O One Frame processa localmente as capturas e as edições da extensão. Isso descreve o fluxo de captura e edição; o serviço para onde você depois envia a imagem exportada tem suas próprias regras de armazenamento e compartilhamento. Veja a [política de privacidade](/pt-br/privacy/) para saber como a extensão trata os dados.
 
 ## E se eu precisar de um PDF?
 

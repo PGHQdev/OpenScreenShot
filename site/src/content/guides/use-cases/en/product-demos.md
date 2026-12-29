@@ -5,7 +5,7 @@ order: 6
 published: 2026-10-09
 ---
 
-To record a short product demo from a browser tab, use **Record** in OpenScreenShot’s Chrome extension. Choose the whole tab or part of it, turn on the mic, tab audio, or webcam, and record the demo. The editor then adds a zoom at each click, lets you trim the take, and exports an MP4. The Firefox build supports screenshots only and has no recorder.
+To record a short product demo from a browser tab, use **Record** in One Frame’s Chrome extension. Choose the whole tab or part of it, turn on the mic, tab audio, or webcam, and record the demo. The editor then adds a zoom at each click, lets you trim the take, and exports an MP4. The Firefox build supports screenshots only and has no recorder.
 
 ## Record a demo step by step
 
@@ -14,7 +14,7 @@ To record a short product demo from a browser tab, use **Record** in OpenScreenS
 3. Click **Record** in the popup. The recording tab opens beside your page. The first time, Chrome asks once for permission to capture the tab.
 4. Turn on **Mic**, **Tab audio**, or **Webcam** as needed, and allow your browser’s permission prompt.
 5. Keep **Whole tab**, or drag across the picture of your page to record only part of it.
-6. Click **Start recording**. OpenScreenShot switches to your page. Do the demo at a steady pace, with deliberate clicks.
+6. Click **Start recording**. One Frame switches to your page. Do the demo at a steady pace, with deliberate clicks.
 7. Press `Alt+Shift+X` to stop, or go back to the recording tab and click **Stop**. The recording editor opens in the same tab.
 8. Adjust the zooms, trim the start and end, and click **Export MP4**.
 

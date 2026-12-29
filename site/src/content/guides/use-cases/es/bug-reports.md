@@ -5,12 +5,12 @@ order: 1
 published: 2026-10-09
 ---
 
-Para un informe de errores, captura solo la parte de la página que muestra el problema, marca lo que falla y oculta todo lo privado antes de pegar la imagen en la incidencia. En OpenScreenShot, usa **Región** o **Capturar elemento** para la captura, las herramientas **Flecha** y **Número de paso** para las marcas, y **Desenfocar** con el relleno **Sólido** para ocultar datos. Escribe la URL, el navegador y los pasos para reproducir el error en el texto de la incidencia, porque la captura muestra el contenido de la página sin la barra de direcciones.
+Para un informe de errores, captura solo la parte de la página que muestra el problema, marca lo que falla y oculta todo lo privado antes de pegar la imagen en la incidencia. En One Frame, usa **Región** o **Capturar elemento** para la captura, las herramientas **Flecha** y **Número de paso** para las marcas, y **Desenfocar** con el relleno **Sólido** para ocultar datos. Escribe la URL, el navegador y los pasos para reproducir el error en el texto de la incidencia, porque la captura muestra el contenido de la página sin la barra de direcciones.
 
 ## Capturar y marcar un error paso a paso
 
 1. Abre la página y llévala al estado en el que falla. Cierra los banners que tapan el problema.
-2. Haz clic derecho en la página, abre el submenú **OpenScreenShot** y elige **Región** o **Capturar elemento**. Con los ajustes por defecto, un clic en el icono de la barra de herramientas captura la página completa.
+2. Haz clic derecho en la página, abre el submenú **One Frame** y elige **Región** o **Capturar elemento**. Con los ajustes por defecto, un clic en el icono de la barra de herramientas captura la página completa.
 3. Para una región, arrastra un rectángulo alrededor del problema con suficiente interfaz alrededor para identificar dónde está. Pulsa `Enter` para confirmar. Para un elemento, pasa el cursor hasta que se resalte la tarjeta, la tabla o el formulario que quieres y, después, haz clic o pulsa `Enter`.
 4. En el **Editor**, añade una **Flecha** (`A`) en el detalle que falla. Añade un **Número de paso** (`S`) para cada acción cuando el error necesita varios clics para reproducirse.
 5. Selecciona **Desenfocar** (`B`), elige **Sólido** en **Ocultación** y cubre los tokens de acceso, las direcciones de correo, los nombres de cuenta y los nombres de host internos.

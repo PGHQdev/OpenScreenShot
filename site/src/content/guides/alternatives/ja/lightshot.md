@@ -1,17 +1,17 @@
 ---
 title: 'Lightshot の代替: 公開アップロードなしでページ全体をキャプチャ'
-description: Lightshot と OpenScreenShot を比較。ページ全体のキャプチャ、ぼかし、PDF 書き出しをブラウザ内で。ファイルはデバイス上、prnt.sc のリンクなし。
+description: Lightshot と One Frame を比較。ページ全体のキャプチャ、ぼかし、PDF 書き出しをブラウザ内で。ファイルはデバイス上、prnt.sc のリンクなし。
 order: 6
 published: 2026-10-09
 ---
 
-Chrome や Firefox でウェブページのスクリーンショットを撮り、ページ全体のキャプチャ、ぼかし、PDF 書き出しを使いたい、しかもファイルをデバイス上にとどめたいなら、OpenScreenShot に切り替えてください。ほかのアプリやデスクトップ全体をキャプチャするなら、Lightshot のままで構いません。Lightshot には Windows と Mac 用のデスクトップ アプリがあり、OpenScreenShot がキャプチャするのはブラウザ内のウェブページだけです。すぐに発行される短縮リンクに頼っている場合も、Lightshot のままで構いません。OpenScreenShot にはアップロード サービスがないため、キャプチャは貼り付けるかファイルを添付して共有します。
+Chrome や Firefox でウェブページのスクリーンショットを撮り、ページ全体のキャプチャ、ぼかし、PDF 書き出しを使いたい、しかもファイルをデバイス上にとどめたいなら、One Frame に切り替えてください。ほかのアプリやデスクトップ全体をキャプチャするなら、Lightshot のままで構いません。Lightshot には Windows と Mac 用のデスクトップ アプリがあり、One Frame がキャプチャするのはブラウザ内のウェブページだけです。すぐに発行される短縮リンクに頼っている場合も、Lightshot のままで構いません。One Frame にはアップロード サービスがないため、キャプチャは貼り付けるかファイルを添付して共有します。
 
-OpenScreenShot は私たちの製品です。このページの Lightshot に関する情報は 2026年10月9日時点のもので、[Chrome ウェブストア の掲載ページ](https://chromewebstore.google.com/detail/mbniclmhobmnbdlbpiphghaielnnpgdp)、[ウェブサイト](https://app.prntscr.com/en/index.html)、[Firefox アドオンのページ](https://addons.mozilla.org/firefox/addon/lightshot/)、Google の更新サーバーから取得したバージョン 7.0.1 のマニフェストに基づいています。
+One Frame は私たちの製品です。このページの Lightshot に関する情報は 2026年10月9日時点のもので、[Chrome ウェブストア の掲載ページ](https://chromewebstore.google.com/detail/mbniclmhobmnbdlbpiphghaielnnpgdp)、[ウェブサイト](https://app.prntscr.com/en/index.html)、[Firefox アドオンのページ](https://addons.mozilla.org/firefox/addon/lightshot/)、Google の更新サーバーから取得したバージョン 7.0.1 のマニフェストに基づいています。
 
-## Lightshot と OpenScreenShot の比較
+## Lightshot と One Frame の比較
 
-|                                 | Lightshot                                                         | OpenScreenShot                                        |
+|                                 | Lightshot                                                         | One Frame                                             |
 | ------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------- |
 | 価格                            | 無料                                                              | 無料                                                  |
 | オープンソース                  | いいえ（独自ライセンス）                                          | はい、MIT                                             |
@@ -29,7 +29,7 @@ Lightshot の Chrome 拡張機能の最終更新は 2024年7月23日です。
 
 Lightshot はスクリーンショットを prnt.sc にアップロードし、短縮リンクを発行できます。アップロードされた画像の閲覧にアカウントは不要です。2021 年、[Kaspersky は](https://www.kaspersky.com/blog/cryptoscam-in-lightshot/39224/) URL が連番になっているため 1 文字変えると別の画像が開くことがあり、"Anyone can see published screenshots without authentication."（公開されたスクリーンショットは認証なしで誰でも見られます）と報告しました。同じ年に [AIN.UA も](https://en.ain.ua/2021/09/08/lightshot-allows-people-to-view-screenshots-of-other-users)同じ問題を報じています。2026 年の時点でこれが当てはまるかどうかは、私たちは確認していません。
 
-OpenScreenShot にはアップロードの手順がありません。キャプチャをブラウザ内で処理して保存し、書き出したファイルはダウンロード フォルダに保存されます。どこかに貼り付けるか添付するまで、キャプチャは誰にも見られません。詳しくは[プライバシーのセクション](/ja/docs/#privacy)を参照してください。
+One Frame にはアップロードの手順がありません。キャプチャをブラウザ内で処理して保存し、書き出したファイルはダウンロード フォルダに保存されます。どこかに貼り付けるか添付するまで、キャプチャは誰にも見られません。詳しくは[プライバシーのセクション](/ja/docs/#privacy)を参照してください。
 
 ## 変わらないこと
 
@@ -43,14 +43,14 @@ OpenScreenShot にはアップロードの手順がありません。キャプ�
 
 エディタには**ぼかし**（`B`）があり、弱いぼかし、モザイク、非公開のデータを完全に覆う**塗りつぶし**を選べます。**手順番号**のバッジは自動で番号が増えます。**画像を保存**をクリックすると**書き出し**ダイアログが開き、PNG、JPEG、WebP、PDF で保存できます。
 
-インストール時のアクセスは少なくなります。OpenScreenShot は `activeTab` を使い、一度に 1 つのタブにだけアクセスします。ブラウザの設定ページ、拡張機能のページ、ブラウザの外にあるものはキャプチャできません。デスクトップ アプリやほかのプログラムのウィンドウには、引き続きデスクトップ用のツールが必要です。
+インストール時のアクセスは少なくなります。One Frame は `activeTab` を使い、一度に 1 つのタブにだけアクセスします。ブラウザの設定ページ、拡張機能のページ、ブラウザの外にあるものはキャプチャできません。デスクトップ アプリやほかのプログラムのウィンドウには、引き続きデスクトップ用のツールが必要です。
 
 ## 切り替え方
 
-1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) から OpenScreenShot をインストールします。
+1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) から One Frame をインストールします。
 2. アイコンをツールバーに固定します。
 3. 最初のキャプチャを試します。初期設定の**ワンクリック Express モード**では、アイコンをクリックすると**ページ全体**のキャプチャが始まります。範囲をキャプチャするには、`Ctrl+Shift+E` または右クリック メニューを使います。
 4. **設定**で**キャプチャ後**を設定します。すぐに貼り付けるなら**クリップボード**、注釈を付けるなら**エディタ**、PNG を保存するなら**ダウンロード**です。
-5. ほかのプログラム用にデスクトップのスクリーンショット アプリを使い続ける場合は、OpenScreenShot と同じキーを使っていないか確認してください。Chrome では、`chrome://extensions/shortcuts` で拡張機能のキーを変更できます。
+5. ほかのプログラム用にデスクトップのスクリーンショット アプリを使い続ける場合は、One Frame と同じキーを使っていないか確認してください。Chrome では、`chrome://extensions/shortcuts` で拡張機能のキーを変更できます。
 
 サポートの返信に使う手早い画像については、[カスタマー サポート用のスクリーンショット](/ja/use-cases/customer-support/)を参照してください。投稿用には、[SNS 用のスクリーンショット](/ja/use-cases/social-media/)を参照してください。デスクトップのキャプチャが必要な場合は、デスクトップ ツールで何ができるかを [Snagit の代替](/ja/alternatives/snagit/)のページで確認してください。

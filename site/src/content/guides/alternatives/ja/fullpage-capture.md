@@ -1,17 +1,17 @@
 ---
 title: 'FullPage Capture の代替: インストール時にすべてのサイトへのアクセスが不要なオープンソース'
-description: FullPage Capture と OpenScreenShot。どちらも無料でキャプチャと注釈。OpenScreenShot はオープンソースで、導入時の全サイト権限が不要。
+description: FullPage Capture と One Frame。どちらも無料でキャプチャと注釈。One Frame はオープンソースで、導入時の全サイト権限が不要。
 order: 2
 published: 2026-10-09
 ---
 
-コードを読むことができ、インストール時にすべてのウェブサイトへのアクセスを求めない、ページ全体のスクリーンショット拡張機能が必要なら、OpenScreenShot に切り替えてください。FullPage Capture の PDF 書き出しの機能が必要なら、FullPage Capture のままで構いません。掲載ページでは、クリックできるリンクとスマートな改ページ付きの PDF が説明されており、Pro プランでは検索可能な PDF が加わります。OpenScreenShot は PDF を画像として保存するため、文字の検索や選択はできず、リンクも機能しません。OpenScreenShot がキャプチャするのはブラウザ内のウェブページだけです。デスクトップのウィンドウや画面全体はキャプチャしません。
+コードを読むことができ、インストール時にすべてのウェブサイトへのアクセスを求めない、ページ全体のスクリーンショット拡張機能が必要なら、One Frame に切り替えてください。FullPage Capture の PDF 書き出しの機能が必要なら、FullPage Capture のままで構いません。掲載ページでは、クリックできるリンクとスマートな改ページ付きの PDF が説明されており、Pro プランでは検索可能な PDF が加わります。One Frame は PDF を画像として保存するため、文字の検索や選択はできず、リンクも機能しません。One Frame がキャプチャするのはブラウザ内のウェブページだけです。デスクトップのウィンドウや画面全体はキャプチャしません。
 
-OpenScreenShot は私たちの製品です。このページの FullPage Capture に関する情報は 2026年10月9日時点のもので、[Chrome ウェブストア の掲載ページ](https://chromewebstore.google.com/detail/ggacghlcchiiejclfdajbpkbjfgjhfol)、[ウェブサイト](https://fullpagecapture.net/)、Google の更新サーバーから取得したバージョン 1.19.67 のマニフェストに基づいています。
+One Frame は私たちの製品です。このページの FullPage Capture に関する情報は 2026年10月9日時点のもので、[Chrome ウェブストア の掲載ページ](https://chromewebstore.google.com/detail/ggacghlcchiiejclfdajbpkbjfgjhfol)、[ウェブサイト](https://fullpagecapture.net/)、Google の更新サーバーから取得したバージョン 1.19.67 のマニフェストに基づいています。
 
-## FullPage Capture と OpenScreenShot の比較
+## FullPage Capture と One Frame の比較
 
-|                                 | FullPage Capture                                                                              | OpenScreenShot                                                                       |
+|                                 | FullPage Capture                                                                              | One Frame                                                                            |
 | ------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | 価格                            | 無料。Pro は 7 日間の試用後に年額 $19                                                         | 無料。有料プランなし                                                                 |
 | オープンソース                  | いいえ                                                                                        | はい、MIT                                                                            |
@@ -28,7 +28,7 @@ OpenScreenShot は私たちの製品です。このページの FullPage Capture
 
 FullPage Capture のマニフェストは、`<all_urls>` のホスト権限を必須としています。この権限を持つ拡張機能をインストールすると、Chrome は "Read and change all your data on all websites"（すべてのウェブサイト上のすべてのデータの読み取りと変更）という警告を表示します。掲載ページには "No account, no analytics, no network requests. Files stay on your device"（アカウントなし、アナリティクスなし、ネットワーク リクエストなし。ファイルはデバイス上にとどまります）とあり、ウェブサイトには "The extension makes zero network requests."（この拡張機能はネットワーク リクエストを一切行いません）とあります。私たちはそのネットワークの動作をテストしておらず、このページではそれについて何も主張しません。
 
-OpenScreenShot はホスト権限を必要としません。`activeTab` を使い、アイコンをクリックしたとき、ショートカットを押したとき、右クリック メニューからキャプチャを選んだときに、その時点で 1 つのタブへのアクセスを得ます。タブのキャプチャのオプション権限を Chrome が求めるのは、初めて**録画**をクリックしたときだけです。すべてのサイトへのアクセスを求めるのは、**サイトをまたいで録画**をオンにした場合だけです。キャプチャがデバイス上にとどまる仕組みは[プライバシーのセクション](/ja/docs/#privacy)で説明しています。
+One Frame はホスト権限を必要としません。`activeTab` を使い、アイコンをクリックしたとき、ショートカットを押したとき、右クリック メニューからキャプチャを選んだときに、その時点で 1 つのタブへのアクセスを得ます。タブのキャプチャのオプション権限を Chrome が求めるのは、初めて**録画**をクリックしたときだけです。すべてのサイトへのアクセスを求めるのは、**サイトをまたいで録画**をオンにした場合だけです。キャプチャがデバイス上にとどまる仕組みは[プライバシーのセクション](/ja/docs/#privacy)で説明しています。
 
 ## 変わらないこと
 
@@ -40,11 +40,11 @@ OpenScreenShot はホスト権限を必要としません。`activeTab` を使�
 
 PDF の動作は異なります。**画像を保存**をクリックして**書き出し**ダイアログを開き、**PDF** を選んで、画像に合わせたサイズの 1 ページにするには**全体**を、または **A4** か **Letter** と**複数ページに分割**を選びます。ページは 5 mm ずつ重なるため、文字が行の途中で切れません。レイアウトの比較は[スクリーンショットを PDF にするガイド](/ja/blog/save-screenshot-as-pdf/)で確認できます。
 
-OpenScreenShot には一括キャプチャとクラウドへのアップロードはありません。その代わりに、1 つのカードや表をキャプチャする**要素をキャプチャ**、余白、角丸、影、背景を付ける **Beautify** パネル、Chrome での MP4 または WebM へのタブ録画があります。Firefox でもスクリーンショットに使えます。
+One Frame には一括キャプチャとクラウドへのアップロードはありません。その代わりに、1 つのカードや表をキャプチャする**要素をキャプチャ**、余白、角丸、影、背景を付ける **Beautify** パネル、Chrome での MP4 または WebM へのタブ録画があります。Firefox でもスクリーンショットに使えます。
 
 ## 切り替え方
 
-1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) から OpenScreenShot をインストールします。
+1. [Chrome ウェブストア](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/openscreenshot/) から One Frame をインストールします。
 2. アイコンをツールバーに固定し、同じ場所に FullPage Capture がある場合は固定を外します。
 3. 長いページを開いてアイコンをクリックします。**エディタ**で結果を確認します。
 4. **設定**で**キャプチャ後**を設定します。注釈を付けるなら**エディタ**、すぐに画像を貼り付けるなら**クリップボード**、タブを開かずに PNG を保存するなら**ダウンロード**です。

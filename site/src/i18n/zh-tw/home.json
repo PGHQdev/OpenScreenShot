@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Chrome 與 Firefox 整頁截圖 — OpenScreenShot",
+    "title": "Chrome 與 Firefox 整頁截圖 — One Frame",
     "description": "在 Chrome 與 Firefox 中擷取整頁截圖，加入註記並儲存為圖片或 PDF。所有處理都在你的裝置上完成。免費且開放原始碼，無需帳號。"
   },
   "hero": {
@@ -14,19 +14,19 @@
   "tabs": {
     "capture": {
       "label": "擷取",
-      "alt": "OpenScreenShot 的彈出式視窗開在 Chrome 的網頁上，旁邊是這個網頁的整頁 PNG，從頁首到頁尾完整呈現。"
+      "alt": "One Frame 的彈出式視窗開在 Chrome 的網頁上，旁邊是這個網頁的整頁 PNG，從頁首到頁尾完整呈現。"
     },
     "annotate": {
       "label": "註解",
-      "alt": "OpenScreenShot 編輯器的工具列、調色盤與線寬控制項，畫面是 opentechcheck.com 的整頁擷取，上面畫了一個方框和一個箭頭。"
+      "alt": "One Frame 編輯器的工具列、調色盤與線寬控制項，畫面是 opentechcheck.com 的整頁擷取，上面畫了一個方框和一個箭頭。"
     },
     "export": {
       "label": "匯出",
-      "alt": "OpenScreenShot 編輯器的匯出對話框，已選 PNG，旁邊還有 JPEG、WebP 和 PDF，以及縮放比例列、寬度欄位和檔名欄位。"
+      "alt": "One Frame 編輯器的匯出對話框，已選 PNG，旁邊還有 JPEG、WebP 和 PDF，以及縮放比例列、寬度欄位和檔名欄位。"
     },
     "record": {
       "label": "錄影",
-      "alt": "OpenScreenShot 錄影工具的預覽裡是一段錄好的網頁，附游標與分頁音量控制項，時間軸上有兩個 2x 縮放區塊。"
+      "alt": "One Frame 錄影工具的預覽裡是一段錄好的網頁，附游標與分頁音量控制項，時間軸上有兩個 2x 縮放區塊。"
     },
     "cli": {
       "label": "CLI 與 MCP",
@@ -98,7 +98,7 @@
     "recordFold": "選用的錄影權限",
     "micFine": "啟用麥克風或攝影機前，瀏覽器會先要求你的許可。音訊和視訊均在本機處理。",
     "moreFine": "有關儲存和權限的詳細資訊，請閱讀完整的<a href=\"/privacy/\">隱私權政策</a>。",
-    "compareLine": "比較 OpenScreenShot、GoFullPage 和 FullPage Capture"
+    "compareLine": "比較 One Frame、GoFullPage 和 FullPage Capture"
   },
   "cli": {
     "eyebrow": "開發者適用",
@@ -135,7 +135,7 @@
     "steps": [
       {
         "title": "加入瀏覽器",
-        "body": "從 Chrome 線上應用程式商店或 Firefox Add-ons 安裝 OpenScreenShot。無需帳號。"
+        "body": "從 Chrome 線上應用程式商店或 Firefox Add-ons 安裝 One Frame。無需帳號。"
       },
       {
         "title": "擷取頁面",

@@ -1,31 +1,31 @@
 {
   "meta": {
-    "title": "說明文件 — OpenScreenShot",
-    "description": "OpenScreenShot 說明文件。如何安裝這個開放原始碼 Chrome 擴充功能，以及如何擷取、註解與匯出截圖。"
+    "title": "說明文件 — One Frame",
+    "description": "One Frame 說明文件。如何安裝這個開放原始碼 Chrome 擴充功能，以及如何擷取、註解與匯出截圖。"
   },
   "doc": {
     "label": "安裝 · 擷取 · 註解 · 匯出",
     "heading": "說明文件",
-    "lead": "如何安裝與使用 OpenScreenShot——開放原始碼的 Chrome 截圖與註解擴充功能。"
+    "lead": "如何安裝與使用 One Frame——開放原始碼的 Chrome 截圖與註解擴充功能。"
   },
   "tocHead": "本頁內容",
   "install": {
     "heading": "安裝",
-    "intro": "OpenScreenShot 可在 Chrome 線上應用程式商店取得。",
+    "intro": "One Frame 可在 Chrome 線上應用程式商店取得。",
     "steps": [
-      "在 Chrome 開啟 <a href=\"{storeUrl}\" target=\"_blank\" rel=\"noopener\">OpenScreenShot 的商店頁面</a>。",
+      "在 Chrome 開啟 <a href=\"{storeUrl}\" target=\"_blank\" rel=\"noopener\">One Frame 的商店頁面</a>。",
       "點「<strong>加到 Chrome</strong>」。",
       "接受權限。擴充功能需要使用中的分頁，以及在該分頁執行擷取指令碼的權限。",
-      "OpenScreenShot 圖示會出現在你的工具列。點它即可開啟彈出式視窗。"
+      "One Frame 圖示會出現在你的工具列。點它即可開啟彈出式視窗。"
     ]
   },
   "capture": {
     "heading": "擷取截圖",
-    "intro": "點一下工具列中的 OpenScreenShot 圖示，整頁擷取隨即開始，不經過任何選單。一切都在瀏覽器本機執行。開始擷取有四種方式：",
+    "intro": "點一下工具列中的 One Frame 圖示，整頁擷取隨即開始，不經過任何選單。一切都在瀏覽器本機執行。開始擷取有四種方式：",
     "ways": [
       "<strong>工具列圖示</strong> — 一鍵擷取整個網頁。在設定中關閉<strong>一鍵 Express 模式</strong>即可恢復模式選擇彈窗；在圖示上按右鍵可選擇其他模式與設定。",
       "<strong>鍵盤快速鍵</strong>——整個網頁 <kbd>Ctrl+Shift+S</kbd>、可見範圍 <kbd>Alt+Shift+V</kbd>、選取區域 <kbd>Ctrl+Shift+E</kbd>。macOS 上是 <kbd>⌘⇧S</kbd>、<kbd>⌥⇧V</kbd> 和 <kbd>⌘⇧E</kbd>。擷取元素沒有預設按鍵。可到 <code>chrome://extensions/shortcuts</code> 設定或變更任何一個快速鍵。",
-      "<strong>右鍵選單</strong> — 任何網頁上的 OpenScreenShot 子選單都提供相同的四種模式與設定。",
+      "<strong>右鍵選單</strong> — 任何網頁上的 One Frame 子選單都提供相同的四種模式與設定。",
       "<strong>重複區域</strong>——彈出式視窗底部和右鍵選單可重新擷取上次的區域矩形。這兩個項目在你選取過區域後才會出現。"
     ],
     "delay": "彈出式視窗的「<strong>延遲</strong>」列可讓擷取等 3、5 或 10 秒，工具列徽章會倒數。適合用在懸停狀態、下拉選單，以及一點別處就關閉的提示框。"
@@ -104,7 +104,7 @@
     "intro": "Chrome 版支援錄製分頁；Firefox 版目前只支援截圖。點選彈出視窗中的<strong>錄影</strong>，會在頁面旁開啟錄製分頁。錄製進行時，在任何分頁按下 <kbd>Alt+Shift+X</kbd> 都能停止。第一次錄製時，Chrome 會要求一次分頁擷取權限。",
     "start": {
       "title": "開始錄影",
-      "p1": "錄製分頁會顯示頁面的圖片和攝影機的即時畫面。在那裡開啟<strong>麥克風</strong>、<strong>分頁音訊</strong>或<strong>視訊鏡頭</strong>；瀏覽器本身的權限要求會出現在該分頁中。在圖片上拖曳可以只錄製頁面的一部分，也可以保留<strong>整個分頁</strong>。點選<strong>開始錄製</strong>，OpenScreenShot 會切換到你的頁面。",
+      "p1": "錄製分頁會顯示頁面的圖片和攝影機的即時畫面。在那裡開啟<strong>麥克風</strong>、<strong>分頁音訊</strong>或<strong>視訊鏡頭</strong>；瀏覽器本身的權限要求會出現在該分頁中。在圖片上拖曳可以只錄製頁面的一部分，也可以保留<strong>整個分頁</strong>。點選<strong>開始錄製</strong>，One Frame 會切換到你的頁面。",
       "p2": "如果錄製過程中跳轉到其他網站，點擊記錄需要選用的「跨網站錄製」權限（見<a href=\"#settings\">設定</a>）才能跟隨。沒有這項權限時，工具列徽章會變成琥珀色，影片其餘部分的縮放和點擊效果會停止。影片本身會繼續錄製。"
     },
     "bar": {
@@ -159,7 +159,7 @@
   },
   "privacy": {
     "heading": "隱私",
-    "body1": "OpenScreenShot 的所有處理都在你的瀏覽器本機執行。擷取存在 Chrome 本機儲存空間，不會上傳到任何伺服器。錄影、游標記錄和麥克風/視訊鏡頭串流留在你裝置的 IndexedDB 裡，直到你刪除為止。擴充功能沒有分析、沒有遙測，也沒有第三方服務。",
+    "body1": "One Frame 的所有處理都在你的瀏覽器本機執行。擷取存在 Chrome 本機儲存空間，不會上傳到任何伺服器。錄影、游標記錄和麥克風/視訊鏡頭串流留在你裝置的 IndexedDB 裡，直到你刪除為止。擴充功能沒有分析、沒有遙測，也沒有第三方服務。",
     "body2": "完整細節請見<a href=\"/privacy/\">隱私權政策</a>。"
   },
   "support": {
@@ -167,7 +167,7 @@
     "body": "常見問題與已知限制請見<a href=\"/support/\">支援與常見問題</a>頁面。如需更多協助，請到 <a href=\"{repoUrl}/issues\" target=\"_blank\" rel=\"noopener\">GitHub</a> 開一個 issue。"
   },
   "cta": {
-    "heading": "安裝 OpenScreenShot",
+    "heading": "安裝 One Frame",
     "body": "免費、開放原始碼、私密。可在 Chrome 線上應用程式商店取得。"
   }
 }

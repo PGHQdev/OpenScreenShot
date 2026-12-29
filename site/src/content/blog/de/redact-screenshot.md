@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Für Informationen, die in einem geteilten Screenshot nicht sichtbar sein dürfen, nutzt du in OpenScreenShot das Werkzeug **Unschärfe** im Modus mit deckender Füllung. Decke den ganzen sensiblen Bereich ab, exportiere das fertige Bild und öffne die exportierte Datei, um das Ergebnis zu prüfen. Eine weiche Unschärfe ist ein visueller Effekt; eine deckende Füllung ist die klarere Wahl, um Text zu verbergen.
+Für Informationen, die in einem geteilten Screenshot nicht sichtbar sein dürfen, nutzt du in One Frame das Werkzeug **Unschärfe** im Modus mit deckender Füllung. Decke den ganzen sensiblen Bereich ab, exportiere das fertige Bild und öffne die exportierte Datei, um das Ergebnis zu prüfen. Eine weiche Unschärfe ist ein visueller Effekt; eine deckende Füllung ist die klarere Wahl, um Text zu verbergen.
 
 ## Einen Screenshot Schritt für Schritt schwärzen
 
@@ -30,7 +30,7 @@ Der gewählte Bereich zählt trotzdem. Eine teilweise abgedeckte E-Mail-Adresse 
 
 Wenn du den Screenshot bearbeitest, heißt das nicht, dass das ursprüngliche Quellbild oder der lokale Entwurf gelöscht ist. Anmerkungen bleiben während der Arbeit bearbeitbar. Teile das exportierte Bild, das du geprüft hast, und verwalte ursprüngliche Aufnahmen oder Entwürfe separat, wenn sie Informationen enthalten, die du nicht mehr aufbewahren musst.
 
-OpenScreenShot verarbeitet Aufnahmen und Bearbeitungen der Erweiterung lokal. Das beschreibt den Ablauf beim Aufnehmen und Bearbeiten; der Dienst, auf den du das exportierte Bild später hochlädst, hat eigene Regeln für Speicherung und Teilen. Wie die Erweiterung mit Daten umgeht, steht in der [Datenschutzerklärung](/de/privacy/).
+One Frame verarbeitet Aufnahmen und Bearbeitungen der Erweiterung lokal. Das beschreibt den Ablauf beim Aufnehmen und Bearbeiten; der Dienst, auf den du das exportierte Bild später hochlädst, hat eigene Regeln für Speicherung und Teilen. Wie die Erweiterung mit Daten umgeht, steht in der [Datenschutzerklärung](/de/privacy/).
 
 ## Was, wenn ich ein PDF brauche?
 

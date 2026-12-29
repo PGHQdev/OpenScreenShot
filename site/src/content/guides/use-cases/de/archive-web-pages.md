@@ -5,13 +5,13 @@ order: 5
 published: 2026-10-09
 ---
 
-Um eine visuelle Kopie einer Webseite zu behalten, nimm sie mit **Ganze Seite** auf und speichere sie als PNG oder PDF mit Datum und Website im Dateinamen. OpenScreenShot scrollt die Seite, setzt die Teile zu einem Bild zusammen und speichert die Datei auf deinem Computer. Ein Screenshot hält fest, wie die Seite auf deinem Bildschirm aussah; er ist kein Beweis dafür, dass die Seite echt oder unverändert war.
+Um eine visuelle Kopie einer Webseite zu behalten, nimm sie mit **Ganze Seite** auf und speichere sie als PNG oder PDF mit Datum und Website im Dateinamen. One Frame scrollt die Seite, setzt die Teile zu einem Bild zusammen und speichert die Datei auf deinem Computer. Ein Screenshot hält fest, wie die Seite auf deinem Bildschirm aussah; er ist kein Beweis dafür, dass die Seite echt oder unverändert war.
 
 ## Eine Kopie einer Seite speichern, Schritt für Schritt
 
 1. Öffne die **Einstellungen** über das Popup oder das Rechtsklick-Menü des Symbols in der Symbolleiste. Setze die **Dateinamen-Vorlage** auf ein Muster mit `{date}` und `{domain}`, zum Beispiel `Archive/{domain}/{date}_{title}`.
 2. Öffne die Seite. Scrolle einmal durch, damit Bilder mit Lazy Loading und Kommentare laden, und kehre dann zum Anfang zurück.
-3. Klicke auf das OpenScreenShot-Symbol. Mit den Standardeinstellungen startet das eine Aufnahme mit **Ganze Seite** und öffnet das Ergebnis im **Editor**.
+3. Klicke auf das One Frame-Symbol. Mit den Standardeinstellungen startet das eine Aufnahme mit **Ganze Seite** und öffnet das Ergebnis im **Editor**.
 4. Prüfe den Anfang, das Ende und jeden Abschnitt, der beim Scrollen lädt.
 5. Klicke auf **Bild speichern**. Wähle im Dialog **Exportieren** **PNG** oder **PDF**, prüfe den Dateinamen und klicke auf **Exportieren**.
 
@@ -49,6 +49,6 @@ Eine Ganzseiten-Aufnahme verpasst auch Inhalte, die die Seite nie dargestellt ha
 
 ## Wo die Kopien gespeichert werden
 
-OpenScreenShot verarbeitet Aufnahmen in deinem Browser und speichert sie im lokalen Speicher auf deinem Gerät. Es lädt sie nicht auf einen Server hoch. Exportierte Dateien landen in deinem Download-Ordner. Sie bleiben auf deinem Computer, bis du sie teilst oder hochlädst, und der Dienst, auf den du hochlädst, hat eigene Speicherregeln. Details findest du in der [Datenschutzerklärung](/de/privacy/).
+One Frame verarbeitet Aufnahmen in deinem Browser und speichert sie im lokalen Speicher auf deinem Gerät. Es lädt sie nicht auf einen Server hoch. Exportierte Dateien landen in deinem Download-Ordner. Sie bleiben auf deinem Computer, bis du sie teilst oder hochlädst, und der Dienst, auf den du hochlädst, hat eigene Speicherregeln. Details findest du in der [Datenschutzerklärung](/de/privacy/).
 
 Die [Übersicht der Einstellungen](/de/docs/#settings) behandelt die Dateinamen-Vorlage. Um eine Aufnahme für Kollegen zu markieren, siehe [eine Seite für das Design-Review aufnehmen](/de/use-cases/design-review/).

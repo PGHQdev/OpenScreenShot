@@ -5,13 +5,13 @@ order: 2
 published: 2026-10-09
 ---
 
-Para una revisión de diseño, captura la página entera con **Página completa**, marca los puntos sobre los que quieres opiniones y comparte un PDF que los revisores puedan leer página a página. En OpenScreenShot, **Spotlight** oscurece todo lo que queda fuera del área en discusión, y **Texto** y **Flecha** añaden notas. Usa **Capturar elemento** cuando la revisión trata de un componente, como una tarjeta, un gráfico o una tabla.
+Para una revisión de diseño, captura la página entera con **Página completa**, marca los puntos sobre los que quieres opiniones y comparte un PDF que los revisores puedan leer página a página. En One Frame, **Spotlight** oscurece todo lo que queda fuera del área en discusión, y **Texto** y **Flecha** añaden notas. Usa **Capturar elemento** cuando la revisión trata de un componente, como una tarjeta, un gráfico o una tabla.
 
 ## Preparar una página para la revisión paso a paso
 
 1. Abre la página con el ancho de ventana que quieres revisar. La captura muestra el diseño con el ancho actual, así que redimensiona primero la ventana para revisar otro punto de corte.
 2. Desplázate por la página una vez para que se carguen las imágenes con carga diferida, y vuelve arriba. Cierra los banners de cookies y los widgets de chat que no forman parte de la revisión.
-3. Haz clic en el icono de OpenScreenShot. Con los ajustes por defecto, esto inicia una captura de **Página completa**. No cambies de pestaña hasta que se abra el editor.
+3. Haz clic en el icono de One Frame. Con los ajustes por defecto, esto inicia una captura de **Página completa**. No cambies de pestaña hasta que se abra el editor.
 4. Revisa la primera y la última sección, la cabecera y cualquier área con movimiento, como un carrusel.
 5. Selecciona **Spotlight** (`O`) y arrastra sobre cada área que quieres que miren los revisores. Varios recortes se unen en una sola capa oscurecida.
 6. Añade una nota de **Texto** (`T`) junto a cada área, y una **Flecha** (`A`) donde una nota tenga que señalar un detalle pequeño.
@@ -19,7 +19,7 @@ Para una revisión de diseño, captura la página entera con **Página completa*
 
 ## Capturar un componente
 
-Haz clic derecho en la página, abre el submenú **OpenScreenShot** y elige **Capturar elemento**. Pasa el cursor sobre el componente hasta que se resalte y, después, haz clic o pulsa `Enter` para capturar sus límites. Pulsa `↑` para seleccionar el elemento padre, por ejemplo la sección que contiene una tarjeta, y `←` o `→` para pasar a un elemento vecino.
+Haz clic derecho en la página, abre el submenú **One Frame** y elige **Capturar elemento**. Pasa el cursor sobre el componente hasta que se resalte y, después, haz clic o pulsa `Enter` para capturar sus límites. Pulsa `↑` para seleccionar el elemento padre, por ejemplo la sección que contiene una tarjeta, y `←` o `→` para pasar a un elemento vecino.
 
 Una captura de elemento da una imagen ajustada sin recortar a mano, lo que resulta útil para comparar dos versiones del mismo componente. Si el elemento no se ve entero en pantalla, el selector ofrece una captura de página completa.
 

@@ -5,12 +5,12 @@ order: 7
 published: 2026-10-09
 ---
 
-Pour répondre à un ticket de support avec une capture d’écran, capturez l’écran que le client doit voir, numérotez les étapes à suivre, masquez les données client et collez l’image dans votre réponse. Dans OpenScreenShot, l’action **Presse-papiers** copie une capture sans ouvrir l’éditeur, et les badges **Numéro d’étape** montrent l’ordre des clics. Pour annoter une capture qu’un client vous a envoyée, collez-la ou déposez-la dans l’**Éditeur**.
+Pour répondre à un ticket de support avec une capture d’écran, capturez l’écran que le client doit voir, numérotez les étapes à suivre, masquez les données client et collez l’image dans votre réponse. Dans One Frame, l’action **Presse-papiers** copie une capture sans ouvrir l’éditeur, et les badges **Numéro d’étape** montrent l’ordre des clics. Pour annoter une capture qu’un client vous a envoyée, collez-la ou déposez-la dans l’**Éditeur**.
 
 ## Répondre avec une capture annotée, étape par étape
 
 1. Ouvrez l’écran de votre produit qui répond à la question, par exemple une page de paramètres.
-2. Faites un clic droit sur la page, ouvrez le sous-menu **OpenScreenShot** et choisissez **Zone sélectionnée** ou **Capturer un élément**. Gardez assez d’interface pour que le client retrouve le même endroit.
+2. Faites un clic droit sur la page, ouvrez le sous-menu **One Frame** et choisissez **Zone sélectionnée** ou **Capturer un élément**. Gardez assez d’interface pour que le client retrouve le même endroit.
 3. Dans l’**Éditeur**, ajoutez un **Numéro d’étape** (`S`) sur chaque contrôle, dans l’ordre où le client clique dessus.
 4. Sélectionnez **Flou** (`B`), choisissez **Uni** sous **Masquage**, et couvrez les noms, les adresses e-mail, les numéros de commande et les identifiants de compte.
 5. Cliquez sur **Copier**, ou appuyez sur `Ctrl+C` (`⌘C` sur macOS).

@@ -5,12 +5,12 @@ order: 1
 published: 2026-10-09
 ---
 
-Per una segnalazione di bug, cattura solo la parte della pagina che mostra il problema, segna cosa non va e nascondi tutto ciò che è privato prima di incollare l’immagine nella issue. In OpenScreenShot, usa **Regione selezionata** o **Cattura elemento** per la cattura, gli strumenti **Freccia** e **Numero passo** per i segni, e **Sfocatura** con il riempimento **Pieno** per l’oscuramento. Inserisci l’URL, il browser e i passi per riprodurre il problema nel testo della issue, perché lo screenshot mostra il contenuto della pagina senza la barra degli indirizzi.
+Per una segnalazione di bug, cattura solo la parte della pagina che mostra il problema, segna cosa non va e nascondi tutto ciò che è privato prima di incollare l’immagine nella issue. In One Frame, usa **Regione selezionata** o **Cattura elemento** per la cattura, gli strumenti **Freccia** e **Numero passo** per i segni, e **Sfocatura** con il riempimento **Pieno** per l’oscuramento. Inserisci l’URL, il browser e i passi per riprodurre il problema nel testo della issue, perché lo screenshot mostra il contenuto della pagina senza la barra degli indirizzi.
 
 ## Cattura e segna un bug passo per passo
 
 1. Apri la pagina e portala allo stato difettoso. Chiudi i banner che nascondono il problema.
-2. Fai clic con il tasto destro sulla pagina, apri il sottomenu **OpenScreenShot** e scegli **Regione selezionata** o **Cattura elemento**. Con le impostazioni predefinite, un clic sull’icona nella barra degli strumenti cattura invece la pagina intera.
+2. Fai clic con il tasto destro sulla pagina, apri il sottomenu **One Frame** e scegli **Regione selezionata** o **Cattura elemento**. Con le impostazioni predefinite, un clic sull’icona nella barra degli strumenti cattura invece la pagina intera.
 3. Per una regione, trascina un rettangolo attorno al problema, con abbastanza interfaccia intorno per capire dove si trova. Premi `Enter` per confermare. Per un elemento, passa il puntatore finché la scheda, la tabella o il modulo che vuoi non è evidenziato, poi clicca o premi `Enter`.
 4. Nell’**Editor**, aggiungi una **Freccia** (`A`) sul dettaglio difettoso. Aggiungi un **Numero passo** (`S`) per ogni azione quando il bug richiede più clic per essere riprodotto.
 5. Seleziona **Sfocatura** (`B`), scegli **Pieno** in **Oscuramento** e copri token di accesso, indirizzi email, nomi degli account e nomi host interni.

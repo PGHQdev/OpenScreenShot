@@ -1,13 +1,13 @@
 ---
 title: Скриншоты сайтов из командной строки
-description: Сохраняйте скриншоты PNG с помощью OpenScreenShot CLI с фиксированным окном, снимком всей страницы или двоичным выводом в stdout.
+description: Сохраняйте скриншоты PNG с помощью One Frame CLI с фиксированным окном, снимком всей страницы или двоичным выводом в stdout.
 audience: developers
 order: 4
 published: 2026-09-18
 updated: 2026-10-21
 ---
 
-OpenScreenShot CLI снимает веб-страницу в PNG с помощью локально установленного браузера, совместимого с Chrome. Это отдельный пакет, не связанный с расширением для браузера. Если установлены Node.js, pnpm и Chrome, выполните:
+One Frame CLI снимает веб-страницу в PNG с помощью локально установленного браузера, совместимого с Chrome. Это отдельный пакет, не связанный с расширением для браузера. Если установлены Node.js, pnpm и Chrome, выполните:
 
 ```sh
 pnpm dlx openscreenshot shot https://example.com --out screenshot.png --full
@@ -76,7 +76,7 @@ pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format
 
 Флаги для скрытия данных тоже работают с `--cloud`. Сервер Cloud рисует чёрные прямоугольники до того, как вернуть изображение. Для скрытия нужен вывод в PNG, а селектор, который ничего не находит, приводит к сбою съёмки без изображения.
 
-В режиме Cloud URL и параметры уходят в OpenScreenShot Cloud, а страница рендерится на его серверах; см. [политику конфиденциальности Cloud](https://cloud.openscreenshot.app/privacy). Локальный режим ничего не отправляет в OpenScreenShot. Бесплатный план даёт 100 съёмок в месяц без карты, а неудачные съёмки бесплатны. Остальные планы перечислены на [странице цен](https://cloud.openscreenshot.app/pricing), а все параметры описаны в [документации API](https://cloud.openscreenshot.app/docs).
+В режиме Cloud URL и параметры уходят в OpenScreenShot Cloud, а страница рендерится на его серверах; см. [политику конфиденциальности Cloud](https://cloud.openscreenshot.app/privacy). Локальный режим ничего не отправляет в One Frame. Бесплатный план даёт 100 съёмок в месяц без карты, а неудачные съёмки бесплатны. Остальные планы перечислены на [странице цен](https://cloud.openscreenshot.app/pricing), а все параметры описаны в [документации API](https://cloud.openscreenshot.app/docs).
 
 ## Решение частых проблем
 

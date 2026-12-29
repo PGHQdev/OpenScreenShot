@@ -1,8 +1,8 @@
 {
   "label": "Blog et guides",
   "index": {
-    "title": "Guides de capture d’écran pour tous et pour les développeurs — OpenScreenShot",
-    "description": "Apprenez la capture de page entière, l’export PDF et le masquage, ou automatisez des captures PNG avec la CLI et le serveur MCP d’OpenScreenShot.",
+    "title": "Guides de capture d’écran pour tous et pour les développeurs — One Frame",
+    "description": "Apprenez la capture de page entière, l’export PDF et le masquage, ou automatisez des captures PNG avec la CLI et le serveur MCP d’One Frame.",
     "heading": "Des captures d’écran utiles.",
     "lead": "Capturez une page, expliquez un problème ou automatisez une tâche répétitive. Commencez par la tâche que vous devez terminer."
   },

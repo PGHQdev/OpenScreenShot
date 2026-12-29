@@ -1,31 +1,31 @@
 {
   "meta": {
-    "title": "Dokumentation — OpenScreenShot",
-    "description": "OpenScreenShot-Dokumentation. Installation und Anleitung: Screenshots aufnehmen, kommentieren und exportieren mit der Open-Source-Erweiterung für Chrome."
+    "title": "Dokumentation — One Frame",
+    "description": "One Frame-Dokumentation. Installation und Anleitung: Screenshots aufnehmen, kommentieren und exportieren mit der Open-Source-Erweiterung für Chrome."
   },
   "doc": {
     "label": "Installieren · Aufnehmen · Anmerken · Exportieren",
     "heading": "Dokumentation",
-    "lead": "So installierst und nutzt du OpenScreenShot, die Open-Source-Erweiterung für Screenshots und Anmerkungen in Chrome."
+    "lead": "So installierst und nutzt du One Frame, die Open-Source-Erweiterung für Screenshots und Anmerkungen in Chrome."
   },
   "tocHead": "Auf dieser Seite",
   "install": {
     "heading": "Installieren",
-    "intro": "OpenScreenShot ist im Chrome Web Store verfügbar.",
+    "intro": "One Frame ist im Chrome Web Store verfügbar.",
     "steps": [
-      "Öffne den <a href=\"{storeUrl}\" target=\"_blank\" rel=\"noopener\">OpenScreenShot-Eintrag</a> in Chrome.",
+      "Öffne den <a href=\"{storeUrl}\" target=\"_blank\" rel=\"noopener\">One Frame-Eintrag</a> in Chrome.",
       "Klicke auf <strong>Zu Chrome hinzufügen</strong>.",
       "Bestätige die Berechtigungen. Die Erweiterung braucht den aktiven Tab und die Erlaubnis, dort ihr Aufnahme-Skript auszuführen.",
-      "Das OpenScreenShot-Symbol erscheint in deiner Symbolleiste. Klicke darauf, um das Popup zu öffnen."
+      "Das One Frame-Symbol erscheint in deiner Symbolleiste. Klicke darauf, um das Popup zu öffnen."
     ]
   },
   "capture": {
     "heading": "Einen Screenshot aufnehmen",
-    "intro": "Klicke auf das OpenScreenShot-Symbol in der Symbolleiste und die Ganzseiten-Aufnahme startet — ohne Menü dazwischen. Alles läuft lokal in deinem Browser. Es gibt vier Wege, eine Aufnahme zu starten:",
+    "intro": "Klicke auf das One Frame-Symbol in der Symbolleiste und die Ganzseiten-Aufnahme startet — ohne Menü dazwischen. Alles läuft lokal in deinem Browser. Es gibt vier Wege, eine Aufnahme zu starten:",
     "ways": [
       "<strong>Das Symbol in der Symbolleiste</strong> — ein Klick nimmt die ganze Seite auf. Schalte <strong>Ein-Klick-Express-Modus</strong> in den Einstellungen aus, um das Auswahlmenü zurückzubekommen; Rechtsklick auf das Symbol öffnet die anderen Modi und Einstellungen.",
       "<strong>Ein Tastenkürzel</strong> — <kbd>Ctrl+Shift+S</kbd> für die ganze Seite, <kbd>Alt+Shift+V</kbd> für den sichtbaren Bereich, <kbd>Ctrl+Shift+E</kbd> für einen Ausschnitt. Auf macOS sind es <kbd>⌘⇧S</kbd>, <kbd>⌥⇧V</kbd> und <kbd>⌘⇧E</kbd>. „Element erfassen“ hat kein Standardkürzel. Lege jedes Kürzel unter <code>chrome://extensions/shortcuts</code> fest oder ändere es.",
-      "<strong>Das Kontextmenü</strong> — das OpenScreenShot-Untermenü auf jeder Seite bietet dieselben vier Modi und die Einstellungen.",
+      "<strong>Das Kontextmenü</strong> — das One Frame-Untermenü auf jeder Seite bietet dieselben vier Modi und die Einstellungen.",
       "<strong>Ausschnitt erneut</strong> — die Popup-Fußzeile und das Rechtsklick-Menü nehmen das letzte Ausschnitt-Rechteck noch einmal auf. Beide Einträge erscheinen, sobald du einmal einen Ausschnitt gewählt hast."
     ],
     "delay": "Die Zeile <strong>Timer</strong> im Popup hält eine Aufnahme 3, 5 oder 10 Sekunden zurück, und das Symbol-Badge zählt herunter. Nutze sie für Hover-Zustände, Dropdown-Menüs und Tooltips, die sich schließen, sobald du woanders klickst."
@@ -104,7 +104,7 @@
     "intro": "Tab-Aufnahmen gibt es in der Chrome-Version; die Firefox-Version unterstützt derzeit nur Screenshots. Klicke im Pop-up auf <strong>Aufnehmen</strong>, um den Aufnahme-Tab neben deiner Seite zu öffnen. Während eine Aufnahme läuft, beendest du sie mit <kbd>Alt+Shift+X</kbd> aus jedem Tab. Bei der ersten Aufnahme zeigt Chrome eine Berechtigungsabfrage für die Tab-Aufnahme.",
     "start": {
       "title": "Eine Aufnahme starten",
-      "p1": "Der Aufnahme-Tab zeigt ein Bild deiner Seite und ein Live-Bild deiner Kamera. Schalte dort <strong>Mikro</strong>, <strong>Tab-Audio</strong> oder <strong>Webcam</strong> ein; die Berechtigungsabfrage deines Browsers erscheint in diesem Tab. Ziehe über das Bild, um nur einen Teil der Seite aufzunehmen, oder behalte <strong>Ganzer Tab</strong>. Klicke auf <strong>Aufnahme starten</strong>, und OpenScreenShot wechselt zu deiner Seite.",
+      "p1": "Der Aufnahme-Tab zeigt ein Bild deiner Seite und ein Live-Bild deiner Kamera. Schalte dort <strong>Mikro</strong>, <strong>Tab-Audio</strong> oder <strong>Webcam</strong> ein; die Berechtigungsabfrage deines Browsers erscheint in diesem Tab. Ziehe über das Bild, um nur einen Teil der Seite aufzunehmen, oder behalte <strong>Ganzer Tab</strong>. Klicke auf <strong>Aufnahme starten</strong>, und One Frame wechselt zu deiner Seite.",
       "p2": "Wechselt eine Aufnahme zu einer anderen Website, braucht die Klickerfassung die optionale Berechtigung „Auf allen Websites“ (siehe <a href=\"#settings\">Einstellungen</a>), um zu folgen. Ohne sie wird das Symbolleisten-Badge gelb, und Zoom und Klickeffekte fehlen im restlichen Video. Das Video selbst wird weiter aufgenommen."
     },
     "bar": {
@@ -159,7 +159,7 @@
   },
   "privacy": {
     "heading": "Datenschutz",
-    "body1": "OpenScreenShot verarbeitet alles lokal in deinem Browser. Screenshots liegen im lokalen Chrome-Speicher und werden auf keinen Server hochgeladen. Aufnahmen, Cursor-Protokolle und Mikro-/Webcam-Streams bleiben in IndexedDB auf deinem Gerät, bis du sie löschst. Die Erweiterung hat keine Analytics, keine Telemetrie und keine Drittanbieterdienste.",
+    "body1": "One Frame verarbeitet alles lokal in deinem Browser. Screenshots liegen im lokalen Chrome-Speicher und werden auf keinen Server hochgeladen. Aufnahmen, Cursor-Protokolle und Mikro-/Webcam-Streams bleiben in IndexedDB auf deinem Gerät, bis du sie löschst. Die Erweiterung hat keine Analytics, keine Telemetrie und keine Drittanbieterdienste.",
     "body2": "Alle Details stehen in der <a href=\"/privacy/\">Datenschutzerklärung</a>."
   },
   "support": {
@@ -167,7 +167,7 @@
     "body": "Auf der Seite <a href=\"/support/\">Support &amp; FAQ</a> findest du häufige Fragen und bekannte Grenzen. Brauchst du mehr Hilfe, öffne ein Issue auf <a href=\"{repoUrl}/issues\" target=\"_blank\" rel=\"noopener\">GitHub</a>."
   },
   "cta": {
-    "heading": "OpenScreenShot installieren",
+    "heading": "One Frame installieren",
     "body": "Kostenlos, Open Source und privat. Verfügbar im Chrome Web Store."
   }
 }

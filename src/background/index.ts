@@ -8,7 +8,7 @@ import {
 import { downloadDataUrl } from '../shared/download';
 import { IS_FIREFOX } from '../shared/browser';
 /**
- * OpenScreenShot background service worker.
+ * One Frame background service worker.
  *
  * Coordinates capture requests from the popup (and keyboard commands) and runs
  * them against the active tab using `activeTab` + `scripting` — no broad host
@@ -172,7 +172,7 @@ async function createContextMenusOnce(): Promise<void> {
   await chrome.contextMenus.removeAll();
   chrome.contextMenus.create({
     id: 'oss-parent',
-    title: 'OpenScreenShot',
+    title: 'One Frame',
     contexts: MENU_CONTEXTS,
   });
   const titles: Record<CaptureMode, string> = {
@@ -1011,7 +1011,7 @@ function commandToMode(command: string): CaptureMode | null {
 }
 
 function onCaptureError(err: unknown): void {
-  console.error('[OpenScreenShot] capture failed', err);
+  console.error('[One Frame] capture failed', err);
   broadcast({
     type: 'CAPTURE_ERROR',
     code: 'unknown',
@@ -1024,7 +1024,7 @@ function broadcast(msg: PopupMessage): void {
   if (msg.type === 'CAPTURE_ERROR') {
     // Keep the machine-readable failure visible in the service-worker console.
     // These expected capture failures do not pass through onCaptureError().
-    console.warn('[OpenScreenShot] capture error', msg.code, msg.message);
+    console.warn('[One Frame] capture error', msg.code, msg.message);
     void getActiveTab()
       .then(async (tab) => {
         await setPendingCaptureError(msg, tab ?? undefined).catch(() => {});

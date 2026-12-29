@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "フルページ スクリーンショット & 画面録画 - OpenScreenShot",
+    "message": "フルページ スクリーンショット & 画面録画 - One Frame",
     "description": "Extension name shown in Chrome UI."
   },
   "extNameFirefox": {
-    "message": "フルページ スクリーンショット - OpenScreenShot",
+    "message": "フルページ スクリーンショット - One Frame",
     "description": "Extension name in the Firefox build, which takes screenshots only and has no recorder."
   },
   "extDesc": {
@@ -772,11 +772,11 @@
     "description": "Setup page: one-line assurance under the trust pills."
   },
   "setupPinTitle": {
-    "message": "OpenScreenShot を固定",
+    "message": "One Frame を固定",
     "description": "Popup: nudge to pin the extension, shown while it is not on the toolbar."
   },
   "setupPinSub": {
-    "message": "上の 🧩 をクリックし、OpenScreenShot の横の 📌 をクリックします。",
+    "message": "上の 🧩 をクリックし、One Frame の横の 📌 をクリックします。",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
   "setupFromRecord": {
@@ -1750,7 +1750,7 @@
     "description": "Editor: heading shown over the empty-state overlay."
   },
   "editorCaptureHint": {
-    "message": "OpenScreenShot でページをキャプチャすると、ここに開きます。",
+    "message": "One Frame でページをキャプチャすると、ここに開きます。",
     "description": "Editor: empty-state body text."
   },
   "editorDropHint": {
@@ -1762,7 +1762,7 @@
     "description": "Editor: empty-state button that opens the popup."
   },
   "editorOpenExtensionIcon": {
-    "message": "ツールバーの OpenScreenShot アイコンをクリックしてください。",
+    "message": "ツールバーの One Frame アイコンをクリックしてください。",
     "description": "Editor: empty-state fallback text shown when openPopup() fails."
   },
   "editorReplaceImage": {
@@ -2114,7 +2114,7 @@
     }
   },
   "editorPinWindowTitle": {
-    "message": "固定したキャプチャ (編集に合わせて更新) - OpenScreenShot",
+    "message": "固定したキャプチャ (編集に合わせて更新) - One Frame",
     "description": "Editor: the pinned floating window’s document title."
   },
   "editorPinnedCaptureAlt": {
@@ -2571,7 +2571,7 @@
     "description": "Toolbar popup shown on browser-restricted pages."
   },
   "restrictedInstructions": {
-    "message": "サンプルページを開き、その新しいタブでOpenScreenShotのアイコンをクリックしてください。",
+    "message": "サンプルページを開き、その新しいタブでOne Frameのアイコンをクリックしてください。",
     "description": "Toolbar popup shown on browser-restricted pages."
   },
   "restrictedSample": {
@@ -2598,7 +2598,7 @@
     "message": "Help diagnose this capture error"
   },
   "captureReportBody": {
-    "message": "Review the details, then send an anonymous error report to help improve OpenScreenShot."
+    "message": "Review the details, then send an anonymous error report to help improve One Frame."
   },
   "captureReportDetails": {
     "message": "Technical details (optional)"
@@ -2666,11 +2666,11 @@
     "description": "Recording control tab: camera preview placeholder while the camera opens."
   },
   "ctlCameraBlocked": {
-    "message": "OpenScreenShot のカメラはブロックされています。カメラなしで録画を続けます。",
+    "message": "One Frame のカメラはブロックされています。カメラなしで録画を続けます。",
     "description": "Recording control tab: camera preview placeholder when the camera is blocked or missing."
   },
   "ctlMicBlocked": {
-    "message": "OpenScreenShot のマイクはブロックされています。マイクなしで録画を続けます。",
+    "message": "One Frame のマイクはブロックされています。マイクなしで録画を続けます。",
     "description": "Recording control tab: note when the microphone is blocked or missing."
   },
   "ctlFixPermissions": {
@@ -2720,7 +2720,7 @@
     "description": "Recording control tab: button that switches to the tab being recorded."
   },
   "ctlNoTarget": {
-    "message": "録画するタブで、ツールバーの OpenScreenShot アイコンからこのページを開いてください。",
+    "message": "録画するタブで、ツールバーの One Frame アイコンからこのページを開いてください。",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
   },
   "captureReportIncludePage": {

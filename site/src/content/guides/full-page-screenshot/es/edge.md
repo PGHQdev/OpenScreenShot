@@ -1,12 +1,12 @@
 ---
 title: Cómo hacer una captura de página completa en Microsoft Edge
-description: Captura una página entera con la herramienta Screenshot de Edge o con su comando de DevTools, conoce los límites y usa OpenScreenShot.
+description: Captura una página entera con la herramienta Screenshot de Edge o con su comando de DevTools, conoce los límites y usa One Frame.
 order: 2
 published: 2026-10-09
 updated: 2026-10-20
 ---
 
-Para hacer una captura de página completa en Microsoft Edge, pulsa `Ctrl+Shift+S` y selecciona **Capture full page** (capturar página completa). Edge captura la página de arriba abajo, así que no tienes que desplazarte. Se abre una vista previa con herramientas de dibujo, y copias la imagen o la guardas en tu dispositivo. La herramienta antes se llamaba Web capture. OpenScreenShot también funciona en Edge cuando necesitas una imagen de página completa para anotar y exportar como PNG, JPEG, WebP o PDF: Edge es un navegador Chromium y lo instala desde la Chrome Web Store una vez que permites las extensiones de otras tiendas.
+Para hacer una captura de página completa en Microsoft Edge, pulsa `Ctrl+Shift+S` y selecciona **Capture full page** (capturar página completa). Edge captura la página de arriba abajo, así que no tienes que desplazarte. Se abre una vista previa con herramientas de dibujo, y copias la imagen o la guardas en tu dispositivo. La herramienta antes se llamaba Web capture. One Frame también funciona en Edge cuando necesitas una imagen de página completa para anotar y exportar como PNG, JPEG, WebP o PDF: Edge es un navegador Chromium y lo instala desde la Chrome Web Store una vez que permites las extensiones de otras tiendas.
 
 ## Método integrado
 
@@ -30,22 +30,22 @@ Edge también tiene la captura de DevTools de Chromium. Abre DevTools, activa la
 - **Carga diferida.** Las imágenes marcadas con `loading="lazy"` solo se cargan cuando te desplazas cerca de ellas. Desplázate por la página antes de capturarla, o partes de la imagen pueden quedar en blanco.
 - **Cabeceras fijas.** Una herramienta de captura que desplaza la página y une varias partes repite cualquier elemento que se queda en pantalla. Busca una cabecera que aparezca más de una vez a lo largo de la imagen.
 
-## Con OpenScreenShot
+## Con One Frame
 
-OpenScreenShot desplaza la página, la captura por partes y une las partes en una imagen. Las cabeceras fijas se capturan una vez arriba, y las páginas que desplazan un elemento interno también funcionan. Una página de más de 32.000 píxeles de dispositivo de alto se guarda en hasta seis imágenes.
+One Frame desplaza la página, la captura por partes y une las partes en una imagen. Las cabeceras fijas se capturan una vez arriba, y las páginas que desplazan un elemento interno también funcionan. Una página de más de 32.000 píxeles de dispositivo de alto se guarda en hasta seis imágenes.
 
-1. Abre la [ficha de OpenScreenShot](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) en Edge. Cuando Edge lo pregunte, selecciona **Allow extensions from other stores** (permitir extensiones de otras tiendas) y, después, añade la extensión. Microsoft explica este paso en su [ayuda sobre extensiones](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
-2. Fija el icono de OpenScreenShot en la barra de herramientas.
+1. Abre la [ficha de One Frame](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) en Edge. Cuando Edge lo pregunte, selecciona **Allow extensions from other stores** (permitir extensiones de otras tiendas) y, después, añade la extensión. Microsoft explica este paso en su [ayuda sobre extensiones](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge).
+2. Fija el icono de One Frame en la barra de herramientas.
 3. Abre la página y haz clic en el icono. Con los ajustes por defecto, empieza una captura de página completa y el resultado se abre en el editor.
 4. Revisa la parte superior, la parte inferior y cualquier sección que se carga al desplazarte.
 5. Haz clic en **Guardar imagen** y elige PNG, JPEG, WebP o PDF, o haz clic en **Copiar**.
 
-El atajo de página completa de OpenScreenShot es `Ctrl+Shift+S`, las mismas teclas que la herramienta Screenshot de Edge. Si las teclas abren la herramienta de Edge, haz clic en el icono, o asigna otra tecla con el enlace **Atajos** del menú de captura. La [referencia de modos de captura](/es/docs/#modes) enumera los demás modos.
+El atajo de página completa de One Frame es `Ctrl+Shift+S`, las mismas teclas que la herramienta Screenshot de Edge. Si las teclas abren la herramienta de Edge, haz clic en el icono, o asigna otra tecla con el enlace **Atajos** del menú de captura. La [referencia de modos de captura](/es/docs/#modes) enumera los demás modos.
 
 ## Cuál usar
 
 - Usa la herramienta Screenshot de Edge para una captura rápida con unos pocos trazos de lápiz, en una página que desplaza la ventana entera.
-- Usa OpenScreenShot cuando una página desplaza un panel interno, cuando necesitas exportar a PDF, JPEG o WebP, o cuando necesitas números de paso y ocultación sólida, como en la [documentación de ayuda y tutoriales](/es/use-cases/documentation/) o en las [respuestas de soporte](/es/use-cases/customer-support/).
+- Usa One Frame cuando una página desplaza un panel interno, cuando necesitas exportar a PDF, JPEG o WebP, o cuando necesitas números de paso y ocultación sólida, como en la [documentación de ayuda y tutoriales](/es/use-cases/documentation/) o en las [respuestas de soporte](/es/use-cases/customer-support/).
 - Usa la captura de DevTools cuando tu administrador ha desactivado la herramienta Screenshot y no puedes instalar extensiones.
 
-La [referencia de exportación](/es/docs/#export) trata los formatos de archivo y la escala. Para páginas que OpenScreenShot no puede capturar, como los ajustes del navegador, consulta [soporte y limitaciones conocidas](/es/support/).
+La [referencia de exportación](/es/docs/#export) trata los formatos de archivo y la escala. Para páginas que One Frame no puede capturar, como los ajustes del navegador, consulta [soporte y limitaciones conocidas](/es/support/).

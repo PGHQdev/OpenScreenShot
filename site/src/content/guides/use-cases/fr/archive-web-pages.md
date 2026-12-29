@@ -5,13 +5,13 @@ order: 5
 published: 2026-10-09
 ---
 
-Pour garder une copie visuelle d’une page web, capturez-la avec **Page entière** et enregistrez-la en PNG ou en PDF, avec la date et le site dans le nom de fichier. OpenScreenShot fait défiler la page, assemble les parties en une seule image et enregistre le fichier sur votre ordinateur. Une capture d’écran montre l’apparence de la page sur votre écran ; elle ne prouve pas que la page était authentique ou non modifiée.
+Pour garder une copie visuelle d’une page web, capturez-la avec **Page entière** et enregistrez-la en PNG ou en PDF, avec la date et le site dans le nom de fichier. One Frame fait défiler la page, assemble les parties en une seule image et enregistre le fichier sur votre ordinateur. Une capture d’écran montre l’apparence de la page sur votre écran ; elle ne prouve pas que la page était authentique ou non modifiée.
 
 ## Enregistrer une copie d’une page, étape par étape
 
 1. Ouvrez les **Paramètres** depuis le popup ou le menu du clic droit sur l’icône de la barre d’outils. Réglez **Nom de fichier** sur un modèle qui contient `{date}` et `{domain}`, par exemple `Archive/{domain}/{date}_{title}`.
 2. Ouvrez la page. Faites-la défiler une fois pour charger les images en chargement différé et les commentaires, puis revenez en haut.
-3. Cliquez sur l’icône OpenScreenShot. Avec les paramètres par défaut, cela lance une capture **Page entière** et ouvre le résultat dans l’**Éditeur**.
+3. Cliquez sur l’icône One Frame. Avec les paramètres par défaut, cela lance une capture **Page entière** et ouvre le résultat dans l’**Éditeur**.
 4. Vérifiez le haut, le bas et chaque section qui se charge pendant le défilement.
 5. Cliquez sur **Enregistrer l’image**. Dans la boîte **Exporter**, choisissez **PNG** ou **PDF**, vérifiez le nom de fichier et cliquez sur **Exporter**.
 
@@ -49,6 +49,6 @@ Une capture pleine page manque aussi le contenu que la page n’a jamais affich�
 
 ## Où les copies sont stockées
 
-OpenScreenShot traite les captures dans votre navigateur et les stocke dans le stockage local de votre appareil. Il ne les envoie à aucun serveur. Les fichiers exportés vont dans votre dossier de téléchargements. Ils restent sur votre ordinateur jusqu’à ce que vous les partagiez ou les mettiez en ligne, et le service qui les reçoit applique ses propres règles de stockage. Consultez la [politique de confidentialité](/fr/privacy/) pour les détails.
+One Frame traite les captures dans votre navigateur et les stocke dans le stockage local de votre appareil. Il ne les envoie à aucun serveur. Les fichiers exportés vont dans votre dossier de téléchargements. Ils restent sur votre ordinateur jusqu’à ce que vous les partagiez ou les mettiez en ligne, et le service qui les reçoit applique ses propres règles de stockage. Consultez la [politique de confidentialité](/fr/privacy/) pour les détails.
 
 La [référence des paramètres](/fr/docs/#settings) décrit le modèle de nom de fichier. Pour annoter une capture à l’intention de vos collègues, consultez [capturer une page pour une revue de design](/fr/use-cases/design-review/).

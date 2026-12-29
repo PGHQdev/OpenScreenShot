@@ -5,13 +5,13 @@ order: 5
 published: 2026-10-09
 ---
 
-Para guardar uma cópia visual de uma página web, capture-a com **Página inteira** e salve-a como PNG ou PDF com a data e o site no nome do arquivo. O OpenScreenShot rola a página, costura as partes em uma única imagem e salva o arquivo no seu computador. Uma captura de tela registra como a página apareceu na sua tela; ela não prova que a página era autêntica ou que não foi alterada.
+Para guardar uma cópia visual de uma página web, capture-a com **Página inteira** e salve-a como PNG ou PDF com a data e o site no nome do arquivo. O One Frame rola a página, costura as partes em uma única imagem e salva o arquivo no seu computador. Uma captura de tela registra como a página apareceu na sua tela; ela não prova que a página era autêntica ou que não foi alterada.
 
 ## Salvar uma cópia de uma página passo a passo
 
 1. Abra **Configurações** pelo popup ou pelo menu do botão direito do ícone na barra de ferramentas. Defina o **Nome do arquivo** com um padrão que tenha `{date}` e `{domain}`, por exemplo `Archive/{domain}/{date}_{title}`.
 2. Abra a página. Role por ela uma vez para que as imagens com carregamento lento e os comentários carreguem, depois volte ao topo.
-3. Clique no ícone do OpenScreenShot. Com as configurações padrão, isso inicia uma captura de **Página inteira** e abre o resultado no **Editor**.
+3. Clique no ícone do One Frame. Com as configurações padrão, isso inicia uma captura de **Página inteira** e abre o resultado no **Editor**.
 4. Confira o topo, o fim e qualquer seção que carrega conforme você rola.
 5. Clique em **Salvar imagem**. No diálogo **Exportar**, escolha **PNG** ou **PDF**, confira o nome do arquivo e clique em **Exportar**.
 
@@ -49,6 +49,6 @@ Uma captura de página inteira também deixa de fora o conteúdo que a página n
 
 ## Onde as cópias ficam guardadas
 
-O OpenScreenShot processa as capturas no seu navegador e as guarda no armazenamento local do seu dispositivo. Ele não faz upload delas para um servidor. Os arquivos exportados vão para a sua pasta de downloads. Eles ficam no seu computador até você compartilhá-los ou fazer upload, e o serviço para onde você faz upload tem as próprias regras de armazenamento. Veja a [política de privacidade](/pt-br/privacy/) para mais detalhes.
+O One Frame processa as capturas no seu navegador e as guarda no armazenamento local do seu dispositivo. Ele não faz upload delas para um servidor. Os arquivos exportados vão para a sua pasta de downloads. Eles ficam no seu computador até você compartilhá-los ou fazer upload, e o serviço para onde você faz upload tem as próprias regras de armazenamento. Veja a [política de privacidade](/pt-br/privacy/) para mais detalhes.
 
 A [referência de configurações](/pt-br/docs/#settings) cobre o modelo de nome de arquivo. Para marcar uma captura para colegas, veja [como capturar uma página para revisão de design](/pt-br/use-cases/design-review/).

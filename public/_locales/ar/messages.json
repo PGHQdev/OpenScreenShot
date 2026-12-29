@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "لقطة شاشة للصفحة الكاملة ومسجّل الشاشة - OpenScreenShot",
+    "message": "لقطة شاشة للصفحة الكاملة ومسجّل الشاشة - One Frame",
     "description": "Extension name shown in Chrome UI."
   },
   "extNameFirefox": {
-    "message": "لقطة شاشة للصفحة الكاملة - OpenScreenShot",
+    "message": "لقطة شاشة للصفحة الكاملة - One Frame",
     "description": "Extension name in the Firefox build, which takes screenshots only and has no recorder."
   },
   "extDesc": {
@@ -116,11 +116,11 @@
     "description": "One-time editor note after the update that made a toolbar click capture the full page."
   },
   "setupPinTitle": {
-    "message": "ثبّت OpenScreenShot",
+    "message": "ثبّت One Frame",
     "description": "Popup: nudge to pin the extension, shown while it is not on the toolbar."
   },
   "setupPinSub": {
-    "message": "انقر على 🧩 في الأعلى، ثم على 📌 بجوار OpenScreenShot.",
+    "message": "انقر على 🧩 في الأعلى، ثم على 📌 بجوار One Frame.",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
   "editorCopyIdle": {

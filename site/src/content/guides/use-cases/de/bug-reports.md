@@ -5,12 +5,12 @@ order: 1
 published: 2026-10-09
 ---
 
-Für einen Fehlerbericht nimmst du nur den Teil der Seite auf, der das Problem zeigt, markierst, was falsch ist, und verdeckst alles Private, bevor du das Bild in das Issue einfügst. Nutze in OpenScreenShot **Ausschnitt** oder **Element erfassen** für die Aufnahme, die Werkzeuge **Pfeil** und **Schrittnummer** für die Markierungen und **Unschärfe** mit der Füllung **Deckend** für die Schwärzung. Schreibe URL, Browser und Schritte zum Nachstellen in den Text des Issues, denn der Screenshot zeigt den Seiteninhalt ohne Adressleiste.
+Für einen Fehlerbericht nimmst du nur den Teil der Seite auf, der das Problem zeigt, markierst, was falsch ist, und verdeckst alles Private, bevor du das Bild in das Issue einfügst. Nutze in One Frame **Ausschnitt** oder **Element erfassen** für die Aufnahme, die Werkzeuge **Pfeil** und **Schrittnummer** für die Markierungen und **Unschärfe** mit der Füllung **Deckend** für die Schwärzung. Schreibe URL, Browser und Schritte zum Nachstellen in den Text des Issues, denn der Screenshot zeigt den Seiteninhalt ohne Adressleiste.
 
 ## Einen Fehler aufnehmen und markieren, Schritt für Schritt
 
 1. Öffne die Seite und bringe sie in den fehlerhaften Zustand. Schließe Banner, die das Problem verdecken.
-2. Klicke mit der rechten Maustaste auf die Seite, öffne das Untermenü **OpenScreenShot** und wähle **Ausschnitt** oder **Element erfassen**. Mit den Standardeinstellungen nimmt ein Klick auf das Symbol in der Symbolleiste stattdessen die ganze Seite auf.
+2. Klicke mit der rechten Maustaste auf die Seite, öffne das Untermenü **One Frame** und wähle **Ausschnitt** oder **Element erfassen**. Mit den Standardeinstellungen nimmt ein Klick auf das Symbol in der Symbolleiste stattdessen die ganze Seite auf.
 3. Ziehe für einen Ausschnitt ein Rechteck um das Problem, mit genug umgebender Oberfläche, damit erkennbar ist, wo es liegt. Drücke `Enter` zum Bestätigen. Für ein Element bewegst du den Mauszeiger darüber, bis die gewünschte Karte, Tabelle oder das Formular umrandet ist, und klickst dann oder drückst `Enter`.
 4. Füge im **Editor** einen **Pfeil** (`A`) am fehlerhaften Detail hinzu. Füge für jede Aktion eine **Schrittnummer** (`S`) hinzu, wenn der Fehler mehrere Klicks zum Nachstellen braucht.
 5. Wähle **Unschärfe** (`B`), wähle unter **Schwärzung** die Option **Deckend** und verdecke Zugriffstokens, E-Mail-Adressen, Kontonamen und interne Hostnamen.

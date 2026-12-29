@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Roadmap — OpenScreenShot",
-    "description": "OpenScreenShot-Roadmap — geplante Funktionen und Ideen für die Open-Source-Screenshot-Erweiterung für Chrome / Firefox. Alles bleibt 100 % lokal: keine Server, keine Konten."
+    "title": "Roadmap — One Frame",
+    "description": "One Frame-Roadmap — geplante Funktionen und Ideen für die Open-Source-Screenshot-Erweiterung für Chrome / Firefox. Alles bleibt 100 % lokal: keine Server, keine Konten."
   },
   "doc": {
     "label": "Ausgeliefert und in Prüfung",
@@ -129,7 +129,7 @@
         {
           "name": "Desktop-Fenster oder den ganzen Bildschirm aufnehmen",
           "status": "out",
-          "note": "Dafür braucht es die <code>desktopCapture</code>-Berechtigung, die eine Installationswarnung „Bildschirminhalte aufnehmen“ und bei jedem Shot einen Chrome-Auswahldialog mitbringt. OpenScreenShot wird mit leeren <code>host_permissions</code> ausgeliefert, und das so zu halten ist mehr wert als die Funktion."
+          "note": "Dafür braucht es die <code>desktopCapture</code>-Berechtigung, die eine Installationswarnung „Bildschirminhalte aufnehmen“ und bei jedem Shot einen Chrome-Auswahldialog mitbringt. One Frame wird mit leeren <code>host_permissions</code> ausgeliefert, und das so zu halten ist mehr wert als die Funktion."
         }
       ]
     }

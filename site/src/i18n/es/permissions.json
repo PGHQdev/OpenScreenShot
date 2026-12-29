@@ -18,7 +18,7 @@
     },
     {
       "name": "contextMenus",
-      "why": "Añade un submenú de OpenScreenShot al menú del clic derecho de la página, como segunda forma de iniciar una captura. La extensión solo lee en qué elemento del menú hiciste clic."
+      "why": "Añade un submenú de One Frame al menú del clic derecho de la página, como segunda forma de iniciar una captura. La extensión solo lee en qué elemento del menú hiciste clic."
     },
     {
       "name": "clipboardWrite",

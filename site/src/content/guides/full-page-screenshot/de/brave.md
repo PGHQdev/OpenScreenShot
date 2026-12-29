@@ -1,11 +1,11 @@
 ---
 title: So nimmst du in Brave einen Ganzseiten-Screenshot auf
-description: Schalte die Screenshot-Schaltfläche von Brave ein, nimm eine ganze Seite als PNG auf, prüfe die Grenzen und nutze OpenScreenShot aus dem Chrome Web Store.
+description: Schalte die Screenshot-Schaltfläche von Brave ein, nimm eine ganze Seite als PNG auf, prüfe die Grenzen und nutze One Frame aus dem Chrome Web Store.
 order: 5
 published: 2026-10-09
 ---
 
-Brave 1.94 und neuer hat ein integriertes Screenshot-Tool. Schalte die Screenshot-Schaltfläche unter `brave://settings/appearance` ein, klicke darauf und wähle **Full page** („Ganze Seite“). Ab Brave 1.96 öffnet sich eine Vorschau, in der du ein PNG herunterlädst oder das Bild kopierst. OpenScreenShot funktioniert auch in Brave: Brave ist ein Chromium-Browser und installiert Erweiterungen aus dem Chrome Web Store.
+Brave 1.94 und neuer hat ein integriertes Screenshot-Tool. Schalte die Screenshot-Schaltfläche unter `brave://settings/appearance` ein, klicke darauf und wähle **Full page** („Ganze Seite“). Ab Brave 1.96 öffnet sich eine Vorschau, in der du ein PNG herunterlädst oder das Bild kopierst. One Frame funktioniert auch in Brave: Brave ist ein Chromium-Browser und installiert Erweiterungen aus dem Chrome Web Store.
 
 ## Integrierte Methode
 
@@ -29,22 +29,22 @@ Die Vorschau bietet **Download** und **Copy to clipboard**. Um Pfeile oder Text 
 - **Innere Scroll-Container.** Chromium bemisst die Aufnahme nach der eigenen Scrollgröße der Seite. Scrollt eine Seite einen Bereich in einer Hülle mit fester Höhe, zeigt die Aufnahme nur eine Bildschirmhöhe dieses Bereichs.
 - **Infinite Scroll.** Ein Feed, der immer weiter lädt, hat kein echtes Ende. Die Aufnahme enthält nur, was vor dem Start geladen war.
 
-## Mit OpenScreenShot
+## Mit One Frame
 
-OpenScreenShot scrollt die Seite Viewport für Viewport und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen werden einmal oben aufgenommen, und Seiten, die ein inneres Element scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
+One Frame scrollt die Seite Viewport für Viewport und setzt die Teile zu einem Bild zusammen. Fixierte Kopfzeilen werden einmal oben aufgenommen, und Seiten, die ein inneres Element scrollen, funktionieren auch. Eine Seite, die höher als 32.000 Gerätepixel ist, wird als bis zu sechs Bilder gespeichert.
 
-1. Öffne den [OpenScreenShot-Eintrag](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Brave und füge die Erweiterung hinzu. Brave erklärt Installationen aus dem Chrome Web Store in [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
-2. Hefte das OpenScreenShot-Symbol an die Symbolleiste an.
+1. Öffne den [One Frame-Eintrag](https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp) in Brave und füge die Erweiterung hinzu. Brave erklärt Installationen aus dem Chrome Web Store in [Using Chrome extensions in Brave](https://brave.com/learn/using-chrome-extensions-in-brave/).
+2. Hefte das One Frame-Symbol an die Symbolleiste an.
 3. Öffne die Seite und klicke auf das Symbol. Mit den Standardeinstellungen startet eine Ganzseiten-Aufnahme, und das Ergebnis öffnet sich im Editor.
 4. Prüfe den Anfang, das Ende und jede fixierte Navigation.
 5. Klicke auf **Bild speichern** und wähle PNG, JPEG, WebP oder PDF, oder klicke auf **Kopieren**.
 
-Das Ganzseiten-Kürzel von OpenScreenShot ist `Ctrl+Shift+S` (`⌘⇧S` auf macOS), dieselbe Tastenkombination wie beim Screenshot-Tool von Brave. Öffnen die Tasten das Tool von Brave, klicke stattdessen auf das Symbol oder lege mit dem Link **Kürzel** im Aufnahmemenü eine andere Taste fest. Öffnet das Symbol ein Menü, wähle **Ganze Seite**; die Einstellung **Ein-Klick-Express-Modus** steuert das.
+Das Ganzseiten-Kürzel von One Frame ist `Ctrl+Shift+S` (`⌘⇧S` auf macOS), dieselbe Tastenkombination wie beim Screenshot-Tool von Brave. Öffnen die Tasten das Tool von Brave, klicke stattdessen auf das Symbol oder lege mit dem Link **Kürzel** im Aufnahmemenü eine andere Taste fest. Öffnet das Symbol ein Menü, wähle **Ganze Seite**; die Einstellung **Ein-Klick-Express-Modus** steuert das.
 
 ## Was du nutzen solltest
 
 - Nutze die Schaltfläche **Full page** von Brave für ein schnelles PNG einer Seite, die das ganze Fenster scrollt.
-- Nutze OpenScreenShot für Seiten, die einen inneren Bereich scrollen, für PDF-, JPEG- oder WebP-Export oder für Anmerkungen und Schwärzung vor dem Teilen, wie bei [Fehlerberichten](/de/use-cases/bug-reports/).
-- Nutze den Bereich **Beautify** von OpenScreenShot, wenn die Aufnahme in einen Beitrag kommt: Er fügt Abstand, abgerundete Ecken, einen Schatten und einen Hintergrund hinzu. Siehe [Screenshots für Social Media](/de/use-cases/social-media/).
+- Nutze One Frame für Seiten, die einen inneren Bereich scrollen, für PDF-, JPEG- oder WebP-Export oder für Anmerkungen und Schwärzung vor dem Teilen, wie bei [Fehlerberichten](/de/use-cases/bug-reports/).
+- Nutze den Bereich **Beautify** von One Frame, wenn die Aufnahme in einen Beitrag kommt: Er fügt Abstand, abgerundete Ecken, einen Schatten und einen Hintergrund hinzu. Siehe [Screenshots für Social Media](/de/use-cases/social-media/).
 
 Die [Übersicht der Aufnahmemodi](/de/docs/#modes) und die [Export-Übersicht](/de/docs/#export) listen alle Optionen auf. Die [Chrome-Anleitung](/de/full-page-screenshot/chrome/) behandelt die DevTools-Aufnahme, die Brave ebenfalls hat. Für Seiten, die Erweiterungen blockieren, etwa Browsereinstellungen, siehe [Support und bekannte Einschränkungen](/de/support/).

@@ -1,4 +1,4 @@
-# OpenScreenShot: product context for search work
+# One Frame: product context for search work
 
 Built 2026-10-20 from the repository and live sources. Every fact names its source. Rebuild when a
 release changes a feature, a price, or a limit.
