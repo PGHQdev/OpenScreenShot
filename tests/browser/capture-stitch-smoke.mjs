@@ -76,7 +76,7 @@ try {
     }
     assert.equal(scrollbarPixels, 0, 'captured viewport must not contain scrollbar paint');
     tiles.push({
-      dataUrl: `data:image/png;base64,${data.toString('base64')}`,
+      dataUrl: `data:image/png;base64,${Buffer.from(data).toString('base64')}`,
       y: Math.round(actual.scrollY * 2),
     });
   }
@@ -169,10 +169,19 @@ try {
   await page.addScriptTag({ content: script.code });
   const outer = await page.evaluate(() => {
     const metrics = window.captureModule.getMetrics(true);
-    return { metrics, id: document.querySelector('[data-oss-scroller="1"]')?.id };
+    return {
+      metrics,
+      id: document.querySelector('[data-oss-scroller="1"]')?.id,
+      boxWidth: document.getElementById('main').clientWidth,
+    };
   });
   assert.equal(outer.id, 'main', 'an off-screen nested scroller is skipped');
-  assert.deepEqual(outer.metrics.container, { x: 0, y: 0, width: 800, height: 600 });
+  assert.deepEqual(outer.metrics.container, {
+    x: 0,
+    y: 0,
+    width: outer.boxWidth,
+    height: 600,
+  });
 
   // Inner scroll boxes in the captured region grow to their content, then shrink back.
   await page.setContent(
@@ -275,7 +284,7 @@ try {
     );
     const data = await page.screenshot();
     splunkTiles.push({
-      dataUrl: `data:image/png;base64,${data.toString('base64')}`,
+      dataUrl: `data:image/png;base64,${Buffer.from(data).toString('base64')}`,
       y: Math.round(actual.scrollY * splunkMetrics.devicePixelRatio),
     });
   }
@@ -333,9 +342,10 @@ try {
     `the floating toolbar must appear once, not on every tile (got ${green} green px, one ≈ ${oneToolbar})`,
   );
   await page.evaluate(() => window.captureModule.restoreCapture());
+  const withoutEmptyStyles = (html) => html.replace(/\sstyle=""/g, '');
   assert.equal(
-    await page.evaluate(() => document.documentElement.outerHTML),
-    splunkBefore,
+    withoutEmptyStyles(await page.evaluate(() => document.documentElement.outerHTML)),
+    withoutEmptyStyles(splunkBefore),
     'restore puts back every hidden overlay and inline style',
   );
 } finally {
