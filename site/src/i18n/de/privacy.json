@@ -1,37 +1,24 @@
 {
   "meta": {
     "title": "Datenschutzerklärung — OpenScreenShot",
-    "description": "OpenScreenShot sammelt nichts automatisch. Die Erweiterung hat keine Konten und keine Analytics. Aufnahmen bleiben auf deinem Gerät."
+    "description": "OpenScreenShot ist eine Browser-Erweiterung, die keine Daten über dich sammelt. Kein Konto, keine Analytics, kein Tracking."
   },
-  "label": "Null Datensammlung",
+  "label": "Keine Datensammlung",
   "heading": "Datenschutzerklärung",
-  "lead": "OpenScreenShot sammelt nichts automatisch. Die Erweiterung hat keine Konten und keine Analytics. Aufnahmen bleiben auf deinem Gerät.",
+  "lead": "OpenScreenShot ist eine Browser-Erweiterung, die keine Daten über dich sammelt. Kein Konto, keine Analytics, kein Tracking.",
   "updated": "Zuletzt aktualisiert: Dezember 2026",
-  "callout": "<strong>Keine automatische Datensammlung.</strong> OpenScreenShot sammelt, speichert, überträgt oder teilt keine personenbezogenen oder Nutzungsdaten automatisch. Die Ausnahmen sind ein Fehlerbericht, den du nach einer fehlgeschlagenen Aufnahme selbst sendest, und Feedback, das du auf der Deinstallationsseite selbst schreibst — unten beschrieben.",
-  "howItWorks": {
-    "heading": "So funktioniert es",
-    "body": "Seitenaufnahme, Bildmontage, Anmerkungen, Bildschirmaufnahme und Export laufen in deinem Browser. Aufnahmen und Aufzeichnungen bleiben auf deinem Gerät. Die Erweiterung stellt von sich aus keine Netzwerkanfrage, außer einem Fehlerbericht, den du nach einer fehlgeschlagenen Aufnahme selbst sendest. Sie deklariert keine dauerhaften Host-Berechtigungen und hat keinen Hintergrundzugriff auf die Websites, die du besuchst. Die letzten Aufnahmen können auf dem Gerät bleiben, mit Seitenadresse und Titel. Private Fenster werden nicht gespeichert. In den Einstellungen kannst du den Verlauf abschalten und löschen."
+  "scope": "Diese Erklärung gilt für die Browser-Erweiterung OpenScreenShot.",
+  "captures": {
+    "heading": "Deine Aufnahmen bleiben auf deinem Gerät",
+    "body": "Screenshots, Aufzeichnungen und Bearbeitungen entstehen in deinem Browser und werden dort gespeichert. Wir erhalten sie nie. Den Aufnahmeverlauf kannst du in den Einstellungen ausschalten und löschen."
+  },
+  "choice": {
+    "heading": "Was du freiwillig senden kannst",
+    "body": "Nach einer fehlgeschlagenen Aufnahme kannst du uns einen Fehlerbericht senden. Er enthält den Fehler, deine Notiz, die Version der Erweiterung und deine Sprache. Adresse und Titel der Seite sind nur enthalten, wenn du das Kästchen anklickst. Der Fehlertext des Browsers kann die Seite nennen. Lies die Notiz deshalb vor dem Senden."
   },
   "permissions": {
     "heading": "Berechtigungen",
-    "body": "Jede Berechtigung, die die Erweiterung anfragt, hat einen einzigen, eng umrissenen Zweck."
-  },
-  "recording": {
-    "heading": "Bildschirmaufnahme",
-    "body": "Aufnahmen, Cursor-Protokolle und Mikrofon- oder Webcam-Streams werden genauso behandelt wie Screenshots: vollständig auf deinem Gerät. Video-Chunks, das Cursor-Protokoll und jedes Audio werden während der Aufnahme in IndexedDB geschrieben und bleiben dort, bis du die Aufnahme löschst; nichts wird jemals hochgeladen. Die Aufnahme nutzt zwei weitere Berechtigungen, beide optional und nur angefragt, wenn du den Rekorder verwendest.",
-    "streams": "Mikrofon und Kamera werden, wenn du sie aktivierst, direkt über die Berechtigungsabfrage deines Browsers geöffnet. Die Erweiterung sieht einen Stream erst, wenn du ihn erlaubst, und der Stream verlässt nie dein Gerät."
-  },
-  "thirdParty": {
-    "heading": "Drittanbieterdienste",
-    "body": "OpenScreenShot nutzt keine Analytics-, Werbe- oder Datenverarbeitungsdienste von Drittanbietern. Den PDF-Export übernimmt ein kleiner Writer, der in die Erweiterung eingebaut ist; auch ein PDF-Export stellt keine Netzwerkanfrage."
-  },
-  "uninstall": {
-    "heading": "Installation und Deinstallation",
-    "body": "Dein Browser öffnet je eine Seite am Anfang und am Ende: openscreenshot.app/welcome bei der Installation und openscreenshot.app/uninstall beim Entfernen. Beide Adressen enthalten genau zwei Werte: die Version der Erweiterung und die Oberflächensprache. Keine Seiten-URL, kein Titel, keine Aufnahme. Keine der Seiten setzt Cookies oder nutzt Analyse. Firefox öffnet diese Seiten nicht automatisch. Schlägt eine Aufnahme fehl, kann das Popup einen optionalen Fehlerbericht senden: nichts geht hinaus, bis du auf Senden drückst. Adresse und Titel werden nur mitgeschickt, wenn du das ausdrücklich ankreuzt, und Abfrage sowie Fragment werden vorher entfernt. Die Deinstallationsseite hat ein Feedback-Feld mit derselben Regel."
-  },
-  "changes": {
-    "heading": "Änderungen an dieser Richtlinie",
-    "body": "Wenn sich diese Richtlinie ändert, erscheint die aktualisierte Fassung auf dieser Seite mit neuem <em>Zuletzt aktualisiert</em>-Datum."
+    "fold": "Alle Berechtigungen und ihr Zweck"
   },
   "contact": {
     "heading": "Kontakt",

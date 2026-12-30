@@ -1,37 +1,24 @@
 {
   "meta": {
     "title": "Privacy Policy — OpenScreenShot",
-    "description": "OpenScreenShot non raccoglie dati automaticamente. L’estensione non ha account né analisi. Le catture restano sul tuo dispositivo."
+    "description": "OpenScreenShot è un’estensione del browser che non raccoglie dati su di te. Nessun account, nessuna analisi, nessun tracciamento."
   },
-  "label": "Zero raccolta dati",
+  "label": "Nessuna raccolta dati",
   "heading": "Privacy Policy",
-  "lead": "OpenScreenShot non raccoglie dati automaticamente. L’estensione non ha account né analisi. Le catture restano sul tuo dispositivo.",
+  "lead": "OpenScreenShot è un’estensione del browser che non raccoglie dati su di te. Nessun account, nessuna analisi, nessun tracciamento.",
   "updated": "Ultimo aggiornamento: dicembre 2026",
-  "callout": "<strong>Nessuna raccolta automatica.</strong> OpenScreenShot non raccoglie, memorizza, trasmette né condivide dati personali o di utilizzo in modo automatico. Le eccezioni sono una segnalazione di errore che invii tu dopo una cattura non riuscita e il feedback che scrivi nella pagina di disinstallazione, descritti sotto.",
-  "howItWorks": {
-    "heading": "Come funziona",
-    "body": "Cattura, composizione, annotazioni, registrazione ed esportazione avvengono nel browser. Catture e registrazioni restano sul dispositivo. L’estensione non fa richieste di rete di propria iniziativa, tranne la segnalazione di errore che scegli di inviare. Non dichiara permessi host permanenti, quindi non ha accesso in background ai siti che visiti. Le catture recenti possono restare sul dispositivo, con indirizzo e titolo della pagina. Le finestre private non vengono salvate. Nelle impostazioni puoi disattivare e cancellare quella cronologia."
+  "scope": "Questa policy riguarda l’estensione del browser OpenScreenShot.",
+  "captures": {
+    "heading": "Le tue catture restano sul tuo dispositivo",
+    "body": "Screenshot, registrazioni e modifiche vengono creati e salvati nel tuo browser. Noi non li riceviamo mai. Puoi disattivare e cancellare la cronologia delle catture nelle impostazioni."
+  },
+  "choice": {
+    "heading": "Cosa puoi scegliere di inviare",
+    "body": "Dopo una cattura non riuscita, puoi inviarci una segnalazione di errore. Contiene l’errore, la tua nota, la versione dell’estensione e la tua lingua. L’indirizzo e il titolo della pagina sono inclusi solo se spunti la casella. Il testo di errore del browser può indicare la pagina, quindi leggi la nota prima di inviarla."
   },
   "permissions": {
     "heading": "Permessi",
-    "body": "Ogni permesso richiesto dall'estensione ha un unico scopo preciso."
-  },
-  "recording": {
-    "heading": "Registrazione dello schermo",
-    "body": "Registrazioni, tracce del cursore e flussi di microfono o webcam sono trattati come gli screenshot: interamente sul tuo dispositivo. I segmenti video, la traccia del cursore e l'eventuale audio vengono scritti in IndexedDB mentre registri e restano lì finché non elimini la sessione; nulla viene mai caricato online. La registrazione usa due permessi in più, entrambi opzionali e richiesti solo quando usi il registratore.",
-    "streams": "Il microfono e la fotocamera, quando li attivi, vengono aperti direttamente dalla richiesta di permesso del tuo browser. L'estensione non vede un flusso finché non lo concedi, e il flusso non lascia mai il tuo dispositivo."
-  },
-  "thirdParty": {
-    "heading": "Servizi di terze parti",
-    "body": "OpenScreenShot non usa analytics, pubblicità né servizi di elaborazione dati di terze parti. L'esportazione PDF è gestita da un piccolo writer integrato nell'estensione, quindi anche esportare un PDF non fa alcuna richiesta di rete."
-  },
-  "uninstall": {
-    "heading": "Installazione e disinstallazione",
-    "body": "Il browser apre una pagina a ciascun capo: openscreenshot.app/welcome all’installazione e openscreenshot.app/uninstall alla rimozione. Entrambi gli indirizzi portano solo la versione e la lingua dell’interfaccia. Nessun URL di pagina, nessun titolo, nessuna cattura. Nessuna delle due pagine usa cookie o analisi. Firefox non apre queste pagine automaticamente. Se una cattura fallisce, il popup offre una segnalazione facoltativa: non viene inviato nulla finché non premi Invia. Indirizzo e titolo partono solo se spunti la casella, e query e frammento vengono rimossi. La pagina di disinstallazione ha un campo di riscontro con la stessa regola."
-  },
-  "changes": {
-    "heading": "Modifiche a questa policy",
-    "body": "Se questa policy cambia, la versione aggiornata viene pubblicata su questa pagina con una nuova data di <em>Ultimo aggiornamento</em>."
+    "fold": "Vedi ogni permesso e a cosa serve"
   },
   "contact": {
     "heading": "Contatti",

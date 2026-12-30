@@ -1,37 +1,24 @@
 {
   "meta": {
     "title": "Política de privacidad — OpenScreenShot",
-    "description": "OpenScreenShot no recoge datos automáticamente. La extensión no tiene cuentas ni analítica. Las capturas se quedan en tu dispositivo."
+    "description": "OpenScreenShot es una extensión de navegador que no recopila datos sobre ti. Sin cuenta, sin analítica, sin rastreo."
   },
-  "label": "Cero recopilación de datos",
+  "label": "Sin recopilación de datos",
   "heading": "Política de privacidad",
-  "lead": "OpenScreenShot no recoge datos automáticamente. La extensión no tiene cuentas ni analítica. Las capturas se quedan en tu dispositivo.",
+  "lead": "OpenScreenShot es una extensión de navegador que no recopila datos sobre ti. Sin cuenta, sin analítica, sin rastreo.",
   "updated": "Última actualización: diciembre de 2026",
-  "callout": "<strong>Sin recogida automática.</strong> OpenScreenShot no recoge, guarda, transmite ni comparte datos personales o de uso de forma automática. Las excepciones son un informe de error que tú envías tras un fallo de captura y los comentarios que escribes en la página de desinstalación, descritos abajo.",
-  "howItWorks": {
-    "heading": "Cómo funciona",
-    "body": "La captura, la composición, las anotaciones, la grabación y la exportación ocurren en tu navegador. Las capturas y las grabaciones se quedan en tu dispositivo. La extensión no hace ninguna petición de red propia, salvo el informe de error que tú eliges enviar. No declara permisos de host permanentes, así que no tiene acceso en segundo plano a los sitios que visitas. Las capturas recientes pueden guardarse en el dispositivo, con la dirección y el título de la página. Las ventanas privadas no se guardan. En los ajustes puedes desactivar y borrar ese historial."
+  "scope": "Esta política se aplica a la extensión de navegador OpenScreenShot.",
+  "captures": {
+    "heading": "Tus capturas se quedan en tu dispositivo",
+    "body": "Las capturas, las grabaciones y las ediciones se crean y se guardan en tu navegador. Nunca las recibimos. Puedes desactivar y borrar el historial de capturas en los ajustes."
+  },
+  "choice": {
+    "heading": "Lo que puedes decidir enviar",
+    "body": "Si una captura falla, puedes enviarnos un informe de error. Contiene el error, tu nota, la versión de la extensión y tu idioma. La dirección y el título de la página se incluyen solo si marcas la casilla. El texto de error del navegador puede nombrar la página, así que lee la nota antes de enviarla."
   },
   "permissions": {
     "heading": "Permisos",
-    "body": "Cada permiso que la extensión solicita tiene un único propósito concreto."
-  },
-  "recording": {
-    "heading": "Grabación de pantalla",
-    "body": "Las grabaciones, los registros del cursor y los flujos del micrófono o la webcam se tratan igual que las capturas: por completo en tu dispositivo. Los fragmentos de vídeo, el registro del cursor y cualquier audio se escriben en IndexedDB mientras grabas y ahí se quedan hasta que eliminas la sesión; nunca se sube nada. La grabación usa dos permisos más, ambos opcionales y solicitados solo cuando usas la grabadora.",
-    "streams": "El micrófono y la cámara, cuando los activas, se abren directamente con el propio aviso de permiso de tu navegador. La extensión no ve ningún flujo hasta que lo concedes, y el flujo nunca sale de tu dispositivo."
-  },
-  "thirdParty": {
-    "heading": "Servicios de terceros",
-    "body": "OpenScreenShot no usa servicios de terceros de analítica, publicidad ni tratamiento de datos. La exportación a PDF la hace un pequeño generador integrado en la extensión, así que exportar un PDF tampoco hace ninguna petición de red."
-  },
-  "uninstall": {
-    "heading": "Instalación y desinstalación",
-    "body": "El navegador abre una página en cada extremo: openscreenshot.app/welcome al instalar y openscreenshot.app/uninstall al quitar la extensión. Ambas direcciones llevan solo la versión y el idioma de la interfaz. No llevan la URL de una página, un título ni una captura. Ninguna usa cookies ni analítica. Firefox no abre estas páginas automáticamente. Si una captura falla, la ventana emergente ofrece un informe opcional: no se envía nada hasta que pulsas Enviar. La dirección y el título solo se incluyen si marcas la casilla, y la consulta y el fragmento se eliminan antes. La página de desinstalación tiene un campo de comentarios con la misma regla."
-  },
-  "changes": {
-    "heading": "Cambios en esta política",
-    "body": "Si esta política cambia, la versión actualizada se publica en esta página con una nueva fecha de <em>Última actualización</em>."
+    "fold": "Ver cada permiso y para qué sirve"
   },
   "contact": {
     "heading": "Contacto",

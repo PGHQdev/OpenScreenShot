@@ -21,42 +21,27 @@ const d = t(locale, 'privacy');
 >
   <p class="updated">{d.updated}</p>
 
-  <p class="doc-callout" set:html={d.callout} />
+  <p>{d.scope}</p>
 
-  <section class="doc-section" id="how-it-works">
-    <h2>{d.howItWorks.heading}</h2>
-    <p>{d.howItWorks.body}</p>
+  <section class="doc-section" id="captures">
+    <h2>{d.captures.heading}</h2>
+    <p>{d.captures.body}</p>
+  </section>
+
+  {/* Web Store reviewers read this page. The error report is the one thing the
+      extension can send. The id stays "uninstall" because it is a linked anchor. */}
+  <section class="doc-section" id="uninstall">
+    <h2>{d.choice.heading}</h2>
+    <p>{d.choice.body}</p>
   </section>
 
   <section class="doc-section" id="permissions">
     <h2>{d.permissions.heading}</h2>
-    <p>{d.permissions.body}</p>
-    <PermissionTable rows={getInstallPermissions(locale)} locale={locale} />
-  </section>
-
-  <section class="doc-section" id="recording">
-    <h2>{d.recording.heading}</h2>
-    <p>{d.recording.body}</p>
-    <PermissionTable rows={getRecordingPermissions(locale)} locale={locale} />
-    <p>{d.recording.streams}</p>
-  </section>
-
-  <section class="doc-section" id="third-party">
-    <h2>{d.thirdParty.heading}</h2>
-    <p>{d.thirdParty.body}</p>
-  </section>
-
-  {/* Web Store reviewers read this page, not PRIVACY.md. The welcome and
-      uninstall pages are the extension's only outbound addresses, so they are
-      described here too. The id stays "uninstall" — it is a linked anchor. */}
-  <section class="doc-section" id="uninstall">
-    <h2>{d.uninstall.heading}</h2>
-    <p>{d.uninstall.body}</p>
-  </section>
-
-  <section class="doc-section" id="changes">
-    <h2>{d.changes.heading}</h2>
-    <p set:html={d.changes.body} />
+    <details>
+      <summary>{d.permissions.fold}</summary>
+      <PermissionTable rows={getInstallPermissions(locale)} locale={locale} />
+      <PermissionTable rows={getRecordingPermissions(locale)} locale={locale} />
+    </details>
   </section>
 
   <section class="doc-section" id="contact">
@@ -74,5 +59,9 @@ const d = t(locale, 'privacy');
     font-size: var(--fs-xs);
     letter-spacing: var(--tr-label);
     text-transform: uppercase;
+  }
+
+  summary {
+    cursor: pointer;
   }
 </style>

@@ -1,37 +1,24 @@
 {
   "meta": {
     "title": "Politique de confidentialité — OpenScreenShot",
-    "description": "OpenScreenShot ne collecte rien automatiquement. L’extension n’a pas de compte ni d’analytique. Les captures restent sur votre appareil."
+    "description": "OpenScreenShot est une extension de navigateur qui ne collecte aucune donnée sur vous. Pas de compte, pas d’analytique, pas de suivi."
   },
-  "label": "Zéro collecte de données",
+  "label": "Aucune collecte de données",
   "heading": "Politique de confidentialité",
-  "lead": "OpenScreenShot ne collecte rien automatiquement. L’extension n’a pas de compte ni d’analytique. Les captures restent sur votre appareil.",
+  "lead": "OpenScreenShot est une extension de navigateur qui ne collecte aucune donnée sur vous. Pas de compte, pas d’analytique, pas de suivi.",
   "updated": "Dernière mise à jour : décembre 2026",
-  "callout": "<strong>Aucune collecte automatique.</strong> OpenScreenShot ne collecte, ne stocke, ne transmet ni ne partage de données personnelles ou d’usage automatiquement. Les exceptions sont un rapport d’erreur que vous envoyez après un échec de capture, et le retour que vous écrivez sur la page de désinstallation — décrits ci-dessous.",
-  "howItWorks": {
-    "heading": "Comment ça marche",
-    "body": "La capture, la composition, les annotations, l’enregistrement et l’export se font dans votre navigateur. Les captures et les enregistrements restent sur votre appareil. L’extension ne fait aucune requête réseau d’elle-même, sauf le rapport d’erreur que vous choisissez d’envoyer. Elle ne déclare aucune autorisation d’hôte permanente, donc aucun accès en arrière-plan aux sites visités. Les captures récentes peuvent rester sur l’appareil, avec l’adresse et le titre de la page. Les fenêtres privées ne sont pas enregistrées. Les réglages permettent de désactiver et d’effacer cet historique."
+  "scope": "Cette politique concerne l’extension de navigateur OpenScreenShot.",
+  "captures": {
+    "heading": "Vos captures restent sur votre appareil",
+    "body": "Les captures, les enregistrements et les modifications sont créés et stockés dans votre navigateur. Nous ne les recevons jamais. Vous pouvez désactiver et effacer l’historique des captures dans les réglages."
+  },
+  "choice": {
+    "heading": "Ce que vous pouvez choisir d’envoyer",
+    "body": "Après l’échec d’une capture, vous pouvez nous envoyer un rapport d’erreur. Il contient l’erreur, votre note, la version de l’extension et votre langue. L’adresse et le titre de la page ne sont inclus que si vous cochez la case. Le texte d’erreur du navigateur peut nommer la page : relisez la note avant de l’envoyer."
   },
   "permissions": {
     "heading": "Autorisations",
-    "body": "Chaque autorisation que l’extension demande a un objectif unique et précis."
-  },
-  "recording": {
-    "heading": "Enregistrement d’écran",
-    "body": "Les enregistrements, les journaux de curseur et les flux du micro ou de la webcam sont traités comme les captures d’écran : entièrement sur votre appareil. Les segments vidéo, le journal du curseur et l’audio éventuel sont écrits dans IndexedDB pendant l’enregistrement et y restent jusqu’à ce que vous supprimiez la session ; rien n’est jamais téléversé. L’enregistrement utilise deux autorisations supplémentaires, toutes deux facultatives et demandées seulement quand vous utilisez l’enregistreur.",
-    "streams": "Le micro et la caméra, quand vous les activez, sont ouverts directement par l’invite d’autorisation de votre propre navigateur. L’extension ne voit aucun flux avant votre accord, et le flux ne quitte jamais votre appareil."
-  },
-  "thirdParty": {
-    "heading": "Services tiers",
-    "body": "OpenScreenShot n’utilise aucun service tiers d’analytics, de publicité ou de traitement de données. L’export PDF repose sur un petit générateur intégré à l’extension : exporter un PDF ne fait donc aucune requête réseau non plus."
-  },
-  "uninstall": {
-    "heading": "Installation et désinstallation",
-    "body": "Le navigateur ouvre une page à chaque bout : openscreenshot.app/welcome à l’installation et openscreenshot.app/uninstall à la suppression. Les deux adresses ne transportent que la version et la langue d’interface. Aucune URL de page, aucun titre, aucune capture. Aucune des deux pages ne pose de cookies ni n’utilise d’analyse. Firefox n’ouvre pas ces pages automatiquement. Si une capture échoue, la fenêtre propose un rapport facultatif : rien n’est envoyé tant que vous n’appuyez pas sur Envoyer. L’adresse et le titre ne partent que si vous cochez la case, et la requête ainsi que le fragment sont retirés. La page de désinstallation a un champ de commentaire avec la même règle."
-  },
-  "changes": {
-    "heading": "Modifications de cette politique",
-    "body": "Si cette politique change, la version mise à jour est publiée sur cette page avec une nouvelle date de <em>Dernière mise à jour</em>."
+    "fold": "Voir chaque autorisation et son utilité"
   },
   "contact": {
     "heading": "Contact",
