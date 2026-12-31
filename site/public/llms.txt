@@ -20,11 +20,11 @@ Every page on this site has a Markdown copy at `<page URL>index.md`, linked from
 
 ## OpenScreenShot API
 
-A hosted screenshot API. Send a URL or HTML and get back a PNG, JPEG, WebP, PDF, HTML, or Markdown file. Pages render on its servers. Plans: Free (100 captures a month, no card), Starter $9 (2,000), Growth $29 (10,000), Scale $99 (50,000). Failed captures are free.
+A hosted screenshot API. Send a URL or HTML and get back a PNG, JPEG, WebP, PDF, HTML, or Markdown file. Pages render on its servers. Plans: Free (100 captures a month, 1 GB of storage with files kept 30 days, no card), Starter $9 (2,000 captures, 10 GB), Growth $29 (10,000 captures, 50 GB), Scale $99 (50,000 captures, 250 GB). Failed captures are free.
 
 - [Overview and pricing](https://openscreenshot.app/api)
 - [API docs](https://openscreenshot.app/api/docs): options, signed links, batches, webhooks, limits, and errors
-- [Storage](https://openscreenshot.app/api/docs/storage): connect an S3-compatible bucket once, then save any capture there by name
+- [Storage](https://openscreenshot.app/api/docs/storage): save any capture to OpenScreenShot Storage, or connect your own S3-compatible bucket
 - [Guide for agents](https://openscreenshot.app/api/llms.txt): endpoints and plans in one text file
 - [OpenAPI 3.1](https://api.openscreenshot.app/openapi.json)
 - [Sign-in for agents](https://api.openscreenshot.app/auth.md): how to get and send an API key
