@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Checkout</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        overflow: hidden;
+      }
+      body {
+        width: 1100px;
+        min-height: 2100px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        color: #1d2420;
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 44px;
+        font-size: 14px;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.03em;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .logo svg {
+        width: 26px;
+        height: 26px;
+      }
+      .nav {
+        display: flex;
+        gap: 26px;
+        font-weight: 500;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.025em;
+      }
+      .foot {
+        margin-top: auto;
+        padding: 30px 44px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+      }
+      body {
+        background: #fff;
+      }
+      .top {
+        border-bottom: 1px solid #e6e2da;
+      }
+      .g {
+        display: grid;
+        grid-template-columns: 1fr 440px;
+        flex: 1;
+      }
+      .l {
+        padding: 32px 44px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .s {
+        background: #f8f2e8;
+        padding: 20px 34px;
+      }
+      h1 {
+        font-size: 36px;
+      }
+      h2 {
+        font-size: 21px;
+        margin-top: 8px;
+      }
+      label {
+        font-size: 13px;
+        color: #5b5a52;
+        display: block;
+        flex: 1;
+      }
+      label span {
+        display: block;
+        border: 1px solid #bdb8ac;
+        border-radius: 9px;
+        padding: 12px 14px;
+        margin-top: 5px;
+        font-size: 16px;
+        color: #1d2420;
+      }
+      .l > label {
+        flex: none;
+      }
+      .row {
+        display: flex;
+        gap: 14px;
+      }
+      .btn {
+        background: #1f5c4d;
+        color: #fff;
+        border-radius: 10px;
+        text-align: center;
+        padding: 17px;
+        font-weight: 700;
+        font-size: 17px;
+        margin-top: 8px;
+      }
+      .i {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 5px 0;
+        font-size: 16px;
+      }
+      .i b,
+      .t b {
+        margin-left: auto;
+      }
+      .t {
+        display: flex;
+        padding: 7px 0;
+        font-size: 16px;
+      }
+      .tot {
+        font-size: 25px;
+        font-weight: 800;
+        border-top: 1px solid #d9cfbd;
+        margin-top: 8px;
+        padding-top: 14px;
+      }
+      .foot {
+        border-top: 1px solid #e6e2da;
+        color: #5b5a52;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <span class="logo"
+        ><svg viewBox="0 0 26 26">
+          <rect width="26" height="26" rx="8" fill="#1f5c4d" />
+          <path d="M13 5 7 14h4l-5 6h14l-5-6h4z" fill="#fff" /></svg
+        >Tallow &amp; Pine</span
+      ><span class="nav"><span>Basket</span><b>Checkout</b><span>Done</span></span>
+    </div>
+    <div class="g">
+      <div class="l">
+        <h1>Checkout</h1>
+        <label>Email<span>maya@shop.example</span></label>
+        <h2>Delivery</h2>
+        <div class="row">
+          <label>First name<span>Maya</span></label
+          ><label>Last name<span>Lind</span></label>
+        </div>
+        <label>Address<span>18 Orchard Street</span></label>
+        <div class="row">
+          <label>City<span>Portland</span></label
+          ><label>ZIP code<span>97205</span></label>
+        </div>
+        <h2>Payment</h2>
+        <div class="row">
+          <label>Pay with<span>Pay on invoice, 30 days</span></label>
+        </div>
+        <div class="btn">Place order</div>
+      </div>
+      <div class="s">
+        <h2 style="margin: 0 0 8px">Your order</h2>
+        <div class="i">
+          <span style="width: 54px; height: 48px; border-radius: 9px; overflow: hidden"
+            ><svg
+              viewBox="0 0 200 180"
+              preserveAspectRatio="xMidYMid slice"
+              style="display: block; width: 100%; height: 100%; background: #f3d9b8"
+            >
+              <path d="M70 38h60l20 52H50z" fill="#e2703a" />
+              <path d="M96 90h8v62h-8z" fill="#5b3a29" />
+              <ellipse cx="100" cy="156" rx="34" ry="8" fill="#5b3a29" />
+              <path d="M50 90h100l-6 8H56z" fill="#f7b267" /></svg></span
+          >Dune table lamp<b>$96.00</b>
+        </div>
+        <div class="i">
+          <span style="width: 54px; height: 48px; border-radius: 9px; overflow: hidden"
+            ><svg
+              viewBox="0 0 200 180"
+              preserveAspectRatio="xMidYMid slice"
+              style="display: block; width: 100%; height: 100%; background: #cfe0dc"
+            >
+              <rect x="58" y="62" width="70" height="82" rx="12" fill="#1f5c4d" />
+              <path
+                d="M128 80h12a18 18 0 0 1 0 42h-12"
+                fill="none"
+                stroke="#1f5c4d"
+                stroke-width="11"
+              />
+              <rect x="58" y="78" width="70" height="12" fill="#f4efe4" /></svg></span
+          >Everyday mug<b>$24.00</b>
+        </div>
+        <div class="t" style="margin-top: 8px">Subtotal<b>$120.00</b></div>
+        <div class="t" style="color: #17734f; font-weight: 600">Code AUTUMN25<b>-$30.00</b></div>
+        <div class="t">Shipping<b>Free</b></div>
+        <div class="t tot">Total<b>$120.00</b></div>
+      </div>
+    </div>
+    <div class="foot"><span>Tallow &amp; Pine</span><span>Returns within 30 days</span></div>
+  </body>
+</html>

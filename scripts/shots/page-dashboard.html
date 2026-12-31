@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Weekly sales</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        overflow: hidden;
+      }
+      body {
+        width: 1100px;
+        min-height: 2100px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        color: #1d2420;
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 44px;
+        font-size: 14px;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.03em;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .logo svg {
+        width: 26px;
+        height: 26px;
+      }
+      .nav {
+        display: flex;
+        gap: 26px;
+        font-weight: 500;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.025em;
+      }
+      .foot {
+        margin-top: auto;
+        padding: 30px 44px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+      }
+      body {
+        background: #f5f7f4;
+      }
+      .top {
+        background: #143d33;
+        color: #fff;
+      }
+      .nav {
+        color: #cfe0d8;
+      }
+      .w {
+        padding: 36px 44px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      h1 {
+        font-size: 42px;
+      }
+      .sub {
+        color: #5b665f;
+        font-size: 17px;
+        margin-top: 4px;
+      }
+      .k {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .c {
+        background: #fff;
+        border: 1px solid #dfe5df;
+        border-radius: 14px;
+        padding: 20px 22px;
+      }
+      .k .c span {
+        font-size: 14px;
+        color: #5b665f;
+      }
+      .k .c b {
+        display: block;
+        font-size: 33px;
+        letter-spacing: -0.03em;
+        margin: 5px 0 3px;
+      }
+      .k em {
+        font-style: normal;
+        color: #17734f;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      .bars {
+        display: flex;
+        gap: 26px;
+        align-items: flex-end;
+        margin-top: 20px;
+        height: 260px;
+      }
+      .b {
+        flex: 1;
+        text-align: center;
+        font-size: 14px;
+        color: #5b665f;
+      }
+      .b small {
+        font-size: 13px;
+        color: #1d2420;
+        font-weight: 600;
+      }
+      .b i {
+        display: block;
+        background: #1f5c4d;
+        border-radius: 7px 7px 0 0;
+        margin: 6px 0 8px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .r {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 0;
+        border-top: 1px solid #e7ece7;
+        font-size: 15px;
+      }
+      .r:first-of-type {
+        margin-top: 12px;
+      }
+      .r b {
+        margin-left: auto;
+      }
+      .stack {
+        display: flex;
+        height: 26px;
+        border-radius: 7px;
+        overflow: hidden;
+        margin: 20px 0 8px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 4px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        margin-top: 12px;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 13px 0;
+        border-top: 1px solid #e7ece7;
+      }
+      th {
+        border: 0;
+        color: #5b665f;
+        font-weight: 500;
+      }
+      .p {
+        padding: 4px 11px;
+        border-radius: 99px;
+        font-size: 13px;
+        font-weight: 600;
+        background: #d8efe3;
+        color: #135a3e;
+      }
+      .Packed {
+        background: #fdeccb;
+        color: #7a4d00;
+      }
+      .Refunded {
+        background: #f9d9d3;
+        color: #8c2a1c;
+      }
+      .foot {
+        background: #143d33;
+        color: #cfe0d8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <span class="logo"
+        ><svg viewBox="0 0 26 26">
+          <rect width="26" height="26" rx="8" fill="#e2703a" />
+          <path d="M13 5 7 14h4l-5 6h14l-5-6h4z" fill="#fff" /></svg
+        >Tallow &amp; Pine</span
+      ><span class="nav"
+        ><span>Sales</span><span>Orders</span><span>Stock</span><span>Customers</span></span
+      >
+    </div>
+    <div class="w">
+      <div>
+        <h1>Weekly sales</h1>
+        <p class="sub">14 to 20 September, all channels</p>
+      </div>
+      <div class="k">
+        <div class="c"><span>Revenue</span><b>$48,210</b><em>+12%</em></div>
+        <div class="c"><span>Orders</span><b>612</b><em>+8%</em></div>
+        <div class="c"><span>Average order</span><b>$78.77</b><em>+4%</em></div>
+        <div class="c"><span>Returns</span><b>2.9%</b><em>-0.6 pt</em></div>
+      </div>
+      <div class="c">
+        <h2>Revenue by day</h2>
+        <div class="bars">
+          <div class="b"><small>$5.9k</small><i style="height: 134px"></i><span>Mon</span></div>
+          <div class="b"><small>$6.2k</small><i style="height: 142px"></i><span>Tue</span></div>
+          <div class="b"><small>$5.5k</small><i style="height: 125px"></i><span>Wed</span></div>
+          <div class="b"><small>$6.9k</small><i style="height: 157px"></i><span>Thu</span></div>
+          <div class="b"><small>$7.9k</small><i style="height: 179px"></i><span>Fri</span></div>
+          <div class="b">
+            <small>$9.0k</small><i style="height: 205px; background: #e2703a"></i><span>Sat</span>
+          </div>
+          <div class="b"><small>$6.8k</small><i style="height: 155px"></i><span>Sun</span></div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="c">
+          <h2>Where sales came from</h2>
+          <div class="stack">
+            <i style="width: 57%; background: #1f5c4d"></i
+            ><i style="width: 23.6%; background: #e2703a"></i
+            ><i style="width: 14.3%; background: #f0b84c"></i
+            ><i style="width: 5.1%; background: #36477a"></i>
+          </div>
+          <div class="r">
+            <i class="dot" style="background: #1f5c4d"></i>Online store<b>$27,480</b>
+          </div>
+          <div class="r">
+            <i class="dot" style="background: #e2703a"></i>Marketplace<b>$11,360</b>
+          </div>
+          <div class="r"><i class="dot" style="background: #f0b84c"></i>Wholesale<b>$6,900</b></div>
+          <div class="r">
+            <i class="dot" style="background: #36477a"></i>Pop-up shop<b>$2,470</b>
+          </div>
+        </div>
+        <div class="c">
+          <h2>Top products</h2>
+          <div class="r">
+            <span style="width: 46px; height: 42px; border-radius: 9px; overflow: hidden"
+              ><svg
+                viewBox="0 0 200 180"
+                preserveAspectRatio="xMidYMid slice"
+                style="display: block; width: 100%; height: 100%; background: #f3d9b8"
+              >
+                <path d="M70 38h60l20 52H50z" fill="#e2703a" />
+                <path d="M96 90h8v62h-8z" fill="#5b3a29" />
+                <ellipse cx="100" cy="156" rx="34" ry="8" fill="#5b3a29" />
+                <path d="M50 90h100l-6 8H56z" fill="#f7b267" /></svg></span
+            ><span>Dune table lamp<br /><small style="color: #5b665f">148 sold</small></span
+            ><b>$14,208</b>
+          </div>
+          <div class="r">
+            <span style="width: 46px; height: 42px; border-radius: 9px; overflow: hidden"
+              ><svg
+                viewBox="0 0 200 180"
+                preserveAspectRatio="xMidYMid slice"
+                style="display: block; width: 100%; height: 100%; background: #d7d9e8"
+              >
+                <path d="M46 60h108v84H46z" fill="#36477a" />
+                <path d="M46 76h108M46 96h108M46 116h108" stroke="#f0c75e" stroke-width="6" />
+                <path
+                  d="M52 144v14M68 144v14M84 144v14M100 144v14M116 144v14M132 144v14M148 144v14"
+                  stroke="#36477a"
+                  stroke-width="4"
+                /></svg></span
+            ><span>Harbor wool throw<br /><small style="color: #5b665f">121 sold</small></span
+            ><b>$10,890</b>
+          </div>
+          <div class="r">
+            <span style="width: 46px; height: 42px; border-radius: 9px; overflow: hidden"
+              ><svg
+                viewBox="0 0 200 180"
+                preserveAspectRatio="xMidYMid slice"
+                style="display: block; width: 100%; height: 100%; background: #e9d2d0"
+              >
+                <path
+                  d="M84 74h32c-2 18 26 30 26 54 0 20-18 30-42 30s-42-10-42-30c0-24 28-36 26-54z"
+                  fill="#a63f3a"
+                />
+                <path
+                  d="M100 74C98 50 84 40 74 30M100 74c0-26 10-36 24-46"
+                  stroke="#38573a"
+                  stroke-width="5"
+                  fill="none"
+                />
+                <ellipse
+                  cx="72"
+                  cy="30"
+                  rx="9"
+                  ry="15"
+                  fill="#5c8a55"
+                  transform="rotate(-40 72 30)"
+                />
+                <ellipse
+                  cx="126"
+                  cy="28"
+                  rx="9"
+                  ry="15"
+                  fill="#5c8a55"
+                  transform="rotate(40 126 28)"
+                /></svg></span
+            ><span>Clay bud vase<br /><small style="color: #5b665f">164 sold</small></span
+            ><b>$7,872</b>
+          </div>
+          <div class="r">
+            <span style="width: 46px; height: 42px; border-radius: 9px; overflow: hidden"
+              ><svg
+                viewBox="0 0 200 180"
+                preserveAspectRatio="xMidYMid slice"
+                style="display: block; width: 100%; height: 100%; background: #cfe0dc"
+              >
+                <rect x="58" y="62" width="70" height="82" rx="12" fill="#1f5c4d" />
+                <path
+                  d="M128 80h12a18 18 0 0 1 0 42h-12"
+                  fill="none"
+                  stroke="#1f5c4d"
+                  stroke-width="11"
+                />
+                <rect x="58" y="78" width="70" height="12" fill="#f4efe4" /></svg></span
+            ><span>Everyday mug<br /><small style="color: #5b665f">233 sold</small></span
+            ><b>$5,592</b>
+          </div>
+        </div>
+      </div>
+      <div class="c">
+        <h2>Latest orders</h2>
+        <table>
+          <tr>
+            <th>Order</th>
+            <th>Item</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+          <tr>
+            <td>#4821</td>
+            <td>Dune table lamp</td>
+            <td>$96.00</td>
+            <td><span class="p Shipped">Shipped</span></td>
+          </tr>
+          <tr>
+            <td>#4820</td>
+            <td>Harbor wool throw</td>
+            <td>$90.00</td>
+            <td><span class="p Packed">Packed</span></td>
+          </tr>
+          <tr>
+            <td>#4819</td>
+            <td>Everyday mug, set of 4</td>
+            <td>$96.00</td>
+            <td><span class="p Shipped">Shipped</span></td>
+          </tr>
+          <tr>
+            <td>#4818</td>
+            <td>Clay bud vase</td>
+            <td>$48.00</td>
+            <td><span class="p Shipped">Shipped</span></td>
+          </tr>
+          <tr>
+            <td>#4817</td>
+            <td>Oak stool</td>
+            <td>$120.00</td>
+            <td><span class="p Packed">Packed</span></td>
+          </tr>
+          <tr>
+            <td>#4816</td>
+            <td>Serving bowl</td>
+            <td>$54.00</td>
+            <td><span class="p Refunded">Refunded</span></td>
+          </tr>
+          <tr>
+            <td>#4815</td>
+            <td>Dune table lamp</td>
+            <td>$96.00</td>
+            <td><span class="p Shipped">Shipped</span></td>
+          </tr>
+          <tr>
+            <td>#4814</td>
+            <td>Everyday mug</td>
+            <td>$24.00</td>
+            <td><span class="p Shipped">Shipped</span></td>
+          </tr>
+          <tr>
+            <td>#4813</td>
+            <td>Harbor wool throw</td>
+            <td>$90.00</td>
+            <td><span class="p Shipped">Shipped</span></td>
+          </tr>
+          <tr>
+            <td>#4812</td>
+            <td>Clay bud vase, pair</td>
+            <td>$96.00</td>
+            <td><span class="p Shipped">Shipped</span></td>
+          </tr>
+        </table>
+      </div>
+      <div class="c">
+        <h2>Reorder soon</h2>
+        <table>
+          <tr>
+            <th>Item</th>
+            <th>Stock</th>
+            <th>Runs out in</th>
+          </tr>
+          <tr>
+            <td>Harbor wool throw</td>
+            <td>18 left</td>
+            <td>6 days</td>
+          </tr>
+          <tr>
+            <td>Dune table lamp</td>
+            <td>31 left</td>
+            <td>9 days</td>
+          </tr>
+          <tr>
+            <td>Oak stool</td>
+            <td>12 left</td>
+            <td>11 days</td>
+          </tr>
+          <tr>
+            <td>Serving bowl</td>
+            <td>40 left</td>
+            <td>16 days</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="foot"><span>Tallow &amp; Pine</span><span>Sales report</span></div>
+  </body>
+</html>

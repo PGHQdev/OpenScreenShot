@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Article</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        overflow: hidden;
+      }
+      body {
+        width: 1100px;
+        min-height: 2100px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        color: #1d2420;
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 44px;
+        font-size: 14px;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.03em;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .logo svg {
+        width: 26px;
+        height: 26px;
+      }
+      .nav {
+        display: flex;
+        gap: 26px;
+        font-weight: 500;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.025em;
+      }
+      .foot {
+        margin-top: auto;
+        padding: 30px 44px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+      }
+      body {
+        background: #fff;
+      }
+      .top {
+        border-bottom: 1px solid #e8e8e8;
+      }
+      .a {
+        width: 760px;
+        margin: 44px auto 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        font-size: 20px;
+        line-height: 1.6;
+      }
+      h1 {
+        font-size: 50px;
+        line-height: 1.08;
+      }
+      .by {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: 15px;
+        color: #5f6662;
+      }
+      .av {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #f0b84c;
+        color: #1d2420;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 29px;
+        margin-top: 10px;
+      }
+      .pic {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        height: 300px;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .foot {
+        border-top: 1px solid #e8e8e8;
+        color: #5f6662;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <span class="logo"
+        ><svg viewBox="0 0 26 26">
+          <rect width="26" height="26" rx="8" fill="#1f5c4d" />
+          <path d="M13 5 7 14h4l-5 6h14l-5-6h4z" fill="#fff" /></svg
+        >Tallow &amp; Pine</span
+      ><span class="nav"><span>Journal</span><span>Shop</span><span>About</span></span>
+    </div>
+    <div class="a">
+      <h1>We rewrote 40 product pages. Returns went down.</h1>
+      <div class="by">
+        <span class="av">ML</span
+        ><span><b style="color: #1d2420">Maya Lind</b><br />6 minute read</span>
+      </div>
+      <div class="pic">
+        <svg
+          viewBox="0 0 200 180"
+          preserveAspectRatio="xMidYMid slice"
+          style="display: block; width: 100%; height: 100%; background: #f3d9b8"
+        >
+          <path d="M70 38h60l20 52H50z" fill="#e2703a" />
+          <path d="M96 90h8v62h-8z" fill="#5b3a29" />
+          <ellipse cx="100" cy="156" rx="34" ry="8" fill="#5b3a29" />
+          <path d="M50 90h100l-6 8H56z" fill="#f7b267" /></svg
+        ><svg
+          viewBox="0 0 200 180"
+          preserveAspectRatio="xMidYMid slice"
+          style="display: block; width: 100%; height: 100%; background: #e9d2d0"
+        >
+          <path
+            d="M84 74h32c-2 18 26 30 26 54 0 20-18 30-42 30s-42-10-42-30c0-24 28-36 26-54z"
+            fill="#a63f3a"
+          />
+          <path
+            d="M100 74C98 50 84 40 74 30M100 74c0-26 10-36 24-46"
+            stroke="#38573a"
+            stroke-width="5"
+            fill="none"
+          />
+          <ellipse cx="72" cy="30" rx="9" ry="15" fill="#5c8a55" transform="rotate(-40 72 30)" />
+          <ellipse
+            cx="126"
+            cy="28"
+            rx="9"
+            ry="15"
+            fill="#5c8a55"
+            transform="rotate(40 126 28)"
+          /></svg
+        ><svg
+          viewBox="0 0 200 180"
+          preserveAspectRatio="xMidYMid slice"
+          style="display: block; width: 100%; height: 100%; background: #efe3c4"
+        >
+          <path d="M42 88h116c0 36-26 60-58 60s-58-24-58-60z" fill="#d49a2a" />
+          <ellipse cx="100" cy="88" rx="58" ry="12" fill="#8c5f12" />
+        </svg>
+      </div>
+      <p>
+        Most of our returns had the same reason: the lamp was smaller than people expected. The size
+        was on the page. Nobody saw it.
+      </p>
+      <h2>Put the size next to the price</h2>
+      <p>
+        We moved the height and width out of the details tab. Now each page shows them beside the
+        price, with a photo of the item on a normal desk.
+      </p>
+      <h2>Show the item in a room</h2>
+      <p>
+        A white background makes every object look the same size. We photographed each product next
+        to a chair, a book, or a hand.
+      </p>
+      <h2>Answer the common question first</h2>
+      <p>
+        Our support inbox told us what to write. We took the most common question for each product
+        and put the answer in the first line.
+      </p>
+      <p>
+        We started with the ten products that came back most often. The rest took one afternoon a
+        week for two months.
+      </p>
+      <h2>What we would do again</h2>
+      <p>
+        Read the return notes before you change the design. They are short, and they are specific.
+      </p>
+    </div>
+    <div class="foot"><span>Tallow &amp; Pine Journal</span><span>All articles</span></div>
+  </body>
+</html>

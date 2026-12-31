@@ -28,7 +28,7 @@
 // Run with: npm run build && npm run shots
 import sharp from 'sharp';
 import { execFile } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -75,6 +75,48 @@ const CAPTURE_DPR = 2;
 const SEED_TIME = Date.UTC(2026, 7, 30, 9, 0, 0);
 const SEED_SESSION_ID = 'shots-session-0001';
 const SEED_SEGMENT_ID = 'shots-segment-0001';
+
+/**
+ * The two capture sets. The store images show one page throughout. The
+ * homepage shows a page per task (a sales dashboard, a checkout with a wrong
+ * total, an article, a shop), so its captures carry a `site-` prefix.
+ * `box` and `arrow` are the annotation drags, as fractions of the stage width.
+ */
+const STORE_SET = {
+  prefix: '',
+  page: 'sample-page.html',
+  editor: 'sample-page.html',
+  export: 'sample-page.html',
+  recorder: 'sample-page.html',
+  title: 'OpenTechCheck — see what websites are built with',
+  url: 'https://opentechcheck.com/',
+  box: [
+    [0.07, 0.166],
+    [0.48, 0.284],
+  ],
+  arrow: [
+    [0.73, 0.088],
+    [0.66, 0.2],
+  ],
+};
+const SITE_SET = {
+  prefix: 'site-',
+  page: 'page-dashboard.html',
+  editor: 'page-checkout.html',
+  export: 'page-article.html',
+  recorder: 'page-store.html',
+  title: 'Checkout',
+  url: 'https://shop.example/checkout',
+  box: [
+    [0.612, 0.319],
+    [0.954, 0.362],
+  ],
+  arrow: [
+    [0.83, 0.411],
+    [0.87, 0.374],
+  ],
+  note: { at: [0.625, 0.39], text: 'Discount missing' },
+};
 
 /** `path`, relative to the repo root, for a shorter log line. */
 const rel = (path) => relative(ROOT, path);
@@ -420,47 +462,41 @@ const viewport = ({ w, h }) => ({ width: w, height: h });
  *  - popup.png: the popup at its natural size.
  *  - recorder.png: the recorder editor open on a session with two auto-zoom
  *    blocks in its timeline.
- *  - page.png: the full-page capture of sample-page.html itself, at 1x. The
- *    editor opens it, and the hero poster shows it as the capture result.
+ *  - page.png: the full-page capture of the set's `page`, at 1x. The hero
+ *    poster shows it as the capture result.
  * The five UI captures also double as source material for the poster HTML
  * rendered afterwards (every poster but shot-2 embeds one of them), and are
  * taken at CAPTURE_DPR.
  */
-async function renderRealCaptures(browser, base, messages) {
-  await rm(CAPTURES_DIR, { recursive: true, force: true });
-  await mkdir(CAPTURES_DIR, { recursive: true });
+async function renderRealCaptures(browser, base, messages, set) {
+  const captureFile = (name) => join(CAPTURES_DIR, `${set.prefix}${name}.png`);
 
-  // The picture the editor and popup show: the same fake article
-  // sample-page.html already stands in for elsewhere in this pipeline,
-  // screenshotted once so both surfaces show a real, plausible screenshot
-  // rather than a solid color rectangle.
-  const sampleWork = await mkdtemp(join(tmpdir(), 'oss-shots-sample-'));
-  const samplePng = join(sampleWork, 'sample.png');
-  await execFileP(
-    CHROME,
-    [
-      '--headless=new',
-      '--disable-gpu',
-      '--hide-scrollbars',
-      '--no-first-run',
-      '--disable-extensions',
-      `--user-data-dir=${join(sampleWork, 'profile')}`,
-      `--screenshot=${samplePng}`,
-      `--window-size=${SAMPLE_PAGE.w},${SAMPLE_PAGE.h}`,
-      `file://${resolve(SHOTS_DIR, 'sample-page.html')}`,
-    ],
-    { timeout: 30_000 },
-  );
-  const captureDataUrl = `data:image/png;base64,${(await readFile(samplePng)).toString('base64')}`;
-  await copyFile(samplePng, join(CAPTURES_DIR, 'page.png'));
-  await rm(sampleWork, { recursive: true, force: true });
+  // The pictures the editor, popup and recorder show: sample pages from this
+  // directory, screenshotted at 1x, so every surface shows a plausible
+  // capture rather than a solid color rectangle.
+  const pageShot = async (name) => {
+    const page = await browser.newPage();
+    await page.setViewport(viewport(SAMPLE_PAGE));
+    await page.goto(`file://${resolve(SHOTS_DIR, name)}`);
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    if (height !== SAMPLE_PAGE.h) {
+      throw new Error(`${name}: expected a ${SAMPLE_PAGE.h}px page, found ${height}px`);
+    }
+    const png = await page.screenshot({ type: 'png' });
+    await page.close();
+    return Buffer.from(png);
+  };
+  const dataUrlOf = async (name) =>
+    `data:image/png;base64,${(await pageShot(name)).toString('base64')}`;
+  await writeFile(captureFile('page'), await pageShot(set.page));
+  const captureDataUrl = await dataUrlOf(set.editor);
   const capture = {
     dataUrl: captureDataUrl,
     width: SAMPLE_PAGE.w,
     height: SAMPLE_PAGE.h,
     mode: 'full-page',
-    title: 'OpenTechCheck — see what websites are built with',
-    url: 'https://opentechcheck.com/',
+    title: set.title,
+    url: set.url,
     capturedAt: SEED_TIME,
   };
   const editorSeed = {
@@ -494,30 +530,36 @@ async function renderRealCaptures(browser, base, messages) {
     await page.keyboard.press('r');
     await page.waitForSelector('.stylebar');
     await settle(100);
-    // The box frames the page's headline, and the arrow points at the first
-    // detected technology. At fit width the picture's scale and its top edge
+    // At fit width the picture's scale and its top edge
     // follow the stage width only, so both axes are fractions of the width:
     // a toolbar that wraps in a long locale makes the stage shorter, and
     // fractions of its height would miss.
     const box = await page.$eval('.stage-canvas', (el) => el.getBoundingClientRect().toJSON());
     const at = (x, y) => [box.x + box.width * x, box.y + box.width * y];
-    await page.mouse.move(...at(0.07, 0.166));
+    await page.mouse.move(...at(...set.box[0]));
     await page.mouse.down();
-    await page.mouse.move(...at(0.48, 0.284), { steps: 10 });
+    await page.mouse.move(...at(...set.box[1]), { steps: 10 });
     await page.mouse.up();
     await settle(120);
 
     await page.keyboard.press('a');
-    await page.mouse.move(...at(0.73, 0.088));
+    await page.mouse.move(...at(...set.arrow[0]));
     await page.mouse.down();
-    await page.mouse.move(...at(0.66, 0.2), { steps: 10 });
+    await page.mouse.move(...at(...set.arrow[1]), { steps: 10 });
     await page.mouse.up();
     await settle(120);
+    if (set.note) {
+      await page.keyboard.press('t');
+      await page.mouse.click(...at(...set.note.at));
+      await settle(200);
+      await page.keyboard.type(set.note.text);
+      await page.keyboard.press('Enter');
+      await settle(200);
+    }
+    const expected = set.note ? 3 : 2;
     const drawn = await annotationCount(page);
-    if (drawn !== 2) {
-      throw new Error(
-        `editor capture: expected 2 annotations after the rect and arrow drags, found ${drawn}`,
-      );
+    if (drawn !== expected) {
+      throw new Error(`editor capture: expected ${expected} annotations, found ${drawn}`);
     }
 
     await page.click('.beautify-menu > .btn-secondary');
@@ -542,11 +584,20 @@ async function renderRealCaptures(browser, base, messages) {
     await page.keyboard.press('Escape');
     await settle(200);
 
-    await page.screenshot({ path: join(CAPTURES_DIR, 'editor.png') });
+    await page.screenshot({ path: captureFile('editor') });
 
     // ---- the same editor, with the export dialog open ----
-    // Taken from the same page, so the annotations and the Poster look are
-    // behind the dialog: shot-4 is shot-3 one click later.
+    // In the store set it opens on the same page, so the annotations and the
+    // Poster look are behind it. The site set loads its own page first.
+    if (set.export !== set.editor) {
+      await page.evaluateOnNewDocument(installEditorChromeStub, messages, {
+        ...editorSeed,
+        'openscreenshot:last-capture': { ...capture, dataUrl: await dataUrlOf(set.export) },
+      });
+      await page.reload({ waitUntil: 'networkidle0' });
+      await page.waitForSelector('.toolbar');
+      await settle(900);
+    }
     const exportOpened = await page.evaluate((label) => {
       const btn = [...document.querySelectorAll('header button')].find(
         (b) => b.textContent.trim() === label,
@@ -566,12 +617,13 @@ async function renderRealCaptures(browser, base, messages) {
         `editor-export capture: expected 4 format cards in the dialog, found ${formats}`,
       );
     }
-    await page.screenshot({ path: join(CAPTURES_DIR, 'editor-export.png') });
+    await page.screenshot({ path: captureFile('editor-export') });
     await page.close();
   }
 
   // ---- editor: an open crop draft, inset from the full picture ----
-  {
+  // Store only: the homepage has no crop picture.
+  if (set === STORE_SET) {
     const page = await browser.newPage();
     await page.setViewport({ ...viewport(STORE_SIZE), deviceScaleFactor: CAPTURE_DPR });
     await page.evaluateOnNewDocument(installEditorChromeStub, messages, editorSeed);
@@ -656,7 +708,7 @@ async function renderRealCaptures(browser, base, messages) {
     // never sees one, and the crop draft outlives the blur.
     await page.evaluate(() => document.activeElement?.blur());
     await settle(120);
-    await page.screenshot({ path: join(CAPTURES_DIR, 'editor-crop.png') });
+    await page.screenshot({ path: captureFile('editor-crop') });
     await page.close();
   }
 
@@ -692,7 +744,7 @@ async function renderRealCaptures(browser, base, messages) {
         height: Math.ceil(app.bottom),
       };
     });
-    await page.screenshot({ path: join(CAPTURES_DIR, 'popup.png'), clip });
+    await page.screenshot({ path: captureFile('popup'), clip });
     await page.close();
   }
 
@@ -706,7 +758,7 @@ async function renderRealCaptures(browser, base, messages) {
       sessionId: SEED_SESSION_ID,
       segmentId: SEED_SEGMENT_ID,
       seedTime: SEED_TIME,
-      pageDataUrl: captureDataUrl,
+      pageDataUrl: await dataUrlOf(set.recorder),
     });
     await page.goto(`${base}/src/recorder/index.html?session=${SEED_SESSION_ID}`, {
       waitUntil: 'load',
@@ -723,7 +775,7 @@ async function renderRealCaptures(browser, base, messages) {
         );
       });
     await settle(600);
-    await page.screenshot({ path: join(CAPTURES_DIR, 'recorder.png') });
+    await page.screenshot({ path: captureFile('recorder') });
     await page.close();
   }
 }
@@ -972,7 +1024,11 @@ async function main() {
       userDataDir: join(work, 'profile'),
       args: ['--no-first-run', '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars'],
     });
-    await renderRealCaptures(browser, base, messages);
+    await rm(CAPTURES_DIR, { recursive: true, force: true });
+    await mkdir(CAPTURES_DIR, { recursive: true });
+    await renderRealCaptures(browser, base, messages, STORE_SET);
+    // The site posters are English only.
+    if (LOCALE === 'en') await renderRealCaptures(browser, base, messages, SITE_SET);
     await renderStoreShots();
     // Inside the same browser lifetime: renderPosters checks each poster's
     // embedded captures in a real page before it screenshots the poster.

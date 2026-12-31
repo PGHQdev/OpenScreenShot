@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Store</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        overflow: hidden;
+      }
+      body {
+        width: 1100px;
+        min-height: 2100px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        color: #1d2420;
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 44px;
+        font-size: 14px;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.03em;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .logo svg {
+        width: 26px;
+        height: 26px;
+      }
+      .nav {
+        display: flex;
+        gap: 26px;
+        font-weight: 500;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.025em;
+      }
+      .foot {
+        margin-top: auto;
+        padding: 30px 44px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+      }
+      body {
+        background: #fbf8f2;
+      }
+      .h {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #1f5c4d;
+        color: #fff;
+        min-height: 430px;
+      }
+      .h div:first-child {
+        padding: 64px 44px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+      }
+      h1 {
+        font-size: 60px;
+        line-height: 1;
+      }
+      .h p {
+        font-size: 20px;
+        line-height: 1.45;
+        color: #dcebe4;
+      }
+      .cta {
+        background: #f0b84c;
+        color: #1d2420;
+        font-weight: 700;
+        padding: 15px 26px;
+        border-radius: 10px;
+        font-size: 17px;
+      }
+      .w {
+        padding: 44px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      h2 {
+        font-size: 32px;
+      }
+      .gr {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px 20px;
+      }
+      .gr .p {
+        height: 290px;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .gr b {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 12px;
+        font-size: 17px;
+      }
+      .sale {
+        background: #e2703a;
+        color: #1d1008;
+        border-radius: 16px;
+        padding: 40px;
+        font-size: 19px;
+      }
+      .foot {
+        background: #143d33;
+        color: #cfe0d8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <span class="logo"
+        ><svg viewBox="0 0 26 26">
+          <rect width="26" height="26" rx="8" fill="#1f5c4d" />
+          <path d="M13 5 7 14h4l-5 6h14l-5-6h4z" fill="#fff" /></svg
+        >Tallow &amp; Pine</span
+      ><span class="nav"
+        ><span>Lighting</span><span>Kitchen</span><span>Textiles</span><b>Basket (2)</b></span
+      >
+    </div>
+    <div class="h">
+      <div>
+        <h1>Autumn, at home.</h1>
+        <p>Lamps, wool, and clay for the darker months. Made in small batches.</p>
+        <span class="cta">Shop the collection</span>
+      </div>
+      <div>
+        <svg
+          viewBox="0 0 200 180"
+          preserveAspectRatio="xMidYMid slice"
+          style="display: block; width: 100%; height: 100%; background: #f3d9b8"
+        >
+          <path d="M70 38h60l20 52H50z" fill="#e2703a" />
+          <path d="M96 90h8v62h-8z" fill="#5b3a29" />
+          <ellipse cx="100" cy="156" rx="34" ry="8" fill="#5b3a29" />
+          <path d="M50 90h100l-6 8H56z" fill="#f7b267" />
+        </svg>
+      </div>
+    </div>
+    <div class="w">
+      <h2>New this week</h2>
+      <div class="gr">
+        <div>
+          <div class="p">
+            <svg
+              viewBox="0 0 200 180"
+              preserveAspectRatio="xMidYMid slice"
+              style="display: block; width: 100%; height: 100%; background: #f3d9b8"
+            >
+              <path d="M70 38h60l20 52H50z" fill="#e2703a" />
+              <path d="M96 90h8v62h-8z" fill="#5b3a29" />
+              <ellipse cx="100" cy="156" rx="34" ry="8" fill="#5b3a29" />
+              <path d="M50 90h100l-6 8H56z" fill="#f7b267" />
+            </svg>
+          </div>
+          <b><span>Dune table lamp</span><span>$96</span></b>
+        </div>
+        <div>
+          <div class="p">
+            <svg
+              viewBox="0 0 200 180"
+              preserveAspectRatio="xMidYMid slice"
+              style="display: block; width: 100%; height: 100%; background: #d7d9e8"
+            >
+              <path d="M46 60h108v84H46z" fill="#36477a" />
+              <path d="M46 76h108M46 96h108M46 116h108" stroke="#f0c75e" stroke-width="6" />
+              <path
+                d="M52 144v14M68 144v14M84 144v14M100 144v14M116 144v14M132 144v14M148 144v14"
+                stroke="#36477a"
+                stroke-width="4"
+              />
+            </svg>
+          </div>
+          <b><span>Harbor wool throw</span><span>$90</span></b>
+        </div>
+        <div>
+          <div class="p">
+            <svg
+              viewBox="0 0 200 180"
+              preserveAspectRatio="xMidYMid slice"
+              style="display: block; width: 100%; height: 100%; background: #d5e2c8"
+            >
+              <rect x="52" y="60" width="96" height="16" rx="8" fill="#8a5a35" />
+              <path
+                d="M66 76 54 158M134 76l12 82M60 120h80"
+                stroke="#8a5a35"
+                stroke-width="9"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <b><span>Oak stool</span><span>$120</span></b>
+        </div>
+        <div>
+          <div class="p">
+            <svg
+              viewBox="0 0 200 180"
+              preserveAspectRatio="xMidYMid slice"
+              style="display: block; width: 100%; height: 100%; background: #cfe0dc"
+            >
+              <rect x="58" y="62" width="70" height="82" rx="12" fill="#1f5c4d" />
+              <path
+                d="M128 80h12a18 18 0 0 1 0 42h-12"
+                fill="none"
+                stroke="#1f5c4d"
+                stroke-width="11"
+              />
+              <rect x="58" y="78" width="70" height="12" fill="#f4efe4" />
+            </svg>
+          </div>
+          <b><span>Everyday mug</span><span>$24</span></b>
+        </div>
+        <div>
+          <div class="p">
+            <svg
+              viewBox="0 0 200 180"
+              preserveAspectRatio="xMidYMid slice"
+              style="display: block; width: 100%; height: 100%; background: #e9d2d0"
+            >
+              <path
+                d="M84 74h32c-2 18 26 30 26 54 0 20-18 30-42 30s-42-10-42-30c0-24 28-36 26-54z"
+                fill="#a63f3a"
+              />
+              <path
+                d="M100 74C98 50 84 40 74 30M100 74c0-26 10-36 24-46"
+                stroke="#38573a"
+                stroke-width="5"
+                fill="none"
+              />
+              <ellipse
+                cx="72"
+                cy="30"
+                rx="9"
+                ry="15"
+                fill="#5c8a55"
+                transform="rotate(-40 72 30)"
+              />
+              <ellipse
+                cx="126"
+                cy="28"
+                rx="9"
+                ry="15"
+                fill="#5c8a55"
+                transform="rotate(40 126 28)"
+              />
+            </svg>
+          </div>
+          <b><span>Clay bud vase</span><span>$48</span></b>
+        </div>
+        <div>
+          <div class="p">
+            <svg
+              viewBox="0 0 200 180"
+              preserveAspectRatio="xMidYMid slice"
+              style="display: block; width: 100%; height: 100%; background: #efe3c4"
+            >
+              <path d="M42 88h116c0 36-26 60-58 60s-58-24-58-60z" fill="#d49a2a" />
+              <ellipse cx="100" cy="88" rx="58" ry="12" fill="#8c5f12" />
+            </svg>
+          </div>
+          <b><span>Serving bowl</span><span>$54</span></b>
+        </div>
+      </div>
+      <div class="sale">
+        <h2>25% off with code AUTUMN25</h2>
+        <p style="margin-top: 8px">Until the end of September, on every order.</p>
+      </div>
+    </div>
+    <div class="foot"><span>Tallow &amp; Pine</span><span>Shipping and returns</span></div>
+  </body>
+</html>
