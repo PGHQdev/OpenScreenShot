@@ -109,7 +109,8 @@ const newest = Object.values(pages)
   .sort()
   .at(-1);
 const index = (await readFile(OUT + 'sitemap-index.xml', 'utf8')).replace(
-  /(<loc>[^<]+<\/loc>)(?:<lastmod>[^<]*<\/lastmod>)?/g,
+  // Only this site's own sitemaps. The API Worker's sitemap has pages this build knows nothing about.
+  /(<loc>[^<]+\/sitemap-\d+\.xml<\/loc>)(?:<lastmod>[^<]*<\/lastmod>)?/g,
   (_, loc) => loc + (newest ? `<lastmod>${newest}</lastmod>` : ''),
 );
 await writeFile(OUT + 'sitemap-index.xml', index);

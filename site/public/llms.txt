@@ -1,12 +1,12 @@
 # OpenScreenShot
 
-> Free, open-source (MIT) full page screenshot extension for Chrome and Firefox: full-page (scroll-and-stitch), visible-area, region, and element capture, an annotation editor, and export to PNG, JPEG, WebP, or PDF. The Chrome build also records the current tab, with auto zoom at clicks, a webcam bubble, and MP4 or WebM export. 100% local: screenshots and recordings never leave the device. A separate npm CLI and MCP server, `openscreenshot`, takes website screenshots from a terminal, CI, or an AI agent, and can redact selectors, text patterns, and rectangles before the image is written.
+> Free, open-source (MIT) full page screenshot extension for Chrome and Firefox: full-page (scroll-and-stitch), visible-area, region, and element capture, an annotation editor, and export to PNG, JPEG, WebP, or PDF. The Chrome build also records the current tab, with auto zoom at clicks, a webcam bubble, and MP4 or WebM export. 100% local: screenshots and recordings never leave the device. The npm CLI and MCP server, `openscreenshot`, takes website screenshots from a terminal, CI, or an AI agent, and can redact selectors, text patterns, and rectangles before the image is written. OpenScreenShot API is the hosted version for developers: send a URL, get back a file.
 
 - Chrome Web Store: https://chromewebstore.google.com/detail/hdabbojjccojlapnfjpdppcpfcnhgmdp
 - Firefox Add-ons: https://addons.mozilla.org/firefox/addon/openscreenshot/
 - Source: https://github.com/pghqdev/OpenScreenShot
 - npm: https://www.npmjs.com/package/openscreenshot
-- OpenScreenShot API: https://openscreenshot.app/api — a separate, hosted screenshot API that renders pages on its own servers. Free plan: 100 captures per month, no card. Its own guide for agents: https://openscreenshot.app/api/llms.txt. API docs: https://openscreenshot.app/api/docs. The `openscreenshot` CLI and MCP server use it only when you ask: run `openscreenshot auth login`, then add `--api` (CLI) or `api: true` (MCP tool). OpenScreenShot also serves a remote MCP endpoint at https://api.openscreenshot.app/mcp (Streamable HTTP, Bearer API key).
+- OpenScreenShot API (hosted, renders pages on its own servers): https://openscreenshot.app/api
 
 Every page on this site has a Markdown copy at `<page URL>index.md`, linked from the page head; the homepage also answers `Accept: text/markdown`. The site is in English, Deutsch, Español, Français, Italiano, 日本語, 한국어, Português (Brasil), Русский, 简体中文, and 繁體中文 (prefix `/de/`, `/es/`, ...).
 
@@ -17,6 +17,34 @@ Every page on this site has a Markdown copy at `<page URL>index.md`, linked from
 - [Support](https://openscreenshot.app/support/): FAQ, known limitations, and how to get help
 - [Roadmap](https://openscreenshot.app/roadmap/): shipped releases, what is being explored, and what is out of scope
 - [Compare](https://openscreenshot.app/compare/): OpenScreenShot vs GoFullPage vs FullPage Capture
+
+## OpenScreenShot API
+
+A hosted screenshot API. Send a URL or HTML and get back a PNG, JPEG, WebP, PDF, HTML, or Markdown file. Pages render on its servers. Plans: Free (100 captures a month, no card), Starter $9 (2,000), Growth $29 (10,000), Scale $99 (50,000). Failed captures are free.
+
+- [Overview and pricing](https://openscreenshot.app/api)
+- [API docs](https://openscreenshot.app/api/docs): options, signed links, batches, webhooks, limits, and errors
+- [Guide for agents](https://openscreenshot.app/api/llms.txt): endpoints and plans in one text file
+- [OpenAPI 3.1](https://api.openscreenshot.app/openapi.json)
+- [Sign-in for agents](https://api.openscreenshot.app/auth.md): how to get and send an API key
+- [Status](https://openscreenshot.app/api/status)
+- Remote MCP endpoint: https://api.openscreenshot.app/mcp (Streamable HTTP, Bearer API key)
+- From the CLI and the local MCP server: run `openscreenshot auth login`, then add `--api` (CLI) or `api: true` (MCP tool)
+
+Use cases:
+
+- [Link previews](https://openscreenshot.app/api/use-cases/link-previews): Show a picture of each page that your users share. Turn on the cache, and a link that comes up again is free.
+- [Social cards](https://openscreenshot.app/api/use-cases/social-cards): Design a card in HTML, send it in the html option, and get an image for each post, product, or profile.
+- [Visual regression checks](https://openscreenshot.app/api/use-cases/visual-regression): Capture your pages on every deploy, and compare each one with the last good version.
+- [PDF reports](https://openscreenshot.app/api/use-cases/pdf-reports): Turn a dashboard, a report, or an invoice into a PDF from the page you already have.
+- [Content moderation](https://openscreenshot.app/api/use-cases/content-moderation): Give reviewers a picture of a reported page, so they do not need to open it.
+- [Records of a page](https://openscreenshot.app/api/use-cases/archive-evidence): Keep a picture of how a page looked on a date, in your own S3 or R2 bucket.
+- [Onboarding thumbnails](https://openscreenshot.app/api/use-cases/onboarding-thumbnails): Show new users a picture of the site that they connected to your product.
+- [SEO audits](https://openscreenshot.app/api/use-cases/seo-audits): See a page after its scripts run: capture the full page as an image, or get the final HTML.
+- [Visual uptime checks](https://openscreenshot.app/api/use-cases/uptime-monitoring): A page can answer 200 and still be blank. Capture it on a schedule, and get an error when it is.
+- [Screenshot galleries](https://openscreenshot.app/api/use-cases/screenshot-galleries): Fill a directory or a showcase with a picture of each site. Send up to 50 addresses at once.
+- [Suspicious links](https://openscreenshot.app/api/use-cases/security-review): Look at a suspicious page as a picture. It opens in our browser, away from your computer.
+- [AI agents](https://openscreenshot.app/api/use-cases/ai-agents): Give an agent a picture of a page, its HTML, or its text as Markdown.
 
 ## Guides and comparisons
 

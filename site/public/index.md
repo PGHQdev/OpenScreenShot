@@ -9,7 +9,7 @@ Free, open-source full page screenshot tool for Chrome and Firefox — full-page
 - Support: https://openscreenshot.app/support/
 - Privacy: https://openscreenshot.app/privacy/
 - License: MIT
-- OpenScreenShot API (separate hosted screenshot API, renders pages on its own servers; free plan with 100 captures per month): https://openscreenshot.app/api — API docs: https://openscreenshot.app/api/docs
+- OpenScreenShot API (hosted screenshot API, renders pages on its own servers; 100 captures a month free, paid plans from $9 a month): https://openscreenshot.app/api — docs: https://openscreenshot.app/api/docs — guide for agents: https://openscreenshot.app/api/llms.txt
 
 ## Features
 
@@ -28,7 +28,7 @@ Free, open-source full page screenshot tool for Chrome and Firefox — full-page
 
 ## Agents & CLI
 
-`openscreenshot` is a separate, optional CLI/MCP server for scripting screenshots. It is local by default: it drives the Chrome already on your machine and needs no account.
+`openscreenshot` is an optional CLI and MCP server for scripting screenshots. It is local by default: it drives the Chrome already on your machine and needs no account.
 
 ```bash
 npx openscreenshot shot https://example.com --out shot.png --full

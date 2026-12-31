@@ -27,6 +27,8 @@ export default defineConfig({
       // meta for the same reason: each is a moment in a session, not a page
       // anyone should arrive at from search, so neither belongs in the sitemap.
       filter: (page) => !/\/(welcome|uninstall)\/$/.test(page),
+      // The API Worker serves this one, for the pages under /api.
+      customSitemaps: ['https://openscreenshot.app/api/sitemap.xml'],
       // lastmod comes from scripts/site-lastmod.mjs after the build, which
       // compares each page with the previous deploy.
       i18n: {

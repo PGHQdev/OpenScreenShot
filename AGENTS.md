@@ -35,8 +35,9 @@ finds one false value can stop using that field for the whole site, so a signal 
 true is worse than no signal.
 
 - `/sitemap-index.xml` is the one canonical sitemap of this site. `robots.txt` names it, and
-  `/sitemap.xml` redirects to it (`site/public/_redirects`). `robots.txt` also names
-  `/api/sitemap.xml`, which the API Worker serves for its own pages. Every `<loc>` must return 200 with no redirect.
+  `/sitemap.xml` redirects to it (`site/public/_redirects`). The index also lists
+  `/api/sitemap.xml`, which the API Worker serves for its own pages. It gets no `lastmod`,
+  because this build cannot know when those pages change. Every `<loc>` must return 200 with no redirect.
   Noindex pages stay out of the sitemap (the `filter` in `site/astro.config.mjs`).
 - `scripts/site-lastmod.mjs` sets `lastmod` from a fingerprint of each page's significant
   content. Do not set `lastmod` from the build time, the commit time, or one site-wide date. If
