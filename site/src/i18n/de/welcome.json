@@ -16,5 +16,53 @@
   "bandBody": "Lange Seiten werden gescrollt und zu einem Bild zusammengesetzt. Klebende Kopfzeilen erscheinen einmal, verschachtelte Bereiche werden behandelt, und die Fußzeile ist dabei.",
   "receiptHeading": "Nichts davon erreicht uns.",
   "endHeading": "Weiter geht es nicht.",
-  "endBody": "Wenn deine Aufnahme dieses Band erreicht hat, hat sie die ganze Seite. Genau darum geht es."
+  "endBody": "Wenn deine Aufnahme dieses Band erreicht hat, hat sie die ganze Seite. Genau darum geht es.",
+  "quartet": [
+    {
+      "title": "Eine Seite oder einen Ausschnitt aufnehmen",
+      "body": "Nimm die ganze Seite oder den sichtbaren Bereich auf, oder wähle einen Ausschnitt. Nutze die Symbolleiste, das Rechtsklick-Menü oder ein Tastenkürzel."
+    },
+    {
+      "title": "Vor dem Teilen bearbeiten",
+      "body": "Füge Pfeile, Formen und Text hinzu. Schneide den Screenshot zu, kopiere ihn in die Zwischenablage oder exportiere ihn als PNG, JPEG, WebP oder PDF."
+    },
+    {
+      "title": "Einen Browser-Tab aufnehmen",
+      "body": "Nimm einen Tab in Chrome auf, zoome bei Klicks heran und kürze das Video vor dem Export als MP4 oder WebM."
+    },
+    {
+      "title": "Alles lokal verarbeiten",
+      "body": "Aufnahme, Bearbeitung und Export laufen auf deinem Gerät. Die Erweiterung lädt deine Screenshots und Aufnahmen nicht hoch und verfolgt deine Nutzung nicht."
+    }
+  ],
+  "privacy": {
+    "eyebrow": "Datenschutz",
+    "lede": "Screenshots, Videoaufnahmen und Bearbeitungen werden in deinem Browser gespeichert. Wir erhalten sie nicht. Du brauchst kein Konto, und die Erweiterung enthält weder Nutzungsanalysen noch Telemetrie. Der Zugriff auf Websites wird bei der Nutzung gewährt; weitergehender Zugriff für Aufnahmen über mehrere Websites hinweg ist optional.",
+    "receipt": [
+      {
+        "k": "Konto",
+        "v": "Keins"
+      },
+      {
+        "k": "Upload",
+        "v": "Keiner"
+      },
+      {
+        "k": "Telemetrie",
+        "v": "Keine"
+      },
+      {
+        "k": "Wasserzeichen",
+        "v": "Keins"
+      },
+      {
+        "k": "Host-Berechtigungen bei der Installation",
+        "v": "Keine"
+      },
+      {
+        "k": "Lizenz",
+        "v": "MIT"
+      }
+    ]
+  }
 }

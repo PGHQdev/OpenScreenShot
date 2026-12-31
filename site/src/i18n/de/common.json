@@ -37,6 +37,7 @@
   "permissionTable": {
     "permission": "Berechtigung",
     "why": "Wofür sie gebraucht wird",
-    "when": "Wann sie angefragt wird"
+    "when": "Wann sie angefragt wird",
+    "atInstall": "Bei der Installation"
   }
 }

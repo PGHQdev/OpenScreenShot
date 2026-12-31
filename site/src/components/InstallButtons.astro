@@ -7,14 +7,16 @@ import { ICON_PATHS } from '../lib/icons';
 interface Props {
   locale: Locale;
   size?: 'compact' | 'standard' | 'large';
+  /** 'detected' shows the visitor's own browser; 'both' shows both stores on every computer. */
+  stores?: 'detected' | 'both';
 }
 
-const { locale, size = 'standard' } = Astro.props;
+const { locale, size = 'standard', stores = 'detected' } = Astro.props;
 const c = t(locale, 'common');
 const iconSize = size === 'large' ? 22 : 18;
 ---
 
-<span class:list={['install-options', `install-${size}`]}>
+<span class:list={['install-options', `install-${size}`, { 'install-both': stores === 'both' }]}>
   <a
     class="btn btn-ink install-primary install-chrome"
     href={CHROME_STORE_URL}
@@ -25,7 +27,7 @@ const iconSize = size === 'large' ? 22 : 18;
     {c.nav.addToChrome}
   </a>
   <a
-    class="btn btn-ink install-primary install-firefox"
+    class={`btn ${stores === 'both' ? 'btn-quiet' : 'btn-ink'} install-primary install-firefox`}
     href={FIREFOX_STORE_URL}
     target="_blank"
     rel="noopener"
@@ -94,8 +96,8 @@ const iconSize = size === 'large' ? 22 : 18;
   }
 
   .install-send,
-  :global(html[data-install-browser='chrome']) .install-firefox,
-  :global(html[data-install-browser='firefox']) .install-chrome,
+  :global(html[data-install-browser='chrome']) .install-options:not(.install-both) .install-firefox,
+  :global(html[data-install-browser='firefox']) .install-options:not(.install-both) .install-chrome,
   :global(html[data-install-browser='mobile']) .install-chrome,
   :global(html[data-install-browser='mobile']) .install-firefox {
     display: none;
@@ -135,6 +137,16 @@ const iconSize = size === 'large' ? 22 : 18;
   .install-compact .install-send {
     width: 40px;
     padding: 0;
+  }
+
+  /* The pair joins the caller's own button row. */
+  .install-both {
+    display: contents;
+  }
+
+  .install-both .install-primary {
+    min-height: 52px;
+    font-size: var(--fs-base);
   }
 
   .install-large .install-primary {

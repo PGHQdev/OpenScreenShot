@@ -4,155 +4,86 @@
     "description": "Capture full-page screenshots in Chrome and Firefox. Annotate and save as an image or PDF, all on your device. Free and open source. No account required."
   },
   "hero": {
-    "note": "Free and open source",
-    "title1": "Full-page screenshots.",
-    "title2": "Fully local. Private. Easy to use.",
-    "sub": "Capture pages in Chrome or Firefox. Add annotations, then save an image or PDF. No account required.",
-    "viewOnGithub": "View on GitHub",
-    "tablistLabel": "The extension's screens",
-    "credit": "Screenshots feature OpenTechCheck, our website technology lookup tool.",
-    "creditCta": "Visit OpenTechCheck"
-  },
-  "tabs": {
-    "capture": {
-      "label": "Capture",
-      "alt": "The OpenScreenShot popup open over a web page in Chrome, and beside it the full-page PNG of that page, from the header to the footer."
-    },
-    "annotate": {
-      "label": "Annotate",
-      "alt": "The OpenScreenShot editor with its tool rail, color palette and stroke controls, showing a full page capture of opentechcheck.com with a box and an arrow drawn on it."
-    },
-    "export": {
-      "label": "Export",
-      "alt": "The export dialog in the OpenScreenShot editor, with PNG selected, JPEG, WebP and PDF beside it, a scale row, a width field and a filename field."
-    },
-    "record": {
-      "label": "Record",
-      "alt": "The OpenScreenShot recorder with a recorded page in the preview, cursor and tab volume controls, and a timeline with two 2x zoom blocks."
-    },
-    "cli": {
-      "label": "CLI & MCP",
-      "short": "CLI"
-    }
-  },
-  "term": {
-    "commentShot": "# Capture a full-page screenshot",
-    "commentServe": "# Start the local MCP server",
-    "commentConfig": "# Configure a client that supports local MCP servers"
-  },
-  "review": {
-    "attribution": "{name}, Chrome Web Store review"
+    "title": "Full-page screenshots.",
+    "sub": "Capture any regular web page, mark it up, and save it as an image or PDF. It all runs on your device. Free, open source, and no account.",
+    "alt": "The OpenScreenShot popup open over a weekly sales dashboard in Chrome, and beside it the full-page PNG of that dashboard, from the header to the footer."
   },
   "proof": {
     "ariaLabel": "In numbers",
+    "rating": "{n}-star rated on the Chrome Web Store",
     "users": "{n} users on the Chrome Web Store",
     "firefoxUsers": "{n} users on Firefox Add-ons",
     "stars": "{n} stars on GitHub",
     "npm": "{n} downloads on npm",
-    "rating": "{n}-star rated on the Chrome Web Store",
-    "mit": "MIT licensed",
-    "offline": "Works offline"
+    "mit": "MIT licensed"
   },
-  "quartet": [
-    {
-      "title": "Capture a page or region",
-      "body": "Take a full-page screenshot, capture the visible area, or select a region. Use the toolbar, right-click menu, or a keyboard shortcut."
-    },
-    {
-      "title": "Edit before you share",
-      "body": "Add arrows, shapes, and text. Crop the screenshot, copy it to your clipboard, or export as PNG, JPEG, WebP, or PDF."
-    },
-    {
-      "title": "Record a browser tab",
-      "body": "Record a tab in Chrome, zoom in on clicks, and trim the video before exporting as MP4 or WebM."
-    },
-    {
-      "title": "Process everything locally",
-      "body": "Capture, editing, and export run on your device. The extension does not upload your screenshots or recordings, or track your usage."
-    }
-  ],
-  "privacy": {
-    "eyebrow": "Privacy",
-    "heading": "Your captures stay on your device.",
-    "lede": "Screenshots, recordings, and edits are stored in your browser. We do not receive them. No account is required, and the extension has no analytics or telemetry. Website access is granted when you use it; broader access for recording across sites is optional.",
-    "receipt": [
+  "modes": {
+    "heading": "Capture the page, or part of it.",
+    "items": [
       {
-        "k": "Account",
-        "v": "None"
+        "k": "Full page",
+        "v": "The entire scrolling page, header to footer."
       },
       {
-        "k": "Upload",
-        "v": "None"
+        "k": "Visible area",
+        "v": "What you see right now."
       },
       {
-        "k": "Telemetry",
-        "v": "None"
+        "k": "Selected region",
+        "v": "Click and drag to select."
       },
       {
-        "k": "Watermark",
-        "v": "None"
-      },
-      {
-        "k": "Host permissions at install",
-        "v": "None"
-      },
-      {
-        "k": "License",
-        "v": "MIT"
+        "k": "One element",
+        "v": "A card, chart, image, or table."
       }
     ],
-    "installFold": "Permissions requested at installation",
-    "recordFold": "Optional recording permissions",
-    "micFine": "Your browser asks for permission before enabling the microphone or camera. Their audio and video are processed locally.",
-    "moreFine": "Read the full <a href=\"/privacy/\">privacy policy</a> for details on storage and permissions.",
-    "compareLine": "Compare OpenScreenShot, GoFullPage, and FullPage Capture"
+    "body": "Start from the toolbar, the right-click menu, or a keyboard shortcut. Add a 3, 5, or 10 second delay to catch open menus."
+  },
+  "annotate": {
+    "heading": "Mark it up.",
+    "body": "By default, the editor opens after each capture. Draw on the screenshot before you share it.",
+    "items": [
+      "Arrows, shapes, text, and pen",
+      "Blur for private details",
+      "Crop, and a frame with a background"
+    ],
+    "alt": "The OpenScreenShot editor with its tool rail, color palette and stroke controls, showing a checkout page with a red box around the wrong total, an arrow, and the note “Discount missing”."
+  },
+  "export": {
+    "heading": "Save or copy it.",
+    "body": "Pick a format and a size, or copy the image to your clipboard.",
+    "items": ["PNG, JPEG, WebP, or PDF", "25% to 200% scale, or an exact width", "No watermark"],
+    "alt": "The export dialog in the OpenScreenShot editor, open over a captured article, with PNG, JPEG, WebP and PDF, a scale row, a width field and a filename field."
+  },
+  "record": {
+    "heading": "Record a tab.",
+    "body": "Recording works in Chrome only. Screenshots work in Chrome and Firefox.",
+    "items": [
+      "Zoom in on clicks",
+      "Tab audio, microphone, and webcam",
+      "Trim, then export MP4 or WebM"
+    ],
+    "alt": "The OpenScreenShot recorder with a recorded online shop in the preview, cursor and tab volume controls, and a timeline with two 2x zoom blocks."
+  },
+  "review": {
+    "attribution": "{name}, Chrome Web Store review"
+  },
+  "privacy": {
+    "heading": "Your captures stay on your device.",
+    "lede": "We do not receive your screenshots, recordings, or edits. The extension has no analytics or telemetry. This is every permission it uses, and why.",
+    "fine": "Your browser asks before the microphone or camera turns on. Read the full <a href=\"/privacy/\">privacy policy</a>."
   },
   "cli": {
-    "eyebrow": "For developers",
-    "heading": "Capture screenshots from",
-    "headingMuted": "scripts and AI agents.",
-    "name": "<code>openscreenshot</code> on npm",
-    "bullets": [
-      "A separate, optional tool for scripts and AI agents",
-      "Uses your local Chrome installation",
-      "Runs locally without a hosted capture service",
-      "Provides <code>capture_screenshot</code> for clients that support local MCP servers"
-    ],
+    "heading": "For scripts and AI agents.",
+    "body": "A separate npm package captures pages from the command line, from CI, or from an MCP client. It uses your local Chrome installation.",
     "labelShot": "Capture a full page",
-    "labelConfig": "Local MCP server configuration",
-    "useCasesHeading": "Use screenshots in your workflow",
-    "useCases": [
-      {
-        "title": "Document incidents",
-        "body": "Capture dashboards and status pages for incident reports, runbooks, and postmortems. Run captures from a script or a connected MCP client."
-      },
-      {
-        "title": "Capture pages in CI",
-        "body": "Add screenshots to your build pipeline for documentation, release notes, and visual comparisons. Requires Chrome in your CI environment."
-      }
-    ]
+    "labelConfig": "Add it to an MCP client"
   },
   "faq": {
-    "eyebrow": "FAQ",
     "heading": "Frequently asked questions",
     "moreFine": "Find more answers and known limitations on the <a href=\"/support/\">support page</a>."
   },
   "cta": {
-    "heading": "Take your first screenshot",
-    "steps": [
-      {
-        "title": "Add it to your browser",
-        "body": "Install OpenScreenShot from the Chrome Web Store or Firefox Add-ons. No account is needed."
-      },
-      {
-        "title": "Capture a page",
-        "body": "Click the extension icon to capture the full page. Right-click for visible-area or region capture."
-      },
-      {
-        "title": "Edit and save",
-        "body": "Add annotations, then copy the screenshot or save an image or PDF. Exports have no watermark."
-      }
-    ],
-    "browsersFine": "Screenshots work on desktop Firefox, Chrome, Edge, Brave, Arc and other Chromium browsers. Recording is Chrome-only."
+    "heading": "Take your first screenshot"
   }
 }

@@ -2,8 +2,7 @@
   "items": [
     {
       "q": "Is my data sent to a server?",
-      "a": "<p>The extension does not upload your screenshots or recordings. Capture, editing, and export run locally in your browser, with no analytics or telemetry. See the <a href=\"/privacy/\">privacy policy</a> for storage details and information about optional feedback.</p>",
-      "home": true
+      "a": "<p>The extension does not upload your screenshots or recordings. Capture, editing, and export run locally in your browser, with no analytics or telemetry. See the <a href=\"/privacy/\">privacy policy</a> for storage details and information about optional feedback.</p>"
     },
     {
       "q": "Does it work on chrome:// and extension pages?",
@@ -46,8 +45,7 @@
     },
     {
       "q": "Which file formats can I export?",
-      "a": "<p>Save screenshots as PNG, JPEG, WebP, or PDF from the editor. You can also copy an image to your clipboard. Tab recordings export as MP4 or WebM. All exports are processed locally and have no watermark.</p>",
-      "home": true
+      "a": "<p>Save screenshots as PNG, JPEG, WebP, or PDF from the editor. You can also copy an image to your clipboard. Tab recordings export as MP4 or WebM. All exports are processed locally and have no watermark.</p>"
     },
     {
       "q": "Can I make a screenshot bigger, smaller, or nicer to share?",
@@ -60,8 +58,7 @@
     },
     {
       "q": "Why does Chrome ask for tab capture access?",
-      "a": "<p>Chrome needs this permission to record a tab. It is optional and requested when you first use the recorder, not during installation. You can take screenshots without granting it.</p>",
-      "home": true
+      "a": "<p>Chrome needs this permission to record a tab. It is optional and requested when you first use the recorder, not during installation. You can take screenshots without granting it.</p>"
     },
     {
       "q": "Where are my recordings stored?",
@@ -71,6 +68,11 @@
     {
       "q": "Which video format do recordings export?",
       "a": "<p>MP4 (H.264 video and AAC audio) by default, which opens in most video editors and players. WebM is in the picker beside the Export button. Chrome’s <code>MediaRecorder</code> writes both formats; a browser without MP4 recording exports WebM only. MP4 frames are limited to 4096×2304, so a larger tab is scaled down to fit.</p>"
+    },
+    {
+      "q": "Which browsers does it support?",
+      "a": "<p>Screenshots work on desktop Firefox, Chrome, Edge, Brave, Arc and other Chromium browsers. Recording is Chrome-only.</p>",
+      "home": true
     }
   ]
 }

@@ -4,155 +4,78 @@
     "description": "在 Chrome 和 Firefox 中截取整页截图，添加标注并保存为图片或 PDF。所有处理都在你的设备上完成。免费开源，无需账号。"
   },
   "hero": {
-    "note": "免费开源",
-    "title1": "整页截图。",
-    "title2": "完全本地处理。保护隐私。简单易用。",
-    "sub": "在 Chrome 或 Firefox 中截取页面，添加标注后保存为图片或 PDF。无需账号。",
-    "viewOnGithub": "在 GitHub 上查看",
-    "tablistLabel": "扩展的各个界面",
-    "credit": "截图展示的是我们的网站技术查询工具 OpenTechCheck。",
-    "creditCta": "访问 OpenTechCheck"
-  },
-  "tabs": {
-    "capture": {
-      "label": "截图",
-      "alt": "Chrome 中网页上方打开的 OpenScreenShot 弹出窗口，旁边是这张网页的整页 PNG，从页眉到页脚完整呈现。"
-    },
-    "annotate": {
-      "label": "标注",
-      "alt": "OpenScreenShot 编辑器，带工具栏、调色板和线宽控件，画布上是 opentechcheck.com 的整页截图，绘有一个方框和一个箭头。"
-    },
-    "export": {
-      "label": "导出",
-      "alt": "OpenScreenShot 编辑器的导出对话框，已选中 PNG，旁边是 JPEG、WebP 和 PDF，还有缩放比例行、宽度输入框和文件名输入框。"
-    },
-    "record": {
-      "label": "录屏",
-      "alt": "OpenScreenShot 录屏器，预览中是已录制的页面，带光标和标签页音量控件，时间轴上有两个 2x 缩放块。"
-    },
-    "cli": {
-      "label": "CLI 与 MCP",
-      "short": "CLI"
-    }
-  },
-  "term": {
-    "commentShot": "# 截取整页截图",
-    "commentServe": "# 启动本地 MCP 服务器",
-    "commentConfig": "# 配置支持本地 MCP 服务器的客户端"
-  },
-  "review": {
-    "attribution": "{name}，Chrome 应用商店评价"
+    "title": "整页截图。",
+    "sub": "截取任意普通网页，添加标注，然后保存为图片或 PDF。一切都在你的设备上运行。免费、开源、无需账号。",
+    "alt": "Chrome 中每周销售仪表板上打开的 OpenScreenShot 弹出窗口，旁边是该仪表板从页眉到页脚的整页 PNG。"
   },
   "proof": {
     "ariaLabel": "数据一览",
+    "rating": "Chrome 应用商店 {n} 星评分",
     "users": "Chrome 应用商店 {n} 位用户",
     "firefoxUsers": "Firefox Add-ons {n} 位用户",
     "stars": "GitHub {n} 颗星标",
     "npm": "npm {n} 次下载",
-    "rating": "Chrome 应用商店 {n} 星评分",
-    "mit": "MIT 许可",
-    "offline": "支持离线使用"
+    "mit": "MIT 许可"
   },
-  "quartet": [
-    {
-      "title": "截取页面或区域",
-      "body": "截取整个页面、可见区域或选定区域。可通过工具栏、右键菜单或键盘快捷键操作。"
-    },
-    {
-      "title": "分享前编辑",
-      "body": "添加箭头、形状和文字。裁剪截图、复制到剪贴板，或导出为 PNG、JPEG、WebP 或 PDF。"
-    },
-    {
-      "title": "录制浏览器标签页",
-      "body": "在 Chrome 中录制标签页，放大点击位置，并在导出为 MP4 或 WebM 前裁剪视频。"
-    },
-    {
-      "title": "所有处理都在本地完成",
-      "body": "截取、编辑和导出均在你的设备上运行。扩展不会上传你的截图或录像，也不会跟踪你的使用情况。"
-    }
-  ],
-  "privacy": {
-    "eyebrow": "隐私",
-    "heading": "截取的内容保存在你的设备上。",
-    "lede": "截图、录像和编辑内容保存在你的浏览器中，我们不会收到这些内容。无需账号，扩展不包含分析或遥测功能。网站访问权限在使用时授予；用于跨网站录制的更广泛访问权限是可选的。",
-    "receipt": [
+  "modes": {
+    "heading": "截取整页，或只截一部分。",
+    "items": [
       {
-        "k": "账号",
-        "v": "无"
+        "k": "整页",
+        "v": "从页眉到页脚，整个可滚动页面。"
       },
       {
-        "k": "上传",
-        "v": "无"
+        "k": "可见区域",
+        "v": "你当前看到的内容。"
       },
       {
-        "k": "遥测",
-        "v": "无"
+        "k": "选定区域",
+        "v": "点击并拖动来选择。"
       },
       {
-        "k": "水印",
-        "v": "无"
-      },
-      {
-        "k": "安装时的主机权限",
-        "v": "无"
-      },
-      {
-        "k": "许可证",
-        "v": "MIT"
+        "k": "截取元素",
+        "v": "卡片、图表、图片或表格。"
       }
     ],
-    "installFold": "安装时请求哪些权限",
-    "recordFold": "可选的录制权限",
-    "micFine": "启用麦克风或摄像头前，浏览器会请求你的许可。音频和视频均在本地处理。",
-    "moreFine": "有关存储和权限的详情，请阅读完整的<a href=\"/privacy/\">隐私政策</a>。",
-    "compareLine": "对比 OpenScreenShot、GoFullPage 和 FullPage Capture"
+    "body": "可从工具栏、右键菜单或键盘快捷键开始。设置 3、5 或 10 秒延迟，即可截取展开的菜单。"
+  },
+  "annotate": {
+    "heading": "添加标注。",
+    "body": "默认情况下，每次截图后都会打开编辑器。分享前可直接在截图上标注。",
+    "items": ["箭头、形状、文字和画笔", "模糊处理隐私信息", "裁剪，以及带背景的边框"],
+    "alt": "OpenScreenShot 编辑器，带有工具栏、调色板和线条设置，显示一个结账页面：错误的总价被红框圈出，旁边有箭头和“Discount missing”备注。"
+  },
+  "export": {
+    "heading": "保存或复制。",
+    "body": "选择格式和尺寸，或将图片复制到剪贴板。",
+    "items": ["PNG、JPEG、WebP 或 PDF", "25% 到 200% 缩放，或指定精确宽度", "无水印"],
+    "alt": "OpenScreenShot 编辑器的导出对话框，背后是截取的文章，包含 PNG、JPEG、WebP 和 PDF、缩放选项、宽度和文件名输入框。"
+  },
+  "record": {
+    "heading": "录制标签页。",
+    "body": "录屏仅支持 Chrome。截图支持 Chrome 和 Firefox。",
+    "items": ["点击时放大", "标签页音频、麦克风和摄像头", "剪辑后导出 MP4 或 WebM"],
+    "alt": "OpenScreenShot 录像编辑器，预览中是录制的网店，带有光标和标签页音量设置，时间轴上有两个 2 倍放大区块。"
+  },
+  "review": {
+    "attribution": "{name}，Chrome 应用商店评价"
+  },
+  "privacy": {
+    "heading": "截取的内容保存在你的设备上。",
+    "lede": "我们不会收到你的截图、录像或编辑内容。扩展不包含分析或遥测功能。以下是它使用的全部权限及用途。",
+    "fine": "启用麦克风或摄像头前，浏览器会先询问你。请阅读完整的<a href=\"/privacy/\">隐私政策</a>。"
   },
   "cli": {
-    "eyebrow": "面向开发者",
-    "heading": "通过脚本和 AI 智能体",
-    "headingMuted": "截取截图。",
-    "name": "npm 上的 <code>openscreenshot</code>",
-    "bullets": [
-      "供脚本和 AI 智能体使用的独立可选工具",
-      "使用本地安装的 Chrome",
-      "在本地运行，无需托管截图服务",
-      "为支持本地 MCP 服务器的客户端提供 <code>capture_screenshot</code>"
-    ],
+    "heading": "面向脚本和 AI 智能体。",
+    "body": "独立的 npm 包，可从命令行、CI 或 MCP 客户端截取页面。它使用你本地安装的 Chrome。",
     "labelShot": "截取整个页面",
-    "labelConfig": "本地 MCP 服务器配置",
-    "useCasesHeading": "在工作流程中使用截图",
-    "useCases": [
-      {
-        "title": "记录故障",
-        "body": "截取仪表盘和状态页面，用于故障报告、操作手册和事后复盘。可通过脚本或已连接的 MCP 客户端执行截图。"
-      },
-      {
-        "title": "在 CI 中截取页面",
-        "body": "在构建流水线中加入截图，用于文档、发行说明和视觉对比。CI 环境中需要安装 Chrome。"
-      }
-    ]
+    "labelConfig": "添加到 MCP 客户端"
   },
   "faq": {
-    "eyebrow": "常见问题",
     "heading": "常见问题",
     "moreFine": "在<a href=\"/support/\">支持页面</a>查看其他解答和已知限制。"
   },
   "cta": {
-    "heading": "截取你的第一张截图",
-    "steps": [
-      {
-        "title": "添加到浏览器",
-        "body": "从 Chrome 网上应用店或 Firefox Add-ons 安装 OpenScreenShot。无需账号。"
-      },
-      {
-        "title": "截取页面",
-        "body": "点击扩展图标截取整个页面。右键点击可截取可见区域或选定区域。"
-      },
-      {
-        "title": "编辑并保存",
-        "body": "添加标注后，复制截图或保存为图片或 PDF。导出文件没有水印。"
-      }
-    ],
-    "browsersFine": "截图支持桌面版 Firefox、Chrome、Edge、Brave、Arc 及其他 Chromium 浏览器。录屏仅支持 Chrome。"
+    "heading": "截取你的第一张截图"
   }
 }

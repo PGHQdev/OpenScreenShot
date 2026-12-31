@@ -21,17 +21,13 @@ export const getStaticPaths = localePaths;
 
 const locale = localeFromParams(Astro.params.lang);
 const d = t(locale, 'welcome');
-// The tall body reuses the homepage's own claims and privacy receipt. They are
-// already written and already translated in all eleven locales; a second set
-// saying the same thing would only drift away from it.
-const home = t(locale, 'home');
 
 const quartet = [
   { icon: ICON_PATHS.capture, tone: 'tone-blue' },
   { icon: ICON_PATHS.pen, tone: 'tone-green' },
   { icon: ICON_PATHS.record, tone: 'tone-red' },
   { icon: ICON_PATHS.lock, tone: 'tone-yellow' },
-].map((meta, i) => ({ ...meta, ...home.quartet[i] }));
+].map((meta, i) => ({ ...meta, ...d.quartet[i] }));
 ---
 
 <Base title={d.meta.title} description={d.meta.description} path="/welcome/" locale={locale}>
@@ -101,13 +97,13 @@ const quartet = [
   <section class="section slab">
     <div class="container-wide split">
       <div>
-        <p class="eyebrow">{home.privacy.eyebrow}</p>
+        <p class="eyebrow">{d.privacy.eyebrow}</p>
         <h2>{d.receiptHeading}</h2>
-        <p class="lede">{home.privacy.lede}</p>
+        <p class="lede">{d.privacy.lede}</p>
       </div>
       <dl class="card receipt">
         {
-          home.privacy.receipt.map((row: { k: string; v: string }) => (
+          d.privacy.receipt.map((row: { k: string; v: string }) => (
             <div>
               <dt>{row.k}</dt>
               <dd>{row.v}</dd>

@@ -16,5 +16,53 @@
   "bandBody": "Long pages scroll and stitch into one image. Sticky headers appear once, nested scrollers are handled, and the footer makes it in.",
   "receiptHeading": "Nothing here reaches us.",
   "endHeading": "Scroll no further.",
-  "endBody": "If your capture reached this band, it got the whole page. That is the point."
+  "endBody": "If your capture reached this band, it got the whole page. That is the point.",
+  "quartet": [
+    {
+      "title": "Capture a page or region",
+      "body": "Take a full-page screenshot, capture the visible area, or select a region. Use the toolbar, right-click menu, or a keyboard shortcut."
+    },
+    {
+      "title": "Edit before you share",
+      "body": "Add arrows, shapes, and text. Crop the screenshot, copy it to your clipboard, or export as PNG, JPEG, WebP, or PDF."
+    },
+    {
+      "title": "Record a browser tab",
+      "body": "Record a tab in Chrome, zoom in on clicks, and trim the video before exporting as MP4 or WebM."
+    },
+    {
+      "title": "Process everything locally",
+      "body": "Capture, editing, and export run on your device. The extension does not upload your screenshots or recordings, or track your usage."
+    }
+  ],
+  "privacy": {
+    "eyebrow": "Privacy",
+    "lede": "Screenshots, recordings, and edits are stored in your browser. We do not receive them. No account is required, and the extension has no analytics or telemetry. Website access is granted when you use it; broader access for recording across sites is optional.",
+    "receipt": [
+      {
+        "k": "Account",
+        "v": "None"
+      },
+      {
+        "k": "Upload",
+        "v": "None"
+      },
+      {
+        "k": "Telemetry",
+        "v": "None"
+      },
+      {
+        "k": "Watermark",
+        "v": "None"
+      },
+      {
+        "k": "Host permissions at install",
+        "v": "None"
+      },
+      {
+        "k": "License",
+        "v": "MIT"
+      }
+    ]
+  }
 }

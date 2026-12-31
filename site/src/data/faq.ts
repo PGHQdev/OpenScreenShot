@@ -16,14 +16,14 @@ import { t, DEFAULT_LOCALE, type Locale } from '../i18n';
 export type FaqItem = {
   q: string;
   a: string;
-  /** Marks one of the eight the homepage shows. */
+  /** Marks one of the six the homepage shows. */
   home?: boolean;
 };
 
 export const getFaq = (locale: Locale = DEFAULT_LOCALE): FaqItem[] =>
   t(locale, 'faq').items as FaqItem[];
 
-/** The eight the homepage renders, and the source of its FAQPage JSON-LD. */
+/** The six the homepage renders, and the source of its FAQPage JSON-LD. */
 export const getHomeFaq = (locale: Locale = DEFAULT_LOCALE): FaqItem[] =>
   getFaq(locale).filter((item) => item.home);
 

@@ -37,6 +37,7 @@
   "permissionTable": {
     "permission": "权限",
     "why": "用途",
-    "when": "何时请求"
+    "when": "何时请求",
+    "atInstall": "安装时"
   }
 }

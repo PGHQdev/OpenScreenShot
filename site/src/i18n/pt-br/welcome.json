@@ -16,5 +16,53 @@
   "bandBody": "Páginas longas rolam e se juntam em uma só imagem. Cabeçalhos fixos aparecem uma vez, contêineres aninhados são tratados, e o rodapé entra.",
   "receiptHeading": "Nada disso chega até nós.",
   "endHeading": "Daqui não passa.",
-  "endBody": "Se a sua captura chegou a esta faixa, ela pegou a página inteira. É esse o ponto."
+  "endBody": "Se a sua captura chegou a esta faixa, ela pegou a página inteira. É esse o ponto.",
+  "quartet": [
+    {
+      "title": "Capture uma página ou região",
+      "body": "Faça uma captura da página inteira, da área visível ou de uma região selecionada. Use a barra de ferramentas, o menu do botão direito ou um atalho de teclado."
+    },
+    {
+      "title": "Edite antes de compartilhar",
+      "body": "Adicione setas, formas e texto. Recorte a captura, copie para a área de transferência ou exporte como PNG, JPEG, WebP ou PDF."
+    },
+    {
+      "title": "Grave uma aba do navegador",
+      "body": "Grave uma aba no Chrome, amplie os cliques e corte o vídeo antes de exportar como MP4 ou WebM."
+    },
+    {
+      "title": "Processe tudo no seu dispositivo",
+      "body": "A captura, a edição e a exportação são executadas no seu dispositivo. A extensão não envia suas capturas ou gravações para servidores, nem monitora seu uso."
+    }
+  ],
+  "privacy": {
+    "eyebrow": "Privacidade",
+    "lede": "Capturas de tela, gravações e edições são armazenadas no seu navegador. Nós não as recebemos. Não é necessário ter uma conta, e a extensão não tem análise de uso nem telemetria. O acesso aos sites é concedido quando você usa a extensão; o acesso mais amplo para gravar em diferentes sites é opcional.",
+    "receipt": [
+      {
+        "k": "Conta",
+        "v": "Nenhuma"
+      },
+      {
+        "k": "Upload",
+        "v": "Nenhum"
+      },
+      {
+        "k": "Telemetria",
+        "v": "Nenhuma"
+      },
+      {
+        "k": "Marca d'água",
+        "v": "Nenhuma"
+      },
+      {
+        "k": "Permissões de host na instalação",
+        "v": "Nenhuma"
+      },
+      {
+        "k": "Licença",
+        "v": "MIT"
+      }
+    ]
+  }
 }

@@ -2,8 +2,7 @@
   "items": [
     {
       "q": "Mes données sont-elles envoyées à un serveur ?",
-      "a": "<p>L’extension ne téléverse ni vos captures ni vos enregistrements. La capture, la modification et l’export s’exécutent en local dans votre navigateur, sans analyse d’utilisation ni télémétrie. Consultez la <a href=\"/privacy/\">politique de confidentialité</a> pour les détails du stockage et les informations sur les retours facultatifs.</p>",
-      "home": true
+      "a": "<p>L’extension ne téléverse ni vos captures ni vos enregistrements. La capture, la modification et l’export s’exécutent en local dans votre navigateur, sans analyse d’utilisation ni télémétrie. Consultez la <a href=\"/privacy/\">politique de confidentialité</a> pour les détails du stockage et les informations sur les retours facultatifs.</p>"
     },
     {
       "q": "Fonctionne-t-elle sur les pages chrome:// et les pages d’extensions ?",
@@ -46,8 +45,7 @@
     },
     {
       "q": "Quels formats de fichiers puis-je exporter ?",
-      "a": "<p>Enregistrez vos captures en PNG, JPEG, WebP ou PDF depuis l’éditeur. Vous pouvez aussi copier une image dans le presse-papiers. Les enregistrements d’onglets s’exportent en MP4 ou en WebM. Tous les exports sont traités en local et sans filigrane.</p>",
-      "home": true
+      "a": "<p>Enregistrez vos captures en PNG, JPEG, WebP ou PDF depuis l’éditeur. Vous pouvez aussi copier une image dans le presse-papiers. Les enregistrements d’onglets s’exportent en MP4 ou en WebM. Tous les exports sont traités en local et sans filigrane.</p>"
     },
     {
       "q": "Puis-je agrandir, réduire ou embellir une capture avant de la partager ?",
@@ -60,8 +58,7 @@
     },
     {
       "q": "Pourquoi Chrome demande-t-il l’accès à la capture d’onglet ?",
-      "a": "<p>Chrome a besoin de cette autorisation pour enregistrer un onglet. Elle est facultative et demandée lors de la première utilisation de l’enregistreur, pas à l’installation. Vous pouvez prendre des captures sans l’accorder.</p>",
-      "home": true
+      "a": "<p>Chrome a besoin de cette autorisation pour enregistrer un onglet. Elle est facultative et demandée lors de la première utilisation de l’enregistreur, pas à l’installation. Vous pouvez prendre des captures sans l’accorder.</p>"
     },
     {
       "q": "Où mes enregistrements sont-ils stockés ?",
@@ -71,6 +68,11 @@
     {
       "q": "Dans quel format vidéo les enregistrements s’exportent-ils ?",
       "a": "<p>En MP4 (vidéo H.264 et audio AAC) par défaut, un format qui s’ouvre dans la plupart des éditeurs et lecteurs vidéo. Le WebM se trouve dans le sélecteur à côté du bouton Exporter. Le <code>MediaRecorder</code> de Chrome écrit les deux formats ; un navigateur sans enregistrement MP4 exporte uniquement en WebM. Les images MP4 sont limitées à 4096×2304 : un onglet plus grand est donc réduit pour tenir.</p>"
+    },
+    {
+      "q": "Quels navigateurs sont pris en charge ?",
+      "a": "<p>Les captures fonctionnent sur Firefox pour ordinateur, Chrome, Edge, Brave, Arc et les autres navigateurs Chromium. L’enregistrement vidéo est réservé à Chrome.</p>",
+      "home": true
     }
   ]
 }

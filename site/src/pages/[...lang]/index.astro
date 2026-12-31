@@ -1,14 +1,13 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import InstallButtons from '../../components/InstallButtons.astro';
 import { CHROME_STORE_URL } from '../../lib/install';
-import FaqList from '../../components/FaqList.astro';
 import PermissionTable from '../../components/PermissionTable.astro';
 import { getHomeFaq } from '../../data/faq';
-import { getInstallPermissions, getRecordingPermissions } from '../../data/permissions';
+import { getAllPermissionsBrief } from '../../data/permissions';
 import { ld } from '../../lib/json-ld';
-import { ICON_PATHS } from '../../lib/icons';
 import { t, localePaths, localeFromParams, localizePath, LANG_TAGS } from '../../i18n';
 import hero from '../../assets/hero.webp';
 import shotEditor from '../../assets/shot-3.webp';
@@ -19,51 +18,32 @@ export const getStaticPaths = localePaths;
 
 const locale = localeFromParams(Astro.params.lang);
 const d = t(locale, 'home');
+const c = t(locale, 'common');
 const homeFaq = getHomeFaq(locale);
 
 const REPO_URL = 'https://github.com/pghqdev/OpenScreenShot';
+const NPM_URL = 'https://www.npmjs.com/package/openscreenshot';
 
-// The homepage nav is the reference's minimal pair: brand left, install pill
-// right, nothing between. Cross-page links live in the footer, which also
-// keeps the page's One Page Love eligibility. Section ids stay for deep links.
-
-const icons = ICON_PATHS;
-
-// The hero's tabbed showcase: one framed stage, four screens and a terminal.
-// The CLI tab has no image; the panel renders the terminal markup below.
-// Labels and alt text come from the dictionary; ids, icons and images stay here.
-const heroTabs = [
-  { id: 'capture', icon: icons.capture, image: hero, ...d.tabs.capture },
-  { id: 'annotate', icon: icons.pen, image: shotEditor, ...d.tabs.annotate },
-  { id: 'export', icon: icons.export, image: shotExport, ...d.tabs.export },
-  { id: 'record', icon: icons.record, image: shotRecorder, ...d.tabs.record },
-  { id: 'cli', icon: icons.terminal, image: null, alt: '', ...d.tabs.cli },
+const navLinks = [
+  { href: localizePath(locale, '/docs/'), label: c.nav.docs },
+  { href: REPO_URL, label: c.nav.github, external: true },
 ];
 
-// The quartet under the hero: the reasons to install, benefit first. The hero
-// tabs above already show each screen, so these carry no screenshots. Each
-// card wears one Chrome brand color, zipped by index with the dictionary text.
-const quartetMeta = [
-  { icon: icons.capture, tone: 'tone-blue' },
-  { icon: icons.pen, tone: 'tone-green' },
-  { icon: icons.record, tone: 'tone-red' },
-  { icon: icons.lock, tone: 'tone-yellow' },
+type Feature = { heading: string; body: string; items: string[]; alt: string };
+const features: (Feature & { id: string; image: ImageMetadata })[] = [
+  { id: 'annotate', image: shotEditor, ...(d.annotate as Feature) },
+  { id: 'export', image: shotExport, ...(d.export as Feature) },
+  { id: 'record', image: shotRecorder, ...(d.record as Feature) },
 ];
-const quartet = quartetMeta.map((meta, i) => ({ ...meta, ...d.quartet[i] }));
 
-// The proof strip's live numbers sit inside translated sentences; each
-// sentence carries an {n} placeholder the <b data-stat> markup replaces.
+// The live numbers sit inside translated sentences; each sentence carries an
+// {n} placeholder the <b data-stat> markup replaces.
 const [usersPre, usersPost] = d.proof.users.split('{n}');
 const [starsPre, starsPost] = d.proof.stars.split('{n}');
 const [firefoxUsersPre, firefoxUsersPost] = d.proof.firefoxUsers.split('{n}');
 const [ratingPre, ratingPost] = d.proof.rating.split('{n}');
 const [npmPre, npmPost] = d.proof.npm.split('{n}');
-// The Chrome Web Store stopped publishing the user count on 2026-10-24, so
-// the markup carries this count, set by hand on that date, until the live
-// value comes back and replaces it.
-const cwsUsers = new Intl.NumberFormat(locale).format(27967);
-
-// One review, quoted under the hero in its original English on every
+// One review, quoted in its original English on every
 // locale. Only the attribution is translated. The visible quote and JSON-LD
 // share this source; the author's name and 5/5 rating were checked against
 // the linked review on 2026-10-25.
@@ -105,312 +85,184 @@ const faqLd = {
   })),
 };
 
-// The <details> below and mainEntity above both read homeFaq, so they cannot
-// drift. This guard fails the build if a later edit gives either its own source.
-if (faqLd.mainEntity.length !== homeFaq.length) {
-  throw new Error(
-    `FAQ drift: ${faqLd.mainEntity.length} structured answers for ${homeFaq.length} rendered questions.`,
-  );
-}
+// The questions below and mainEntity above both read homeFaq, so the page and
+// its structured data cannot drift.
 ---
 
-<Base title={d.meta.title} description={d.meta.description} path="/" locale={locale}>
+<Base
+  title={d.meta.title}
+  description={d.meta.description}
+  path="/"
+  locale={locale}
+  navLinks={navLinks}
+  navInstall={false}
+>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={ld(softwareLd)} />
     <script type="application/ld+json" set:html={ld(faqLd)} />
   </Fragment>
 
-  <!-- Hero -->
-  <!-- Proof. site-worker.js fills the data-stat elements here and in the
-       developer section at the edge on each homepage and unhides their
-       items, and the script below does the same from /api/stats.json in the
-       browser. The markup carries no number except the Chrome user count
-       (cwsUsers): a count its source stops publishing stays hidden, so the
-       page never shows a stale one. -->
-  <section class="proof-strip" aria-label={d.proof.ariaLabel}>
-    <ul class="container-wide proof">
-      <li data-stat-item="stars" hidden>{starsPre}<b data-stat="stars"></b>{starsPost}</li>
-      <li data-stat-item="users">{usersPre}<b data-stat="users">{cwsUsers}</b>{usersPost}</li>
-      <li data-stat-item="firefoxUsers" hidden>
-        {firefoxUsersPre}<b data-stat="firefoxUsers"></b>{firefoxUsersPost}
-      </li>
-      <li data-stat-item="rating" hidden>{ratingPre}<b data-stat="rating"></b>{ratingPost}</li>
-      <li>{d.proof.mit}</li>
-      <li>{d.proof.offline}</li>
-    </ul>
-  </section>
-
-  <section id="top" class="hero">
-    <div class="container-wide hero-copy">
-      <p class="hero-note">{d.hero.note}</p>
-      <h1>
-        {d.hero.title1}
-        <span class="hero-benefit">{d.hero.title2}</span>
-      </h1>
-      <p class="sub">{d.hero.sub}</p>
-      <p class="cta-row">
-        <InstallButtons locale={locale} />
-        <a class="btn btn-quiet" href={REPO_URL} target="_blank" rel="noopener">
-          <svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path
-              fill="currentColor"
-              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
-            ></path>
-          </svg>
-          {d.hero.viewOnGithub}
-        </a>
-      </p>
-    </div>
-    <div class="container-hero">
-      <div class="hero-frame">
-        <div class="hero-tabs" role="tablist" aria-label={d.hero.tablistLabel}>
-          <span class="hero-tabs-thumb" aria-hidden="true"></span>
-          {
-            heroTabs.map((tab, i) => (
-              <button
-                id={`hero-tab-${tab.id}`}
-                class="hero-tab"
-                role="tab"
-                aria-selected={i === 0 ? 'true' : 'false'}
-                aria-controls={`hero-panel-${tab.id}`}
-                aria-label={tab.label}
-                tabindex={i === 0 ? undefined : -1}
-              >
-                <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d={tab.icon} />
-                </svg>
-                {
-                  'short' in tab ? (
-                    <>
-                      <span class="tab-label tab-long">{tab.label}</span>
-                      <span class="tab-label tab-short" aria-hidden="true">
-                        {tab.short}
-                      </span>
-                    </>
-                  ) : (
-                    <span class="tab-label">{tab.label}</span>
-                  )
-                }
-              </button>
-            ))
-          }
+  <div class="home">
+    <section id="top" class="container-wide hero">
+      <h1>{d.hero.title}</h1>
+      <div class="hero-row">
+        <p class="sub">{d.hero.sub}</p>
+        <div class="cta-row">
+          <InstallButtons locale={locale} stores="both" />
+          <a class="btn btn-quiet" href={NPM_URL} target="_blank" rel="noopener">
+            <svg class="npm-mark" viewBox="0 0 18 7" role="img" aria-label="npm">
+              <path fill="#CB3837" d="M0 0h18v6H9v1H5V6H0z"></path>
+              <path
+                fill="#fff"
+                d="M1 5h2V2h1v3h1V1H1zM6 1v5h2V5h2V1zm2 1h1v2H8zM11 1v4h2V2h1v3h1V2h1v3h1V1z"
+              ></path>
+            </svg>
+            CLI &amp; MCP
+          </a>
         </div>
+      </div>
+      <Picture
+        src={hero}
+        alt={d.hero.alt}
+        class="shot shot-hero"
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[640, 960, 1280, 1800, 2400]}
+        sizes="(min-width: 1288px) 1240px, calc(100vw - 48px)"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+      />
+      <!-- site-worker.js fills the data-stat elements here and in the
+           developer section at the edge on each homepage and unhides their
+           items, and the script below does the same from /api/stats.json in
+           the browser. The markup carries no number: a count its source stops publishing stays hidden,
+           so the page never shows a stale one. -->
+      <ul class="proof" aria-label={d.proof.ariaLabel}>
+        <li data-stat-item="rating" hidden>{ratingPre}<b data-stat="rating"></b>{ratingPost}</li>
+        <li data-stat-item="users" hidden>{usersPre}<b data-stat="users"></b>{usersPost}</li>
+        <li data-stat-item="firefoxUsers" hidden>
+          {firefoxUsersPre}<b data-stat="firefoxUsers"></b>{firefoxUsersPost}
+        </li>
+        <li data-stat-item="stars" hidden>{starsPre}<b data-stat="stars"></b>{starsPost}</li>
+        <li>{d.proof.mit}</li>
+      </ul>
+    </section>
+
+    <section id="features" class="container-wide block">
+      <h2>{d.modes.heading}</h2>
+      <dl class="modes">
         {
-          heroTabs.map((tab, i) => (
-            <div
-              id={`hero-panel-${tab.id}`}
-              class="hero-panel"
-              role="tabpanel"
-              aria-labelledby={`hero-tab-${tab.id}`}
-              hidden={i !== 0}
-            >
-              {
-                tab.image ? (
-                  <Picture
-                    src={tab.image}
-                    alt={tab.alt}
-                    formats={['avif', 'webp']}
-                    fallbackFormat="webp"
-                    widths={[640, 960, 1280, 1800, 2400]}
-                    sizes="(min-width: 1248px) 1200px, calc(100vw - 88px)"
-                    fetchpriority={i === 0 ? 'high' : undefined}
-                    loading={i === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                  />
-                ) : (
-                  <div class="term">
-                    <div class="term-bar">
-                      <span class="term-dot" />
-                      <span class="term-dot" />
-                      <span class="term-dot" />
-                      <p class="term-title">openscreenshot — zsh</p>
-                    </div>
-                    <div class="term-body">
-                      <p class="term-comment">{d.term.commentShot}</p>
-                      <p class="term-cmd">
-                        <span class="term-prompt">$</span> npx openscreenshot shot
-                        https://example.com --out shot.png --full
-                      </p>
-                      <p class="term-out">Saved shot.png · full page · 1440×3120</p>
-                      <p class="term-comment">{d.term.commentServe}</p>
-                      <p class="term-cmd">
-                        <span class="term-prompt">$</span> npx openscreenshot serve
-                      </p>
-                      <p class="term-out">MCP server ready · tool: capture_screenshot</p>
-                      <p class="term-comment">{d.term.commentConfig}</p>
-                      <p class="term-cmd">
-                        {'{ "command": "npx", "args": ["openscreenshot"] }'}
-                      </p>
-                    </div>
-                  </div>
-                )
-              }
+          d.modes.items.map((mode: { k: string; v: string }) => (
+            <div>
+              <dt>{mode.k}</dt>
+              <dd>{mode.v}</dd>
             </div>
           ))
         }
-      </div>
-      <p class="hero-credit">
-        {d.hero.credit}
-        <a href="https://opentechcheck.com" target="_blank" rel="noopener">{d.hero.creditCta}</a>
-      </p>
-      <figure class="hero-quote">
+      </dl>
+      <p class="copy after">{d.modes.body}</p>
+    </section>
+
+    {
+      features.map((f) => (
+        <section id={f.id} class="container-wide block feature">
+          <div>
+            <h2>{f.heading}</h2>
+            <p class="copy">{f.body}</p>
+            <ul class="points">
+              {f.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <Picture
+            src={f.image}
+            alt={f.alt}
+            class={`shot shot-${f.id}`}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            widths={[640, 960, 1280, 1800, 2400]}
+            sizes="(min-width: 1288px) 860px, (min-width: 900px) 70vw, calc(100vw - 48px)"
+            loading="lazy"
+            decoding="async"
+          />
+        </section>
+      ))
+    }
+
+    <section class="container-wide block">
+      <figure class="quote">
         <blockquote lang="en" cite={reviewLd.url}>
           <p>“{reviewLd.reviewBody}”</p>
         </blockquote>
         <figcaption>
           <a href={reviewLd.url} target="_blank" rel="noopener"
             >{d.review.attribution.replace('{name}', reviewLd.author.name)}</a
-          >
-          <span> · {reviewLd.reviewRating.ratingValue}/{reviewLd.reviewRating.bestRating}</span>
+          >, {reviewLd.reviewRating.ratingValue}/{reviewLd.reviewRating.bestRating}
         </figcaption>
       </figure>
-    </div>
-  </section>
+    </section>
 
-  <!-- Quartet -->
-  <section id="features" class="section trio-section">
-    <div class="container-wide">
-      <ul class="trio">
-        {
-          quartet.map((t) => (
-            <li>
-              <svg
-                class:list={['icon', t.tone]}
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d={t.icon} />
-              </svg>
-              <h2>{t.title}</h2>
-              <p class="trio-body">{t.body}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- Privacy -->
-  <section id="privacy" class="section slab">
-    <div class="container-wide split">
-      <div>
-        <p class="eyebrow">{d.privacy.eyebrow}</p>
-        <h2>{d.privacy.heading}</h2>
-        <p class="lede">{d.privacy.lede}</p>
+    <section id="privacy" class="container-wide block">
+      <h2>{d.privacy.heading}</h2>
+      <p class="copy">{d.privacy.lede}</p>
+      <div class="perm-wrap">
+        <PermissionTable rows={getAllPermissionsBrief(locale)} locale={locale} />
       </div>
-      <dl class="card receipt">
+      <p class="copy" set:html={d.privacy.fine} />
+    </section>
+
+    <section id="cli" class="container-wide block cli">
+      <div>
+        <h2>{d.cli.heading}</h2>
+        <p class="copy">{d.cli.body}</p>
+        <ul class="npm">
+          <li><a href={NPM_URL} target="_blank" rel="noopener">openscreenshot (npm)</a></li>
+          <li data-stat-item="npm" hidden>{npmPre}<b data-stat="npm"></b>{npmPost}</li>
+        </ul>
+      </div>
+      <div class="cli-code">
+        <h3>{d.cli.labelShot}</h3>
+        <pre
+          class="code"><code>npx openscreenshot shot https://example.com --out shot.png --full</code></pre>
+        <h3>{d.cli.labelConfig}</h3>
+        <pre class="code"><code>{'{ "command": "npx", "args": ["openscreenshot"] }'}</code></pre>
+      </div>
+    </section>
+
+    <section id="faq" class="container-wide block">
+      <h2>{d.faq.heading}</h2>
+      <div class="questions">
         {
-          d.privacy.receipt.map((row: { k: string; v: string }) => (
+          homeFaq.map((item) => (
             <div>
-              <dt>{row.k}</dt>
-              <dd>{row.v}</dd>
+              <h3>{item.q}</h3>
+              <div class="copy" set:html={item.a} />
             </div>
           ))
         }
-      </dl>
-    </div>
-    <div class="container-wide">
-      <details class="card perm-fold">
-        <summary>
-          {d.privacy.installFold}
-          <span class="fold-mark" aria-hidden="true"></span>
-        </summary>
-        <div class="fold-body">
-          <PermissionTable rows={getInstallPermissions(locale)} locale={locale} />
-        </div>
-      </details>
-      <details class="card perm-fold">
-        <summary>
-          {d.privacy.recordFold}
-          <span class="fold-mark" aria-hidden="true"></span>
-        </summary>
-        <div class="fold-body">
-          <PermissionTable rows={getRecordingPermissions(locale)} locale={locale} />
-          <p class="fine">{d.privacy.micFine}</p>
-        </div>
-      </details>
-      <p class="fine" set:html={d.privacy.moreFine} />
-      <p class="fine">
-        <a href={localizePath(locale, '/compare/')}>{d.privacy.compareLine}</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- Agents & CLI -->
-  <section id="cli" class="section">
-    <div class="container-wide">
-      <p class="eyebrow">
-        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d={icons.terminal} />
-        </svg>
-        {d.cli.eyebrow}
-      </p>
-      <h2>{d.cli.heading} <span class="muted">{d.cli.headingMuted}</span></h2>
-      <ul class="dev-proof">
-        <li data-stat-item="npm" hidden>{npmPre}<b data-stat="npm"></b>{npmPost}</li>
-      </ul>
-      <div class="card cli">
-        <div class="cli-about">
-          <p class="cli-name" set:html={d.cli.name} />
-          <ul>
-            {d.cli.bullets.map((bullet: string) => <li set:html={bullet} />)}
-          </ul>
-        </div>
-        <div class="cli-code">
-          <p class="cli-label">{d.cli.labelShot}</p>
-          <pre class="code"><code>npx openscreenshot shot https://example.com --out shot.png --full</code></pre>
-          <p class="cli-label">{d.cli.labelConfig}</p>
-          <pre class="code"><code>{'{ "command": "npx", "args": ["openscreenshot"] }'}</code></pre>
-        </div>
       </div>
-      <p class="use-cases-heading">{d.cli.useCasesHeading}</p>
-      <ul class="use-cases">
-        {
-          d.cli.useCases.map((u: { title: string; body: string }) => (
-            <li class="card">
-              <h3>{u.title}</h3>
-              <p>{u.body}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+      <p class="copy after" set:html={d.faq.moreFine} />
+    </section>
 
-  <!-- FAQ -->
-  <section id="faq" class="section">
-    <div class="container-wide">
-      <p class="eyebrow">{d.faq.eyebrow}</p>
-      <h2>{d.faq.heading}</h2>
-      <FaqList items={homeFaq} />
-      <p class="fine" set:html={d.faq.moreFine} />
-    </div>
-  </section>
-
-  <!-- Final CTA -->
-  <section id="download" class="section cta-final">
-    <div class="container-wide">
+    <section id="download" class="container-wide block last">
       <h2>{d.cta.heading}</h2>
-      <ol class="steps">
-        {
-          d.cta.steps.map((step: { title: string; body: string }, i: number) => (
-            <li class="card step">
-              <p class="step-n" aria-hidden="true">
-                {i + 1}
-              </p>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="cta-row">
-        <InstallButtons locale={locale} size="large" />
-      </p>
-      <p class="fine">{d.cta.browsersFine}</p>
-    </div>
-  </section>
+      <div class="cta-row">
+        <InstallButtons locale={locale} stores="both" />
+        <a class="btn btn-quiet" href={NPM_URL} target="_blank" rel="noopener">
+            <svg class="npm-mark" viewBox="0 0 18 7" role="img" aria-label="npm">
+              <path fill="#CB3837" d="M0 0h18v6H9v1H5V6H0z"></path>
+              <path
+                fill="#fff"
+                d="M1 5h2V2h1v3h1V1H1zM6 1v5h2V5h2V1zm2 1h1v2H8zM11 1v4h2V2h1v3h1V2h1v3h1V1z"
+              ></path>
+            </svg>
+            CLI &amp; MCP
+          </a>
+      </div>
+    </section>
+  </div>
 
   <Fragment slot="body-end">
     <script src="../../scripts/webmcp.js"></script>
@@ -418,58 +270,7 @@ if (faqLd.mainEntity.length !== homeFaq.length) {
 </Base>
 
 <script>
-  // The hero showcase: a sliding white thumb under the active tab, panels
-  // toggled through [hidden]. Arrow keys move between tabs per the ARIA
-  // tabs pattern.
-  const tablist = document.querySelector<HTMLElement>('.hero-tabs');
-  const thumb = tablist?.querySelector<HTMLElement>('.hero-tabs-thumb');
-  const tabs = [...(tablist?.querySelectorAll<HTMLButtonElement>('.hero-tab') ?? [])];
-
-  function placeThumb(tab: HTMLElement) {
-    if (!thumb) return;
-    thumb.style.width = `${tab.offsetWidth}px`;
-    thumb.style.transform = `translateX(${tab.offsetLeft}px)`;
-  }
-
-  function select(tab: HTMLButtonElement, focus = false) {
-    for (const t of tabs) {
-      const active = t === tab;
-      t.setAttribute('aria-selected', String(active));
-      if (active) t.removeAttribute('tabindex');
-      else t.setAttribute('tabindex', '-1');
-      const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
-      if (panel) panel.hidden = !active;
-    }
-    placeThumb(tab);
-    if (focus) tab.focus();
-  }
-
-  if (tablist && thumb && tabs.length) {
-    tablist.dataset.ready = 'false';
-    placeThumb(tabs[0]);
-    // Two frames so the initial placement lands before transitions turn on.
-    requestAnimationFrame(() => requestAnimationFrame(() => (tablist.dataset.ready = 'true')));
-
-    for (const tab of tabs) {
-      tab.addEventListener('click', () => select(tab));
-    }
-    tablist.addEventListener('keydown', (e) => {
-      const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!dir) return;
-      e.preventDefault();
-      const current = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
-      select(tabs[(current + dir + tabs.length) % tabs.length], true);
-    });
-    // On phones the active tab is as wide as its label, so the web font
-    // load moves it as well as a resize does.
-    const resized = new ResizeObserver(() => {
-      const current = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
-      if (current) placeThumb(current);
-    });
-    for (const tab of tabs) resized.observe(tab);
-  }
-
-  // Live counts for the proof strip and the developer section. The edge
+  // Live counts for the proof list and the developer section. The edge
   // already injects them server-side; this refresh covers cached HTML and
   // keeps the numbers current. An item shows once every number in it has a
   // value, so a miss (offline, localhost) leaves it as the markup ships it.
@@ -489,789 +290,289 @@ if (faqLd.mainEntity.length !== homeFaq.length) {
     .catch(() => {});
 </script>
 
+<style is:global>
+  /* The homepage is wider than the reading pages; its header and footer
+   * follow. Base.astro's at-rest header gutter assumes the narrower width, so
+   * it is switched off until the wider column fits. Its scoped selector
+   * outranks any plain one, hence !important. */
+  :root {
+    --max-w-wide: 1288px;
+  }
+
+  @media (min-width: 1089px) and (max-width: 1288px) {
+    html .site-head:not([data-scrolled]) .nav {
+      padding-inline: var(--s-5) !important;
+    }
+  }
+</style>
+
 <style>
-  /* ---- Rhythm ---- */
-
-  .section {
-    padding-block: clamp(56px, 8vw, 112px);
+  .hero {
+    padding-top: clamp(24px, 4vw, 56px);
   }
 
-  .section h2 {
-    max-width: 26ch;
-    margin-bottom: var(--s-6);
-    font-size: var(--fs-title);
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(2.625rem, 7.4vw, 6.25rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
   }
 
-  .fine {
-    max-width: var(--max-w);
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
+  /* Full-width glyphs: the Latin size would break these titles mid-word. */
+  .hero h1:is(:lang(ja), :lang(ko), :lang(zh)) {
+    font-size: clamp(2.25rem, 5.4vw, 4.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    word-break: auto-phrase;
   }
 
-  .container-hero {
-    max-width: var(--max-w-hero);
-    margin-inline: auto;
-    padding-inline: var(--s-5);
+  .hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-5) var(--s-7);
+    margin-block: clamp(20px, 2.4vw, 32px) clamp(28px, 3vw, 44px);
   }
 
-  .icon {
-    width: 24px;
-    height: 24px;
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.75;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .icon-sm {
-    width: 16px;
-    height: 16px;
-  }
-
-  /* One Chrome brand color per quartet card. */
-  .tone-blue {
-    stroke: var(--chrome-blue);
-  }
-
-  .tone-red {
-    stroke: var(--chrome-red);
-  }
-
-  .tone-yellow {
-    stroke: var(--chrome-yellow);
-  }
-
-  .tone-green {
-    stroke: var(--chrome-green);
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-2);
+  .sub {
+    flex: 1 1 320px;
+    max-width: 610px;
+    margin: 0;
+    color: var(--ink-2);
+    font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+    line-height: 1.5;
   }
 
   .cta-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: center;
     gap: var(--s-3);
-    margin: 0;
   }
 
-  .gh-mark {
-    width: 18px;
-    height: 18px;
+  .cta-row > .btn {
+    flex: 1 1 auto;
+    min-height: 52px;
+    font-size: var(--fs-base);
   }
 
-  /* ---- Hero ---- */
-
-  .hero {
-    padding-top: clamp(48px, 8vw, 104px);
+  .cta-row :global(.btn-quiet) {
+    border-color: var(--border);
   }
 
-  .hero-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: clamp(40px, 6vw, 64px);
-    text-align: center;
-  }
-
-  .hero-note {
-    margin-bottom: var(--s-5);
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
-    font-weight: 500;
-  }
-
-  .hero h1 {
-    margin-bottom: var(--s-5);
-    font-size: var(--fs-hero);
-  }
-
-  .hero-benefit {
-    display: block;
-    margin-top: 0.6em;
-    font-size: 0.5em;
-    font-weight: 500;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-
-  .sub {
-    max-width: 52ch;
-    margin: 0 0 var(--s-6);
-    color: var(--ink-2);
-    font-size: var(--fs-lg);
-  }
-
-  /* The stage: panels inset on a Chrome-colored aurora wallpaper, the way the
-   * reference floats its window on the Big Sur gradient. The color fallback
-   * sits under the image for the moment before it loads. */
-  .hero-frame {
-    padding: 16px 20px 20px;
-    border-radius: 32px;
-    background: #4285f4 url('/assets/wallpaper.svg') center / cover no-repeat;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.25),
-      0 2px 4px rgba(23, 23, 26, 0.06),
-      0 32px 64px -32px rgba(20, 45, 110, 0.45);
-  }
-
-  /* The frosted dock the tabs sit in, per the reference: translucent white
-   * over the wallpaper, blurred, a hairline light edge. */
-  .hero-tabs {
-    position: relative;
-    display: flex;
-    margin: 0 0 14px;
-    padding: 6px;
-    border-radius: var(--r-full);
-    background: rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
-    backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  }
-
-  .hero-tab {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--s-2);
-    flex: 1;
-    min-width: 0;
-    padding: 11px 12px;
-    border: 0;
-    border-radius: var(--r-full);
-    background: none;
-    color: rgba(255, 255, 255, 0.88);
-    font: inherit;
-    font-size: var(--fs-md);
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: color var(--dur-fast) var(--ease);
-  }
-
-  .tab-icon {
-    width: 15px;
-    height: 15px;
+  .npm-mark {
+    width: 44px;
     flex: none;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: 0.9;
   }
 
-  .hero-tab:hover,
-  .hero-tab[aria-selected='true'] {
-    color: #fff;
-  }
-
-  .hero-tab[aria-selected='true'] {
-    color: var(--ink);
-  }
-
-  .hero-tabs-thumb {
-    position: absolute;
-    inset-block: 6px;
-    left: 0;
-    width: 0;
-    border-radius: var(--r-full);
-    background: #fff;
-    box-shadow:
-      0 1px 2px rgba(15, 10, 20, 0.1),
-      0 6px 16px -8px rgba(15, 10, 20, 0.28);
-    transition:
-      transform var(--dur-mid) var(--ease),
-      width var(--dur-mid) var(--ease);
-  }
-
-  /* Until the script measures the tabs (or without JS at all), the active
-   * tab paints the white pill itself. Tab widths vary on phones, so a
-   * fixed fallback width for the thumb would miss. */
-  .hero-tabs:not([data-ready='true']) .hero-tabs-thumb {
-    display: none;
-  }
-
-  .hero-tabs:not([data-ready='true']) .hero-tab[aria-selected='true'] {
-    background: #fff;
-    box-shadow:
-      0 1px 2px rgba(15, 10, 20, 0.1),
-      0 6px 16px -8px rgba(15, 10, 20, 0.28);
-  }
-
-  .hero-panel {
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--paper);
-    box-shadow: 0 12px 40px -18px rgba(60, 10, 8, 0.5);
-  }
-
-  .hero-panel img {
+  .home :global(.shot) {
     width: 100%;
-  }
-
-  /* The CLI & MCP panel: a terminal window on the same 5:3 stage as the
-   * screenshots, so the frame does not jump between tabs. Content may
-   * stretch it taller on narrow screens. */
-  .term {
-    display: flex;
-    flex-direction: column;
     aspect-ratio: 5 / 3;
-    background: var(--slab);
-    color: var(--slab-ink);
-  }
-
-  .term-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: none;
-    padding: 14px 18px;
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  .term-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #ff5f57;
-  }
-
-  .term-dot:nth-child(2) {
-    background: #febc2e;
-  }
-
-  .term-dot:nth-child(3) {
-    background: #28c840;
-  }
-
-  .term-title {
-    flex: 1;
-    margin: 0 36px 0 0;
-    color: var(--slab-ink-2);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    text-align: center;
-  }
-
-  .term-body {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1;
-    padding: clamp(16px, 3.5vw, 48px) clamp(16px, 4vw, 56px);
-    font-family: var(--font-mono);
-    font-size: clamp(0.75rem, 0.55rem + 0.9vw, 1rem);
-    line-height: 1.7;
-  }
-
-  .term-body p {
-    margin: 0;
-    overflow-wrap: break-word;
-  }
-
-  .term-comment {
-    color: var(--slab-ink-2);
-  }
-
-  .term-cmd + .term-comment,
-  .term-out + .term-comment {
-    margin-top: 1.4em;
-  }
-
-  .term-prompt {
-    color: var(--chrome-green);
-  }
-
-  .term-out {
-    color: var(--slab-ink-2);
-  }
-
-  .hero-credit {
-    margin: var(--s-3) 0 0;
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
-    text-align: center;
-  }
-
-  /* The narrow-screen short label ("CLI") swaps in below 620px. */
-  .tab-short {
-    display: none;
-  }
-
-  /* Five labels do not fit a phone, so only the active tab keeps its label
-   * and the others show their icon. Each tab's aria-label keeps its name. */
-  @media (max-width: 620px) {
-    .container-hero {
-      padding-inline: var(--s-4);
-    }
-
-    .hero-frame {
-      padding: 10px 10px 12px;
-      border-radius: 24px;
-    }
-
-    .hero-tabs {
-      margin-bottom: 10px;
-      padding: 4px;
-    }
-
-    .hero-tabs-thumb {
-      inset-block: 4px;
-    }
-
-    /* Icon tabs keep a 44px target where the row has room and give way
-     * below that (screens under 360px) so the active label never clips. */
-    .hero-tab {
-      flex: 1 1 44px;
-      min-height: 44px;
-      padding-inline: 0;
-      font-size: var(--fs-sm);
-    }
-
-    .hero-tab[aria-selected='true'] {
-      flex: none;
-      padding-inline: 12px;
-    }
-
-    .tab-icon {
-      width: 18px;
-      height: 18px;
-    }
-
-    .tab-long {
-      display: none;
-    }
-
-    .tab-short {
-      display: inline;
-    }
-
-    .hero-tab[aria-selected='false'] .tab-label {
-      display: none;
-    }
-
-    .hero-panel {
-      border-radius: 14px;
-    }
-  }
-
-  /* One review under the hero frame, in the voice of the person who wrote
-   * it. */
-  .hero-quote {
-    max-width: 640px;
-    margin: var(--s-7) auto 0;
-    text-align: center;
-  }
-
-  .hero-quote blockquote {
-    margin: 0;
-  }
-
-  .hero-quote p {
-    margin: 0;
-    color: var(--ink);
-    font-size: var(--fs-lg);
-    line-height: 1.55;
-  }
-
-  .hero-quote figcaption {
-    margin-top: var(--s-3);
-    font-size: var(--fs-sm);
-  }
-
-  .hero-quote figcaption a {
-    color: var(--ink-3);
-  }
-
-  /* ---- Proof strip ---- */
-
-  .proof-strip {
-    border-block: 1px solid var(--rule);
-    background: var(--paper-dim);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    object-fit: cover;
   }
 
   .proof {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--s-2) var(--s-6);
-    margin-block: 0;
-    padding-block: var(--s-4);
+    gap: 6px var(--s-6);
+    margin: 20px 0 0;
+    padding: 0;
     list-style: none;
-    color: var(--ink-3);
+    color: var(--ink-2);
     font-size: var(--fs-md);
   }
 
   .proof b,
-  .dev-proof b {
+  .npm b {
     color: var(--ink);
     font-weight: 600;
   }
 
-  /* npm downloads, the number developers check. */
-  .dev-proof {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-5);
-    margin: calc(-1 * var(--s-3)) 0 var(--s-6);
-    padding: 0;
-    list-style: none;
-    color: var(--ink-3);
-    font-size: var(--fs-md);
+  .block {
+    padding-top: clamp(64px, 8vw, 104px);
   }
 
-  /* ---- Trio ---- */
-
-  .trio {
-    display: grid;
-    gap: var(--s-6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .trio .icon {
+  .home h2 {
     margin-bottom: var(--s-4);
+    font-size: var(--fs-title);
+    line-height: 1.1;
   }
 
-  /* Outranks the .section h2 defaults above. */
-  .trio h2 {
-    max-width: none;
+  .home h3 {
     margin-bottom: var(--s-2);
     font-size: var(--fs-lg);
-    letter-spacing: var(--tr-tight);
+    line-height: var(--lh-snug);
   }
 
-  .trio-body {
+  .copy {
+    max-width: var(--max-w);
     margin: 0;
+    color: var(--ink-2);
+    font-size: var(--fs-base);
+  }
+
+  .copy :global(p) {
+    margin: 0;
+  }
+
+  .after {
+    margin-top: var(--s-6);
+  }
+
+  .modes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 28px;
+    margin: var(--s-6) 0 0;
+  }
+
+  .modes > div {
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .modes dt {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .modes dd {
+    margin: var(--s-1) 0 0;
     color: var(--ink-2);
     font-size: var(--fs-md);
   }
 
-  @media (min-width: 720px) {
-    .trio {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--s-7);
-    }
+  .points {
+    margin: var(--s-5) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-md);
   }
 
-  @media (min-width: 1000px) {
-    .trio {
-      grid-template-columns: repeat(4, 1fr);
-      gap: var(--s-6);
-    }
-  }
-
-  .cli-about li {
-    position: relative;
-    padding-left: var(--s-5);
-  }
-
-  .cli-about li::before {
-    content: '';
-    position: absolute;
-    left: 2px;
-    top: 0.6em;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  /* ---- Privacy slab ---- */
-
-  .slab {
-    margin-top: clamp(24px, 4vw, 48px);
-    border-block: 1px solid var(--rule);
-    background: var(--paper-dim);
-  }
-
-  .split {
-    display: grid;
-    gap: var(--s-6);
-    align-items: start;
-    margin-bottom: var(--s-7);
-  }
-
-  .split .lede {
-    margin: 0;
-  }
-
-  .receipt {
-    margin: 0;
-    padding: var(--s-3) var(--s-6);
-  }
-
-  .receipt > div {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--s-4);
-    padding-block: var(--s-3);
+  .points li {
+    padding-block: 11px;
     border-top: 1px solid var(--rule);
   }
 
-  .receipt > div:first-child {
-    border-top: 0;
+  .feature,
+  .cli {
+    display: grid;
+    gap: var(--s-6) 56px;
+    align-items: start;
   }
 
-  .receipt dt {
+  /* Grid items: a long command must wrap, never widen the column. */
+  .feature > :global(*),
+  .cli > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 900px) {
+    .feature {
+      grid-template-columns: minmax(280px, 1fr) minmax(0, 2.6fr);
+    }
+
+    .cli {
+      grid-template-columns: 1fr 1.4fr;
+    }
+  }
+
+  .quote {
+    max-width: 960px;
+    margin: 0;
+  }
+
+  .quote blockquote {
+    margin: 0;
+  }
+
+  .quote p {
+    margin: 0;
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  .quote figcaption {
+    margin-top: var(--s-4);
     color: var(--ink-2);
     font-size: var(--fs-md);
   }
 
-  .receipt dd {
-    margin: 0;
-    color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: var(--fs-sm);
-    font-weight: 500;
+  .perm-wrap {
+    margin-top: var(--s-6);
   }
 
-  /* The permission tables fold away; the headline claim above them stands
-   * on its own. Same disclosure pattern as the FAQ rows. */
-  .perm-fold {
-    margin-bottom: var(--s-3);
-    border-radius: var(--r-lg);
-  }
-
-  .perm-fold summary {
+  .npm {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-4);
-    padding: var(--s-4) var(--s-5);
-    border-radius: var(--r-lg);
-    color: var(--ink);
-    font-weight: 600;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .perm-fold summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .fold-mark {
-    position: relative;
-    flex: none;
-    width: 13px;
-    height: 13px;
-  }
-
-  .fold-mark::before,
-  .fold-mark::after {
-    content: '';
-    position: absolute;
-    inset: 50% 0 auto;
-    height: 1.5px;
-    background: var(--accent);
-    transition: transform var(--dur-fast) var(--ease);
-  }
-
-  .fold-mark::after {
-    transform: rotate(90deg);
-  }
-
-  .perm-fold[open] .fold-mark::after {
-    transform: rotate(0deg);
-  }
-
-  .fold-body {
-    padding: 0 var(--s-5) var(--s-4);
-  }
-
-  .fold-body .fine {
-    margin-bottom: 0;
-  }
-
-  @media (min-width: 860px) {
-    .split {
-      grid-template-columns: 1.2fr 1fr;
-      gap: var(--s-8);
-    }
-  }
-
-  /* ---- Agents & CLI ---- */
-
-  .cli {
-    display: grid;
-    overflow: hidden;
-  }
-
-  .cli-about {
-    padding: var(--s-6);
-    background: var(--paper-dim);
-  }
-
-  .cli-name {
-    margin-bottom: var(--s-4);
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .cli-about ul {
-    display: grid;
-    gap: var(--s-2);
-    margin: 0;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    margin: var(--s-4) 0 0;
     padding: 0;
     list-style: none;
     color: var(--ink-2);
     font-size: var(--fs-md);
   }
 
-  .cli-code {
-    padding: var(--s-6);
-  }
-
-  .cli-label {
-    margin-bottom: var(--s-2);
-    color: var(--ink-3);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    letter-spacing: var(--tr-label);
-    text-transform: uppercase;
+  .cli-code h3 {
+    font-size: var(--fs-md);
   }
 
   .code {
     margin: 0 0 var(--s-5);
-    padding: var(--s-4);
+    padding: 18px 20px;
     border-radius: var(--r-md);
     background: var(--slab);
     color: var(--slab-ink);
-    font-size: var(--fs-sm);
-    overflow-x: auto;
-  }
-
-  .code:last-child {
-    margin-bottom: 0;
+    font-size: 0.875rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   .code code {
     font-size: inherit;
   }
 
-  @media (min-width: 860px) {
-    .cli {
-      grid-template-columns: 2fr 3fr;
-    }
-  }
-
-  /* DevOps & CI/CD use cases: two plain cards under the CLI card. */
-  .use-cases-heading {
-    margin: var(--s-6) 0 var(--s-3);
-    color: var(--ink-3);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    letter-spacing: var(--tr-label);
-    text-transform: uppercase;
-  }
-
-  .use-cases {
+  .questions {
     display: grid;
-    gap: var(--s-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 36px 56px;
+    margin-top: var(--s-6);
+  }
+
+  .last {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5) var(--s-7);
+    padding-bottom: clamp(56px, 7vw, 88px);
+  }
+
+  .last h2 {
     margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
-  .use-cases li {
-    padding: var(--s-5) var(--s-6);
-  }
-
-  .use-cases h3 {
-    margin-bottom: var(--s-2);
-    font-size: var(--fs-md);
-  }
-
-  .use-cases p {
-    margin: 0;
-    color: var(--ink-2);
-    font-size: var(--fs-md);
-  }
-
-  @media (min-width: 720px) {
-    .use-cases {
-      grid-template-columns: 1fr 1fr;
+  /* A phone gets a square crop of the part each caption talks about. */
+  @media (max-width: 640px) {
+    .home :global(.shot) {
+      aspect-ratio: 1;
     }
-  }
 
-  /* ---- Final CTA ---- */
+    .home :global(.shot-hero) {
+      object-position: 54% 0;
+    }
 
-  .cta-final {
-    padding-bottom: clamp(40px, 5vw, 64px);
-    text-align: center;
-  }
+    .home :global(.shot-annotate) {
+      object-position: 100% 0;
+    }
 
-  .cta-final h2 {
-    margin-inline: auto;
-  }
-
-  .steps {
-    display: grid;
-    gap: var(--s-5);
-    margin: 0 0 var(--s-7);
-    padding: 0;
-    list-style: none;
-    counter-reset: step;
-    text-align: left;
-  }
-
-  .step {
-    padding: var(--s-6);
-  }
-
-  .step-n {
-    margin-bottom: var(--s-3);
-    color: var(--accent);
-    font-size: var(--fs-2xl);
-    font-weight: var(--fw-display);
-    letter-spacing: var(--tr-display);
-    line-height: 1;
-  }
-
-  /* One Chrome brand color per step. */
-  .step:nth-child(2) .step-n {
-    color: var(--chrome-red);
-  }
-
-  .step:nth-child(3) .step-n {
-    color: var(--chrome-green);
-  }
-
-  .step h3 {
-    margin-bottom: var(--s-2);
-    font-size: var(--fs-lg);
-  }
-
-  .step p:last-child {
-    margin: 0;
-    color: var(--ink-2);
-    font-size: var(--fs-md);
-  }
-
-  .cta-final .cta-row {
-    margin-bottom: var(--s-4);
-  }
-
-  .cta-final .fine {
-    margin-inline: auto;
-  }
-
-  @media (min-width: 720px) {
-    .steps {
-      grid-template-columns: 1fr 1fr 1fr;
+    .home :global(.shot-record) {
+      object-position: 12% 0;
     }
   }
 </style>

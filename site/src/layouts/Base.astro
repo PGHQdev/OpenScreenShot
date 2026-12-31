@@ -41,10 +41,11 @@ export interface Props {
   ogImageAlt?: string;
   pageType?: 'website' | 'article';
   /**
-   * Nav entries between the brand and the install CTA. The homepage passes
-   * same-page anchors only; sub-pages pass cross-page links.
+   * Nav entries between the brand and the install CTA.
    */
   navLinks?: NavLink[];
+  /** Install button in the header. Off on the homepage, which opens with the store buttons. */
+  navInstall?: boolean;
   /** Quiet shell for post-uninstall feedback. */
   minimal?: boolean;
 }
@@ -60,6 +61,7 @@ const {
   pageType = 'website',
   availableLocales = LOCALES,
   navLinks = [],
+  navInstall = true,
   minimal = false,
 } = Astro.props;
 
@@ -179,11 +181,11 @@ const alternates = availableLocales.map((l) => ({
             ))
           }
           <li><a href={CLOUD_URL}>{c.nav.cloud}</a></li>
-          <li class:list={{ 'nav-install': !Astro.slots.has('header-action') }}>
+          {navInstall && <li class:list={{ 'nav-install': !Astro.slots.has('header-action') }}>
             <slot name="header-action">
               <InstallButtons locale={locale} size="compact" />
             </slot>
-          </li>
+          </li>}
         </ul>}
       </nav>
     </header>

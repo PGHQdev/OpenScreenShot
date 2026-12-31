@@ -4,155 +4,78 @@
     "description": "在 Chrome 與 Firefox 中擷取整頁截圖，加入註記並儲存為圖片或 PDF。所有處理都在你的裝置上完成。免費且開放原始碼，無需帳號。"
   },
   "hero": {
-    "note": "免費且開放原始碼",
-    "title1": "整頁截圖。",
-    "title2": "完全在本機處理。保護隱私。簡單易用。",
-    "sub": "在 Chrome 或 Firefox 中擷取頁面，加入註記後儲存為圖片或 PDF。無需帳號。",
-    "viewOnGithub": "在 GitHub 上查看",
-    "tablistLabel": "擴充功能的畫面",
-    "credit": "截圖展示的是我們的網站技術查詢工具 OpenTechCheck。",
-    "creditCta": "造訪 OpenTechCheck"
-  },
-  "tabs": {
-    "capture": {
-      "label": "擷取",
-      "alt": "OpenScreenShot 的彈出式視窗開在 Chrome 的網頁上，旁邊是這個網頁的整頁 PNG，從頁首到頁尾完整呈現。"
-    },
-    "annotate": {
-      "label": "註解",
-      "alt": "OpenScreenShot 編輯器的工具列、調色盤與線寬控制項，畫面是 opentechcheck.com 的整頁擷取，上面畫了一個方框和一個箭頭。"
-    },
-    "export": {
-      "label": "匯出",
-      "alt": "OpenScreenShot 編輯器的匯出對話框，已選 PNG，旁邊還有 JPEG、WebP 和 PDF，以及縮放比例列、寬度欄位和檔名欄位。"
-    },
-    "record": {
-      "label": "錄影",
-      "alt": "OpenScreenShot 錄影工具的預覽裡是一段錄好的網頁，附游標與分頁音量控制項，時間軸上有兩個 2x 縮放區塊。"
-    },
-    "cli": {
-      "label": "CLI 與 MCP",
-      "short": "CLI"
-    }
-  },
-  "term": {
-    "commentShot": "# 擷取整頁截圖",
-    "commentServe": "# 啟動本機 MCP 伺服器",
-    "commentConfig": "# 設定支援本機 MCP 伺服器的用戶端"
-  },
-  "review": {
-    "attribution": "{name}，Chrome 線上應用程式商店評論"
+    "title": "整頁截圖。",
+    "sub": "擷取任何一般網頁，加上註記，然後儲存為圖片或 PDF。一切都在你的裝置上執行。免費、開放原始碼、無需帳號。",
+    "alt": "Chrome 中每週銷售儀表板上開啟的 OpenScreenShot 彈出式視窗，旁邊是該儀表板從頁首到頁尾的整頁 PNG。"
   },
   "proof": {
     "ariaLabel": "數字會說話",
+    "rating": "Chrome 線上應用程式商店 {n} 星評價",
     "users": "Chrome 線上應用程式商店 {n} 位使用者",
     "firefoxUsers": "Firefox Add-ons {n} 位使用者",
     "stars": "GitHub 上 {n} 顆星",
     "npm": "npm {n} 次下載",
-    "rating": "Chrome 線上應用程式商店 {n} 星評價",
-    "mit": "MIT 授權",
-    "offline": "可離線使用"
+    "mit": "MIT 授權"
   },
-  "quartet": [
-    {
-      "title": "擷取頁面或區域",
-      "body": "擷取整個頁面、可見區域或選取範圍。可透過工具列、右鍵選單或鍵盤快速鍵操作。"
-    },
-    {
-      "title": "分享前編輯",
-      "body": "加入箭頭、形狀和文字。裁切截圖、複製到剪貼簿，或匯出為 PNG、JPEG、WebP 或 PDF。"
-    },
-    {
-      "title": "錄製瀏覽器分頁",
-      "body": "在 Chrome 中錄製分頁，放大點擊位置，並在匯出為 MP4 或 WebM 前修剪影片。"
-    },
-    {
-      "title": "所有處理都在本機完成",
-      "body": "擷取、編輯和匯出均在你的裝置上執行。擴充功能不會上傳你的截圖或錄影，也不會追蹤你的使用情況。"
-    }
-  ],
-  "privacy": {
-    "eyebrow": "隱私",
-    "heading": "擷取的內容保存在你的裝置上。",
-    "lede": "截圖、錄影和編輯內容儲存在你的瀏覽器中，我們不會收到這些內容。無需帳號，擴充功能不含分析或遙測功能。網站存取權在使用時授予；用於跨網站錄影的更廣泛存取權則可自行選擇是否授予。",
-    "receipt": [
+  "modes": {
+    "heading": "擷取整頁，或只擷取一部分。",
+    "items": [
       {
-        "k": "帳號",
-        "v": "無"
+        "k": "整個網頁",
+        "v": "從頁首到頁尾，整個可捲動的網頁。"
       },
       {
-        "k": "上傳",
-        "v": "無"
+        "k": "可見範圍",
+        "v": "目前畫面上看到的內容。"
       },
       {
-        "k": "遙測",
-        "v": "無"
+        "k": "選取區域",
+        "v": "按一下並拖曳來選取。"
       },
       {
-        "k": "浮水印",
-        "v": "無"
-      },
-      {
-        "k": "安裝時的主機權限",
-        "v": "無"
-      },
-      {
-        "k": "授權",
-        "v": "MIT"
+        "k": "擷取元素",
+        "v": "卡片、圖表、圖片或表格。"
       }
     ],
-    "installFold": "安裝時要求哪些權限",
-    "recordFold": "選用的錄影權限",
-    "micFine": "啟用麥克風或攝影機前，瀏覽器會先要求你的許可。音訊和視訊均在本機處理。",
-    "moreFine": "有關儲存和權限的詳細資訊，請閱讀完整的<a href=\"/privacy/\">隱私權政策</a>。",
-    "compareLine": "比較 OpenScreenShot、GoFullPage 和 FullPage Capture"
+    "body": "可從工具列、右鍵選單或鍵盤快速鍵開始。設定 3、5 或 10 秒延遲，即可擷取展開的選單。"
+  },
+  "annotate": {
+    "heading": "加上註記。",
+    "body": "依預設，每次擷取後都會開啟編輯器。分享前可直接在截圖上標示。",
+    "items": ["箭頭、形狀、文字和畫筆", "模糊處理私人資訊", "裁切，以及帶背景的外框"],
+    "alt": "OpenScreenShot 編輯器，帶有工具列、調色盤和線條設定，顯示一個結帳頁面：錯誤的總金額以紅框標示，旁邊有箭頭和「Discount missing」備註。"
+  },
+  "export": {
+    "heading": "儲存或複製。",
+    "body": "選擇格式和尺寸，或將圖片複製到剪貼簿。",
+    "items": ["PNG、JPEG、WebP 或 PDF", "25% 到 200% 縮放，或指定精確寬度", "無浮水印"],
+    "alt": "OpenScreenShot 編輯器的匯出對話框，背後是擷取的文章，包含 PNG、JPEG、WebP 和 PDF、縮放選項、寬度和檔名欄位。"
+  },
+  "record": {
+    "heading": "錄製分頁。",
+    "body": "錄影僅支援 Chrome。截圖支援 Chrome 和 Firefox。",
+    "items": ["點擊時放大", "分頁音訊、麥克風和網路攝影機", "修剪後匯出 MP4 或 WebM"],
+    "alt": "OpenScreenShot 錄影編輯器，預覽中是錄製的網路商店，帶有游標和分頁音量設定，時間軸上有兩個 2 倍放大區塊。"
+  },
+  "review": {
+    "attribution": "{name}，Chrome 線上應用程式商店評論"
+  },
+  "privacy": {
+    "heading": "擷取的內容保存在你的裝置上。",
+    "lede": "我們不會收到你的截圖、錄影或編輯內容。擴充功能不含分析或遙測功能。以下是它使用的所有權限及用途。",
+    "fine": "啟用麥克風或攝影機前，瀏覽器會先詢問你。請閱讀完整的<a href=\"/privacy/\">隱私權政策</a>。"
   },
   "cli": {
-    "eyebrow": "開發者適用",
-    "heading": "透過腳本和 AI 代理",
-    "headingMuted": "擷取截圖。",
-    "name": "npm 上的 <code>openscreenshot</code>",
-    "bullets": [
-      "供腳本和 AI 代理使用的獨立選用工具",
-      "使用本機安裝的 Chrome",
-      "在本機執行，無需託管截圖服務",
-      "為支援本機 MCP 伺服器的用戶端提供 <code>capture_screenshot</code>"
-    ],
+    "heading": "適用於腳本和 AI 代理。",
+    "body": "獨立的 npm 套件，可從命令列、CI 或 MCP 用戶端擷取頁面。它使用你本機安裝的 Chrome。",
     "labelShot": "擷取整個頁面",
-    "labelConfig": "本機 MCP 伺服器設定",
-    "useCasesHeading": "在工作流程中使用截圖",
-    "useCases": [
-      {
-        "title": "記錄事故",
-        "body": "擷取儀表板和狀態頁面，用於事故報告、操作手冊和事後檢討。可透過腳本或已連線的 MCP 用戶端執行截圖。"
-      },
-      {
-        "title": "在 CI 中擷取頁面",
-        "body": "在建置流程中加入截圖，用於文件、版本說明和視覺比較。CI 環境中需要安裝 Chrome。"
-      }
-    ]
+    "labelConfig": "加入 MCP 用戶端"
   },
   "faq": {
-    "eyebrow": "常見問題",
     "heading": "常見問題",
     "moreFine": "在<a href=\"/support/\">支援頁面</a>查看其他解答和已知限制。"
   },
   "cta": {
-    "heading": "擷取你的第一張截圖",
-    "steps": [
-      {
-        "title": "加入瀏覽器",
-        "body": "從 Chrome 線上應用程式商店或 Firefox Add-ons 安裝 OpenScreenShot。無需帳號。"
-      },
-      {
-        "title": "擷取頁面",
-        "body": "點擊擴充功能圖示擷取整個頁面。按右鍵可擷取可見區域或選取範圍。"
-      },
-      {
-        "title": "編輯並儲存",
-        "body": "加入註記後，複製截圖或儲存為圖片或 PDF。匯出檔案沒有浮水印。"
-      }
-    ],
-    "browsersFine": "擷取畫面支援桌面版 Firefox、Chrome、Edge、Brave、Arc 及其他 Chromium 瀏覽器。錄影僅支援 Chrome。"
+    "heading": "擷取你的第一張截圖"
   }
 }

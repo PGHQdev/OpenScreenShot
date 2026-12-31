@@ -2,8 +2,7 @@
   "items": [
     {
       "q": "¿Se envían mis datos a un servidor?",
-      "a": "<p>La extensión no sube tus capturas ni grabaciones a ningún servidor. La captura, la edición y la exportación se ejecutan localmente en tu navegador, sin analíticas ni telemetría. Consulta la <a href=\"/privacy/\">política de privacidad</a> para conocer los detalles sobre almacenamiento y el envío opcional de comentarios.</p>",
-      "home": true
+      "a": "<p>La extensión no sube tus capturas ni grabaciones a ningún servidor. La captura, la edición y la exportación se ejecutan localmente en tu navegador, sin analíticas ni telemetría. Consulta la <a href=\"/privacy/\">política de privacidad</a> para conocer los detalles sobre almacenamiento y el envío opcional de comentarios.</p>"
     },
     {
       "q": "¿Funciona en páginas chrome:// y de extensiones?",
@@ -46,8 +45,7 @@
     },
     {
       "q": "¿En qué formatos puedo exportar?",
-      "a": "<p>Guarda capturas como PNG, JPEG, WebP o PDF desde el editor. También puedes copiar una imagen al portapapeles. Las grabaciones de pestañas se exportan como MP4 o WebM. Todas las exportaciones se procesan localmente y no tienen marca de agua.</p>",
-      "home": true
+      "a": "<p>Guarda capturas como PNG, JPEG, WebP o PDF desde el editor. También puedes copiar una imagen al portapapeles. Las grabaciones de pestañas se exportan como MP4 o WebM. Todas las exportaciones se procesan localmente y no tienen marca de agua.</p>"
     },
     {
       "q": "¿Puedo hacer una captura más grande, más pequeña o más bonita para compartir?",
@@ -60,8 +58,7 @@
     },
     {
       "q": "¿Por qué Chrome pide acceso a la captura de pestañas?",
-      "a": "<p>Chrome necesita este permiso para grabar una pestaña. Es opcional y se solicita la primera vez que usas la grabadora, no durante la instalación. Puedes hacer capturas de pantalla sin concederlo.</p>",
-      "home": true
+      "a": "<p>Chrome necesita este permiso para grabar una pestaña. Es opcional y se solicita la primera vez que usas la grabadora, no durante la instalación. Puedes hacer capturas de pantalla sin concederlo.</p>"
     },
     {
       "q": "¿Dónde se guardan mis grabaciones?",
@@ -71,6 +68,11 @@
     {
       "q": "¿En qué formato de vídeo se exportan las grabaciones?",
       "a": "<p>En MP4 (vídeo H.264 y audio AAC) por defecto, que se abre en la mayoría de los editores y reproductores de vídeo. WebM está en el selector junto al botón Exportar. El <code>MediaRecorder</code> de Chrome escribe ambos formatos; un navegador sin grabación MP4 solo exporta WebM. Los fotogramas MP4 están limitados a 4096×2304, así que una pestaña más grande se reduce para que quepa.</p>"
+    },
+    {
+      "q": "¿Con qué navegadores funciona?",
+      "a": "<p>Las capturas funcionan en Firefox de escritorio, Chrome, Edge, Brave, Arc y otros navegadores Chromium. La grabación solo está disponible en Chrome.</p>",
+      "home": true
     }
   ]
 }

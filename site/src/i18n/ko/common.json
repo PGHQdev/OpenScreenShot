@@ -37,6 +37,7 @@
   "permissionTable": {
     "permission": "권한",
     "why": "필요한 이유",
-    "when": "요청 시점"
+    "when": "요청 시점",
+    "atInstall": "설치 시"
   }
 }

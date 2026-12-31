@@ -2,8 +2,7 @@
   "items": [
     {
       "q": "Werden meine Daten an einen Server geschickt?",
-      "a": "<p>Die Erweiterung lädt deine Screenshots und Videoaufnahmen nicht hoch. Aufnahme, Bearbeitung und Export laufen lokal in deinem Browser, ohne Nutzungsanalysen oder Telemetrie. Details zur Speicherung und Informationen zu freiwilligem Feedback findest du in der <a href=\"/privacy/\">Datenschutzerklärung</a>.</p>",
-      "home": true
+      "a": "<p>Die Erweiterung lädt deine Screenshots und Videoaufnahmen nicht hoch. Aufnahme, Bearbeitung und Export laufen lokal in deinem Browser, ohne Nutzungsanalysen oder Telemetrie. Details zur Speicherung und Informationen zu freiwilligem Feedback findest du in der <a href=\"/privacy/\">Datenschutzerklärung</a>.</p>"
     },
     {
       "q": "Funktioniert es auf chrome://- und Erweiterungsseiten?",
@@ -46,8 +45,7 @@
     },
     {
       "q": "Welche Dateiformate kann ich exportieren?",
-      "a": "<p>Speichere Screenshots im Editor als PNG, JPEG, WebP oder PDF. Du kannst ein Bild auch in die Zwischenablage kopieren. Tab-Aufnahmen werden als MP4 oder WebM exportiert. Alle Exporte werden lokal verarbeitet und haben kein Wasserzeichen.</p>",
-      "home": true
+      "a": "<p>Speichere Screenshots im Editor als PNG, JPEG, WebP oder PDF. Du kannst ein Bild auch in die Zwischenablage kopieren. Tab-Aufnahmen werden als MP4 oder WebM exportiert. Alle Exporte werden lokal verarbeitet und haben kein Wasserzeichen.</p>"
     },
     {
       "q": "Kann ich einen Screenshot größer, kleiner oder schöner zum Teilen machen?",
@@ -60,8 +58,7 @@
     },
     {
       "q": "Warum fragt Chrome nach Zugriff auf die Tab-Aufnahme?",
-      "a": "<p>Chrome braucht diese Berechtigung, um einen Tab aufzunehmen. Sie ist optional und wird beim ersten Einsatz des Rekorders angefordert, nicht bei der Installation. Du kannst Screenshots aufnehmen, ohne sie zu erteilen.</p>",
-      "home": true
+      "a": "<p>Chrome braucht diese Berechtigung, um einen Tab aufzunehmen. Sie ist optional und wird beim ersten Einsatz des Rekorders angefordert, nicht bei der Installation. Du kannst Screenshots aufnehmen, ohne sie zu erteilen.</p>"
     },
     {
       "q": "Wo werden meine Aufnahmen gespeichert?",
@@ -71,6 +68,11 @@
     {
       "q": "In welchem Videoformat werden Aufnahmen exportiert?",
       "a": "<p>Standardmäßig in MP4 (H.264-Video und AAC-Audio), das sich in den meisten Videoeditoren und Playern öffnen lässt. WebM findest du in der Auswahl neben der Schaltfläche „Exportieren“. Chromes <code>MediaRecorder</code> schreibt beide Formate; ein Browser ohne MP4-Aufnahme exportiert nur WebM. MP4-Frames sind auf 4096×2304 begrenzt, daher wird ein größerer Tab passend verkleinert.</p>"
+    },
+    {
+      "q": "Welche Browser werden unterstützt?",
+      "a": "<p>Screenshots funktionieren in Firefox für Desktop, Chrome, Edge, Brave, Arc und anderen Chromium-Browsern. Videoaufnahmen sind nur in Chrome verfügbar.</p>",
+      "home": true
     }
   ]
 }

@@ -13,8 +13,11 @@ import { t, DEFAULT_LOCALE, type Locale } from '../i18n';
 export type Permission = {
   name: string;
   why: string;
+  /** One sentence, for the homepage's single table. */
+  short: string;
   /** Set only on the optional permissions, which name when Chrome asks. */
   when?: string;
+  whenShort?: string;
 };
 
 /** Declared at install. `host_permissions` is empty, so none of these is a host. */
@@ -24,6 +27,16 @@ export const getInstallPermissions = (locale: Locale = DEFAULT_LOCALE): Permissi
 /** Optional, and asked for only when you use the recorder. */
 export const getRecordingPermissions = (locale: Locale = DEFAULT_LOCALE): Permission[] =>
   t(locale, 'permissions').recording as Permission[];
+
+/** Every permission in one short list. The homepage renders it. */
+export const getAllPermissionsBrief = (locale: Locale = DEFAULT_LOCALE) => {
+  const { atInstall } = t(locale, 'common').permissionTable;
+  return [...getInstallPermissions(locale), ...getRecordingPermissions(locale)].map((p) => ({
+    name: p.name,
+    why: p.short,
+    when: p.whenShort ?? atInstall,
+  }));
+};
 
 /** English lists, for pages not yet localized. */
 export const installPermissions: Permission[] = getInstallPermissions();

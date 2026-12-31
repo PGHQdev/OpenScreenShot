@@ -16,5 +16,53 @@
   "bandBody": "Le pagine lunghe scorrono e si uniscono in una sola immagine. Le intestazioni fisse compaiono una volta, i contenitori annidati sono gestiti, e il piè di pagina c’è.",
   "receiptHeading": "Niente di tutto questo arriva a noi.",
   "endHeading": "Non si va oltre.",
-  "endBody": "Se la tua cattura è arrivata a questa fascia, ha preso tutta la pagina. È questo il punto."
+  "endBody": "Se la tua cattura è arrivata a questa fascia, ha preso tutta la pagina. È questo il punto.",
+  "quartet": [
+    {
+      "title": "Cattura una pagina o una regione",
+      "body": "Cattura la pagina intera, l’area visibile o seleziona una regione. Usa la barra degli strumenti, il menu del tasto destro o una scorciatoia da tastiera."
+    },
+    {
+      "title": "Modifica prima di condividere",
+      "body": "Aggiungi frecce, forme e testo. Ritaglia lo screenshot, copialo negli appunti o esportalo in PNG, JPEG, WebP o PDF."
+    },
+    {
+      "title": "Registra una scheda del browser",
+      "body": "Registra una scheda in Chrome, ingrandisci i punti in cui fai clic e taglia il video prima di esportarlo in MP4 o WebM."
+    },
+    {
+      "title": "Elabora tutto in locale",
+      "body": "Cattura, modifica ed esportazione avvengono sul tuo dispositivo. L’estensione non carica online screenshot o registrazioni e non traccia il tuo utilizzo."
+    }
+  ],
+  "privacy": {
+    "eyebrow": "Privacy",
+    "lede": "Screenshot, registrazioni e modifiche vengono salvati nel tuo browser. Noi non li riceviamo. Non serve un account e l’estensione non include analisi dell’utilizzo né telemetria. L’accesso ai siti viene concesso quando usi l’estensione; un accesso più ampio per registrare su più siti è facoltativo.",
+    "receipt": [
+      {
+        "k": "Account",
+        "v": "Nessuno"
+      },
+      {
+        "k": "Upload",
+        "v": "Nessuno"
+      },
+      {
+        "k": "Telemetria",
+        "v": "Nessuna"
+      },
+      {
+        "k": "Filigrana",
+        "v": "Nessuna"
+      },
+      {
+        "k": "Permessi host all'installazione",
+        "v": "Nessuno"
+      },
+      {
+        "k": "Licenza",
+        "v": "MIT"
+      }
+    ]
+  }
 }

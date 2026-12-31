@@ -16,5 +16,53 @@
   "bandBody": "Les longues pages défilent et s’assemblent en une seule image. Les en-têtes fixes apparaissent une fois, les conteneurs imbriqués sont gérés, et le pied de page y est.",
   "receiptHeading": "Rien de tout cela ne nous parvient.",
   "endHeading": "On s’arrête là.",
-  "endBody": "Si votre capture a atteint ce bandeau, elle a toute la page. C’est tout l’objet."
+  "endBody": "Si votre capture a atteint ce bandeau, elle a toute la page. C’est tout l’objet.",
+  "quartet": [
+    {
+      "title": "Capturez une page ou une zone",
+      "body": "Capturez une page entière, la zone visible ou une zone sélectionnée. Utilisez la barre d’outils, le menu du clic droit ou un raccourci clavier."
+    },
+    {
+      "title": "Modifiez avant de partager",
+      "body": "Ajoutez des flèches, des formes et du texte. Recadrez la capture, copiez-la dans le presse-papiers ou exportez-la en PNG, JPEG, WebP ou PDF."
+    },
+    {
+      "title": "Enregistrez un onglet du navigateur",
+      "body": "Enregistrez un onglet dans Chrome, zoomez sur les clics et coupez la vidéo avant de l’exporter en MP4 ou en WebM."
+    },
+    {
+      "title": "Traitez tout en local",
+      "body": "La capture, la modification et l’export s’exécutent sur votre appareil. L’extension ne téléverse ni vos captures ni vos enregistrements et ne suit pas votre utilisation."
+    }
+  ],
+  "privacy": {
+    "eyebrow": "Confidentialité",
+    "lede": "Les captures, les enregistrements et les modifications sont stockés dans votre navigateur. Nous ne les recevons pas. Aucun compte n’est requis et l’extension ne contient ni outil d’analyse d’utilisation ni télémétrie. L’accès aux sites web est accordé lors de l’utilisation ; un accès plus large pour enregistrer sur plusieurs sites est facultatif.",
+    "receipt": [
+      {
+        "k": "Compte",
+        "v": "Aucun"
+      },
+      {
+        "k": "Téléversement",
+        "v": "Aucun"
+      },
+      {
+        "k": "Télémétrie",
+        "v": "Aucune"
+      },
+      {
+        "k": "Filigrane",
+        "v": "Aucun"
+      },
+      {
+        "k": "Autorisations d’hôte à l’installation",
+        "v": "Aucune"
+      },
+      {
+        "k": "Licence",
+        "v": "MIT"
+      }
+    ]
+  }
 }

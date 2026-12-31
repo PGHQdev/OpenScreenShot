@@ -3,14 +3,13 @@
  * One permission table. The homepage privacy section and the Privacy Policy
  * page both render it, from the same list in ../data/permissions.
  *
- * The "When it is requested" column appears only for the optional permissions,
- * which are the rows that carry a `when`.
+ * The "When it is requested" column appears when any row carries a `when`.
  */
 import type { Permission } from '../data/permissions';
 import { t, DEFAULT_LOCALE, type Locale } from '../i18n';
 
 interface Props {
-  rows: Permission[];
+  rows: Pick<Permission, 'name' | 'why' | 'when'>[];
   /** URL locale of this render. Defaults to en for pages not yet localized. */
   locale?: Locale;
 }

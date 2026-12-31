@@ -37,6 +37,7 @@
   "permissionTable": {
     "permission": "権限",
     "why": "必要な理由",
-    "when": "リクエストされるタイミング"
+    "when": "リクエストされるタイミング",
+    "atInstall": "インストール時"
   }
 }

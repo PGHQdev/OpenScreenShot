@@ -4,155 +4,90 @@
     "description": "Nimm Ganzseiten-Screenshots in Chrome und Firefox auf. Füge Anmerkungen hinzu und speichere sie als Bild oder PDF – alles auf deinem Gerät. Kostenlos und Open Source. Kein Konto erforderlich."
   },
   "hero": {
-    "note": "Kostenlos und Open Source",
-    "title1": "Ganzseiten-Screenshots.",
-    "title2": "Vollständig lokal. Privat. Einfach zu bedienen.",
-    "sub": "Nimm Seiten in Chrome oder Firefox auf. Füge Anmerkungen hinzu und speichere ein Bild oder PDF. Kein Konto erforderlich.",
-    "viewOnGithub": "Auf GitHub ansehen",
-    "tablistLabel": "Die Ansichten der Erweiterung",
-    "credit": "Die Screenshots zeigen OpenTechCheck, unser Tool zum Erkennen der Technologien einer Website.",
-    "creditCta": "OpenTechCheck besuchen"
-  },
-  "tabs": {
-    "capture": {
-      "label": "Aufnehmen",
-      "alt": "Das OpenScreenShot-Popup über einer Webseite in Chrome, daneben das PNG der ganzen Seite, vom Kopfbereich bis zur Fußzeile."
-    },
-    "annotate": {
-      "label": "Anmerken",
-      "alt": "Der OpenScreenShot-Editor mit Werkzeugleiste, Farbpalette und Linienstärke-Reglern, mit einer Ganzseiten-Aufnahme von opentechcheck.com samt Rechteck und Pfeil darauf."
-    },
-    "export": {
-      "label": "Exportieren",
-      "alt": "Der Export-Dialog im OpenScreenShot-Editor, mit ausgewähltem PNG, daneben JPEG, WebP und PDF, einer Skalierungszeile, einem Breitenfeld und einem Dateinamensfeld."
-    },
-    "record": {
-      "label": "Aufnahme",
-      "alt": "Der OpenScreenShot-Rekorder mit einer aufgenommenen Seite in der Vorschau, Cursor- und Tab-Lautstärkereglern und einer Zeitleiste mit zwei 2x-Zoom-Blöcken."
-    },
-    "cli": {
-      "label": "CLI & MCP",
-      "short": "CLI"
-    }
-  },
-  "term": {
-    "commentShot": "# Einen Ganzseiten-Screenshot aufnehmen",
-    "commentServe": "# Den lokalen MCP-Server starten",
-    "commentConfig": "# Einen Client konfigurieren, der lokale MCP-Server unterstützt"
-  },
-  "review": {
-    "attribution": "{name}, Rezension im Chrome Web Store"
+    "title": "Ganzseiten-Screenshots.",
+    "sub": "Nimm jede normale Webseite auf, markiere sie und speichere sie als Bild oder PDF. Alles läuft auf deinem Gerät. Kostenlos, Open Source und ohne Konto.",
+    "alt": "Das OpenScreenShot-Popup über einem Dashboard mit Wochenumsätzen in Chrome, daneben das Ganzseiten-PNG dieses Dashboards, von der Kopfzeile bis zur Fußzeile."
   },
   "proof": {
     "ariaLabel": "In Zahlen",
+    "rating": "{n}-Sterne-Bewertung im Chrome Web Store",
     "users": "{n} Nutzer im Chrome Web Store",
     "firefoxUsers": "{n} Nutzer bei Firefox Add-ons",
     "stars": "{n} Sterne auf GitHub",
     "npm": "{n} Downloads auf npm",
-    "rating": "{n}-Sterne-Bewertung im Chrome Web Store",
-    "mit": "MIT-lizenziert",
-    "offline": "Funktioniert offline"
+    "mit": "MIT-lizenziert"
   },
-  "quartet": [
-    {
-      "title": "Eine Seite oder einen Ausschnitt aufnehmen",
-      "body": "Nimm die ganze Seite oder den sichtbaren Bereich auf, oder wähle einen Ausschnitt. Nutze die Symbolleiste, das Rechtsklick-Menü oder ein Tastenkürzel."
-    },
-    {
-      "title": "Vor dem Teilen bearbeiten",
-      "body": "Füge Pfeile, Formen und Text hinzu. Schneide den Screenshot zu, kopiere ihn in die Zwischenablage oder exportiere ihn als PNG, JPEG, WebP oder PDF."
-    },
-    {
-      "title": "Einen Browser-Tab aufnehmen",
-      "body": "Nimm einen Tab in Chrome auf, zoome bei Klicks heran und kürze das Video vor dem Export als MP4 oder WebM."
-    },
-    {
-      "title": "Alles lokal verarbeiten",
-      "body": "Aufnahme, Bearbeitung und Export laufen auf deinem Gerät. Die Erweiterung lädt deine Screenshots und Aufnahmen nicht hoch und verfolgt deine Nutzung nicht."
-    }
-  ],
-  "privacy": {
-    "eyebrow": "Datenschutz",
-    "heading": "Deine Aufnahmen bleiben auf deinem Gerät.",
-    "lede": "Screenshots, Videoaufnahmen und Bearbeitungen werden in deinem Browser gespeichert. Wir erhalten sie nicht. Du brauchst kein Konto, und die Erweiterung enthält weder Nutzungsanalysen noch Telemetrie. Der Zugriff auf Websites wird bei der Nutzung gewährt; weitergehender Zugriff für Aufnahmen über mehrere Websites hinweg ist optional.",
-    "receipt": [
+  "modes": {
+    "heading": "Die ganze Seite oder nur ein Teil.",
+    "items": [
       {
-        "k": "Konto",
-        "v": "Keins"
+        "k": "Ganze Seite",
+        "v": "Die ganze scrollbare Seite, von oben bis unten."
       },
       {
-        "k": "Upload",
-        "v": "Keiner"
+        "k": "Sichtbarer Bereich",
+        "v": "Was du gerade siehst."
       },
       {
-        "k": "Telemetrie",
-        "v": "Keine"
+        "k": "Ausschnitt",
+        "v": "Klicken und ziehen, um auszuwählen."
       },
       {
-        "k": "Wasserzeichen",
-        "v": "Keins"
-      },
-      {
-        "k": "Host-Berechtigungen bei der Installation",
-        "v": "Keine"
-      },
-      {
-        "k": "Lizenz",
-        "v": "MIT"
+        "k": "Element erfassen",
+        "v": "Eine Karte, ein Diagramm, ein Bild oder eine Tabelle."
       }
     ],
-    "installFold": "Bei der Installation angeforderte Berechtigungen",
-    "recordFold": "Optionale Berechtigungen für Videoaufnahmen",
-    "micFine": "Dein Browser fragt nach deiner Erlaubnis, bevor er Mikrofon oder Kamera aktiviert. Ton und Bild werden lokal verarbeitet.",
-    "moreFine": "Details zu Speicherung und Berechtigungen findest du in der vollständigen <a href=\"/privacy/\">Datenschutzerklärung</a>.",
-    "compareLine": "OpenScreenShot, GoFullPage und FullPage Capture vergleichen"
+    "body": "Starte über die Symbolleiste, das Rechtsklick-Menü oder ein Tastenkürzel. Mit 3, 5 oder 10 Sekunden Verzögerung erfasst du auch geöffnete Menüs."
+  },
+  "annotate": {
+    "heading": "Markiere, was wichtig ist.",
+    "body": "Standardmäßig öffnet sich der Editor nach jeder Aufnahme. Zeichne auf dem Screenshot, bevor du ihn teilst.",
+    "items": [
+      "Pfeile, Formen, Text und Stift",
+      "Weichzeichner für private Details",
+      "Zuschneiden und ein Rahmen mit Hintergrund"
+    ],
+    "alt": "Der OpenScreenShot-Editor mit Werkzeugleiste, Farbpalette und Strichoptionen. Er zeigt eine Kassenseite mit einem roten Rahmen um die falsche Summe, einem Pfeil und der Notiz „Discount missing“."
+  },
+  "export": {
+    "heading": "Speichern oder kopieren.",
+    "body": "Wähle Format und Größe oder kopiere das Bild in die Zwischenablage.",
+    "items": [
+      "PNG, JPEG, WebP oder PDF",
+      "Skalierung von 25 % bis 200 % oder eine genaue Breite",
+      "Kein Wasserzeichen"
+    ],
+    "alt": "Der Exportdialog im OpenScreenShot-Editor über einem aufgenommenen Artikel, mit PNG, JPEG, WebP und PDF, einer Skalierungszeile, einem Breitenfeld und einem Dateinamenfeld."
+  },
+  "record": {
+    "heading": "Einen Tab aufnehmen.",
+    "body": "Videoaufnahmen funktionieren nur in Chrome. Screenshots funktionieren in Chrome und Firefox.",
+    "items": [
+      "Heranzoomen bei Klicks",
+      "Tab-Audio, Mikrofon und Webcam",
+      "Kürzen und als MP4 oder WebM exportieren"
+    ],
+    "alt": "Der OpenScreenShot-Rekorder mit einem aufgenommenen Onlineshop in der Vorschau, Reglern für Cursor und Tab-Lautstärke und einer Zeitleiste mit zwei 2x-Zoomblöcken."
+  },
+  "review": {
+    "attribution": "{name}, Rezension im Chrome Web Store"
+  },
+  "privacy": {
+    "heading": "Deine Aufnahmen bleiben auf deinem Gerät.",
+    "lede": "Wir erhalten weder deine Screenshots noch deine Videoaufnahmen oder Bearbeitungen. Die Erweiterung enthält weder Nutzungsanalysen noch Telemetrie. Hier steht jede Berechtigung, die sie nutzt, und wofür.",
+    "fine": "Dein Browser fragt nach, bevor er Mikrofon oder Kamera einschaltet. Lies die vollständige <a href=\"/privacy/\">Datenschutzerklärung</a>."
   },
   "cli": {
-    "eyebrow": "Für Entwickler",
-    "heading": "Screenshots aufnehmen mit",
-    "headingMuted": "Skripten und KI-Agenten.",
-    "name": "<code>openscreenshot</code> auf npm",
-    "bullets": [
-      "Ein separates, optionales Tool für Skripte und KI-Agenten",
-      "Nutzt deine lokale Chrome-Installation",
-      "Läuft lokal ohne gehosteten Aufnahmedienst",
-      "Stellt <code>capture_screenshot</code> für Clients bereit, die lokale MCP-Server unterstützen"
-    ],
+    "heading": "Für Skripte und KI-Agenten.",
+    "body": "Ein separates npm-Paket nimmt Seiten über die Kommandozeile, in CI oder über einen MCP-Client auf. Es nutzt deine lokale Chrome-Installation.",
     "labelShot": "Eine ganze Seite aufnehmen",
-    "labelConfig": "Konfiguration des lokalen MCP-Servers",
-    "useCasesHeading": "Screenshots in deinen Arbeitsablauf einbinden",
-    "useCases": [
-      {
-        "title": "Störungen dokumentieren",
-        "body": "Nimm Dashboards und Statusseiten für Störungsberichte, Betriebshandbücher und Nachanalysen auf. Starte Aufnahmen über ein Skript oder einen verbundenen MCP-Client."
-      },
-      {
-        "title": "Seiten in CI aufnehmen",
-        "body": "Ergänze deine Build-Pipeline um Screenshots für Dokumentation, Versionshinweise und visuelle Vergleiche. Chrome muss in deiner CI-Umgebung verfügbar sein."
-      }
-    ]
+    "labelConfig": "Zu einem MCP-Client hinzufügen"
   },
   "faq": {
-    "eyebrow": "FAQ",
     "heading": "Häufig gestellte Fragen",
     "moreFine": "Weitere Antworten und bekannte Einschränkungen findest du auf der <a href=\"/support/\">Support-Seite</a>."
   },
   "cta": {
-    "heading": "Nimm deinen ersten Screenshot auf",
-    "steps": [
-      {
-        "title": "Zum Browser hinzufügen",
-        "body": "Installiere OpenScreenShot aus dem Chrome Web Store oder von Firefox Add-ons. Du brauchst kein Konto."
-      },
-      {
-        "title": "Eine Seite aufnehmen",
-        "body": "Klicke auf das Erweiterungssymbol, um die ganze Seite aufzunehmen. Per Rechtsklick nimmst du den sichtbaren Bereich oder einen Ausschnitt auf."
-      },
-      {
-        "title": "Bearbeiten und speichern",
-        "body": "Füge Anmerkungen hinzu und kopiere den Screenshot oder speichere ihn als Bild oder PDF. Exporte haben kein Wasserzeichen."
-      }
-    ],
-    "browsersFine": "Screenshots funktionieren in Firefox für Desktop, Chrome, Edge, Brave, Arc und anderen Chromium-Browsern. Videoaufnahmen sind nur in Chrome verfügbar."
+    "heading": "Nimm deinen ersten Screenshot auf"
   }
 }

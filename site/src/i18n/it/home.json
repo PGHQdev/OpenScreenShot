@@ -4,155 +4,90 @@
     "description": "Cattura screenshot a pagina intera in Chrome e Firefox. Annotali e salvali come immagine o PDF, sul tuo dispositivo. Gratuito e open source. Nessun account richiesto."
   },
   "hero": {
-    "note": "Gratuito e open source",
-    "title1": "Screenshot a pagina intera.",
-    "title2": "Tutto in locale. Privato. Facile da usare.",
-    "sub": "Cattura pagine in Chrome o Firefox. Aggiungi annotazioni, poi salva un’immagine o un PDF. Nessun account richiesto.",
-    "viewOnGithub": "Vedi su GitHub",
-    "tablistLabel": "Le schermate dell'estensione",
-    "credit": "Gli screenshot mostrano OpenTechCheck, il nostro strumento per identificare le tecnologie usate dai siti web.",
-    "creditCta": "Visita OpenTechCheck"
-  },
-  "tabs": {
-    "capture": {
-      "label": "Cattura",
-      "alt": "Il popup di OpenScreenShot aperto sopra una pagina web in Chrome e, accanto, il PNG della pagina intera, dall’intestazione al piè di pagina."
-    },
-    "annotate": {
-      "label": "Annota",
-      "alt": "L'editor di OpenScreenShot con la barra degli strumenti, la palette colori e i controlli del tratto, con una cattura a pagina intera di opentechcheck.com su cui sono disegnati un riquadro e una freccia."
-    },
-    "export": {
-      "label": "Esporta",
-      "alt": "La finestra di esportazione nell'editor di OpenScreenShot, con PNG selezionato, JPEG, WebP e PDF accanto, una riga per la scala, un campo larghezza e un campo nome file."
-    },
-    "record": {
-      "label": "Registra",
-      "alt": "Il registratore di OpenScreenShot con una pagina registrata nell'anteprima, i controlli di cursore e volume della scheda e una timeline con due blocchi di zoom 2x."
-    },
-    "cli": {
-      "label": "CLI e MCP",
-      "short": "CLI"
-    }
-  },
-  "term": {
-    "commentShot": "# Cattura uno screenshot a pagina intera",
-    "commentServe": "# Avvia il server MCP locale",
-    "commentConfig": "# Configura un client che supporta i server MCP locali"
-  },
-  "review": {
-    "attribution": "{name}, recensione sul Chrome Web Store"
+    "title": "Screenshot a pagina intera.",
+    "sub": "Cattura qualsiasi normale pagina web, annotala e salvala come immagine o PDF. Tutto avviene sul tuo dispositivo. Gratuito, open source e senza account.",
+    "alt": "Il popup di OpenScreenShot aperto su una dashboard delle vendite settimanali in Chrome e, accanto, il PNG a pagina intera di quella dashboard, dall’intestazione al piè di pagina."
   },
   "proof": {
     "ariaLabel": "In numeri",
+    "rating": "Valutazione di {n} stelle sul Chrome Web Store",
     "users": "{n} utenti sul Chrome Web Store",
     "firefoxUsers": "{n} utenti su Firefox Add-ons",
     "stars": "{n} stelle su GitHub",
     "npm": "{n} download su npm",
-    "rating": "Valutazione di {n} stelle sul Chrome Web Store",
-    "mit": "Licenza MIT",
-    "offline": "Funziona offline"
+    "mit": "Licenza MIT"
   },
-  "quartet": [
-    {
-      "title": "Cattura una pagina o una regione",
-      "body": "Cattura la pagina intera, l’area visibile o seleziona una regione. Usa la barra degli strumenti, il menu del tasto destro o una scorciatoia da tastiera."
-    },
-    {
-      "title": "Modifica prima di condividere",
-      "body": "Aggiungi frecce, forme e testo. Ritaglia lo screenshot, copialo negli appunti o esportalo in PNG, JPEG, WebP o PDF."
-    },
-    {
-      "title": "Registra una scheda del browser",
-      "body": "Registra una scheda in Chrome, ingrandisci i punti in cui fai clic e taglia il video prima di esportarlo in MP4 o WebM."
-    },
-    {
-      "title": "Elabora tutto in locale",
-      "body": "Cattura, modifica ed esportazione avvengono sul tuo dispositivo. L’estensione non carica online screenshot o registrazioni e non traccia il tuo utilizzo."
-    }
-  ],
-  "privacy": {
-    "eyebrow": "Privacy",
-    "heading": "Le tue catture restano sul tuo dispositivo.",
-    "lede": "Screenshot, registrazioni e modifiche vengono salvati nel tuo browser. Noi non li riceviamo. Non serve un account e l’estensione non include analisi dell’utilizzo né telemetria. L’accesso ai siti viene concesso quando usi l’estensione; un accesso più ampio per registrare su più siti è facoltativo.",
-    "receipt": [
+  "modes": {
+    "heading": "Cattura la pagina, o una parte.",
+    "items": [
       {
-        "k": "Account",
-        "v": "Nessuno"
+        "k": "Pagina intera",
+        "v": "Tutta la pagina, dall’intestazione al piè di pagina."
       },
       {
-        "k": "Upload",
-        "v": "Nessuno"
+        "k": "Area visibile",
+        "v": "Quello che vedi ora."
       },
       {
-        "k": "Telemetria",
-        "v": "Nessuna"
+        "k": "Regione selezionata",
+        "v": "Clicca e trascina per selezionare."
       },
       {
-        "k": "Filigrana",
-        "v": "Nessuna"
-      },
-      {
-        "k": "Permessi host all'installazione",
-        "v": "Nessuno"
-      },
-      {
-        "k": "Licenza",
-        "v": "MIT"
+        "k": "Cattura elemento",
+        "v": "Una scheda, un grafico, un’immagine o una tabella."
       }
     ],
-    "installFold": "Permessi richiesti all’installazione",
-    "recordFold": "Permessi facoltativi per la registrazione",
-    "micFine": "Il browser chiede il permesso prima di attivare il microfono o la fotocamera. Audio e video vengono elaborati in locale.",
-    "moreFine": "Leggi l’<a href=\"/privacy/\">informativa sulla privacy</a> completa per i dettagli su archiviazione e permessi.",
-    "compareLine": "Confronta OpenScreenShot, GoFullPage e FullPage Capture"
+    "body": "Parti dalla barra degli strumenti, dal menu del tasto destro o da una scorciatoia da tastiera. Aggiungi un ritardo di 3, 5 o 10 secondi per catturare i menu aperti."
+  },
+  "annotate": {
+    "heading": "Annotalo.",
+    "body": "Per impostazione predefinita, l’editor si apre dopo ogni cattura. Disegna sullo screenshot prima di condividerlo.",
+    "items": [
+      "Frecce, forme, testo e penna",
+      "Sfocatura per i dettagli privati",
+      "Ritaglio e una cornice con sfondo"
+    ],
+    "alt": "L’editor di OpenScreenShot con barra degli strumenti, tavolozza dei colori e controlli del tratto, che mostra una pagina di pagamento con un riquadro rosso attorno al totale sbagliato, una freccia e la nota «Discount missing»."
+  },
+  "export": {
+    "heading": "Salvalo o copialo.",
+    "body": "Scegli formato e dimensione, oppure copia l’immagine negli appunti.",
+    "items": [
+      "PNG, JPEG, WebP o PDF",
+      "Scala dal 25% al 200%, o una larghezza esatta",
+      "Nessuna filigrana"
+    ],
+    "alt": "La finestra di esportazione dell’editor di OpenScreenShot, aperta su un articolo catturato, con PNG, JPEG, WebP e PDF, una riga per la scala, un campo per la larghezza e uno per il nome del file."
+  },
+  "record": {
+    "heading": "Registra una scheda.",
+    "body": "La registrazione funziona solo in Chrome. Gli screenshot funzionano in Chrome e Firefox.",
+    "items": [
+      "Zoom sui clic",
+      "Audio della scheda, microfono e webcam",
+      "Taglia, poi esporta in MP4 o WebM"
+    ],
+    "alt": "Il registratore di OpenScreenShot con un negozio online registrato nell’anteprima, i controlli del cursore e del volume della scheda, e una timeline con due blocchi di zoom 2x."
+  },
+  "review": {
+    "attribution": "{name}, recensione sul Chrome Web Store"
+  },
+  "privacy": {
+    "heading": "Le tue catture restano sul tuo dispositivo.",
+    "lede": "Non riceviamo i tuoi screenshot, le registrazioni o le modifiche. L’estensione non include analisi dell’utilizzo né telemetria. Ecco tutti i permessi che usa, e perché.",
+    "fine": "Il browser chiede il permesso prima di attivare il microfono o la fotocamera. Leggi l’<a href=\"/privacy/\">informativa sulla privacy</a> completa."
   },
   "cli": {
-    "eyebrow": "Per sviluppatori",
-    "heading": "Cattura screenshot con",
-    "headingMuted": "script e agenti AI.",
-    "name": "<code>openscreenshot</code> su npm",
-    "bullets": [
-      "Uno strumento separato e opzionale per script e agenti AI",
-      "Usa la tua installazione locale di Chrome",
-      "Funziona in locale senza un servizio di cattura remoto",
-      "Fornisce <code>capture_screenshot</code> ai client che supportano i server MCP locali"
-    ],
+    "heading": "Per script e agenti AI.",
+    "body": "Un pacchetto npm separato cattura pagine dalla riga di comando, dalla CI o da un client MCP. Usa la tua installazione locale di Chrome.",
     "labelShot": "Cattura una pagina intera",
-    "labelConfig": "Configurazione del server MCP locale",
-    "useCasesHeading": "Usa gli screenshot nel tuo flusso di lavoro",
-    "useCases": [
-      {
-        "title": "Documenta gli incidenti",
-        "body": "Cattura dashboard e pagine di stato per rapporti sugli incidenti, procedure operative e analisi successive. Avvia le catture da uno script o da un client MCP connesso."
-      },
-      {
-        "title": "Cattura pagine in CI",
-        "body": "Aggiungi screenshot alla pipeline di build per documentazione, note di rilascio e confronti visivi. Richiede Chrome nell’ambiente CI."
-      }
-    ]
+    "labelConfig": "Aggiungilo a un client MCP"
   },
   "faq": {
-    "eyebrow": "FAQ",
     "heading": "Domande frequenti",
     "moreFine": "Trovi altre risposte e i limiti noti nella <a href=\"/support/\">pagina di supporto</a>."
   },
   "cta": {
-    "heading": "Cattura il tuo primo screenshot",
-    "steps": [
-      {
-        "title": "Aggiungilo al browser",
-        "body": "Installa OpenScreenShot dal Chrome Web Store o da Firefox Add-ons. Non serve un account."
-      },
-      {
-        "title": "Cattura una pagina",
-        "body": "Fai clic sull’icona dell’estensione per catturare la pagina intera. Usa il tasto destro per catturare l’area visibile o una regione."
-      },
-      {
-        "title": "Modifica e salva",
-        "body": "Aggiungi annotazioni, poi copia lo screenshot o salva un’immagine o un PDF. Le esportazioni non hanno filigrane."
-      }
-    ],
-    "browsersFine": "Gli screenshot funzionano su Firefox per desktop, Chrome, Edge, Brave, Arc e altri browser Chromium. La registrazione è disponibile solo su Chrome."
+    "heading": "Cattura il tuo primo screenshot"
   }
 }
