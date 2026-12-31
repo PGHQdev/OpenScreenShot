@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "O que já foi lançado, o que está em estudo e o que fica fora do escopo."
   },
-  "callout": "<strong>A promessa:</strong> a extensão continua 100% local. Sem servidores, sem contas, sem nova coleta de dados — nunca. A CLI e o servidor MCP rodam localmente por padrão e só usam o OpenScreenShot Cloud quando você pede. Os itens do roadmap não têm datas. Feedback e pull requests definem o que é lançado. Versão atual: <strong>v3.0.1</strong>.",
+  "callout": "<strong>A promessa:</strong> a extensão continua 100% local. Sem servidores, sem contas, sem nova coleta de dados — nunca. A CLI e o servidor MCP rodam localmente por padrão e só usam o OpenScreenShot API quando você pede. Os itens do roadmap não têm datas. Feedback e pull requests definem o que é lançado. Versão atual: <strong>v3.0.1</strong>.",
   "legend": {
     "srLabel": "Legenda de status:",
     "exploring": "Em estudo",
@@ -158,7 +158,7 @@
       {
         "version": "v2.5.2",
         "items": [
-          "<strong>OpenScreenShot Cloud opcional para a CLI e o MCP</strong> — <code>openscreenshot auth login</code> entra com um código que você aprova no navegador. Depois, <code>--cloud</code> na CLI, ou <code>cloud: true</code> na ferramenta MCP, renderiza a captura no OpenScreenShot Cloud, com ocultação de dados incluída. O modo local continua sendo o padrão."
+          "<strong>OpenScreenShot API opcional para a CLI e o MCP</strong> — <code>openscreenshot auth login</code> entra com um código que você aprova no navegador. Depois, <code>--api</code> na CLI, ou <code>api: true</code> na ferramenta MCP, renderiza a captura no OpenScreenShot API, com ocultação de dados incluída. O modo local continua sendo o padrão."
         ]
       },
       {

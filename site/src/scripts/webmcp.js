@@ -14,7 +14,7 @@ if (navigator.modelContext && typeof navigator.modelContext.registerTool === 'fu
               'OpenScreenShot runs locally by default, with no account.',
               `CLI: npx openscreenshot shot ${url} --out shot.png`,
               'MCP: add { "command": "npx", "args": ["openscreenshot"] } to your client, then call capture_screenshot.',
-              'Optional OpenScreenShot Cloud: run npx openscreenshot auth login, then add --cloud (CLI) or cloud: true (MCP).',
+              'Optional OpenScreenShot API: run npx openscreenshot auth login, then add --api (CLI) or api: true (MCP).',
             ].join('\n'),
           },
         ],

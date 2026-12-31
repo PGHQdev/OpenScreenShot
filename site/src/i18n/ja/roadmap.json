@@ -8,7 +8,7 @@
     "heading": "ロードマップ",
     "lead": "提供済みの機能、検討中の機能、そして対象外とするもの。"
   },
-  "callout": "<strong>約束:</strong> 拡張機能は 100% ローカルのままです。サーバーなし、アカウントなし、新たなデータ収集なし — これからもずっと。CLI と MCP サーバーは既定でローカルで動作し、指示したときだけ OpenScreenShot Cloud を使います。ロードマップの項目に日付はありません。何を提供するかは、フィードバックとプル リクエストが形作ります。現在のリリース: <strong>v3.0.1</strong>。",
+  "callout": "<strong>約束:</strong> 拡張機能は 100% ローカルのままです。サーバーなし、アカウントなし、新たなデータ収集なし — これからもずっと。CLI と MCP サーバーは既定でローカルで動作し、指示したときだけ OpenScreenShot API を使います。ロードマップの項目に日付はありません。何を提供するかは、フィードバックとプル リクエストが形作ります。現在のリリース: <strong>v3.0.1</strong>。",
   "legend": {
     "srLabel": "ステータスの凡例:",
     "exploring": "検討中",
@@ -158,7 +158,7 @@
       {
         "version": "v2.5.2",
         "items": [
-          "<strong>CLI と MCP で OpenScreenShot Cloud を選択可能に</strong> — <code>openscreenshot auth login</code> は、ブラウザーで承認するコードでサインインします。その後、CLI の <code>--cloud</code> または MCP ツールの <code>cloud: true</code> で、キャプチャを OpenScreenShot Cloud でレンダリングします。墨消しにも対応します。既定は引き続きローカル モードです。"
+          "<strong>CLI と MCP で OpenScreenShot API を選択可能に</strong> — <code>openscreenshot auth login</code> は、ブラウザーで承認するコードでサインインします。その後、CLI の <code>--api</code> または MCP ツールの <code>api: true</code> で、キャプチャを OpenScreenShot API でレンダリングします。墨消しにも対応します。既定は引き続きローカル モードです。"
         ]
       },
       {

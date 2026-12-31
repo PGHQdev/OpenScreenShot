@@ -51,7 +51,7 @@ export interface Props {
 }
 
 const REPO_URL = 'https://github.com/pghqdev/OpenScreenShot';
-const CLOUD_URL = 'https://cloud.openscreenshot.app/';
+const API_URL = '/api';
 
 const {
   title,
@@ -192,7 +192,7 @@ const alternates = availableLocales.map((l) => ({
               </li>
             ))
           }
-          <li><a href={CLOUD_URL}>{c.nav.cloud}</a></li>
+          <li><a href={API_URL}>{c.nav.api}</a></li>
           {navInstall && <li class:list={{ 'nav-install': !Astro.slots.has('header-action') }}>
             <slot name="header-action">
               <InstallButtons locale={locale} size="compact" />
@@ -243,7 +243,7 @@ const alternates = availableLocales.map((l) => ({
           <a href={localizePath(locale, '/roadmap/')}>{c.footer.roadmap}</a>
           <a href={localizePath(locale, '/support/')}>{c.footer.supportFaq}</a>
           <a href={localizePath(locale, '/compare/')}>{c.footer.compare}</a>
-          <a href={CLOUD_URL}>{c.footer.cloud}</a>
+          <a href={API_URL}>{c.footer.api}</a>
         </nav>
         <nav class="foot-col" aria-label={c.footer.projectHead}>
           <p class="foot-head">{c.footer.projectHead}</p>

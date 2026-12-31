@@ -4,7 +4,7 @@ description: Сохраняйте скриншоты PNG с помощью OpenS
 audience: developers
 order: 4
 published: 2026-09-18
-updated: 2026-10-21
+updated: 2026-12-31
 ---
 
 OpenScreenShot CLI снимает веб-страницу в PNG с помощью локально установленного браузера, совместимого с Chrome. Это отдельный пакет, не связанный с расширением для браузера. Если установлены Node.js, pnpm и Chrome, выполните:
@@ -38,7 +38,7 @@ pnpm dlx openscreenshot shot https://example.com --out narrow.png --width 390 --
 pnpm dlx openscreenshot shot https://example.com --out - > screenshot.png
 ```
 
-Используйте перенаправление, безопасное для двоичных данных. Локальная съёмка всегда создаёт PNG; если назвать вывод `capture.jpg` или `capture.pdf`, он не будет преобразован. Для изображений с аннотациями или вывода в PDF используйте [редактор расширения](/ru/docs/#export). Чтобы получить другие форматы из CLI, используйте `--cloud` с `--format`, как описано ниже.
+Используйте перенаправление, безопасное для двоичных данных. Локальная съёмка всегда создаёт PNG; если назвать вывод `capture.jpg` или `capture.pdf`, он не будет преобразован. Для изображений с аннотациями или вывода в PDF используйте [редактор расширения](/ru/docs/#export). Чтобы получить другие форматы из CLI, используйте `--api` с `--format`, как описано ниже.
 
 ## Скройте данные перед сохранением
 
@@ -53,9 +53,9 @@ pnpm dlx openscreenshot shot https://example.com --out safe.png \
 
 Съёмка завершается с кодом выхода 1 и не записывает файл, если селектор ничего не находит, прямоугольник выходит за пределы изображения или страница сдвигает цель во время съёмки. Шаблоны могут пропустить текст, разбитый на несколько элементов или нарисованный на изображении, поэтому проверьте PNG, прежде чем им делиться.
 
-## Рендеринг в OpenScreenShot Cloud
+## Рендеринг в OpenScreenShot API
 
-[OpenScreenShot Cloud](https://cloud.openscreenshot.app) — необязательный размещённый API для скриншотов. С `--cloud` страница рендерится на серверах Cloud, поэтому Chrome на компьютере не нужен. Локальный режим остаётся режимом по умолчанию и не требует учётной записи.
+[OpenScreenShot API](https://openscreenshot.app/api) — необязательный размещённый API для скриншотов. С `--api` страница рендерится на серверах OpenScreenShot, поэтому Chrome на компьютере не нужен. Локальный режим остаётся режимом по умолчанию и не требует учётной записи.
 
 Войдите один раз:
 
@@ -63,20 +63,20 @@ pnpm dlx openscreenshot shot https://example.com --out safe.png \
 pnpm dlx openscreenshot auth login
 ```
 
-Команда показывает код, например `ABCD-EFGH`, и открывает `https://cloud.openscreenshot.app/device` в браузере. Войдите с кодом, который Cloud присылает на вашу почту, затем подтвердите код. CLI сохраняет API-ключ в `~/.openscreenshot.json`.
+Команда показывает код, например `ABCD-EFGH`, и открывает `https://openscreenshot.app/api/device` в браузере. Войдите с кодом, который OpenScreenShot присылает на вашу почту, затем подтвердите код. CLI сохраняет API-ключ в `~/.openscreenshot.json`.
 
-Затем добавьте `--cloud` к съёмке:
+Затем добавьте `--api` к съёмке:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out page.png --full --cloud
-pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format pdf
+pnpm dlx openscreenshot shot https://example.com --out page.png --full --api
+pnpm dlx openscreenshot shot https://example.com --out page.pdf --api --format pdf
 ```
 
-С `--cloud` флаг `--format` принимает `png`, `jpeg`, `webp`, `pdf`, `html` и `markdown`. `--full`, `--width` и `--height` работают так же, как в локальном режиме. CLI берёт API-ключ сначала из `--key osc_live_…`, затем из переменной окружения `OPENSCREENSHOT_API_KEY`, затем из ключа, который сохранил `auth login`. `--cloud <url>` или `OPENSCREENSHOT_CLOUD_URL` задаёт другой базовый URL.
+С `--api` флаг `--format` принимает `png`, `jpeg`, `webp`, `pdf`, `html` и `markdown`. `--full`, `--width` и `--height` работают так же, как в локальном режиме. CLI берёт API-ключ сначала из `--key osc_live_…`, затем из переменной окружения `OPENSCREENSHOT_API_KEY`, затем из ключа, который сохранил `auth login`. `--api <url>` или `OPENSCREENSHOT_API_URL` задаёт другой базовый URL.
 
-Флаги для скрытия данных тоже работают с `--cloud`. Сервер Cloud рисует чёрные прямоугольники до того, как вернуть изображение. Для скрытия нужен вывод в PNG, а селектор, который ничего не находит, приводит к сбою съёмки без изображения.
+Флаги для скрытия данных тоже работают с `--api`. Сервер OpenScreenShot рисует чёрные прямоугольники до того, как вернуть изображение. Для скрытия нужен вывод в PNG, а селектор, который ничего не находит, приводит к сбою съёмки без изображения.
 
-В режиме Cloud URL и параметры уходят в OpenScreenShot Cloud, а страница рендерится на его серверах; см. [политику конфиденциальности Cloud](https://cloud.openscreenshot.app/privacy). Локальный режим ничего не отправляет в OpenScreenShot. Бесплатный план даёт 100 съёмок в месяц без карты, а неудачные съёмки бесплатны. Остальные планы перечислены на [странице цен](https://cloud.openscreenshot.app/pricing), а все параметры описаны в [документации API](https://cloud.openscreenshot.app/docs).
+В режиме API URL и параметры уходят в OpenScreenShot API, а страница рендерится на его серверах; см. [политику конфиденциальности API](https://openscreenshot.app/api/privacy). Локальный режим ничего не отправляет в OpenScreenShot. Бесплатный план даёт 100 съёмок в месяц без карты, а неудачные съёмки бесплатны. Остальные планы перечислены на [странице цен](https://openscreenshot.app/api/pricing), а все параметры описаны в [документации API](https://openscreenshot.app/api/docs).
 
 ## Решение частых проблем
 

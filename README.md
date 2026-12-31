@@ -237,9 +237,9 @@ openscreenshot/
 machine. It is local by default and needs no account. Node.js 24.24 or newer and Chrome,
 Chromium, or Edge are required. The [package README](./mcp/README.md) has every option.
 
-Optional: `openscreenshot auth login`, then `--cloud` on the CLI or `cloud: true` on the MCP
-tool, renders the page on [OpenScreenShot Cloud](https://cloud.openscreenshot.app), a hosted
-screenshot API with a free plan. In Cloud mode, the URL and the options go to Cloud.
+Optional: `openscreenshot auth login`, then `--api` on the CLI or `api: true` on the MCP
+tool, renders the page on [OpenScreenShot API](https://openscreenshot.app/api), a hosted
+screenshot API with a free plan. In API mode, the URL and the options go to OpenScreenShot.
 
 ### CLI
 
@@ -267,8 +267,8 @@ with `{ "url": "https://example.com", "fullPage": true }`:
 Claude Code: `claude mcp add openscreenshot -- npx -y openscreenshot`.
 
 The server runs locally over **stdio**. Your client must support launching a local MCP
-process. For clients that accept only remote MCP URLs, OpenScreenShot Cloud serves
-`https://cloud.openscreenshot.app/mcp` (Streamable HTTP, `Authorization: Bearer <api-key>`). The tool returns
+process. For clients that accept only remote MCP URLs, OpenScreenShot API serves
+`https://api.openscreenshot.app/mcp` (Streamable HTTP, `Authorization: Bearer <api-key>`). The tool returns
 the PNG to the client, which may send it to a hosted model: use the `redact` input for data
 that must not leave the device.
 

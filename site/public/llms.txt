@@ -6,7 +6,7 @@
 - Firefox Add-ons: https://addons.mozilla.org/firefox/addon/openscreenshot/
 - Source: https://github.com/pghqdev/OpenScreenShot
 - npm: https://www.npmjs.com/package/openscreenshot
-- OpenScreenShot Cloud: https://cloud.openscreenshot.app/ — a separate, hosted screenshot API that renders pages on Cloud servers. Free plan: 100 captures per month, no card. API docs: https://cloud.openscreenshot.app/docs. The `openscreenshot` CLI and MCP server use it only when you ask: run `openscreenshot auth login`, then add `--cloud` (CLI) or `cloud: true` (MCP tool). Cloud also serves a remote MCP endpoint at https://cloud.openscreenshot.app/mcp (Streamable HTTP, Bearer API key).
+- OpenScreenShot API: https://openscreenshot.app/api — a separate, hosted screenshot API that renders pages on its own servers. Free plan: 100 captures per month, no card. Its own guide for agents: https://openscreenshot.app/api/llms.txt. API docs: https://openscreenshot.app/api/docs. The `openscreenshot` CLI and MCP server use it only when you ask: run `openscreenshot auth login`, then add `--api` (CLI) or `api: true` (MCP tool). OpenScreenShot also serves a remote MCP endpoint at https://api.openscreenshot.app/mcp (Streamable HTTP, Bearer API key).
 
 Every page on this site has a Markdown copy at `<page URL>index.md`, linked from the page head; the homepage also answers `Accept: text/markdown`. The site is in English, Deutsch, Español, Français, Italiano, 日本語, 한국어, Português (Brasil), Русский, 简体中文, and 繁體中文 (prefix `/de/`, `/es/`, ...).
 
@@ -67,7 +67,7 @@ Every page on this site has a Markdown copy at `<page URL>index.md`, linked from
 
 - [capture-screenshot skill](https://openscreenshot.app/skills/capture-screenshot.md): agent skill for scripting screenshots via the openscreenshot CLI/MCP server
 - [API catalog](https://openscreenshot.app/.well-known/api-catalog): RFC 9727 machine-readable service catalog
-- [auth.md](https://openscreenshot.app/auth.md): no authentication for local use — the CLI and MCP server run locally by default; the optional Cloud mode uses an API key from `openscreenshot auth login`
+- [auth.md](https://openscreenshot.app/auth.md): no authentication for local use — the CLI and MCP server run locally by default; the optional API mode uses an API key from `openscreenshot auth login`
 
 ## Optional
 

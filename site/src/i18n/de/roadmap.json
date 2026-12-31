@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "Was ausgeliefert ist, was geprüft wird und was außerhalb des Rahmens bleibt."
   },
-  "callout": "<strong>Das Versprechen:</strong> Die Erweiterung bleibt 100 % lokal. Keine Server, keine Konten, keine neue Datensammlung — niemals. CLI und MCP-Server laufen standardmäßig lokal und nutzen OpenScreenShot Cloud nur auf ausdrücklichen Wunsch. Roadmap-Einträge tragen keine Termine. Feedback und Pull Requests bestimmen, was ausgeliefert wird. Aktuelle Version: <strong>v3.0.1</strong>.",
+  "callout": "<strong>Das Versprechen:</strong> Die Erweiterung bleibt 100 % lokal. Keine Server, keine Konten, keine neue Datensammlung — niemals. CLI und MCP-Server laufen standardmäßig lokal und nutzen OpenScreenShot API nur auf ausdrücklichen Wunsch. Roadmap-Einträge tragen keine Termine. Feedback und Pull Requests bestimmen, was ausgeliefert wird. Aktuelle Version: <strong>v3.0.1</strong>.",
   "legend": {
     "srLabel": "Status-Legende:",
     "exploring": "In Prüfung",
@@ -158,7 +158,7 @@
       {
         "version": "v2.5.2",
         "items": [
-          "<strong>Optionale OpenScreenShot Cloud für CLI und MCP</strong> — <code>openscreenshot auth login</code> meldet sich mit einem Code an, der im Browser bestätigt wird. Danach rendert <code>--cloud</code> in der CLI oder <code>cloud: true</code> im MCP-Tool die Aufnahme in OpenScreenShot Cloud, Schwärzung inklusive. Der lokale Modus bleibt der Standard."
+          "<strong>Optionale OpenScreenShot API für CLI und MCP</strong> — <code>openscreenshot auth login</code> meldet sich mit einem Code an, der im Browser bestätigt wird. Danach rendert <code>--api</code> in der CLI oder <code>api: true</code> im MCP-Tool die Aufnahme in OpenScreenShot API, Schwärzung inklusive. Der lokale Modus bleibt der Standard."
         ]
       },
       {

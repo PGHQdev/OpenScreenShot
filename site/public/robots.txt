@@ -2,5 +2,8 @@ User-agent: *
 Allow: /
 # Cloudflare's own script and challenge paths; Google reported /cdn-cgi/zaraz/s.js as a 4xx page.
 Disallow: /cdn-cgi/
+# The signed-in pages of OpenScreenShot API.
+Disallow: /api/dashboard
 
 Sitemap: https://openscreenshot.app/sitemap-index.xml
+Sitemap: https://openscreenshot.app/api/sitemap.xml

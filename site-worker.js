@@ -392,10 +392,13 @@ async function submitCaptureError(request, env) {
 }
 
 async function route(url, request, env) {
-  // The capture beta moved to OpenScreenShot Cloud. 308 keeps the method for API calls.
+  // The capture beta became OpenScreenShot API. 308 keeps the method for API calls.
   if (url.pathname === '/capture' || url.pathname.startsWith('/capture/')) {
     const path = url.pathname.slice('/capture'.length) || '/';
-    return Response.redirect(`https://cloud.openscreenshot.app${path}${url.search}`, 308);
+    const host = /^\/(v1\/|mcp$|openapi\.json$)/.test(path)
+      ? 'https://api.openscreenshot.app'
+      : 'https://openscreenshot.app/api';
+    return Response.redirect(`${host}${path === '/' ? '' : path}${url.search}`, 308);
   }
   const accept = request.headers.get('Accept') ?? '';
 

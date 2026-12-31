@@ -9,7 +9,7 @@ Free, open-source full page screenshot tool for Chrome and Firefox — full-page
 - Support: https://openscreenshot.app/support/
 - Privacy: https://openscreenshot.app/privacy/
 - License: MIT
-- OpenScreenShot Cloud (separate hosted screenshot API, renders pages on Cloud servers; free plan with 100 captures per month): https://cloud.openscreenshot.app/ — API docs: https://cloud.openscreenshot.app/docs
+- OpenScreenShot API (separate hosted screenshot API, renders pages on its own servers; free plan with 100 captures per month): https://openscreenshot.app/api — API docs: https://openscreenshot.app/api/docs
 
 ## Features
 
@@ -36,7 +36,7 @@ npx openscreenshot shot https://example.com --out shot.png --full
 
 MCP server: `{ "command": "npx", "args": ["openscreenshot"] }`, tool `capture_screenshot`.
 
-Optional OpenScreenShot Cloud: run `openscreenshot auth login`, then add `--cloud` to `shot` or `cloud: true` to the MCP tool to render the page on Cloud. In Cloud mode, the URL and the options go to OpenScreenShot Cloud. Clients that accept only remote MCP URLs can use https://cloud.openscreenshot.app/mcp with `Authorization: Bearer <api-key>`.
+Optional OpenScreenShot API: run `openscreenshot auth login`, then add `--api` to `shot` or `api: true` to the MCP tool to render the page there. In API mode, the URL and the options go to OpenScreenShot API. Clients that accept only remote MCP URLs can use https://api.openscreenshot.app/mcp with `Authorization: Bearer <api-key>`.
 
 Redaction: the CLI flags `--redact`, `--redact-pattern`, and `--redact-rect`, and the MCP `redact` input, cover CSS selectors, email addresses, phone numbers, API keys, and pixel rectangles with black boxes before the screenshot.
 

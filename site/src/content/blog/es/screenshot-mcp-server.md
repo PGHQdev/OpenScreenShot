@@ -4,7 +4,7 @@ description: Conecta OpenScreenShot a un cliente MCP por stdio y pide capturas P
 audience: developers
 order: 5
 published: 2026-09-18
-updated: 2026-10-21
+updated: 2026-12-31
 ---
 
 OpenScreenShot ofrece un servidor MCP local con una sola herramienta: `capture_screenshot`. Un cliente MCP puede llamarla con la URL de una página web y recibir contenido de imagen PNG. Por defecto, el servidor lanza un navegador headless aparte compatible con Chrome en tu equipo; no necesitas la extensión del navegador.
@@ -24,7 +24,7 @@ Instala primero Node.js, pnpm y un navegador compatible con Chrome. Añade una e
 }
 ```
 
-El cliente tiene que poder encontrar `pnpm` en su ruta de ejecutables. Reinicia o recarga sus conexiones MCP después de guardar la configuración. El servidor usa stdio, así que el cliente inicia un proceso local y no hay ninguna URL que introducir. Para clientes que solo aceptan URL de MCP remotas, OpenScreenShot Cloud tiene un endpoint remoto, descrito más abajo.
+El cliente tiene que poder encontrar `pnpm` en su ruta de ejecutables. Reinicia o recarga sus conexiones MCP después de guardar la configuración. El servidor usa stdio, así que el cliente inicia un proceso local y no hay ninguna URL que introducir. Para clientes que solo aceptan URL de MCP remotas, OpenScreenShot API tiene un endpoint remoto, descrito más abajo.
 
 Si Chrome está instalado en un lugar poco habitual, pasa `CHROME_PATH` mediante la configuración de entorno del cliente. Usa la ruta completa al ejecutable, no la carpeta que contiene la aplicación.
 
@@ -66,17 +66,17 @@ Añade un objeto `redact` para tapar los datos con recuadros negros en la págin
 
 `selectors` tapa cada elemento que coincide, con todos sus hijos. `patterns` tapa el texto y los valores de formulario que coinciden: `email`, `phone` (de 9 a 15 dígitos) y `secret` (formatos habituales de claves de API y tokens, y hashes largos). `rects` tapa rectángulos en píxeles de la imagen de salida, para canvas, imágenes e iframes de otro origen. La herramienta devuelve un error y ninguna imagen si un selector no coincide con nada, un rectángulo queda fuera de la imagen o la página mueve un objetivo durante la captura. Los patrones pueden pasar por alto texto dividido entre varios elementos o dibujado en una imagen.
 
-## Renderiza en OpenScreenShot Cloud
+## Renderiza en OpenScreenShot API
 
-Añade `cloud: true` para renderizar la página en [OpenScreenShot Cloud](https://cloud.openscreenshot.app), una API de capturas alojada y opcional, en lugar del Chrome local:
+Añade `api: true` para renderizar la página en [OpenScreenShot API](https://openscreenshot.app/api), una API de capturas alojada y opcional, en lugar del Chrome local:
 
 ```json
-{ "url": "https://example.com", "fullPage": true, "cloud": true }
+{ "url": "https://example.com", "fullPage": true, "api": true }
 ```
 
-El modo Cloud necesita una clave de API. Ejecuta `pnpm dlx openscreenshot auth login` una vez para guardarla, o define `OPENSCREENSHOT_API_KEY` en la configuración de entorno del servidor en el cliente. `redact` funciona en los dos modos. En modo Cloud, el servidor de Cloud dibuja los recuadros negros antes de devolver la imagen.
+El modo API necesita una clave de API. Ejecuta `pnpm dlx openscreenshot auth login` una vez para guardarla, o define `OPENSCREENSHOT_API_KEY` en la configuración de entorno del servidor en el cliente. `redact` funciona en los dos modos. En modo API, el servidor de OpenScreenShot dibuja los recuadros negros antes de devolver la imagen.
 
-Cloud también ofrece un endpoint MCP remoto por Streamable HTTP en `https://cloud.openscreenshot.app/mcp`, con la misma herramienta `capture_screenshot`. Envía la clave de API en una cabecera `Authorization: Bearer <key>`. Úsalo con clientes que solo aceptan URL de MCP remotas. El plan gratuito incluye 100 capturas al mes sin tarjeta; la [página de precios](https://cloud.openscreenshot.app/pricing) muestra los demás planes.
+OpenScreenShot también ofrece un endpoint MCP remoto por Streamable HTTP en `https://api.openscreenshot.app/mcp`, con la misma herramienta `capture_screenshot`. Envía la clave de API en una cabecera `Authorization: Bearer <key>`. Úsalo con clientes que solo aceptan URL de MCP remotas. El plan gratuito incluye 100 capturas al mes sin tarjeta; la [página de precios](https://openscreenshot.app/api/pricing) muestra los demás planes.
 
 ## Qué puede ver el agente y qué no
 
@@ -86,6 +86,6 @@ Pide al agente que identifique qué se ve de verdad en la imagen devuelta antes 
 
 ## ¿Adónde va la captura?
 
-Por defecto, la captura se genera localmente y se devuelve al cliente MCP. Si ese cliente usa un modelo alojado, puede transmitir la imagen devuelta al proveedor del modelo según su propia configuración. Que la captura sea local no implica que toda la conversación con el agente se quede en el dispositivo. Usa `redact` para los datos que no deben llegar al proveedor. Con `cloud: true`, la URL y las opciones van a OpenScreenShot Cloud, y la página se renderiza en sus servidores; consulta la [política de privacidad de Cloud](https://cloud.openscreenshot.app/privacy).
+Por defecto, la captura se genera localmente y se devuelve al cliente MCP. Si ese cliente usa un modelo alojado, puede transmitir la imagen devuelta al proveedor del modelo según su propia configuración. Que la captura sea local no implica que toda la conversación con el agente se quede en el dispositivo. Usa `redact` para los datos que no deben llegar al proveedor. Con `api: true`, la URL y las opciones van a OpenScreenShot API, y la página se renderiza en sus servidores; consulta la [política de privacidad de API](https://openscreenshot.app/api/privacy).
 
 Para capturas automatizadas con dimensiones predecibles, consulta [capturas para CI](/es/blog/screenshots-for-ci/). La [skill de captura para agentes](/skills/capture-screenshot.md) y el [código fuente del servidor](https://github.com/pghqdev/OpenScreenShot/blob/main/mcp/src/serve.ts) contienen las instrucciones orientadas a máquinas y la definición de la herramienta. El servidor también aparece en [Glama](https://glama.ai/mcp/servers/PGHQdev/OpenScreenShot).

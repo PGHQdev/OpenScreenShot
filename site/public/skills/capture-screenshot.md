@@ -30,14 +30,14 @@ Cover data with black boxes before the screenshot, so the image never contains i
 
 The capture fails with no image if a selector matches nothing or the page moves a target during the capture. Patterns can miss text; check the image.
 
-## OpenScreenShot Cloud (optional)
+## OpenScreenShot API (optional)
 
-Render the page on OpenScreenShot Cloud instead of the local Chrome. The URL and the options go to Cloud.
+Render the page on OpenScreenShot API instead of the local Chrome. The URL and the options go to that service.
 
 1. Sign in once: `openscreenshot auth login` (approve the code in the browser; the API key is stored in `~/.openscreenshot.json`). Or set `OPENSCREENSHOT_API_KEY`.
-2. CLI: `openscreenshot shot https://example.com --out shot.png --full --cloud`. With `--cloud`, `--format` accepts `png`, `jpeg`, `webp`, `pdf`, `html`, or `markdown`.
-3. MCP: call `capture_screenshot` with `{ "url": "https://example.com", "cloud": true }`.
+2. CLI: `openscreenshot shot https://example.com --out shot.png --full --api`. With `--api`, `--format` accepts `png`, `jpeg`, `webp`, `pdf`, `html`, or `markdown`.
+3. MCP: call `capture_screenshot` with `{ "url": "https://example.com", "api": true }`.
 
-Redaction works in Cloud mode and needs PNG output. Docs: https://cloud.openscreenshot.app/docs
+Redaction works in API mode and needs PNG output. Docs: https://openscreenshot.app/api/docs
 
 Source: https://github.com/pghqdev/OpenScreenShot

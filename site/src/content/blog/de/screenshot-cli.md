@@ -4,7 +4,7 @@ description: Speichere PNG-Screenshots mit der OpenScreenShot-CLI mit festem Vie
 audience: developers
 order: 4
 published: 2026-09-18
-updated: 2026-10-21
+updated: 2026-12-31
 ---
 
 Die OpenScreenShot-CLI nimmt eine Webseite als PNG auf und nutzt dafür einen lokal installierten Chrome-kompatiblen Browser. Sie ist ein von der Browsererweiterung getrenntes Paket. Wenn Node.js, pnpm und Chrome installiert sind, führe aus:
@@ -38,7 +38,7 @@ Ohne `--out` schreibt der Befehl `screenshot.png` ins aktuelle Verzeichnis. Nutz
 pnpm dlx openscreenshot shot https://example.com --out - > screenshot.png
 ```
 
-Nutze eine binärsichere Umleitung. Eine lokale Aufnahme erzeugt immer PNG; die Ausgabe `capture.jpg` oder `capture.pdf` zu nennen, wandelt sie nicht um. Für kommentierte Bilder oder PDF-Ausgabe nutze den [Editor der Erweiterung](/de/docs/#export). Andere Formate liefert die CLI mit `--cloud` und `--format`, wie unten beschrieben.
+Nutze eine binärsichere Umleitung. Eine lokale Aufnahme erzeugt immer PNG; die Ausgabe `capture.jpg` oder `capture.pdf` zu nennen, wandelt sie nicht um. Für kommentierte Bilder oder PDF-Ausgabe nutze den [Editor der Erweiterung](/de/docs/#export). Andere Formate liefert die CLI mit `--api` und `--format`, wie unten beschrieben.
 
 ## Vor dem Speichern schwärzen
 
@@ -53,9 +53,9 @@ pnpm dlx openscreenshot shot https://example.com --out safe.png \
 
 Die Aufnahme schlägt mit Exit-Code 1 fehl und schreibt keine Datei, wenn ein Selektor nichts trifft, ein Rechteck außerhalb des Bilds liegt oder die Seite während der Aufnahme ein Ziel verschiebt. Muster können Text übersehen, der über mehrere Elemente verteilt oder in einem Bild gezeichnet ist; sieh dir das PNG also an, bevor du es teilst.
 
-## Auf OpenScreenShot Cloud rendern
+## Auf OpenScreenShot API rendern
 
-[OpenScreenShot Cloud](https://cloud.openscreenshot.app) ist eine optionale gehostete Screenshot-API. Mit `--cloud` wird die Seite auf Cloud-Servern gerendert, dein Rechner braucht also kein Chrome. Der lokale Modus bleibt der Standard und braucht kein Konto.
+[OpenScreenShot API](https://openscreenshot.app/api) ist eine optionale gehostete Screenshot-API. Mit `--api` wird die Seite auf API-Servern gerendert, dein Rechner braucht also kein Chrome. Der lokale Modus bleibt der Standard und braucht kein Konto.
 
 Melde dich einmal an:
 
@@ -63,20 +63,20 @@ Melde dich einmal an:
 pnpm dlx openscreenshot auth login
 ```
 
-Der Befehl zeigt einen Code wie `ABCD-EFGH` an und öffnet `https://cloud.openscreenshot.app/device` in deinem Browser. Melde dich mit dem Code an, den Cloud dir per E-Mail schickt, und bestätige dann den Code. Die CLI speichert einen API-Schlüssel in `~/.openscreenshot.json`.
+Der Befehl zeigt einen Code wie `ABCD-EFGH` an und öffnet `https://openscreenshot.app/api/device` in deinem Browser. Melde dich mit dem Code an, den OpenScreenShot dir per E-Mail schickt, und bestätige dann den Code. Die CLI speichert einen API-Schlüssel in `~/.openscreenshot.json`.
 
-Füge dann `--cloud` zu einer Aufnahme hinzu:
+Füge dann `--api` zu einer Aufnahme hinzu:
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out page.png --full --cloud
-pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format pdf
+pnpm dlx openscreenshot shot https://example.com --out page.png --full --api
+pnpm dlx openscreenshot shot https://example.com --out page.pdf --api --format pdf
 ```
 
-Mit `--cloud` akzeptiert `--format` die Werte `png`, `jpeg`, `webp`, `pdf`, `html` und `markdown`. `--full`, `--width` und `--height` funktionieren wie im lokalen Modus. Die CLI nimmt den API-Schlüssel zuerst aus `--key osc_live_…`, dann aus der Umgebungsvariable `OPENSCREENSHOT_API_KEY` und dann aus dem Schlüssel, den `auth login` gespeichert hat. `--cloud <url>` oder `OPENSCREENSHOT_CLOUD_URL` legt eine andere Basis-URL fest.
+Mit `--api` akzeptiert `--format` die Werte `png`, `jpeg`, `webp`, `pdf`, `html` und `markdown`. `--full`, `--width` und `--height` funktionieren wie im lokalen Modus. Die CLI nimmt den API-Schlüssel zuerst aus `--key osc_live_…`, dann aus der Umgebungsvariable `OPENSCREENSHOT_API_KEY` und dann aus dem Schlüssel, den `auth login` gespeichert hat. `--api <url>` oder `OPENSCREENSHOT_API_URL` legt eine andere Basis-URL fest.
 
-Die Flags zum Schwärzen funktionieren auch mit `--cloud`. Der Cloud-Server zeichnet die schwarzen Kästen, bevor er das Bild zurückgibt. Das Schwärzen braucht PNG als Ausgabe, und ein Selektor ohne Treffer lässt die Aufnahme ohne Bild fehlschlagen.
+Die Flags zum Schwärzen funktionieren auch mit `--api`. Der API-Server zeichnet die schwarzen Kästen, bevor er das Bild zurückgibt. Das Schwärzen braucht PNG als Ausgabe, und ein Selektor ohne Treffer lässt die Aufnahme ohne Bild fehlschlagen.
 
-Im Cloud-Modus gehen die URL und die Optionen an OpenScreenShot Cloud, und die Seite wird auf dessen Servern gerendert; siehe die [Datenschutzerklärung von Cloud](https://cloud.openscreenshot.app/privacy). Der lokale Modus sendet nichts an OpenScreenShot. Der kostenlose Plan bietet 100 Aufnahmen pro Monat ohne Kreditkarte, und fehlgeschlagene Aufnahmen sind kostenlos. Die [Preisseite](https://cloud.openscreenshot.app/pricing) listet die weiteren Pläne, und die [API-Dokumentation](https://cloud.openscreenshot.app/docs) beschreibt jede Option.
+Im API-Modus gehen die URL und die Optionen an OpenScreenShot API, und die Seite wird auf dessen Servern gerendert; siehe die [Datenschutzerklärung von API](https://openscreenshot.app/api/privacy). Der lokale Modus sendet nichts an OpenScreenShot. Der kostenlose Plan bietet 100 Aufnahmen pro Monat ohne Kreditkarte, und fehlgeschlagene Aufnahmen sind kostenlos. Die [Preisseite](https://openscreenshot.app/api/pricing) listet die weiteren Pläne, und die [API-Dokumentation](https://openscreenshot.app/api/docs) beschreibt jede Option.
 
 ## Häufige Fehler beheben
 

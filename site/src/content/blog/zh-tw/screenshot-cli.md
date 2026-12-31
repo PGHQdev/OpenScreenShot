@@ -4,7 +4,7 @@ description: 用 OpenScreenShot CLI 儲存 PNG 截圖，可設定固定可視區
 audience: developers
 order: 4
 published: 2026-09-18
-updated: 2026-10-21
+updated: 2026-12-31
 ---
 
 OpenScreenShot CLI 使用本機安裝的 Chrome 相容瀏覽器，把網頁擷取成 PNG。它和瀏覽器擴充功能是不同的套件。安裝好 Node.js、pnpm 和 Chrome 後，執行：
@@ -38,7 +38,7 @@ pnpm dlx openscreenshot shot https://example.com --out narrow.png --width 390 --
 pnpm dlx openscreenshot shot https://example.com --out - > screenshot.png
 ```
 
-請使用可安全處理二進位資料的重新導向。本機擷取一律產生 PNG；把輸出檔命名為 `capture.jpg` 或 `capture.pdf` 並不會轉換格式。如果需要加上註解的圖片或 PDF 輸出，請使用[擴充功能的編輯器](/zh-tw/docs/#export)。如需從 CLI 取得其他格式，請依下文說明搭配 `--cloud` 使用 `--format`。
+請使用可安全處理二進位資料的重新導向。本機擷取一律產生 PNG；把輸出檔命名為 `capture.jpg` 或 `capture.pdf` 並不會轉換格式。如果需要加上註解的圖片或 PDF 輸出，請使用[擴充功能的編輯器](/zh-tw/docs/#export)。如需從 CLI 取得其他格式，請依下文說明搭配 `--api` 使用 `--format`。
 
 ## 儲存前先遮蓋資料
 
@@ -53,9 +53,9 @@ pnpm dlx openscreenshot shot https://example.com --out safe.png \
 
 如果選擇器沒有符合任何內容、矩形超出圖片範圍，或頁面在擷取過程中移動了目標，擷取就會失敗並回傳結束代碼 1，而且不會寫出任何檔案。模式可能會漏掉分散在多個元素中或繪製在圖片中的文字，所以分享 PNG 前請先檢查它。
 
-## 在 OpenScreenShot Cloud 上渲染
+## 在 OpenScreenShot API 上渲染
 
-[OpenScreenShot Cloud](https://cloud.openscreenshot.app) 是選用的託管截圖 API。使用 `--cloud` 時，頁面會在 Cloud 伺服器上渲染，所以本機不需要 Chrome。預設仍是本機模式，不需要帳號。
+[OpenScreenShot API](https://openscreenshot.app/api) 是選用的託管截圖 API。使用 `--api` 時，頁面會在 OpenScreenShot 伺服器上渲染，所以本機不需要 Chrome。預設仍是本機模式，不需要帳號。
 
 先登入一次：
 
@@ -63,20 +63,20 @@ pnpm dlx openscreenshot shot https://example.com --out safe.png \
 pnpm dlx openscreenshot auth login
 ```
 
-這個指令會顯示一組代碼（例如 `ABCD-EFGH`），並在瀏覽器中開啟 `https://cloud.openscreenshot.app/device`。用 Cloud 寄到你電子郵件的驗證碼登入，然後核准這組代碼。CLI 會把 API 金鑰存放在 `~/.openscreenshot.json`。
+這個指令會顯示一組代碼（例如 `ABCD-EFGH`），並在瀏覽器中開啟 `https://openscreenshot.app/api/device`。用 OpenScreenShot 寄到你電子郵件的驗證碼登入，然後核准這組代碼。CLI 會把 API 金鑰存放在 `~/.openscreenshot.json`。
 
-接著在擷取指令加上 `--cloud`：
+接著在擷取指令加上 `--api`：
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out page.png --full --cloud
-pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format pdf
+pnpm dlx openscreenshot shot https://example.com --out page.png --full --api
+pnpm dlx openscreenshot shot https://example.com --out page.pdf --api --format pdf
 ```
 
-使用 `--cloud` 時，`--format` 接受 `png`、`jpeg`、`webp`、`pdf`、`html` 和 `markdown`。`--full`、`--width` 和 `--height` 的用法與本機模式相同。CLI 依序從 `--key osc_live_…`、環境變數 `OPENSCREENSHOT_API_KEY`、`auth login` 存放的金鑰取得 API 金鑰。`--cloud <url>` 或 `OPENSCREENSHOT_CLOUD_URL` 可指定其他基礎網址。
+使用 `--api` 時，`--format` 接受 `png`、`jpeg`、`webp`、`pdf`、`html` 和 `markdown`。`--full`、`--width` 和 `--height` 的用法與本機模式相同。CLI 依序從 `--key osc_live_…`、環境變數 `OPENSCREENSHOT_API_KEY`、`auth login` 存放的金鑰取得 API 金鑰。`--api <url>` 或 `OPENSCREENSHOT_API_URL` 可指定其他基礎網址。
 
-遮蓋旗標也能搭配 `--cloud` 使用。Cloud 伺服器會在回傳圖片前畫上黑色方塊。遮蓋需要 PNG 輸出；如果有選擇器沒有對應到任何元素，擷取會失敗，也不會產生圖片。
+遮蓋旗標也能搭配 `--api` 使用。OpenScreenShot 伺服器會在回傳圖片前畫上黑色方塊。遮蓋需要 PNG 輸出；如果有選擇器沒有對應到任何元素，擷取會失敗，也不會產生圖片。
 
-在 Cloud 模式下，網址和選項會傳送到 OpenScreenShot Cloud，頁面在它的伺服器上渲染；請參閱 [Cloud 隱私權政策](https://cloud.openscreenshot.app/privacy)。本機模式不會傳送任何資料給 OpenScreenShot。免費方案每月提供 100 次擷取，不需綁定信用卡，失敗的擷取不計費。其他方案請見[價格頁面](https://cloud.openscreenshot.app/pricing)，所有選項請見 [API 文件](https://cloud.openscreenshot.app/docs)。
+在 API 模式下，網址和選項會傳送到 OpenScreenShot API，頁面在它的伺服器上渲染；請參閱 [API 隱私權政策](https://openscreenshot.app/api/privacy)。本機模式不會傳送任何資料給 OpenScreenShot。免費方案每月提供 100 次擷取，不需綁定信用卡，失敗的擷取不計費。其他方案請見[價格頁面](https://openscreenshot.app/api/pricing)，所有選項請見 [API 文件](https://openscreenshot.app/api/docs)。
 
 ## 解決常見的失敗
 

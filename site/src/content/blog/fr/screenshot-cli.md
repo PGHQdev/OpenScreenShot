@@ -4,7 +4,7 @@ description: Utilisez la CLI OpenScreenShot pour enregistrer des captures PNG av
 audience: developers
 order: 4
 published: 2026-09-18
-updated: 2026-10-21
+updated: 2026-12-31
 ---
 
 La CLI OpenScreenShot capture une page web en PNG avec un navigateur compatible Chrome installé en local. C’est un paquet séparé de l’extension de navigateur. Avec Node.js, pnpm et Chrome installés, exécutez :
@@ -38,7 +38,7 @@ Sans `--out`, la commande écrit `screenshot.png` dans le dossier courant. Utili
 pnpm dlx openscreenshot shot https://example.com --out - > screenshot.png
 ```
 
-Utilisez une redirection compatible avec les données binaires. Une capture locale produit toujours du PNG ; nommer la sortie `capture.jpg` ou `capture.pdf` ne la convertit pas. Pour des images annotées ou une sortie PDF, utilisez l’[éditeur de l’extension](/fr/docs/#export). Pour obtenir d’autres formats depuis la CLI, utilisez `--cloud` avec `--format`, comme décrit plus bas.
+Utilisez une redirection compatible avec les données binaires. Une capture locale produit toujours du PNG ; nommer la sortie `capture.jpg` ou `capture.pdf` ne la convertit pas. Pour des images annotées ou une sortie PDF, utilisez l’[éditeur de l’extension](/fr/docs/#export). Pour obtenir d’autres formats depuis la CLI, utilisez `--api` avec `--format`, comme décrit plus bas.
 
 ## Masquer avant d’enregistrer
 
@@ -53,9 +53,9 @@ pnpm dlx openscreenshot shot https://example.com --out safe.png \
 
 La capture échoue avec le code de sortie 1 et n’écrit aucun fichier si un sélecteur ne correspond à rien, si un rectangle sort de l’image ou si la page déplace une cible pendant la capture. Les motifs peuvent manquer du texte réparti sur plusieurs éléments ou dessiné dans une image : examinez donc le PNG avant de le partager.
 
-## Rendre la page sur OpenScreenShot Cloud
+## Rendre la page sur OpenScreenShot API
 
-[OpenScreenShot Cloud](https://cloud.openscreenshot.app) est une API de capture hébergée et facultative. Avec `--cloud`, la page est rendue sur les serveurs de Cloud : la machine n’a donc pas besoin de Chrome. Le mode local reste le mode par défaut et ne demande aucun compte.
+[OpenScreenShot API](https://openscreenshot.app/api) est une API de capture hébergée et facultative. Avec `--api`, la page est rendue sur les serveurs d’OpenScreenShot : la machine n’a donc pas besoin de Chrome. Le mode local reste le mode par défaut et ne demande aucun compte.
 
 Connectez-vous une fois :
 
@@ -63,20 +63,20 @@ Connectez-vous une fois :
 pnpm dlx openscreenshot auth login
 ```
 
-La commande affiche un code, par exemple `ABCD-EFGH`, et ouvre `https://cloud.openscreenshot.app/device` dans votre navigateur. Connectez-vous avec le code que Cloud envoie à votre adresse e-mail, puis approuvez le code. La CLI enregistre une clé d’API dans `~/.openscreenshot.json`.
+La commande affiche un code, par exemple `ABCD-EFGH`, et ouvre `https://openscreenshot.app/api/device` dans votre navigateur. Connectez-vous avec le code qu’OpenScreenShot envoie à votre adresse e-mail, puis approuvez le code. La CLI enregistre une clé d’API dans `~/.openscreenshot.json`.
 
-Ajoutez ensuite `--cloud` à une capture :
+Ajoutez ensuite `--api` à une capture :
 
 ```sh
-pnpm dlx openscreenshot shot https://example.com --out page.png --full --cloud
-pnpm dlx openscreenshot shot https://example.com --out page.pdf --cloud --format pdf
+pnpm dlx openscreenshot shot https://example.com --out page.png --full --api
+pnpm dlx openscreenshot shot https://example.com --out page.pdf --api --format pdf
 ```
 
-Avec `--cloud`, `--format` accepte `png`, `jpeg`, `webp`, `pdf`, `html` et `markdown`. `--full`, `--width` et `--height` fonctionnent comme en mode local. La CLI prend la clé d’API d’abord dans `--key osc_live_…`, puis dans la variable d’environnement `OPENSCREENSHOT_API_KEY`, puis dans la clé enregistrée par `auth login`. `--cloud <url>` ou `OPENSCREENSHOT_CLOUD_URL` définit une autre URL de base.
+Avec `--api`, `--format` accepte `png`, `jpeg`, `webp`, `pdf`, `html` et `markdown`. `--full`, `--width` et `--height` fonctionnent comme en mode local. La CLI prend la clé d’API d’abord dans `--key osc_live_…`, puis dans la variable d’environnement `OPENSCREENSHOT_API_KEY`, puis dans la clé enregistrée par `auth login`. `--api <url>` ou `OPENSCREENSHOT_API_URL` définit une autre URL de base.
 
-Les options de masquage fonctionnent aussi avec `--cloud`. Le serveur de Cloud dessine les rectangles noirs avant de renvoyer l’image. Le masquage exige une sortie PNG, et un sélecteur qui ne correspond à rien fait échouer la capture, sans image.
+Les options de masquage fonctionnent aussi avec `--api`. Le serveur d’OpenScreenShot dessine les rectangles noirs avant de renvoyer l’image. Le masquage exige une sortie PNG, et un sélecteur qui ne correspond à rien fait échouer la capture, sans image.
 
-En mode Cloud, l’URL et les options sont envoyées à OpenScreenShot Cloud, et la page est rendue sur ses serveurs ; consultez la [politique de confidentialité de Cloud](https://cloud.openscreenshot.app/privacy). Le mode local n’envoie rien à OpenScreenShot. L’offre gratuite donne 100 captures par mois sans carte bancaire, et les captures échouées sont gratuites. La [page des tarifs](https://cloud.openscreenshot.app/pricing) présente les autres offres, et la [documentation de l’API](https://cloud.openscreenshot.app/docs) décrit chaque option.
+En mode API, l’URL et les options sont envoyées à OpenScreenShot API, et la page est rendue sur ses serveurs ; consultez la [politique de confidentialité de API](https://openscreenshot.app/api/privacy). Le mode local n’envoie rien à OpenScreenShot. L’offre gratuite donne 100 captures par mois sans carte bancaire, et les captures échouées sont gratuites. La [page des tarifs](https://openscreenshot.app/api/pricing) présente les autres offres, et la [documentation de l’API](https://openscreenshot.app/api/docs) décrit chaque option.
 
 ## Résoudre les échecs courants
 

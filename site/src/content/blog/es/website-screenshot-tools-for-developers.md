@@ -4,7 +4,7 @@ description: La CLI y el servidor MCP de openscreenshot, shot-scraper, capture-w
 audience: developers
 order: 9
 published: 2026-10-09
-updated: 2026-10-21
+updated: 2026-12-31
 ---
 
 Para obtener un PNG de una página pública desde un script de shell o un trabajo de CI, basta con una herramienta de línea de comandos: openscreenshot, shot-scraper, capture-website-cli o pageres-cli. Cuando la captura necesita inicio de sesión, clics, aserciones o vídeo, escríbela con Playwright o Puppeteer. Para un agente de IA, un servidor MCP local devuelve capturas al modelo: `openscreenshot serve` hace una captura por llamada, y Playwright MCP controla una sesión de navegador completa.
@@ -15,7 +15,7 @@ El paquete `openscreenshot` es nuestro producto, y esta página dice dónde es l
 
 | Herramienta         | Lenguaje / entorno                                | Página completa      | CLI                           | MCP                          | Vídeo             | Licencia   |
 | ------------------- | ------------------------------------------------- | -------------------- | ----------------------------- | ---------------------------- | ----------------- | ---------- |
-| openscreenshot      | Node.js 24.24+, Chrome, Chromium o Edge instalado | `--full`             | Sí                            | Sí, stdio; HTTP en Cloud     | No                | MIT        |
+| openscreenshot      | Node.js 24.24+, Chrome, Chromium o Edge instalado | `--full`             | Sí                            | Sí, stdio; HTTP en API       | No                | MIT        |
 | shot-scraper        | Python 3.10+, navegadores de Playwright           | Por defecto          | Sí                            | No indicado                  | Sí, WebM o MP4    | Apache-2.0 |
 | capture-website-cli | Node.js 20+, Chrome de Puppeteer                  | `--full-page`        | Sí                            | No indicado                  | No                | MIT        |
 | pageres-cli         | Node.js 20+, Chrome de Puppeteer                  | Por defecto          | Sí                            | No indicado                  | No                | MIT        |
@@ -33,14 +33,14 @@ El paquete `openscreenshot` es nuestro producto, y esta página dice dónde es l
 npx openscreenshot shot https://example.com --out example.png --full
 ```
 
-Las opciones son `--out` (un archivo, o `-` para stdout), `--full`, `--width` (de 200 a 3840, por defecto 1280), `--height` (de 200 a 2160, por defecto 800) y tres opciones para ocultar datos: `--redact` (un selector CSS), `--redact-pattern` (`email`, `phone` o `secret`) y `--redact-rect` (un rectángulo en píxeles). La ocultación dibuja recuadros negros en la página antes de la captura. El código de salida 0 significa que se escribió el archivo, 1 que la captura falló y 2 que el uso es incorrecto. `openscreenshot serve` inicia un servidor MCP por stdio con una herramienta, `capture_screenshot`, que recibe `url`, `fullPage`, `width`, `height`, `redact` y `cloud` y devuelve contenido de imagen PNG. La [guía de la CLI](/es/blog/screenshot-cli/), la [guía de MCP](/es/blog/screenshot-mcp-server/) y la [guía de CI](/es/blog/screenshots-for-ci/) explican la configuración, y el [código fuente](https://github.com/pghqdev/OpenScreenShot/tree/main/mcp/src) es la referencia. Con `--cloud` o `cloud: true`, la página se renderiza en [OpenScreenShot Cloud](https://cloud.openscreenshot.app), una API alojada con plan gratuito, y la CLI también puede escribir JPEG, WebP, PDF, HTML o Markdown.
+Las opciones son `--out` (un archivo, o `-` para stdout), `--full`, `--width` (de 200 a 3840, por defecto 1280), `--height` (de 200 a 2160, por defecto 800) y tres opciones para ocultar datos: `--redact` (un selector CSS), `--redact-pattern` (`email`, `phone` o `secret`) y `--redact-rect` (un rectángulo en píxeles). La ocultación dibuja recuadros negros en la página antes de la captura. El código de salida 0 significa que se escribió el archivo, 1 que la captura falló y 2 que el uso es incorrecto. `openscreenshot serve` inicia un servidor MCP por stdio con una herramienta, `capture_screenshot`, que recibe `url`, `fullPage`, `width`, `height`, `redact` y `api` y devuelve contenido de imagen PNG. La [guía de la CLI](/es/blog/screenshot-cli/), la [guía de MCP](/es/blog/screenshot-mcp-server/) y la [guía de CI](/es/blog/screenshots-for-ci/) explican la configuración, y el [código fuente](https://github.com/pghqdev/OpenScreenShot/tree/main/mcp/src) es la referencia. Con `--api` o `api: true`, la página se renderiza en [OpenScreenShot API](https://openscreenshot.app/api), una API alojada con plan gratuito, y la CLI también puede escribir JPEG, WebP, PDF, HTML o Markdown.
 
 Dónde es la opción más débil:
 
 - Cada captura inicia un navegador nuevo con un perfil vacío. No tiene cookies, inicio de sesión, clics ni esperas por selector, así que una página que requiere iniciar sesión muestra la pantalla de inicio de sesión.
 - La navegación espera a `networkidle2` hasta 30 segundos, sin ninguna opción de espera adicional. Las páginas que se renderizan después de que la red se calma pueden salir a medio cargar.
-- La salida local es solo PNG. Otros formatos necesitan `--cloud`, y no hay vídeo.
-- El servidor MCP del paquete funciona en local por stdio. Una URL de MCP remota por HTTP necesita OpenScreenShot Cloud y una clave de API. La herramienta devuelve una imagen y no escribe ningún archivo.
+- La salida local es solo PNG. Otros formatos necesitan `--api`, y no hay vídeo.
+- El servidor MCP del paquete funciona en local por stdio. Una URL de MCP remota por HTTP necesita OpenScreenShot API y una clave de API. La herramienta devuelve una imagen y no escribe ningún archivo.
 - El sandbox de Chrome sigue activo, salvo que lo desactives con `--no-sandbox` u `OPENSCREENSHOT_NO_SANDBOX=1`, o lo ejecutes como root. La CLI también lo desactiva cuando `CI` está definida. Captura solo URLs de confianza.
 - En Windows, Edge y las instalaciones de Chrome por usuario no se detectan; define `CHROME_PATH`.
 
