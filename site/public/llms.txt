@@ -28,6 +28,8 @@ A hosted screenshot API. Send a URL or HTML and get back a PNG, JPEG, WebP, PDF,
 - [Guide for agents](https://openscreenshot.app/api/llms.txt): endpoints and plans in one text file
 - [OpenAPI 3.1](https://api.openscreenshot.app/openapi.json)
 - [Sign-in for agents](https://api.openscreenshot.app/auth.md): how to get and send an API key
+- [Changelog](https://openscreenshot.app/api/changelog): what is new in the API
+- [About](https://openscreenshot.app/api/about): who builds it, and how to reach them
 - [Status](https://openscreenshot.app/api/status)
 - Remote MCP endpoint: https://api.openscreenshot.app/mcp (Streamable HTTP, Bearer API key)
 - From the CLI and the local MCP server: run `openscreenshot auth login`, then add `--api` (CLI) or `api: true` (MCP tool)
