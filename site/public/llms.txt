@@ -24,6 +24,7 @@ A hosted screenshot API. Send a URL or HTML and get back a PNG, JPEG, WebP, PDF,
 
 - [Overview and pricing](https://openscreenshot.app/api)
 - [API docs](https://openscreenshot.app/api/docs): options, signed links, batches, webhooks, limits, and errors
+- [Storage](https://openscreenshot.app/api/docs/storage): connect an S3-compatible bucket once, then save any capture there by name
 - [Guide for agents](https://openscreenshot.app/api/llms.txt): endpoints and plans in one text file
 - [OpenAPI 3.1](https://api.openscreenshot.app/openapi.json)
 - [Sign-in for agents](https://api.openscreenshot.app/auth.md): how to get and send an API key
@@ -38,7 +39,7 @@ Use cases:
 - [Visual regression checks](https://openscreenshot.app/api/use-cases/visual-regression): Capture your pages on every deploy, and compare each one with the last good version.
 - [PDF reports](https://openscreenshot.app/api/use-cases/pdf-reports): Turn a dashboard, a report, or an invoice into a PDF from the page you already have.
 - [Content moderation](https://openscreenshot.app/api/use-cases/content-moderation): Give reviewers a picture of a reported page, so they do not need to open it.
-- [Records of a page](https://openscreenshot.app/api/use-cases/archive-evidence): Keep a picture of how a page looked on a date, in your own S3 or R2 bucket.
+- [Records of a page](https://openscreenshot.app/api/use-cases/archive-evidence): Keep a picture of how a page looked on a date, in your own storage.
 - [Onboarding thumbnails](https://openscreenshot.app/api/use-cases/onboarding-thumbnails): Show new users a picture of the site that they connected to your product.
 - [SEO audits](https://openscreenshot.app/api/use-cases/seo-audits): See a page after its scripts run: capture the full page as an image, or get the final HTML.
 - [Visual uptime checks](https://openscreenshot.app/api/use-cases/uptime-monitoring): A page can answer 200 and still be blank. Capture it on a schedule, and get an error when it is.
