@@ -20,23 +20,24 @@ import {
   assertVerificationUrl,
   browserOpenCommand,
   CLI_POLICY,
-  resolveCloudBase,
+  resolveApi,
   type CapturePolicy,
 } from './policy.js';
 import { hasRedaction } from './redact.js';
+import { VERSION } from './version.js';
 
 const USAGE =
   'usage: openscreenshot shot <url> [--out file|-] [--full] [--width n] [--height n]\n' +
   '         [--redact selector]... [--redact-pattern email|phone|secret]... [--redact-rect x,y,w,h]...\n' +
-  '         [--cloud [base-url]] [--key osc_live_…] [--key-file path] [--format png|jpeg|webp|pdf|html|markdown]\n' +
+  '         [--api [base-url]] [--key osc_live_…] [--key-file path] [--format png|jpeg|webp|pdf|html|markdown]\n' +
   '         [--no-sandbox]\n' +
-  '         --cloud renders through OpenScreenShot Cloud instead of local Chrome.\n' +
+  '         --api renders on OpenScreenShot API instead of local Chrome. --cloud is its old name.\n' +
   '         Auth order: --key or --key-file, OPENSCREENSHOT_API_KEY, key stored by `auth login`.\n' +
   '         --key is discouraged: it is visible to other local users. Prefer the env var,\n' +
   '         --key-file, or --key - to read the key from stdin.\n' +
-  '         Base URL: --cloud <url> or OPENSCREENSHOT_CLOUD_URL\n' +
-  '         (default https://cloud.openscreenshot.app). https is required except for localhost.\n' +
-  '       openscreenshot auth login [--cloud <url>]\n' +
+  '         Base URL: --api <url> or OPENSCREENSHOT_API_URL\n' +
+  '         (default https://api.openscreenshot.app). https is required except for localhost.\n' +
+  '       openscreenshot auth login [--api <url>]\n' +
   '         Shows a code and opens the browser to approve it, then stores an API key\n' +
   '         at ~/.openscreenshot.json.\n' +
   '       openscreenshot auth logout   removes the stored key.\n' +
@@ -211,34 +212,36 @@ const EXT: Record<string, string> = {
   markdown: 'md',
 };
 
-/** Render via OpenScreenShot Cloud. Returns the artifact bytes. */
-export async function captureCloud(
-  args: CaptureOptions & { format?: string; cloudKey?: string; cloudUrl?: string },
+/** Render on OpenScreenShot API. Returns the artifact bytes. */
+export async function captureApi(
+  args: CaptureOptions & { format?: string; apiKey?: string; apiUrl?: string },
   env: NodeJS.ProcessEnv = process.env,
   fetcher: typeof fetch = fetch,
   stored: () => string | undefined = storedKey,
   policy: CapturePolicy = CLI_POLICY,
 ): Promise<Buffer> {
-  const key = args.cloudKey ?? env.OPENSCREENSHOT_API_KEY ?? stored();
+  const key = args.apiKey ?? env.OPENSCREENSHOT_API_KEY ?? stored();
   if (!key)
     throw new Error(
-      '--cloud needs an API key: --key, OPENSCREENSHOT_API_KEY, or `openscreenshot auth login`.',
+      '--api needs an API key: --key, OPENSCREENSHOT_API_KEY, or `openscreenshot auth login`.',
     );
   await assertCaptureUrl(args.url, policy);
-  const base = resolveCloudBase(
-    args.cloudUrl ?? env.OPENSCREENSHOT_CLOUD_URL ?? 'https://cloud.openscreenshot.app',
-  );
+  const { api } = resolveApi(args.apiUrl ?? envUrl(env));
   const format = FORMATS.has(args.format ?? '') ? args.format! : 'png';
-  const res = await fetcher(`${base}/v1/screenshot`, {
+  const res = await fetcher(`${api}/v1/screenshot`, {
     method: 'POST',
-    headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+    headers: {
+      authorization: `Bearer ${key}`,
+      'content-type': 'application/json',
+      'user-agent': `openscreenshot-cli/${VERSION}`,
+    },
     body: JSON.stringify({
       url: args.url,
       format,
       viewport_width: args.width,
       viewport_height: args.height,
       full_page: args.fullPage,
-      // Cloud draws the same black boxes and fails the same way when a target is missed.
+      // The server draws the same black boxes and fails the same way when a target is missed.
       ...(hasRedaction(args.redact) ? { redact: args.redact } : {}),
     }),
     signal: AbortSignal.timeout(60_000),
@@ -251,7 +254,7 @@ export async function captureCloud(
     } catch {
       /* non-JSON error body */
     }
-    throw new Error(`cloud render failed: ${detail}`);
+    throw new Error(`API capture failed: ${detail}`);
   }
   return Buffer.from(await res.arrayBuffer());
 }
@@ -269,6 +272,17 @@ export function isServerInvocation(argv: string[], stdinIsTTY: boolean | undefin
 function flag(argv: string[], name: string): string | undefined {
   const i = argv.indexOf(`--${name}`);
   return i >= 0 ? argv[i + 1] : undefined;
+}
+
+/** The base URL after `--api`, which can also stand alone. `--cloud` is its name before 3.1.0. */
+function apiFlag(argv: string[]): string | undefined {
+  const value = flag(argv, 'api') ?? flag(argv, 'cloud');
+  return value?.startsWith('--') ? undefined : value;
+}
+
+/** OPENSCREENSHOT_CLOUD_URL is the name before 3.1.0. */
+function envUrl(env: NodeJS.ProcessEnv): string | undefined {
+  return env.OPENSCREENSHOT_API_URL ?? env.OPENSCREENSHOT_CLOUD_URL;
 }
 
 function flags(argv: string[], name: string): string[] {
@@ -300,11 +314,7 @@ export async function runCli(argv: string[]): Promise<number> {
     const sub = argv[1];
     let base: string;
     try {
-      base = resolveCloudBase(
-        flag(argv, 'cloud') ??
-          process.env.OPENSCREENSHOT_CLOUD_URL ??
-          'https://cloud.openscreenshot.app',
-      );
+      base = resolveApi(apiFlag(argv) ?? envUrl(process.env)).app;
     } catch (err) {
       process.stderr.write('auth failed: ' + String(err) + '\n');
       return 1;
@@ -331,8 +341,7 @@ export async function runCli(argv: string[]): Promise<number> {
     process.stderr.write(USAGE);
     return 2;
   }
-  const cloud = argv.includes('--cloud');
-  const cloudBase = flag(argv, 'cloud');
+  const api = argv.includes('--api') || argv.includes('--cloud');
   const parsed = CaptureOptions.safeParse({
     url,
     fullPage: argv.includes('--full'),
@@ -353,23 +362,23 @@ export async function runCli(argv: string[]): Promise<number> {
     );
     return 2;
   }
-  let cloudKey: string | undefined;
+  let apiKey: string | undefined;
   try {
-    cloudKey = readApiKey(argv);
+    apiKey = readApiKey(argv);
   } catch (err) {
     process.stderr.write(String(err instanceof Error ? err.message : err) + '\n');
     return 2;
   }
   try {
-    const bytes = cloud
-      ? await captureCloud({
+    const bytes = api
+      ? await captureApi({
           ...parsed.data,
           format: flag(argv, 'format'),
-          cloudKey,
-          cloudUrl: cloudBase && !cloudBase.startsWith('--') ? cloudBase : undefined,
+          apiKey,
+          apiUrl: apiFlag(argv),
         })
       : await capture(parsed.data, { noSandbox: argv.includes('--no-sandbox') });
-    const out = flag(argv, 'out') ?? defaultOut(cloud ? flag(argv, 'format') : 'png');
+    const out = flag(argv, 'out') ?? defaultOut(api ? flag(argv, 'format') : 'png');
     if (out === '-') process.stdout.write(bytes);
     else writeFileSync(out, bytes);
     return 0;

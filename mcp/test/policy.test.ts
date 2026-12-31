@@ -12,7 +12,7 @@ import {
   CLI_POLICY,
   explainChromeLaunchError,
   mcpPolicy,
-  resolveCloudBase,
+  resolveApi,
   type CapturePolicy,
 } from '../src/policy';
 
@@ -102,36 +102,44 @@ test('a sandbox launch failure names the explicit opt-out', () => {
   );
 });
 
-test('sign-in links must stay on the cloud origin', () => {
-  const base = 'https://cloud.example';
-  expect(assertVerificationUrl('https://cloud.example/device?user_code=ABCD', base)).toBe(
-    'https://cloud.example/device?user_code=ABCD',
+test('sign-in links must stay on the sign-in origin', () => {
+  const base = 'https://api.example';
+  expect(assertVerificationUrl('https://api.example/device?user_code=ABCD', base)).toBe(
+    'https://api.example/device?user_code=ABCD',
   );
   expect(() => assertVerificationUrl('https://evil.example/device', base)).toThrow(/not on/);
   expect(() => assertVerificationUrl('file:///tmp/x', base)).toThrow(/not on|not a valid|not http/);
-  expect(() => assertVerificationUrl('https://cloud.example/\n', base)).toThrow(/control/);
+  expect(() => assertVerificationUrl('https://api.example/\n', base)).toThrow(/control/);
 });
 
 test('windows opens a validated url without cmd.exe', () => {
-  expect(browserOpenCommand('https://cloud.example/device', 'win32')).toEqual({
+  expect(browserOpenCommand('https://api.example/device', 'win32')).toEqual({
     command: 'explorer.exe',
-    args: ['https://cloud.example/device'],
+    args: ['https://api.example/device'],
   });
-  expect(browserOpenCommand('https://cloud.example/device', 'linux').command).toBe('xdg-open');
+  expect(browserOpenCommand('https://api.example/device', 'linux').command).toBe('xdg-open');
 });
 
-test('cloud base is https, with http only on loopback', () => {
+test('every openscreenshot.app host means the sign-in host and the API host', () => {
+  const hosts = { app: 'https://openscreenshot.app', api: 'https://api.openscreenshot.app' };
+  expect(resolveApi()).toEqual(hosts);
+  expect(resolveApi('https://cloud.openscreenshot.app/old')).toEqual(hosts);
+  expect(resolveApi('https://openscreenshot.app/api')).toEqual(hosts);
+});
+
+test('another API base is https, with http only on loopback', () => {
   const warnings: string[] = [];
-  expect(resolveCloudBase('https://cloud.openscreenshot.app/ignored', () => {})).toBe(
-    'https://cloud.openscreenshot.app',
-  );
-  expect(resolveCloudBase('http://127.0.0.1:8787/x', () => {})).toBe('http://127.0.0.1:8787');
-  expect(resolveCloudBase('https://cloud.test', (line) => warnings.push(line))).toBe(
-    'https://cloud.test',
+  const local = 'http://127.0.0.1:8787';
+  expect(resolveApi(`${local}/x`, () => {})).toEqual({ app: local, api: local });
+  expect(resolveApi('https://api.test', (line) => warnings.push(line)).api).toBe(
+    'https://api.test',
   );
   expect(warnings[0]).toMatch(/not an openscreenshot.app host/);
-  expect(() => resolveCloudBase('http://cloud.test', () => {})).toThrow(/https/);
-  expect(() => resolveCloudBase('file:///tmp', () => {})).toThrow(/https/);
+  expect(resolveApi('https://evilopenscreenshot.app', () => {}).api).toBe(
+    'https://evilopenscreenshot.app',
+  );
+  expect(() => resolveApi('http://api.test', () => {})).toThrow(/https/);
+  expect(() => resolveApi('file:///tmp', () => {})).toThrow(/https/);
 });
 
 test('stored keys are rewritten to mode 0600 and a symlink is replaced', () => {

@@ -3,7 +3,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { buildServer } from '../src/serve';
 
-// Cloud mode resolves the page name before calling Cloud. Pin a public address
+// API mode resolves the page name before the request. Pin a public address
 // so this file does not depend on the machine's DNS.
 vi.mock('node:dns/promises', () => ({
   lookup: async () => [{ address: '93.184.216.34', family: 4 }],
@@ -19,10 +19,14 @@ test('server exposes capture_screenshot', async () => {
   await client.close();
 });
 
-test('capture_screenshot with cloud renders on OpenScreenShot Cloud', async () => {
+// The second pair is what clients set up before 3.1.0 send.
+test.each([
+  ['api', 'OPENSCREENSHOT_API_URL'],
+  ['cloud', 'OPENSCREENSHOT_CLOUD_URL'],
+])('capture_screenshot with %s renders on OpenScreenShot API', async (input, variable) => {
   const requests: { url: string; body: Record<string, unknown> }[] = [];
   vi.stubEnv('OPENSCREENSHOT_API_KEY', 'osc_test_k');
-  vi.stubEnv('OPENSCREENSHOT_CLOUD_URL', 'https://cloud.test');
+  vi.stubEnv(variable, 'https://api.test');
   vi.stubGlobal('fetch', async (url: unknown, init: RequestInit) => {
     requests.push({ url: String(url), body: JSON.parse(String(init.body)) });
     return new Response(new Uint8Array([137, 80, 78, 71]), { status: 200 });
@@ -33,7 +37,7 @@ test('capture_screenshot with cloud renders on OpenScreenShot Cloud', async () =
   await Promise.all([server.connect(serverT), client.connect(clientT)]);
   const result = await client.callTool({
     name: 'capture_screenshot',
-    arguments: { url: 'https://example.com', cloud: true, redact: { patterns: ['email'] } },
+    arguments: { url: 'https://example.com', [input]: true, redact: { patterns: ['email'] } },
   });
   expect(result.isError).toBeFalsy();
   expect((result.content as { type: string; mimeType: string }[])[0]).toMatchObject({
@@ -41,7 +45,7 @@ test('capture_screenshot with cloud renders on OpenScreenShot Cloud', async () =
     mimeType: 'image/png',
   });
   expect(requests).toHaveLength(1);
-  expect(requests[0].url).toBe('https://cloud.test/v1/screenshot');
+  expect(requests[0].url).toBe('https://api.test/v1/screenshot');
   expect(requests[0].body).toMatchObject({
     url: 'https://example.com',
     format: 'png',

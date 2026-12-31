@@ -281,7 +281,7 @@ export function browserOpenCommand(
   return { command: 'xdg-open', args: [url] };
 }
 
-/** The device-flow link has to be https on the same origin as the cloud base. */
+/** The device-flow link has to be https on the same origin as the sign-in host. */
 function hasControlCharacter(value: string): boolean {
   for (let i = 0; i < value.length; i++) {
     const code = value.charCodeAt(i);
@@ -311,31 +311,35 @@ export function assertVerificationUrl(link: string, base: string): string {
   return target.href;
 }
 
+const APP_ORIGIN = 'https://openscreenshot.app';
+const API_ORIGIN = 'https://api.openscreenshot.app';
+
 /**
- * Cloud base URL. https is required. http is only accepted for loopback, so a
- * local cloud dev server still works. Returns the origin, with no path.
+ * Where to sign in and where to capture. OpenScreenShot has one host for each, and any of its
+ * hosts, the old cloud. one included, means both. Another base URL serves both itself, such as
+ * a local server. https is required, and http is only accepted for loopback.
  */
-export function resolveCloudBase(
-  raw: string,
+export function resolveApi(
+  raw: string = API_ORIGIN,
   warn: (line: string) => void = (line) => process.stderr.write(line + '\n'),
-): string {
+): { app: string; api: string } {
   let url: URL;
   try {
     url = new URL(raw);
   } catch {
-    throw new Error('cloud URL is not valid');
+    throw new Error('API URL is not valid');
   }
-  if (url.username || url.password) throw new Error('cloud URL must not include credentials');
+  if (url.username || url.password) throw new Error('API URL must not include credentials');
   const host = bareHost(url.hostname);
   const loopback = isLoopbackHost(host);
   if (url.protocol === 'http:') {
-    if (!loopback) throw new Error('cloud URL must use https (http is only allowed for localhost)');
+    if (!loopback) throw new Error('API URL must use https (http is only allowed for localhost)');
   } else if (url.protocol !== 'https:') {
-    throw new Error('cloud URL must use https');
+    throw new Error('API URL must use https');
   }
-  const official = host === 'openscreenshot.app' || host.endsWith('.openscreenshot.app');
-  if (!loopback && !official) {
-    warn(`warning: cloud host ${host} is not an openscreenshot.app host`);
+  if (host === 'openscreenshot.app' || host.endsWith('.openscreenshot.app')) {
+    return { app: APP_ORIGIN, api: API_ORIGIN };
   }
-  return url.origin;
+  if (!loopback) warn(`warning: API host ${host} is not an openscreenshot.app host`);
+  return { app: url.origin, api: url.origin };
 }
