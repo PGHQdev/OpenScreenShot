@@ -8,6 +8,16 @@
   "build": {
     "command": "pnpm run site:build",
   },
+  // OpenScreenShot API owns openscreenshot.app/api*. These longer patterns win over it, so the
+  // extension's reports, the feedback form and the stats stay with this Worker.
+  "routes": [
+    { "pattern": "openscreenshot.app/api/capture-errors*", "zone_name": "openscreenshot.app" },
+    { "pattern": "openscreenshot.app/api/feedback*", "zone_name": "openscreenshot.app" },
+    { "pattern": "openscreenshot.app/api/stats.json*", "zone_name": "openscreenshot.app" },
+  ],
+  // Routes turn both off by default. The branch previews need them.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./site-dist",
     "binding": "ASSETS",

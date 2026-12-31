@@ -2,13 +2,17 @@
 
 Rules for coding agents that work in this repository. `CONTRIBUTING.md` has the general workflow.
 
-## Open core and OpenScreenShot Cloud
+## Open core and OpenScreenShot API
 
-This repository is MIT: the extension, the site, and the MCP server. OpenScreenShot Cloud, the
-hosted capture product at `https://cloud.openscreenshot.app/`, is proprietary and lives in the
-private `PGHQdev/openscreenshot-cloud` repository. Code here reaches Cloud only through its public
-HTTP API. Do not copy Cloud source into this repository. `/capture/*` on this site redirects to
-the Cloud host.
+This repository is MIT: the extension, the site, and the MCP server. OpenScreenShot API, the
+hosted capture product at `https://openscreenshot.app/api`, is proprietary and lives in the
+private `PGHQdev/openscreenshot-cloud` repository. Its old name is OpenScreenShot Cloud. Code here
+reaches it only through its public HTTP API at `https://api.openscreenshot.app`. Do not copy its
+source into this repository. `/capture/*` on this site redirects to it.
+
+Its Worker owns the route `openscreenshot.app/api*`. This site keeps `/api/capture-errors`,
+`/api/feedback`, and `/api/stats.json` with the longer routes in `wrangler.jsonc`. A new `/api/`
+address on this site needs its own route there, or the other Worker answers it.
 
 ## Site deploy is automatic
 
@@ -30,8 +34,9 @@ Markdown copies, and IndexNow submissions. Each signal must match the live site.
 finds one false value can stop using that field for the whole site, so a signal we cannot keep
 true is worse than no signal.
 
-- `/sitemap-index.xml` is the one canonical sitemap. `robots.txt` names it, and `/sitemap.xml`
-  redirects to it (`site/public/_redirects`). Every `<loc>` must return 200 with no redirect.
+- `/sitemap-index.xml` is the one canonical sitemap of this site. `robots.txt` names it, and
+  `/sitemap.xml` redirects to it (`site/public/_redirects`). `robots.txt` also names
+  `/api/sitemap.xml`, which the API Worker serves for its own pages. Every `<loc>` must return 200 with no redirect.
   Noindex pages stay out of the sitemap (the `filter` in `site/astro.config.mjs`).
 - `scripts/site-lastmod.mjs` sets `lastmod` from a fingerprint of each page's significant
   content. Do not set `lastmod` from the build time, the commit time, or one site-wide date. If
