@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "What has shipped, what is being explored, and what stays out of scope."
   },
-  "callout": "<strong>The promise:</strong> the extension stays 100% local. No servers, no accounts, no new data collection — ever. The CLI and MCP server run locally by default and use OpenScreenShot API only when you ask. Roadmap items carry no dates. Feedback and pull requests shape what ships. Current release: <strong>v3.0.1</strong>.",
+  "callout": "<strong>The promise:</strong> the extension stays 100% local. No servers, no accounts, no new data collection — ever. The CLI and MCP server run locally by default and use OpenScreenShot API only when you ask. Roadmap items carry no dates. Feedback and pull requests shape what ships. Current release: <strong>v3.1.0</strong>.",
   "legend": {
     "srLabel": "Status legend:",
     "exploring": "Exploring",
@@ -139,8 +139,14 @@
     "currentTag": "current release",
     "releases": [
       {
-        "version": "v3.0.1",
+        "version": "v3.1.0",
         "current": true,
+        "items": [
+          "<strong>OpenScreenShot Cloud is now OpenScreenShot API</strong> — the CLI flag is <code>--api</code>, and the MCP input is <code>api: true</code>. The old names and stored keys still work. You need this version to sign in."
+        ]
+      },
+      {
+        "version": "v3.0.1",
         "items": [
           "<strong>Full-page CLI and MCP captures hold the whole page</strong> — the capture waits for late content, opens inner scroll areas, and scrolls the page once so lazy images load. Local captures without redaction can be up to 65,536 pixels tall.",
           "<strong>Scroll boxes are captured whole</strong> — the extension no longer cuts off a small scroll box when plain text follows a link, bold text, or a line break."

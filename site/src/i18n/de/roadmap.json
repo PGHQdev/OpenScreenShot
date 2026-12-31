@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "Was ausgeliefert ist, was geprüft wird und was außerhalb des Rahmens bleibt."
   },
-  "callout": "<strong>Das Versprechen:</strong> Die Erweiterung bleibt 100 % lokal. Keine Server, keine Konten, keine neue Datensammlung — niemals. CLI und MCP-Server laufen standardmäßig lokal und nutzen OpenScreenShot API nur auf ausdrücklichen Wunsch. Roadmap-Einträge tragen keine Termine. Feedback und Pull Requests bestimmen, was ausgeliefert wird. Aktuelle Version: <strong>v3.0.1</strong>.",
+  "callout": "<strong>Das Versprechen:</strong> Die Erweiterung bleibt 100 % lokal. Keine Server, keine Konten, keine neue Datensammlung — niemals. CLI und MCP-Server laufen standardmäßig lokal und nutzen OpenScreenShot API nur auf ausdrücklichen Wunsch. Roadmap-Einträge tragen keine Termine. Feedback und Pull Requests bestimmen, was ausgeliefert wird. Aktuelle Version: <strong>v3.1.0</strong>.",
   "legend": {
     "srLabel": "Status-Legende:",
     "exploring": "In Prüfung",
@@ -139,8 +139,14 @@
     "currentTag": "aktuelle Version",
     "releases": [
       {
-        "version": "v3.0.1",
+        "version": "v3.1.0",
         "current": true,
+        "items": [
+          "<strong>OpenScreenShot Cloud heißt jetzt OpenScreenShot API</strong> — in der CLI heißt die Option <code>--api</code>, im MCP-Tool <code>api: true</code>. Die alten Namen und gespeicherte Schlüssel funktionieren weiter. Zum Anmelden brauchst du diese Version."
+        ]
+      },
+      {
+        "version": "v3.0.1",
         "items": [
           "<strong>Ganzseitige CLI- und MCP-Aufnahmen enthalten die ganze Seite</strong> — die Aufnahme wartet auf spät geladene Inhalte, öffnet innere Scrollbereiche und scrollt einmal durch die Seite, damit verzögert geladene Bilder erscheinen. Lokale Aufnahmen ohne Schwärzung können bis zu 65.536 Pixel hoch sein.",
           "<strong>Scrollboxen werden vollständig aufgenommen</strong> — die Erweiterung schneidet eine kleine Scrollbox nicht mehr ab, wenn nach einem Link, fettem Text oder einem Zeilenumbruch einfacher Text folgt."

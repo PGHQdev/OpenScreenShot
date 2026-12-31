@@ -141,13 +141,13 @@ Clients that use an `mcpServers` object (Claude Desktop, Cursor, Windsurf, and o
 `npx -y openscreenshot` installs the current release. To stay on the release you have reviewed, pin it:
 
 ```json
-"args": ["-y", "openscreenshot@3.0.1"]
+"args": ["-y", "openscreenshot@3.1.0"]
 ```
 
 Claude Code:
 
 ```sh
-claude mcp add openscreenshot -- npx -y openscreenshot@3.0.1
+claude mcp add openscreenshot -- npx -y openscreenshot@3.1.0
 ```
 
 Restart or reload the client after you save the config. The client must find `npx` (or

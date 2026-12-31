@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "O que já foi lançado, o que está em estudo e o que fica fora do escopo."
   },
-  "callout": "<strong>A promessa:</strong> a extensão continua 100% local. Sem servidores, sem contas, sem nova coleta de dados — nunca. A CLI e o servidor MCP rodam localmente por padrão e só usam o OpenScreenShot API quando você pede. Os itens do roadmap não têm datas. Feedback e pull requests definem o que é lançado. Versão atual: <strong>v3.0.1</strong>.",
+  "callout": "<strong>A promessa:</strong> a extensão continua 100% local. Sem servidores, sem contas, sem nova coleta de dados — nunca. A CLI e o servidor MCP rodam localmente por padrão e só usam o OpenScreenShot API quando você pede. Os itens do roadmap não têm datas. Feedback e pull requests definem o que é lançado. Versão atual: <strong>v3.1.0</strong>.",
   "legend": {
     "srLabel": "Legenda de status:",
     "exploring": "Em estudo",
@@ -139,8 +139,14 @@
     "currentTag": "versão atual",
     "releases": [
       {
-        "version": "v3.0.1",
+        "version": "v3.1.0",
         "current": true,
+        "items": [
+          "<strong>O OpenScreenShot Cloud agora se chama OpenScreenShot API</strong> — na CLI a opção é <code>--api</code> e na ferramenta MCP é <code>api: true</code>. Os nomes antigos e as chaves salvas continuam funcionando. Para entrar, você precisa desta versão."
+        ]
+      },
+      {
+        "version": "v3.0.1",
         "items": [
           "<strong>As capturas de página inteira da CLI e do MCP incluem a página toda</strong> — a captura espera o conteúdo que demora, abre as áreas de rolagem internas e rola a página uma vez para carregar as imagens adiadas. Capturas locais sem ocultação de dados podem ter até 65.536 pixels de altura.",
           "<strong>Caixas de rolagem são capturadas inteiras</strong> — a extensão não corta mais uma caixa de rolagem pequena quando há texto simples depois de um link, de um texto em negrito ou de uma quebra de linha."

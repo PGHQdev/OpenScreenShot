@@ -8,7 +8,7 @@
     "heading": "路線圖",
     "lead": "已經推出什麼、正在探索什麼，以及什麼不在範圍內。"
   },
-  "callout": "<strong>我們的承諾：</strong>擴充功能保持 100% 本機。沒有伺服器、沒有帳號、沒有新的資料收集——永遠如此。CLI 和 MCP 伺服器預設在本機執行，只有在你要求時才使用 OpenScreenShot API。路線圖項目不標日期。回饋和 pull request 決定什麼會推出。目前版本：<strong>v3.0.1</strong>。",
+  "callout": "<strong>我們的承諾：</strong>擴充功能保持 100% 本機。沒有伺服器、沒有帳號、沒有新的資料收集——永遠如此。CLI 和 MCP 伺服器預設在本機執行，只有在你要求時才使用 OpenScreenShot API。路線圖項目不標日期。回饋和 pull request 決定什麼會推出。目前版本：<strong>v3.1.0</strong>。",
   "legend": {
     "srLabel": "狀態圖例：",
     "exploring": "探索中",
@@ -139,8 +139,14 @@
     "currentTag": "目前版本",
     "releases": [
       {
-        "version": "v3.0.1",
+        "version": "v3.1.0",
         "current": true,
+        "items": [
+          "<strong>OpenScreenShot Cloud 現已更名為 OpenScreenShot API</strong> — CLI 旗標為 <code>--api</code>，MCP 輸入為 <code>api: true</code>。舊名稱和已儲存的金鑰仍可使用。登入需要此版本。"
+        ]
+      },
+      {
+        "version": "v3.0.1",
         "items": [
           "<strong>CLI 和 MCP 的整頁截圖包含整個頁面</strong> — 截圖前會等待較晚出現的內容，展開內部捲動區域，並捲動頁面一次以載入延遲載入的圖片。不含遮蓋的本機截圖最高可達 65,536 像素。",
           "<strong>捲動框會完整擷取</strong> — 當連結、粗體文字或換行之後還有一般文字時，擴充功能不再截斷小型捲動框。"

@@ -115,6 +115,7 @@ remain browser-dependent.
 
 | Feature                                                    | Version |
 | ---------------------------------------------------------- | ------- |
+| `--api` and `api: true`, the new names of Cloud mode       | v3.1.0  |
 | Full-page CLI and MCP captures load the whole page first   | v3.0.1  |
 | Scroll boxes that end in plain text captured whole         | v3.0.1  |
 | Specific messages for captures that fail                   | v3.0.0  |

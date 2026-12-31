@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "Cosa è stato rilasciato, cosa è in valutazione e cosa resta fuori dagli obiettivi."
   },
-  "callout": "<strong>La promessa:</strong> l’estensione resta 100% locale. Nessun server, nessun account, nessuna nuova raccolta di dati, mai. La CLI e il server MCP funzionano in locale per impostazione predefinita e usano OpenScreenShot API solo su richiesta. Le voci della roadmap non hanno date. Feedback e pull request decidono cosa viene rilasciato. Versione corrente: <strong>v3.0.1</strong>.",
+  "callout": "<strong>La promessa:</strong> l’estensione resta 100% locale. Nessun server, nessun account, nessuna nuova raccolta di dati, mai. La CLI e il server MCP funzionano in locale per impostazione predefinita e usano OpenScreenShot API solo su richiesta. Le voci della roadmap non hanno date. Feedback e pull request decidono cosa viene rilasciato. Versione corrente: <strong>v3.1.0</strong>.",
   "legend": {
     "srLabel": "Legenda degli stati:",
     "exploring": "In valutazione",
@@ -139,8 +139,14 @@
     "currentTag": "versione corrente",
     "releases": [
       {
-        "version": "v3.0.1",
+        "version": "v3.1.0",
         "current": true,
+        "items": [
+          "<strong>OpenScreenShot Cloud ora si chiama OpenScreenShot API</strong> — nella CLI l’opzione è <code>--api</code>, nello strumento MCP è <code>api: true</code>. I vecchi nomi e le chiavi salvate funzionano ancora. Per accedere serve questa versione."
+        ]
+      },
+      {
+        "version": "v3.0.1",
         "items": [
           "<strong>Le catture a pagina intera di CLI e MCP contengono tutta la pagina</strong> — la cattura attende i contenuti che arrivano in ritardo, apre le aree di scorrimento interne e scorre la pagina una volta per caricare le immagini differite. Le catture locali senza oscuramento possono essere alte fino a 65.536 pixel.",
           "<strong>I riquadri scorrevoli vengono catturati per intero</strong> — l’estensione non taglia più un piccolo riquadro scorrevole quando c’è testo semplice dopo un link, un testo in grassetto o un’interruzione di riga."

@@ -8,7 +8,7 @@
     "heading": "Hoja de ruta",
     "lead": "Qué se ha publicado, qué está en estudio y qué queda fuera del alcance."
   },
-  "callout": "<strong>La promesa:</strong> la extensión sigue 100 % local. Sin servidores, sin cuentas, sin nueva recopilación de datos, nunca. La CLI y el servidor MCP funcionan en local por defecto y usan OpenScreenShot API solo cuando se pide. Los elementos de la hoja de ruta no llevan fechas. Los comentarios y los pull requests deciden qué se publica. Versión actual: <strong>v3.0.1</strong>.",
+  "callout": "<strong>La promesa:</strong> la extensión sigue 100 % local. Sin servidores, sin cuentas, sin nueva recopilación de datos, nunca. La CLI y el servidor MCP funcionan en local por defecto y usan OpenScreenShot API solo cuando se pide. Los elementos de la hoja de ruta no llevan fechas. Los comentarios y los pull requests deciden qué se publica. Versión actual: <strong>v3.1.0</strong>.",
   "legend": {
     "srLabel": "Leyenda de estados:",
     "exploring": "En estudio",
@@ -139,8 +139,14 @@
     "currentTag": "versión actual",
     "releases": [
       {
-        "version": "v3.0.1",
+        "version": "v3.1.0",
         "current": true,
+        "items": [
+          "<strong>OpenScreenShot Cloud ahora se llama OpenScreenShot API</strong> — en la CLI la opción es <code>--api</code> y en la herramienta MCP es <code>api: true</code>. Los nombres antiguos y las claves guardadas siguen funcionando. Para iniciar sesión necesitas esta versión."
+        ]
+      },
+      {
+        "version": "v3.0.1",
         "items": [
           "<strong>Las capturas de página completa de la CLI y MCP incluyen toda la página</strong> — la captura espera el contenido que tarda en cargar, abre las áreas de desplazamiento internas y recorre la página una vez para que carguen las imágenes diferidas. Las capturas locales sin ocultación de datos pueden medir hasta 65.536 píxeles de alto.",
           "<strong>Los cuadros con desplazamiento se capturan enteros</strong> — la extensión ya no corta un cuadro pequeño con desplazamiento cuando hay texto sin formato después de un enlace, texto en negrita o un salto de línea."
