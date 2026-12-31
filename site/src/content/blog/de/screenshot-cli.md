@@ -76,7 +76,7 @@ Mit `--api` akzeptiert `--format` die Werte `png`, `jpeg`, `webp`, `pdf`, `html`
 
 Die Flags zum Schwärzen funktionieren auch mit `--api`. Der API-Server zeichnet die schwarzen Kästen, bevor er das Bild zurückgibt. Das Schwärzen braucht PNG als Ausgabe, und ein Selektor ohne Treffer lässt die Aufnahme ohne Bild fehlschlagen.
 
-Im API-Modus gehen die URL und die Optionen an OpenScreenShot API, und die Seite wird auf dessen Servern gerendert; siehe die [Datenschutzerklärung von API](https://openscreenshot.app/api/privacy). Der lokale Modus sendet nichts an OpenScreenShot. Der kostenlose Plan bietet 100 Aufnahmen pro Monat ohne Kreditkarte, und fehlgeschlagene Aufnahmen sind kostenlos. Die [Preisseite](https://openscreenshot.app/api/pricing) listet die weiteren Pläne, und die [API-Dokumentation](https://openscreenshot.app/api/docs) beschreibt jede Option.
+Im API-Modus gehen die URL und die Optionen an OpenScreenShot API, und die Seite wird auf dessen Servern gerendert; siehe die [Datenschutzerklärung der API](https://openscreenshot.app/api/privacy). Der lokale Modus sendet nichts an OpenScreenShot. Der kostenlose Plan bietet 100 Aufnahmen pro Monat ohne Kreditkarte, und fehlgeschlagene Aufnahmen sind kostenlos. Die [Preisseite](https://openscreenshot.app/api/pricing) listet die weiteren Pläne, und die [API-Dokumentation](https://openscreenshot.app/api/docs) beschreibt jede Option.
 
 ## Häufige Fehler beheben
 

@@ -76,7 +76,7 @@ Avec `--api`, `--format` accepte `png`, `jpeg`, `webp`, `pdf`, `html` et `markdo
 
 Les options de masquage fonctionnent aussi avec `--api`. Le serveur d’OpenScreenShot dessine les rectangles noirs avant de renvoyer l’image. Le masquage exige une sortie PNG, et un sélecteur qui ne correspond à rien fait échouer la capture, sans image.
 
-En mode API, l’URL et les options sont envoyées à OpenScreenShot API, et la page est rendue sur ses serveurs ; consultez la [politique de confidentialité de API](https://openscreenshot.app/api/privacy). Le mode local n’envoie rien à OpenScreenShot. L’offre gratuite donne 100 captures par mois sans carte bancaire, et les captures échouées sont gratuites. La [page des tarifs](https://openscreenshot.app/api/pricing) présente les autres offres, et la [documentation de l’API](https://openscreenshot.app/api/docs) décrit chaque option.
+En mode API, l’URL et les options sont envoyées à OpenScreenShot API, et la page est rendue sur ses serveurs ; consultez la [politique de confidentialité de l’API](https://openscreenshot.app/api/privacy). Le mode local n’envoie rien à OpenScreenShot. L’offre gratuite donne 100 captures par mois sans carte bancaire, et les captures échouées sont gratuites. La [page des tarifs](https://openscreenshot.app/api/pricing) présente les autres offres, et la [documentation de l’API](https://openscreenshot.app/api/docs) décrit chaque option.
 
 ## Résoudre les échecs courants
 

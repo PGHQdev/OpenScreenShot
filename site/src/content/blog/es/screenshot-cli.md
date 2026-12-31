@@ -76,7 +76,7 @@ Con `--api`, `--format` acepta `png`, `jpeg`, `webp`, `pdf`, `html` y `markdown`
 
 Las opciones para ocultar datos también funcionan con `--api`. El servidor de OpenScreenShot dibuja los recuadros negros antes de devolver la imagen. La ocultación necesita salida PNG, y un selector que no coincide con nada hace fallar la captura sin imagen.
 
-En modo API, la URL y las opciones van a OpenScreenShot API, y la página se renderiza en sus servidores; consulta la [política de privacidad de API](https://openscreenshot.app/api/privacy). El modo local no envía nada a OpenScreenShot. El plan gratuito incluye 100 capturas al mes sin tarjeta, y las capturas fallidas son gratis. La [página de precios](https://openscreenshot.app/api/pricing) muestra los demás planes, y la [documentación de la API](https://openscreenshot.app/api/docs) cubre todas las opciones.
+En modo API, la URL y las opciones van a OpenScreenShot API, y la página se renderiza en sus servidores; consulta la [política de privacidad de la API](https://openscreenshot.app/api/privacy). El modo local no envía nada a OpenScreenShot. El plan gratuito incluye 100 capturas al mes sin tarjeta, y las capturas fallidas son gratis. La [página de precios](https://openscreenshot.app/api/pricing) muestra los demás planes, y la [documentación de la API](https://openscreenshot.app/api/docs) cubre todas las opciones.
 
 ## Resuelve los fallos más comunes
 
