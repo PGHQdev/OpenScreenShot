@@ -2,8 +2,8 @@
 import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import InstallButtons from '../../components/InstallButtons.astro';
-import { CHROME_STORE_URL } from '../../lib/install';
+import HomeActions from '../../components/HomeActions.astro';
+import { CHROME_STORE_URL, NPM_URL } from '../../lib/install';
 import PermissionTable from '../../components/PermissionTable.astro';
 import { getHomeFaq } from '../../data/faq';
 import { getAllPermissionsBrief } from '../../data/permissions';
@@ -22,7 +22,6 @@ const c = t(locale, 'common');
 const homeFaq = getHomeFaq(locale);
 
 const REPO_URL = 'https://github.com/pghqdev/OpenScreenShot';
-const NPM_URL = 'https://www.npmjs.com/package/openscreenshot';
 
 const navLinks = [
   { href: localizePath(locale, '/docs/'), label: c.nav.docs },
@@ -107,19 +106,7 @@ const faqLd = {
       <h1>{d.hero.title}</h1>
       <div class="hero-row">
         <p class="sub">{d.hero.sub}</p>
-        <div class="cta-row">
-          <InstallButtons locale={locale} stores="both" />
-          <a class="btn btn-quiet" href={NPM_URL} target="_blank" rel="noopener">
-            <svg class="npm-mark" viewBox="0 0 18 7" role="img" aria-label="npm">
-              <path fill="#CB3837" d="M0 0h18v6H9v1H5V6H0z"></path>
-              <path
-                fill="#fff"
-                d="M1 5h2V2h1v3h1V1H1zM6 1v5h2V5h2V1zm2 1h1v2H8zM11 1v4h2V2h1v3h1V2h1v3h1V1z"
-              ></path>
-            </svg>
-            CLI &amp; MCP
-          </a>
-        </div>
+        <HomeActions locale={locale} />
       </div>
       <Picture
         src={hero}
@@ -145,7 +132,6 @@ const faqLd = {
           {firefoxUsersPre}<b data-stat="firefoxUsers"></b>{firefoxUsersPost}
         </li>
         <li data-stat-item="stars" hidden>{starsPre}<b data-stat="stars"></b>{starsPost}</li>
-        <li>{d.proof.mit}</li>
       </ul>
     </section>
 
@@ -248,19 +234,7 @@ const faqLd = {
 
     <section id="download" class="container-wide block last">
       <h2>{d.cta.heading}</h2>
-      <div class="cta-row">
-        <InstallButtons locale={locale} stores="both" />
-        <a class="btn btn-quiet" href={NPM_URL} target="_blank" rel="noopener">
-            <svg class="npm-mark" viewBox="0 0 18 7" role="img" aria-label="npm">
-              <path fill="#CB3837" d="M0 0h18v6H9v1H5V6H0z"></path>
-              <path
-                fill="#fff"
-                d="M1 5h2V2h1v3h1V1H1zM6 1v5h2V5h2V1zm2 1h1v2H8zM11 1v4h2V2h1v3h1V2h1v3h1V1z"
-              ></path>
-            </svg>
-            CLI &amp; MCP
-          </a>
-      </div>
+      <HomeActions locale={locale} />
     </section>
   </div>
 
@@ -342,27 +316,6 @@ const faqLd = {
     color: var(--ink-2);
     font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
     line-height: 1.5;
-  }
-
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-3);
-  }
-
-  .cta-row > .btn {
-    flex: 1 1 auto;
-    min-height: 52px;
-    font-size: var(--fs-base);
-  }
-
-  .cta-row :global(.btn-quiet) {
-    border-color: var(--border);
-  }
-
-  .npm-mark {
-    width: 44px;
-    flex: none;
   }
 
   .home :global(.shot) {
@@ -526,8 +479,8 @@ const faqLd = {
     margin: 0 0 var(--s-5);
     padding: 18px 20px;
     border-radius: var(--r-md);
-    background: var(--slab);
-    color: var(--slab-ink);
+    background: var(--paper-dim);
+    color: var(--ink);
     font-size: 0.875rem;
     white-space: pre-wrap;
     overflow-wrap: anywhere;

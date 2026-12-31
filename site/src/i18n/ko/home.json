@@ -14,8 +14,7 @@
     "users": "Chrome 웹 스토어 사용자 {n}명",
     "firefoxUsers": "Firefox Add-ons 사용자 {n}명",
     "stars": "GitHub 스타 {n}개",
-    "npm": "npm 다운로드 {n}회",
-    "mit": "MIT 라이선스"
+    "npm": "npm 다운로드 {n}회"
   },
   "modes": {
     "heading": "페이지 전체 또는 일부를 캡처하세요.",
@@ -75,7 +74,7 @@
   },
   "cli": {
     "heading": "스크립트와 AI 에이전트용.",
-    "body": "별도의 npm 패키지로 명령줄, CI 또는 MCP 클라이언트에서 페이지를 캡처합니다. 로컬에 설치된 Chrome을 사용합니다.",
+    "body": "npm 패키지로 명령줄, CI 또는 MCP 클라이언트에서 페이지를 캡처합니다. 로컬에 설치된 Chrome을 사용합니다.",
     "labelShot": "전체 페이지 캡처",
     "labelConfig": "MCP 클라이언트에 추가"
   },

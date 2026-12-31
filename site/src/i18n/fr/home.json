@@ -14,8 +14,7 @@
     "users": "{n} utilisateurs sur le Chrome Web Store",
     "firefoxUsers": "{n} utilisateurs sur Firefox Add-ons",
     "stars": "{n} étoiles sur GitHub",
-    "npm": "{n} téléchargements sur npm",
-    "mit": "Licence MIT"
+    "npm": "{n} téléchargements sur npm"
   },
   "modes": {
     "heading": "Capturez la page, ou une partie.",
@@ -79,7 +78,7 @@
   },
   "cli": {
     "heading": "Pour les scripts et les agents IA.",
-    "body": "Un paquet npm séparé capture des pages depuis la ligne de commande, la CI ou un client MCP. Il utilise votre installation locale de Chrome.",
+    "body": "Le paquet npm capture des pages depuis la ligne de commande, la CI ou un client MCP. Il utilise votre installation locale de Chrome.",
     "labelShot": "Capturer une page entière",
     "labelConfig": "L’ajouter à un client MCP"
   },

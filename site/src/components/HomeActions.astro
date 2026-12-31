@@ -1,0 +1,85 @@
+---
+import InstallButtons from './InstallButtons.astro';
+import { t, type Locale } from '../i18n';
+import { NPM_URL } from '../lib/install';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = t(locale, 'common');
+---
+
+<div class="cta-row">
+  <InstallButtons locale={locale} stores="both" />
+  <a class="btn btn-quiet" href={NPM_URL} target="_blank" rel="noopener">
+    <svg class="npm-mark" viewBox="0 0 18 7" role="img" aria-label="npm">
+      <path fill="#CB3837" d="M0 0h18v6H9v1H5V6H0z"></path>
+      <path
+        fill="#fff"
+        d="M1 5h2V2h1v3h1V1H1zM6 1v5h2V5h2V1zm2 1h1v2H8zM11 1v4h2V2h1v3h1V2h1v3h1V1z"></path>
+    </svg>
+    CLI &amp; MCP
+  </a>
+  <a class="btn btn-quiet api" href="/api">
+    <svg class="api-mark" viewBox="0 0 22 18" aria-hidden="true" focusable="false">
+      <path d="m6 3-5 6 5 6M16 3l5 6-5 6M13 1 9 17"></path>
+    </svg>
+    API
+    <span class="flag">{c.nav.new}</span>
+  </a>
+</div>
+
+<style>
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  .cta-row > .btn {
+    flex: 1 1 auto;
+    min-height: 52px;
+    font-size: var(--fs-base);
+  }
+
+  .cta-row :global(.btn-quiet) {
+    border-color: var(--border);
+  }
+
+  .npm-mark {
+    width: 44px;
+    flex: none;
+  }
+
+  .api {
+    position: relative;
+  }
+
+  .api-mark {
+    width: 20px;
+    flex: none;
+    fill: none;
+    stroke: var(--accent-ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Sits on the button's corner, so it adds no width to the row. */
+  .flag {
+    position: absolute;
+    top: -11px;
+    right: -6px;
+    padding: 3px 9px;
+    border: 2px solid var(--paper);
+    border-radius: var(--r-full);
+    background: var(--accent-ink);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.3;
+    transform: rotate(6deg);
+  }
+</style>

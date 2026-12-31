@@ -179,6 +179,14 @@ const alternates = availableLocales.map((l) => ({
           OpenScreenShot
         </a>
         {!minimal && <ul class="nav-links">
+          {!Astro.slots.has('header-action') && (
+            <li class="nav-extension">
+              <a href={localizePath(locale, '/')} aria-current={isHome ? 'page' : undefined}>
+                {c.nav.extension}
+              </a>
+            </li>
+          )}
+          <li><a href={API_URL}>{c.nav.api}</a></li>
           {
             navLinks.map((link) => (
               <li>
@@ -192,7 +200,6 @@ const alternates = availableLocales.map((l) => ({
               </li>
             ))
           }
-          <li><a href={API_URL}>{c.nav.api}</a></li>
           {navInstall && <li class:list={{ 'nav-install': !Astro.slots.has('header-action') }}>
             <slot name="header-action">
               <InstallButtons locale={locale} size="compact" />
@@ -339,7 +346,9 @@ const alternates = availableLocales.map((l) => ({
     box-shadow: inset 0 -1px 0 var(--rule);
   }
 
-  /* At rest the row hugs the content column; scrolled, its inline padding
+  /* OpenScreenShot API repeats this header and footer in its own repository. Change both together.
+   *
+   * At rest the row hugs the content column; scrolled, its inline padding
    * eases down to the page gutter, so the brand and the CTA glide out to
    * the viewport edges. Overrides .container-wide's max-width for that.
    * The at-rest gutter is a plain calc(), not max(): a max() expression
@@ -398,7 +407,7 @@ const alternates = availableLocales.map((l) => ({
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-md);
   }
 
   .nav-links a {
@@ -407,8 +416,13 @@ const alternates = availableLocales.map((l) => ({
     text-decoration: none;
   }
 
-  .nav-links a:hover {
+  .nav-links a:hover,
+  .nav-links a[aria-current] {
     color: var(--ink);
+  }
+
+  .nav-links a[aria-current] {
+    font-weight: 700;
   }
 
   .quiet-foot {
@@ -556,6 +570,11 @@ const alternates = availableLocales.map((l) => ({
   @media (max-width: 620px) {
     .nav-links {
       gap: var(--s-4);
+    }
+
+    /* The brand is the same link. */
+    .nav-extension {
+      display: none;
     }
 
     :global(html:not([data-install-browser='mobile'])) .nav-install {

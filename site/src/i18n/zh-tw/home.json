@@ -14,8 +14,7 @@
     "users": "Chrome 線上應用程式商店 {n} 位使用者",
     "firefoxUsers": "Firefox Add-ons {n} 位使用者",
     "stars": "GitHub 上 {n} 顆星",
-    "npm": "npm {n} 次下載",
-    "mit": "MIT 授權"
+    "npm": "npm {n} 次下載"
   },
   "modes": {
     "heading": "擷取整頁，或只擷取一部分。",
@@ -67,7 +66,7 @@
   },
   "cli": {
     "heading": "適用於腳本和 AI 代理。",
-    "body": "獨立的 npm 套件，可從命令列、CI 或 MCP 用戶端擷取頁面。它使用你本機安裝的 Chrome。",
+    "body": "npm 套件可從命令列、CI 或 MCP 用戶端擷取頁面。它使用你本機安裝的 Chrome。",
     "labelShot": "擷取整個頁面",
     "labelConfig": "加入 MCP 用戶端"
   },

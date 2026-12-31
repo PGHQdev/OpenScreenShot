@@ -14,8 +14,7 @@
     "users": "{n} Nutzer im Chrome Web Store",
     "firefoxUsers": "{n} Nutzer bei Firefox Add-ons",
     "stars": "{n} Sterne auf GitHub",
-    "npm": "{n} Downloads auf npm",
-    "mit": "MIT-lizenziert"
+    "npm": "{n} Downloads auf npm"
   },
   "modes": {
     "heading": "Die ganze Seite oder nur ein Teil.",
@@ -79,7 +78,7 @@
   },
   "cli": {
     "heading": "Für Skripte und KI-Agenten.",
-    "body": "Ein separates npm-Paket nimmt Seiten über die Kommandozeile, in CI oder über einen MCP-Client auf. Es nutzt deine lokale Chrome-Installation.",
+    "body": "Das npm-Paket nimmt Seiten über die Kommandozeile, in CI oder über einen MCP-Client auf. Es nutzt deine lokale Chrome-Installation.",
     "labelShot": "Eine ganze Seite aufnehmen",
     "labelConfig": "Zu einem MCP-Client hinzufügen"
   },

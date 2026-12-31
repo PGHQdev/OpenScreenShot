@@ -14,8 +14,7 @@
     "users": "Chrome ウェブストアで {n} ユーザー",
     "firefoxUsers": "Firefox Add-ons で {n} ユーザー",
     "stars": "GitHub で {n} スター",
-    "npm": "npm で {n} ダウンロード",
-    "mit": "MIT ライセンス"
+    "npm": "npm で {n} ダウンロード"
   },
   "modes": {
     "heading": "ページ全体も、一部だけでも。",
@@ -79,7 +78,7 @@
   },
   "cli": {
     "heading": "スクリプトと AI エージェント向け。",
-    "body": "別の npm パッケージで、コマンドライン、CI、MCP クライアントからページをキャプチャできます。ローカルにインストールされた Chrome を使用します。",
+    "body": "npm パッケージで、コマンドライン、CI、MCP クライアントからページをキャプチャできます。ローカルにインストールされた Chrome を使用します。",
     "labelShot": "ページ全体をキャプチャ",
     "labelConfig": "MCP クライアントに追加"
   },

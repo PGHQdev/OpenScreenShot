@@ -14,8 +14,7 @@
     "users": "Chrome 应用商店 {n} 位用户",
     "firefoxUsers": "Firefox Add-ons {n} 位用户",
     "stars": "GitHub {n} 颗星标",
-    "npm": "npm {n} 次下载",
-    "mit": "MIT 许可"
+    "npm": "npm {n} 次下载"
   },
   "modes": {
     "heading": "截取整页，或只截一部分。",
@@ -67,7 +66,7 @@
   },
   "cli": {
     "heading": "面向脚本和 AI 智能体。",
-    "body": "独立的 npm 包，可从命令行、CI 或 MCP 客户端截取页面。它使用你本地安装的 Chrome。",
+    "body": "npm 包可从命令行、CI 或 MCP 客户端截取页面。它使用你本地安装的 Chrome。",
     "labelShot": "截取整个页面",
     "labelConfig": "添加到 MCP 客户端"
   },
