@@ -125,6 +125,18 @@ const alternates = availableLocales.map((l) => ({
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
+    {
+      ['latin', ...(locale === 'ru' ? ['cyrillic'] : [])].map((subset) => (
+        <link
+          rel="preload"
+          href={`/fonts/onest-${subset}.woff2`}
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      ))
+    }
+
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
