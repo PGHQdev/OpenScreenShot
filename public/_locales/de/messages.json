@@ -2838,5 +2838,21 @@
   "settingsHistoryCleared": {
     "message": "Aufnahmeverlauf gelöscht.",
     "description": "Einstellungen: Bestätigung nach dem Löschen."
+  },
+  "recFailStartNotInvoked": {
+    "message": "Chrome kann diesen Tab noch nicht aufnehmen — ein Neuladen setzt die Berechtigung nicht zurück. Öffnen Sie die Seite in einem neuen Tab und klicken Sie dann auf OpenScreenShot → Aufnehmen.",
+    "description": "Fehler, wenn Chrome die tab-spezifische Aufnahmeerlaubnis für diesen Tab noch nicht erteilt hat."
+  },
+  "ctlFreshTabTitle": {
+    "message": "Diese Seite zum Aufnehmen in einem neuen Tab öffnen",
+    "description": "Überschrift, wenn Chrome die Tab-Aufnahme nicht an den vorhandenen Tab binden kann."
+  },
+  "ctlFreshTabBody": {
+    "message": "Chrome kann die Tab-Aufnahme nicht mit einem Tab verknüpfen, der bereits vor der Berechtigung geöffnet war — ein Neuladen setzt dies nicht zurück. Öffnen Sie die Seite in einem neuen Tab und klicken Sie dann auf OpenScreenShot → Aufnehmen.",
+    "description": "Erklärung, warum ein neuer Tab nötig ist."
+  },
+  "ctlReopenTab": {
+    "message": "Seite in neuem Tab öffnen",
+    "description": "Schaltfläche, die die Zielseite in einem neuen Tab öffnet."
   }
 }

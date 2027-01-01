@@ -6,6 +6,7 @@ import {
   REC_FAILURE_KEY,
   isRecFailure,
   isRecFailureCode,
+  isTabCaptureGrantError,
   recFailureMessageKey,
   sameRun,
   supersedes,
@@ -192,10 +193,11 @@ describe('the enumerated modes', () => {
    * download that reaches the disk broken looks different from one that
    * could never be confirmed either way.
    */
-  it('covers twenty', () => {
+  it('covers twenty-one', () => {
     const codes: RecFailureCode[] = [
       'start-unreachable',
       'start-blocked',
+      'start-not-invoked',
       'start-busy',
       'start-failed',
       'cleanup-failed',
@@ -216,5 +218,28 @@ describe('the enumerated modes', () => {
       'save-unverified',
     ];
     expect([...REC_FAILURE_CODES].sort()).toEqual([...codes].sort());
+  });
+});
+
+describe('isTabCaptureGrantError', () => {
+  it('matches Chrome activeTab / tabCapture invocation errors', () => {
+    expect(
+      isTabCaptureGrantError(
+        new Error(
+          'Extension has not been invoked for the current page (see activeTab permission). Chrome pages cannot be captured.',
+        ),
+      ),
+    ).toBe(true);
+    expect(isTabCaptureGrantError('Extension has not been invoked for the current page')).toBe(
+      true,
+    );
+  });
+
+  it('ignores unrelated failures', () => {
+    expect(isTabCaptureGrantError(new Error('offscreen refused'))).toBe(false);
+    expect(isTabCaptureGrantError(new Error('Cannot capture a tab with an active stream.'))).toBe(
+      false,
+    );
+    expect(isTabCaptureGrantError(null)).toBe(false);
   });
 });

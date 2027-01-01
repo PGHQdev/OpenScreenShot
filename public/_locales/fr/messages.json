@@ -2838,5 +2838,21 @@
   "settingsHistoryCleared": {
     "message": "Historique des captures effacé.",
     "description": "Réglages : confirmation après l’effacement."
+  },
+  "recFailStartNotInvoked": {
+    "message": "Chrome ne peut pas encore enregistrer cet onglet — l’actualiser ne réinitialise pas l’autorisation. Ouvrez la page dans un nouvel onglet, puis cliquez sur OpenScreenShot → Enregistrer.",
+    "description": "Erreur lorsque Chrome n’a pas accordé la capture pour cet onglet."
+  },
+  "ctlFreshTabTitle": {
+    "message": "Ouvrir cette page dans un nouvel onglet pour l’enregistrer",
+    "description": "Titre lorsque Chrome ne peut pas associer l’enregistrement à l’onglet existant."
+  },
+  "ctlFreshTabBody": {
+    "message": "Chrome ne peut pas associer l’enregistrement d’onglet à un onglet déjà ouvert avant l’autorisation, et l’actualiser ne réinitialise pas cet état. Ouvrez la page dans un nouvel onglet, puis cliquez sur OpenScreenShot → Enregistrer.",
+    "description": "Explication indiquant pourquoi un nouvel onglet est nécessaire."
+  },
+  "ctlReopenTab": {
+    "message": "Ouvrir la page dans un nouvel onglet",
+    "description": "Bouton qui ouvre la page cible dans un nouvel onglet."
   }
 }

@@ -369,6 +369,10 @@
     "message": "Recording didn’t start — this page can’t be recorded. Switch to a normal tab and try again.",
     "description": "Popup: error toast when the start found no recordable tab (gone, or a protected URL)."
   },
+  "recFailStartNotInvoked": {
+    "message": "Chrome can’t record this tab yet — reloading it won’t reset the permission. Open the page in a new tab, then click OpenScreenShot → Record.",
+    "description": "Popup / control tab: error when Chrome has not granted per-tab capture on the target tab (e.g. tabCapture was granted after the extension was already invoked on that tab)."
+  },
   "recFailStartBusy": {
     "message": "A recording is already running — stop it before starting another.",
     "description": "Popup: error toast when a start arrives while a recording is live."
@@ -2809,6 +2813,18 @@
   "ctlNoTarget": {
     "message": "Open this page with the OpenScreenShot toolbar icon, on the tab you want to record.",
     "description": "Recording control tab: shown when the page was opened without a tab to record."
+  },
+  "ctlFreshTabTitle": {
+    "message": "Open this page in a new tab to record it",
+    "description": "Recording control tab: heading when Chrome cannot attach tab recording to the existing tab."
+  },
+  "ctlFreshTabBody": {
+    "message": "Chrome can’t attach tab recording to a tab that was already opened before permission was granted, and reloading it won’t reset it. Open the page in a new tab, then click OpenScreenShot → Record.",
+    "description": "Recording control tab: explanation when Chrome lacks per-tab capture permission on an already-open tab."
+  },
+  "ctlReopenTab": {
+    "message": "Open page in a new tab",
+    "description": "Recording control tab: button that opens the target page in a fresh tab so Chrome grants tab capture."
   },
   "captureReportIncludePage": {
     "message": "Include page address and title",

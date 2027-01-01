@@ -2838,5 +2838,21 @@
   "settingsHistoryCleared": {
     "message": "擷圖紀錄已清除。",
     "description": "設定：清除後的確認。"
+  },
+  "recFailStartNotInvoked": {
+    "message": "Chrome 尚無法錄製此分頁 — 重新載入不會重設權限。請在新分頁中開啟此頁面，再點擊 OpenScreenShot → 錄製。",
+    "description": "當 Chrome 尚未授予此分頁的錄製權限時的錯誤訊息。"
+  },
+  "ctlFreshTabTitle": {
+    "message": "請在新分頁中開啟此頁面以進行錄製",
+    "description": "Chrome 無法將分頁錄製套用到現有分頁時的標題。"
+  },
+  "ctlFreshTabBody": {
+    "message": "Chrome 無法將分頁錄製套用到授權前已開啟的分頁，重新載入也不會重設此狀態。請在新分頁中開啟此頁面，再點擊 OpenScreenShot → 錄製。",
+    "description": "說明為何需要新分頁。"
+  },
+  "ctlReopenTab": {
+    "message": "在新分頁中開啟頁面",
+    "description": "在新分頁中開啟目標頁面的按鈕。"
   }
 }

@@ -34,6 +34,13 @@ export type RecFailureCode =
   | 'start-unreachable'
   /** The start found no tab it may record (gone, or a protected URL). */
   | 'start-blocked'
+  /**
+   * Chrome has not granted per-tab capture (`kTabCaptureForTab`) on this tab.
+   * Happens when `tabCapture` was granted after the extension was already
+   * invoked on the tab (same-origin reload does not clear Chromium's grant
+   * state) or when a cross-origin navigation dropped the grant.
+   */
+  | 'start-not-invoked'
   /** A recording is already running, so the start was dropped. */
   | 'start-busy'
   /** The start threw on its way to the engine (dead tab, offscreen refused). */
@@ -124,6 +131,7 @@ export interface RecFailure {
 const MESSAGE_KEYS: Record<RecFailureCode, string> = {
   'start-unreachable': 'recFailStartUnreachable',
   'start-blocked': 'recFailStartBlocked',
+  'start-not-invoked': 'recFailStartNotInvoked',
   'start-busy': 'recFailStartBusy',
   'start-failed': 'recFailStartFailed',
   'cleanup-failed': 'recFailCleanup',
@@ -195,4 +203,15 @@ export function isRecFailure(value: unknown): value is RecFailure {
   const rec = value as Partial<RecFailure>;
   if (!isRecFailureCode(rec.code) || typeof rec.at !== 'number') return false;
   return rec.sessionId === undefined || typeof rec.sessionId === 'string';
+}
+
+/**
+ * True when `chrome.tabCapture.getMediaStreamId` rejected because Chromium has
+ * not granted per-tab capture (`kTabCaptureForTab`) for the target tab — e.g.
+ * "Extension has not been invoked for the current page (see activeTab
+ * permission). Chrome pages cannot be captured."
+ */
+export function isTabCaptureGrantError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err ?? '');
+  return /not been invoked|activeTab/i.test(msg);
 }

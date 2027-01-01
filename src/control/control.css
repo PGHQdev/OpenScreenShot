@@ -123,6 +123,21 @@ p {
   color: var(--danger-ink);
 }
 
+.control-fresh {
+  max-width: 560px;
+}
+
+.control-fresh-body {
+  color: var(--text-2);
+}
+
+.control-fresh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-1);
+}
+
 .control-note {
   display: flex;
   align-items: center;

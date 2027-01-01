@@ -2838,5 +2838,21 @@
   "settingsHistoryCleared": {
     "message": "캡처 기록을 지웠어요.",
     "description": "설정: 지운 뒤의 확인."
+  },
+  "recFailStartNotInvoked": {
+    "message": "Chrome에서 아직 이 탭을 녹화할 수 없습니다 — 새로고침해도 권한이 초기화되지 않습니다. 새 탭에서 페이지를 연 다음 OpenScreenShot → 녹화를 클릭하세요.",
+    "description": "대상 탭에 탭 녹화 권한이 부여되지 않았을 때의 오류."
+  },
+  "ctlFreshTabTitle": {
+    "message": "녹화하려면 이 페이지를 새 탭에서 여세요",
+    "description": "Chrome이 기존 탭에 탭 녹화를 연결할 수 없을 때의 제목."
+  },
+  "ctlFreshTabBody": {
+    "message": "Chrome은 권한을 허용하기 전에 이미 열려 있던 탭에 탭 녹화를 적용할 수 없으며, 새로고침해도 초기화되지 않습니다. 새 탭에서 페이지를 연 다음 OpenScreenShot → 녹화를 클릭하세요.",
+    "description": "새 탭이 필요한 이유 설명."
+  },
+  "ctlReopenTab": {
+    "message": "새 탭에서 페이지 열기",
+    "description": "대상 페이지를 새 탭에서 여는 버튼."
   }
 }

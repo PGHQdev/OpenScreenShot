@@ -2838,5 +2838,21 @@
   "settingsHistoryCleared": {
     "message": "Historial de capturas borrado.",
     "description": "Ajustes: confirmación tras borrar el historial."
+  },
+  "recFailStartNotInvoked": {
+    "message": "Chrome aún no puede grabar esta pestaña — recargarla no restablece el permiso. Abre la página en una pestaña nueva y haz clic en OpenScreenShot → Grabar.",
+    "description": "Error cuando Chrome no ha concedido el permiso de captura para esta pestaña."
+  },
+  "ctlFreshTabTitle": {
+    "message": "Abre esta página en una pestaña nueva para grabarla",
+    "description": "Título cuando Chrome no puede vincular la grabación a la pestaña actual."
+  },
+  "ctlFreshTabBody": {
+    "message": "Chrome no puede aplicar la grabación a una pestaña que ya estaba abierta antes de conceder el permiso, y recargarla no lo restablece. Abre la página en una pestaña nueva y haz clic en OpenScreenShot → Grabar.",
+    "description": "Explicación de por qué se necesita una pestaña nueva."
+  },
+  "ctlReopenTab": {
+    "message": "Abrir página en una pestaña nueva",
+    "description": "Botón que abre la página de destino en una pestaña nueva."
   }
 }

@@ -32,6 +32,7 @@ import {
 } from '../shared/rec-failure';
 import { getRecSettings, getSettings, setRecSettings } from '../shared/storage';
 import { applyTheme, watchSystemTheme } from '../shared/theme';
+import { isProtectedUrl } from '../shared/utils';
 import { areaFromDrag, areaPixelSize, isFullArea, moveArea, resizeArea, type Point } from './area';
 
 function t(id: string, subs?: string[]): string {
@@ -44,6 +45,7 @@ const POLL_MS = 1000;
 const KEY_STEP = 0.01;
 
 const SETUP_URL = chrome.runtime.getURL('src/setup/index.html');
+const CONTINUE_SESSION_KEY = 'openscreenshot:continue-session';
 
 function send(message: RecMessage): Promise<unknown> {
   return chrome.runtime.sendMessage(message);
@@ -85,11 +87,15 @@ export function App() {
   const [area, setArea] = useState<RecordingArea>(FULL_AREA);
   const [starting, setStarting] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
+  const [needsFreshTab, setNeedsFreshTab] = useState(false);
   const [shortcut, setShortcut] = useState<string | null>(null);
 
   useEffect(() => {
     void getSettings().then((s) => applyTheme(s.theme));
-    void readTarget().then(setTarget);
+    void readTarget().then((loaded) => {
+      setTarget(loaded);
+      if (loaded?.needsFreshTab) setNeedsFreshTab(true);
+    });
     void getRecSettings().then(setSettingsState);
     void stopShortcut().then(setShortcut);
   }, []);
@@ -124,7 +130,12 @@ export function App() {
       const value: unknown = (message as { failure?: unknown }).failure;
       if (!isRecFailure(value)) return;
       void chrome.storage.session.remove(REC_FAILURE_KEY).catch(() => {});
-      setFailure(t(recFailureMessageKey(value.code)));
+      if (value.code === 'start-not-invoked') {
+        setNeedsFreshTab(true);
+        setFailure(null);
+      } else {
+        setFailure(t(recFailureMessageKey(value.code)));
+      }
       setStarting(false);
     };
     chrome.runtime.onMessage.addListener(listener);
@@ -177,6 +188,31 @@ export function App() {
     if (tab?.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
   }
 
+  async function reopenInNewTab(): Promise<void> {
+    if (!target) return;
+    const live = await chrome.tabs.get(target.tabId).catch(() => null);
+    const url = live?.url && !isProtectedUrl(live.url) ? live.url : target.url;
+    if (!url || isProtectedUrl(url)) return;
+    if (target.continueSessionId) {
+      await chrome.storage.session
+        .set({ [CONTINUE_SESSION_KEY]: target.continueSessionId })
+        .catch(() => {});
+    }
+    const created = await chrome.tabs.create({
+      url,
+      windowId: live?.windowId ?? target.windowId,
+      ...(live ? { index: live.index + 1 } : {}),
+      active: true,
+    });
+    if (created.windowId != null) {
+      await chrome.windows.update(created.windowId, { focused: true }).catch(() => {});
+    }
+    window.close();
+    chrome.tabs.getCurrent((tab) => {
+      if (tab?.id != null) void chrome.tabs.remove(tab.id).catch(() => {});
+    });
+  }
+
   const title = target?.title || target?.url || '';
 
   return (
@@ -202,7 +238,9 @@ export function App() {
         />
       ) : target === null ? (
         <p class="control-empty">{t('ctlNoTarget')}</p>
-      ) : target === undefined ? null : (
+      ) : target === undefined ? null : needsFreshTab ? (
+        <FreshTabPanel target={target} title={title} onReopen={() => void reopenInNewTab()} />
+      ) : (
         <div class="control-grid">
           <section class="control-card" aria-labelledby="area-heading">
             <div class="control-target">
@@ -321,6 +359,35 @@ function RecordingPanel(props: {
       <button type="button" class="btn-ghost control-go" onClick={props.onGoToTab}>
         {t('ctlGoToTab')}
       </button>
+    </section>
+  );
+}
+
+/**
+ * Shown when Chrome has not granted per-tab capture on the target tab — e.g.
+ * when optional `tabCapture` was granted after the extension had already been
+ * invoked on that tab. Reloading the tab does not clear Chromium's grant state,
+ * so the one reliable recovery is opening the page in a fresh tab.
+ */
+function FreshTabPanel(props: { target: ControlTarget; title: string; onReopen: () => void }) {
+  return (
+    <section class="control-card control-fresh" aria-labelledby="fresh-heading">
+      <div class="control-target">
+        {props.target.favIconUrl && (
+          <img src={props.target.favIconUrl} alt="" width={16} height={16} />
+        )}
+        <span class="control-target-label">{t('ctlTabLabel')}</span>
+        <span class="control-target-title">{props.title}</span>
+      </div>
+      <h2 id="fresh-heading">{t('ctlFreshTabTitle')}</h2>
+      <p class="control-fresh-body" role="alert">
+        {t('ctlFreshTabBody')}
+      </p>
+      <div class="control-fresh-actions">
+        <button type="button" class="btn-primary" onClick={props.onReopen}>
+          {t('ctlReopenTab')}
+        </button>
+      </div>
     </section>
   );
 }

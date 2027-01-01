@@ -2838,5 +2838,21 @@
   "settingsHistoryCleared": {
     "message": "Histórico de capturas limpo.",
     "description": "Ajustes: confirmação depois de limpar."
+  },
+  "recFailStartNotInvoked": {
+    "message": "O Chrome ainda não consegue gravar esta aba — recarregá-la não redefine a permissão. Abra a página em uma nova aba e clique em OpenScreenShot → Gravar.",
+    "description": "Erro quando o Chrome não concedeu a captura por aba."
+  },
+  "ctlFreshTabTitle": {
+    "message": "Abra esta página em uma nova aba para gravar",
+    "description": "Título quando o Chrome não consegue associar a gravação à aba existente."
+  },
+  "ctlFreshTabBody": {
+    "message": "O Chrome não consegue associar a gravação a uma aba que já estava aberta antes da permissão ser concedida, e recarregá-la não redefine isso. Abra a página em uma nova aba e clique em OpenScreenShot → Gravar.",
+    "description": "Explicação do porquê uma nova aba é necessária."
+  },
+  "ctlReopenTab": {
+    "message": "Abrir página em uma nova aba",
+    "description": "Botão que abre a página de destino em uma nova aba."
   }
 }

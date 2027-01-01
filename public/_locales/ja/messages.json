@@ -2838,5 +2838,21 @@
   "settingsHistoryCleared": {
     "message": "キャプチャ履歴を消去しました。",
     "description": "設定: 消去後の確認。"
+  },
+  "recFailStartNotInvoked": {
+    "message": "このタブはまだ録画できません。ページを再読み込みしても権限はリセットされません。新しいタブでページを開き、OpenScreenShot → 録画をクリックしてください。",
+    "description": "このタブにタブ録画権限が付与されていないときのエラー。"
+  },
+  "ctlFreshTabTitle": {
+    "message": "録画するには新しいタブでこのページを開いてください",
+    "description": "既存のタブに録画を紐付けられないときの見出し。"
+  },
+  "ctlFreshTabBody": {
+    "message": "Chrome は権限の許可前から開いていたタブにタブ録画を適用できず、再読み込みしても状態はリセットされません。新しいタブでページを開いてから、OpenScreenShot → 録画をクリックしてください。",
+    "description": "新しいタブが必要な理由の説明。"
+  },
+  "ctlReopenTab": {
+    "message": "新しいタブでページを開く",
+    "description": "対象ページを新しいタブで開くボタン。"
   }
 }

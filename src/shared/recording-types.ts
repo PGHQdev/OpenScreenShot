@@ -134,6 +134,13 @@ export interface ControlTarget {
   /** A JPEG data URL of the tab at the Record click, or null if Chrome refused it. */
   shot: string | null;
   continueSessionId?: string;
+  /**
+   * True when Chromium lacks per-tab capture permission on `tabId` (for
+   * example, when `tabCapture` was granted after the extension was already
+   * invoked on this tab). Reloading the tab will not clear Chromium's grant
+   * state; the control tab offers a one-click reopen in a new tab instead.
+   */
+  needsFreshTab?: boolean;
 }
 
 /** REC_QUERY reply. */

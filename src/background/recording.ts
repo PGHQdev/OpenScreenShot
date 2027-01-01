@@ -42,6 +42,7 @@ import {
   REC_FAILURE_KEY,
   REC_FAILURE_MESSAGE,
   isRecFailure,
+  isTabCaptureGrantError,
   sameRun,
   supersedes,
   type RecFailure,
@@ -437,10 +438,27 @@ async function handleOpenControl(tabId: number, continueSessionId?: string): Pro
     await reportFailure('start-blocked');
     return;
   }
+  // Probe whether Chromium granted per-tab capture (`kTabCaptureForTab`) on
+  // this tab. When optional `tabCapture` was granted after the extension had
+  // already been invoked on `tabId`, Chromium's ActiveTabPermissionGranter
+  // skips re-running even after a same-origin reload, so `handleStart` would
+  // inevitably fail at `getMediaStreamId`. An unconsumed stream id sits in
+  // kNone state and is cleanly replaced when `handleStart` requests a fresh
+  // one later.
+  let needsFreshTab = false;
+  if (chrome.tabCapture?.getMediaStreamId) {
+    try {
+      await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
+    } catch (err) {
+      if (isTabCaptureGrantError(err)) needsFreshTab = true;
+    }
+  }
   // Best-effort: without the still the page offers the whole tab only.
-  const shot = await chrome.tabs
-    .captureVisibleTab(tab.windowId, { format: 'jpeg', quality: CONTROL_SHOT_QUALITY })
-    .catch(() => null);
+  const shot = needsFreshTab
+    ? null
+    : await chrome.tabs
+        .captureVisibleTab(tab.windowId, { format: 'jpeg', quality: CONTROL_SHOT_QUALITY })
+        .catch(() => null);
   const target: ControlTarget = {
     tabId: tab.id,
     windowId: tab.windowId,
@@ -449,6 +467,7 @@ async function handleOpenControl(tabId: number, continueSessionId?: string): Pro
     ...(tab.favIconUrl ? { favIconUrl: tab.favIconUrl } : {}),
     shot,
     ...(continueSessionId ? { continueSessionId } : {}),
+    ...(needsFreshTab ? { needsFreshTab: true } : {}),
   };
   await chrome.storage.session.set({ [CONTROL_TARGET_KEY]: target });
   await chrome.tabs.create({
@@ -647,7 +666,10 @@ async function handleStart(
     // Reported after the badge clear above, which would otherwise win. A
     // cleanup that also failed is the message worth showing: it is the one
     // that leaves a row behind for the user to deal with.
-    await reportFailure(retained ? 'start-failed' : 'cleanup-failed');
+    const failureCode: RecFailureCode = isTabCaptureGrantError(err)
+      ? 'start-not-invoked'
+      : 'start-failed';
+    await reportFailure(retained ? failureCode : 'cleanup-failed');
   } finally {
     // Cleared the moment `handleStart` returns, which is right after the
     // dispatch above — from there on the gesture belongs to the engine.

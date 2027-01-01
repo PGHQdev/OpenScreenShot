@@ -2838,5 +2838,21 @@
   "settingsHistoryCleared": {
     "message": "Cronologia delle catture cancellata.",
     "description": "Impostazioni: conferma dopo la cancellazione."
+  },
+  "recFailStartNotInvoked": {
+    "message": "Chrome non può ancora registrare questa scheda — ricaricarla non ripristina il permesso. Apri la pagina in una nuova scheda, poi fai clic su OpenScreenShot → Registra.",
+    "description": "Errore quando Chrome non ha concesso la registrazione per questa scheda."
+  },
+  "ctlFreshTabTitle": {
+    "message": "Apri questa pagina in una nuova scheda per registrarla",
+    "description": "Titolo quando Chrome non può collegare la registrazione alla scheda esistente."
+  },
+  "ctlFreshTabBody": {
+    "message": "Chrome non può applicare la registrazione a una scheda già aperta prima della concessione del permesso, e ricaricarla non lo ripristina. Apri la pagina in una nuova scheda, poi fai clic su OpenScreenShot → Registra.",
+    "description": "Spiegazione del motivo per cui serve una nuova scheda."
+  },
+  "ctlReopenTab": {
+    "message": "Apri la pagina in una nuova scheda",
+    "description": "Pulsante che apre la pagina di destinazione in una nuova scheda."
   }
 }

@@ -2838,5 +2838,21 @@
   "settingsHistoryCleared": {
     "message": "截图历史已清除。",
     "description": "设置：清除后的确认。"
+  },
+  "recFailStartNotInvoked": {
+    "message": "Chrome 尚无法录制此标签页 — 刷新页面不会重置权限。请在新标签页中打开该页面，然后点击 OpenScreenShot → 录制。",
+    "description": "当 Chrome 尚未授予此标签页的录制权限时的错误提示。"
+  },
+  "ctlFreshTabTitle": {
+    "message": "请在新标签页中打开此页面以进行录制",
+    "description": "Chrome 无法将标签页录制附加到现有标签页时的标题。"
+  },
+  "ctlFreshTabBody": {
+    "message": "Chrome 无法将标签页录制权限附加到授权前已打开的标签页，刷新页面也不会重置此状态。请在新标签页中打开该页面，然后点击 OpenScreenShot → 录制。",
+    "description": "说明为什么需要新标签页。"
+  },
+  "ctlReopenTab": {
+    "message": "在新标签页中打开页面",
+    "description": "在新标签页中打开目标页面的按钮。"
   }
 }

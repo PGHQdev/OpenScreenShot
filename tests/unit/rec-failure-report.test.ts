@@ -314,6 +314,22 @@ describe('a start that never begins', () => {
     await settle();
     expect(parked()).toBe('start-failed');
   });
+
+  it('reports start-not-invoked when getMediaStreamId rejects with Chrome activeTab grant error', async () => {
+    workingTab();
+    fakeChrome.tabCapture.getMediaStreamId = vi.fn(() =>
+      Promise.reject(
+        new Error(
+          'Extension has not been invoked for the current page (see activeTab permission). Chrome pages cannot be captured.',
+        ),
+      ),
+    );
+    await loadWorker();
+    void send({ type: 'REC_START', tabId: 3, settings: DEFAULT_RECORDING_SETTINGS });
+    await settle(40);
+    expect(parked()).toBe('start-not-invoked');
+    expect(broadcasts()).toContain('start-not-invoked');
+  });
 });
 
 describe('the badge, which is the only surface with nothing open', () => {
@@ -1611,6 +1627,39 @@ describe('the control tab', () => {
     await settle();
     expect(fakeChrome.tabs.create).toHaveBeenCalled();
     expect(session.get('openscreenshot:control-target')).toMatchObject({ shot: null });
+  });
+
+  it('marks needsFreshTab when Chrome has not granted per-tab capture on the tab', async () => {
+    workingTab();
+    fakeChrome.tabCapture.getMediaStreamId = vi.fn(() =>
+      Promise.reject(
+        new Error(
+          'Extension has not been invoked for the current page (see activeTab permission). Chrome pages cannot be captured.',
+        ),
+      ),
+    );
+    await loadWorker();
+    void send({ type: 'REC_OPEN_CONTROL', tabId: 3, continueSessionId: 'cont-1' });
+    await settle();
+    expect(fakeChrome.tabs.create).toHaveBeenCalled();
+    expect(fakeChrome.tabs.captureVisibleTab).not.toHaveBeenCalled();
+    expect(session.get('openscreenshot:control-target')).toMatchObject({
+      tabId: 3,
+      shot: null,
+      continueSessionId: 'cont-1',
+      needsFreshTab: true,
+    });
+  });
+
+  it('does not mark needsFreshTab when the stream probe fails for another reason', async () => {
+    workingTab();
+    fakeChrome.tabCapture.getMediaStreamId = vi.fn(() =>
+      Promise.reject(new Error('Cannot capture a tab with an active stream.')),
+    );
+    await loadWorker();
+    void send({ type: 'REC_OPEN_CONTROL', tabId: 3 });
+    await settle();
+    expect(session.get('openscreenshot:control-target')).not.toHaveProperty('needsFreshTab');
   });
 
   it('reports start-blocked for a page that cannot be recorded', async () => {
