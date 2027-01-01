@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "What has shipped, what is being explored, and what stays out of scope."
   },
-  "callout": "<strong>The promise:</strong> the extension stays 100% local. No servers, no accounts, no new data collection — ever. The CLI and MCP server run locally by default and use OpenScreenShot API only when you ask. Roadmap items carry no dates. Feedback and pull requests shape what ships. Current release: <strong>v3.1.0</strong>.",
+  "callout": "<strong>The promise:</strong> the extension stays 100% local. No servers, no accounts, no new data collection — ever. The CLI and MCP server run locally by default and use OpenScreenShot API only when you ask. Roadmap items carry no dates. Feedback and pull requests shape what ships. Current release: <strong>v3.1.1</strong>.",
   "legend": {
     "srLabel": "Status legend:",
     "exploring": "Exploring",
@@ -139,8 +139,14 @@
     "currentTag": "current release",
     "releases": [
       {
-        "version": "v3.1.0",
+        "version": "v3.1.1",
         "current": true,
+        "items": [
+          "<strong>Tab recording recovers cleanly on tabs opened before permission was granted</strong> — the control tab detects when Chrome lacks per-tab capture permission (which reloading cannot reset) and offers a one-click button to reopen the page in a new tab."
+        ]
+      },
+      {
+        "version": "v3.1.0",
         "items": [
           "<strong>OpenScreenShot Cloud is now OpenScreenShot API</strong> — the CLI flag is <code>--api</code>, and the MCP input is <code>api: true</code>. The old names and stored keys still work. You need this version to sign in."
         ]

@@ -8,7 +8,7 @@
     "heading": "ロードマップ",
     "lead": "提供済みの機能、検討中の機能、そして対象外とするもの。"
   },
-  "callout": "<strong>約束:</strong> 拡張機能は 100% ローカルのままです。サーバーなし、アカウントなし、新たなデータ収集なし — これからもずっと。CLI と MCP サーバーは既定でローカルで動作し、指示したときだけ OpenScreenShot API を使います。ロードマップの項目に日付はありません。何を提供するかは、フィードバックとプル リクエストが形作ります。現在のリリース: <strong>v3.1.0</strong>。",
+  "callout": "<strong>約束:</strong> 拡張機能は 100% ローカルのままです。サーバーなし、アカウントなし、新たなデータ収集なし — これからもずっと。CLI と MCP サーバーは既定でローカルで動作し、指示したときだけ OpenScreenShot API を使います。ロードマップの項目に日付はありません。何を提供するかは、フィードバックとプル リクエストが形作ります。現在のリリース: <strong>v3.1.1</strong>。",
   "legend": {
     "srLabel": "ステータスの凡例:",
     "exploring": "検討中",
@@ -139,8 +139,14 @@
     "currentTag": "現在のリリース",
     "releases": [
       {
-        "version": "v3.1.0",
+        "version": "v3.1.1",
         "current": true,
+        "items": [
+          "<strong>権限許可前から開いていたタブでの録画エラーを改善</strong> — Chrome がタブ単位の録画権限を付与していない状態（再読み込みではリセットされない）を事前に検出し、新しいタブでページを開き直すボタンを表示します。"
+        ]
+      },
+      {
+        "version": "v3.1.0",
         "items": [
           "<strong>OpenScreenShot Cloud は OpenScreenShot API になりました</strong> — CLI のフラグは <code>--api</code>、MCP の入力は <code>api: true</code> です。以前の名前と保存済みのキーは引き続き使えます。サインインにはこのバージョンが必要です。"
         ]

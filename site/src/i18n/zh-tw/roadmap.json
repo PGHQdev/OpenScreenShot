@@ -8,7 +8,7 @@
     "heading": "路線圖",
     "lead": "已經推出什麼、正在探索什麼，以及什麼不在範圍內。"
   },
-  "callout": "<strong>我們的承諾：</strong>擴充功能保持 100% 本機。沒有伺服器、沒有帳號、沒有新的資料收集——永遠如此。CLI 和 MCP 伺服器預設在本機執行，只有在你要求時才使用 OpenScreenShot API。路線圖項目不標日期。回饋和 pull request 決定什麼會推出。目前版本：<strong>v3.1.0</strong>。",
+  "callout": "<strong>我們的承諾：</strong>擴充功能保持 100% 本機。沒有伺服器、沒有帳號、沒有新的資料收集——永遠如此。CLI 和 MCP 伺服器預設在本機執行，只有在你要求時才使用 OpenScreenShot API。路線圖項目不標日期。回饋和 pull request 決定什麼會推出。目前版本：<strong>v3.1.1</strong>。",
   "legend": {
     "srLabel": "狀態圖例：",
     "exploring": "探索中",
@@ -139,8 +139,14 @@
     "currentTag": "目前版本",
     "releases": [
       {
-        "version": "v3.1.0",
+        "version": "v3.1.1",
         "current": true,
+        "items": [
+          "<strong>分頁錄製支援對授權前已開啟分頁的一鍵恢復</strong> — 控制頁會提前偵測 Chrome 缺少單分頁錄製權限（重新載入無法重設）的情況，並提供一鍵在新分頁中重新開啟頁面的按鈕。"
+        ]
+      },
+      {
+        "version": "v3.1.0",
         "items": [
           "<strong>OpenScreenShot Cloud 現已更名為 OpenScreenShot API</strong> — CLI 旗標為 <code>--api</code>，MCP 輸入為 <code>api: true</code>。舊名稱和已儲存的金鑰仍可使用。登入需要此版本。"
         ]

@@ -8,7 +8,7 @@
     "heading": "路线图",
     "lead": "已经发布了什么、正在探索什么、什么不在范围之内。"
   },
-  "callout": "<strong>我们的承诺：</strong>扩展保持 100% 本地。没有服务器、没有账号、没有新的数据收集——永远如此。CLI 和 MCP 服务器默认在本地运行，只有在你要求时才使用 OpenScreenShot API。路线图条目不带日期。反馈和 Pull Request 决定什么会发布。当前版本：<strong>v3.1.0</strong>。",
+  "callout": "<strong>我们的承诺：</strong>扩展保持 100% 本地。没有服务器、没有账号、没有新的数据收集——永远如此。CLI 和 MCP 服务器默认在本地运行，只有在你要求时才使用 OpenScreenShot API。路线图条目不带日期。反馈和 Pull Request 决定什么会发布。当前版本：<strong>v3.1.1</strong>。",
   "legend": {
     "srLabel": "状态图例：",
     "exploring": "探索中",
@@ -139,8 +139,14 @@
     "currentTag": "当前版本",
     "releases": [
       {
-        "version": "v3.1.0",
+        "version": "v3.1.1",
         "current": true,
+        "items": [
+          "<strong>标签页录制支持对授权前已打开标签页的一键恢复</strong> — 控制页会提前检测 Chrome 缺少单标签页录制权限（刷新无法重置）的情况，并提供一键在新标签页中重新打开页面的按钮。"
+        ]
+      },
+      {
+        "version": "v3.1.0",
         "items": [
           "<strong>OpenScreenShot Cloud 现已更名为 OpenScreenShot API</strong> — CLI 参数为 <code>--api</code>，MCP 输入为 <code>api: true</code>。旧名称和已保存的密钥仍然可用。登录需要此版本。"
         ]

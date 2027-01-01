@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "Was ausgeliefert ist, was geprüft wird und was außerhalb des Rahmens bleibt."
   },
-  "callout": "<strong>Das Versprechen:</strong> Die Erweiterung bleibt 100 % lokal. Keine Server, keine Konten, keine neue Datensammlung — niemals. CLI und MCP-Server laufen standardmäßig lokal und nutzen OpenScreenShot API nur auf ausdrücklichen Wunsch. Roadmap-Einträge tragen keine Termine. Feedback und Pull Requests bestimmen, was ausgeliefert wird. Aktuelle Version: <strong>v3.1.0</strong>.",
+  "callout": "<strong>Das Versprechen:</strong> Die Erweiterung bleibt 100 % lokal. Keine Server, keine Konten, keine neue Datensammlung — niemals. CLI und MCP-Server laufen standardmäßig lokal und nutzen OpenScreenShot API nur auf ausdrücklichen Wunsch. Roadmap-Einträge tragen keine Termine. Feedback und Pull Requests bestimmen, was ausgeliefert wird. Aktuelle Version: <strong>v3.1.1</strong>.",
   "legend": {
     "srLabel": "Status-Legende:",
     "exploring": "In Prüfung",
@@ -139,8 +139,14 @@
     "currentTag": "aktuelle Version",
     "releases": [
       {
-        "version": "v3.1.0",
+        "version": "v3.1.1",
         "current": true,
+        "items": [
+          "<strong>Tab-Aufnahme erkennt fehlende Tab-Berechtigung sofort</strong> — der Steuerungs-Tab erkennt, wenn Chrome für einen zuvor geöffneten Tab keine Aufnahmeerlaubnis hat (die durch Neuladen nicht zurückgesetzt wird), und bietet einen Klick zum Öffnen in einem neuen Tab."
+        ]
+      },
+      {
+        "version": "v3.1.0",
         "items": [
           "<strong>OpenScreenShot Cloud heißt jetzt OpenScreenShot API</strong> — in der CLI heißt die Option <code>--api</code>, im MCP-Tool <code>api: true</code>. Die alten Namen und gespeicherte Schlüssel funktionieren weiter. Zum Anmelden brauchst du diese Version."
         ]

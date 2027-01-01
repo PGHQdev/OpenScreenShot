@@ -8,7 +8,7 @@
     "heading": "Roadmap",
     "lead": "O que já foi lançado, o que está em estudo e o que fica fora do escopo."
   },
-  "callout": "<strong>A promessa:</strong> a extensão continua 100% local. Sem servidores, sem contas, sem nova coleta de dados — nunca. A CLI e o servidor MCP rodam localmente por padrão e só usam o OpenScreenShot API quando você pede. Os itens do roadmap não têm datas. Feedback e pull requests definem o que é lançado. Versão atual: <strong>v3.1.0</strong>.",
+  "callout": "<strong>A promessa:</strong> a extensão continua 100% local. Sem servidores, sem contas, sem nova coleta de dados — nunca. A CLI e o servidor MCP rodam localmente por padrão e só usam o OpenScreenShot API quando você pede. Os itens do roadmap não têm datas. Feedback e pull requests definem o que é lançado. Versão atual: <strong>v3.1.1</strong>.",
   "legend": {
     "srLabel": "Legenda de status:",
     "exploring": "Em estudo",
@@ -139,8 +139,14 @@
     "currentTag": "versão atual",
     "releases": [
       {
-        "version": "v3.1.0",
+        "version": "v3.1.1",
         "current": true,
+        "items": [
+          "<strong>Gravação de aba recupera abas abertas antes da permissão</strong> — a aba de controle detecta quando o Chrome não concedeu captura para aquela aba (que recarregar não redefine) e oferece um botão para reabrir a página em uma nova aba."
+        ]
+      },
+      {
+        "version": "v3.1.0",
         "items": [
           "<strong>O OpenScreenShot Cloud agora se chama OpenScreenShot API</strong> — na CLI a opção é <code>--api</code> e na ferramenta MCP é <code>api: true</code>. Os nomes antigos e as chaves salvas continuam funcionando. Para entrar, você precisa desta versão."
         ]

@@ -8,7 +8,7 @@
     "heading": "Hoja de ruta",
     "lead": "Qué se ha publicado, qué está en estudio y qué queda fuera del alcance."
   },
-  "callout": "<strong>La promesa:</strong> la extensión sigue 100 % local. Sin servidores, sin cuentas, sin nueva recopilación de datos, nunca. La CLI y el servidor MCP funcionan en local por defecto y usan OpenScreenShot API solo cuando se pide. Los elementos de la hoja de ruta no llevan fechas. Los comentarios y los pull requests deciden qué se publica. Versión actual: <strong>v3.1.0</strong>.",
+  "callout": "<strong>La promesa:</strong> la extensión sigue 100 % local. Sin servidores, sin cuentas, sin nueva recopilación de datos, nunca. La CLI y el servidor MCP funcionan en local por defecto y usan OpenScreenShot API solo cuando se pide. Los elementos de la hoja de ruta no llevan fechas. Los comentarios y los pull requests deciden qué se publica. Versión actual: <strong>v3.1.1</strong>.",
   "legend": {
     "srLabel": "Leyenda de estados:",
     "exploring": "En estudio",
@@ -139,8 +139,14 @@
     "currentTag": "versión actual",
     "releases": [
       {
-        "version": "v3.1.0",
+        "version": "v3.1.1",
         "current": true,
+        "items": [
+          "<strong>La grabación de pestañas se recupera cuando falta el permiso por pestaña</strong> — la pestaña de control detecta cuándo Chrome no puede capturar una pestaña abierta antes de conceder el permiso y ofrece abrirla en una pestaña nueva con un clic."
+        ]
+      },
+      {
+        "version": "v3.1.0",
         "items": [
           "<strong>OpenScreenShot Cloud ahora se llama OpenScreenShot API</strong> — en la CLI la opción es <code>--api</code> y en la herramienta MCP es <code>api: true</code>. Los nombres antiguos y las claves guardadas siguen funcionando. Para iniciar sesión necesitas esta versión."
         ]

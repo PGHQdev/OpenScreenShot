@@ -8,7 +8,7 @@
     "heading": "로드맵",
     "lead": "무엇이 출시됐고, 무엇을 검토 중이고, 무엇이 범위 밖에 머무는지 정리했어요."
   },
-  "callout": "<strong>약속:</strong> 확장 프로그램은 100% 로컬로 남아요. 서버도, 계정도, 새로운 데이터 수집도 — 앞으로도 없어요. CLI와 MCP 서버는 기본적으로 로컬에서 실행되고, 요청할 때만 OpenScreenShot API를 사용해요. 로드맵 항목에는 날짜가 없어요. 피드백과 풀 리퀘스트가 무엇을 출시할지 정해요. 현재 릴리스: <strong>v3.1.0</strong>.",
+  "callout": "<strong>약속:</strong> 확장 프로그램은 100% 로컬로 남아요. 서버도, 계정도, 새로운 데이터 수집도 — 앞으로도 없어요. CLI와 MCP 서버는 기본적으로 로컬에서 실행되고, 요청할 때만 OpenScreenShot API를 사용해요. 로드맵 항목에는 날짜가 없어요. 피드백과 풀 리퀘스트가 무엇을 출시할지 정해요. 현재 릴리스: <strong>v3.1.1</strong>.",
   "legend": {
     "srLabel": "상태 범례:",
     "exploring": "검토 중",
@@ -139,8 +139,14 @@
     "currentTag": "현재 릴리스",
     "releases": [
       {
-        "version": "v3.1.0",
+        "version": "v3.1.1",
         "current": true,
+        "items": [
+          "<strong>권한 허용 전에 열려 있던 탭의 녹화 복구 개선</strong> — Chrome에 탭별 녹화 권한이 없는 상태(새로고침으로 초기화되지 않음)를 먼저 감지하고 새 탭에서 페이지를 다시 여는 버튼을 제공합니다."
+        ]
+      },
+      {
+        "version": "v3.1.0",
         "items": [
           "<strong>OpenScreenShot Cloud의 이름이 OpenScreenShot API로 바뀌었어요</strong> — CLI 플래그는 <code>--api</code>, MCP 입력은 <code>api: true</code>예요. 이전 이름과 저장된 키도 계속 쓸 수 있어요. 로그인하려면 이 버전이 필요해요."
         ]
