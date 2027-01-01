@@ -25,6 +25,8 @@ A hosted screenshot API. Send a URL or HTML and get back a PNG, JPEG, WebP, PDF,
 - [Overview and pricing](https://openscreenshot.app/api)
 - [API docs](https://openscreenshot.app/api/docs): options, signed links, batches, webhooks, limits, and errors
 - [Storage](https://openscreenshot.app/api/docs/storage): save any capture to OpenScreenShot Storage, or connect your own S3-compatible bucket on a paid plan
+- [URL to PDF](https://openscreenshot.app/api/url-to-pdf): paper size, margins, print styles, and page breaks
+- [Webpage to Markdown](https://openscreenshot.app/api/webpage-to-markdown): what the text contains, and how to leave out menus
 - [Guide for agents](https://openscreenshot.app/api/llms.txt): endpoints and plans in one text file
 - [OpenAPI 3.1](https://api.openscreenshot.app/openapi.json)
 - [Sign-in for agents](https://api.openscreenshot.app/auth.md): how to get and send an API key

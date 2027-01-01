@@ -6,6 +6,7 @@
   "hero": {
     "title": "Captures de page entière.",
     "sub": "Capturez n’importe quelle page web ordinaire, annotez-la et enregistrez-la en image ou en PDF. Tout se passe sur votre appareil. Gratuit, open source et sans compte.",
+    "api": "Besoin de captures dans votre logiciel ? <a href=\"/api\">Utilisez l’API</a>",
     "alt": "Le menu d’OpenScreenShot ouvert sur un tableau de bord des ventes hebdomadaires dans Chrome et, à côté, le PNG pleine page de ce tableau de bord, de l’en-tête au pied de page."
   },
   "proof": {

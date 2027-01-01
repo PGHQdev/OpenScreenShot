@@ -106,7 +106,10 @@ const faqLd = {
       <h1>{d.hero.title}</h1>
       <div class="hero-row">
         <p class="sub">{d.hero.sub}</p>
-        <HomeActions locale={locale} />
+        <div>
+          <HomeActions locale={locale} />
+          <p class="for-apps" set:html={d.hero.api} />
+        </div>
       </div>
       <Picture
         src={hero}
@@ -316,6 +319,12 @@ const faqLd = {
     color: var(--ink-2);
     font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
     line-height: 1.5;
+  }
+
+  .for-apps {
+    margin: var(--s-3) 0 0;
+    color: var(--ink-2);
+    font-size: var(--fs-md);
   }
 
   .home :global(.shot) {

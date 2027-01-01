@@ -6,6 +6,7 @@
   "hero": {
     "title": "Screenshot a pagina intera.",
     "sub": "Cattura qualsiasi normale pagina web, annotala e salvala come immagine o PDF. Tutto avviene sul tuo dispositivo. Gratuito, open source e senza account.",
+    "api": "Ti servono screenshot nel tuo software? <a href=\"/api\">Usa l’API</a>",
     "alt": "Il popup di OpenScreenShot aperto su una dashboard delle vendite settimanali in Chrome e, accanto, il PNG a pagina intera di quella dashboard, dall’intestazione al piè di pagina."
   },
   "proof": {

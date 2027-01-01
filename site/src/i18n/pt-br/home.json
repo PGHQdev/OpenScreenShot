@@ -6,6 +6,7 @@
   "hero": {
     "title": "Capturas de página inteira.",
     "sub": "Capture qualquer página web comum, faça marcações e salve como imagem ou PDF. Tudo é executado no seu dispositivo. Grátis, de código aberto e sem conta.",
+    "api": "Precisa de capturas no seu software? <a href=\"/api\">Use a API</a>",
     "alt": "O popup do OpenScreenShot aberto sobre um painel de vendas semanais no Chrome e, ao lado, o PNG de página inteira desse painel, do cabeçalho ao rodapé."
   },
   "proof": {

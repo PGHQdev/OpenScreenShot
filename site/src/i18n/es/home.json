@@ -6,6 +6,7 @@
   "hero": {
     "title": "Capturas de página completa.",
     "sub": "Captura cualquier página web normal, márcala y guárdala como imagen o PDF. Todo funciona en tu dispositivo. Gratis, de código abierto y sin cuenta.",
+    "api": "¿Necesitas capturas en tu software? <a href=\"/api\">Usa la API</a>",
     "alt": "El menú de OpenScreenShot abierto sobre un panel de ventas semanales en Chrome y, al lado, el PNG de página completa de ese panel, del encabezado al pie."
   },
   "proof": {

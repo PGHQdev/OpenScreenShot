@@ -6,6 +6,7 @@
   "hero": {
     "title": "Ganzseiten-Screenshots.",
     "sub": "Nimm jede normale Webseite auf, markiere sie und speichere sie als Bild oder PDF. Alles läuft auf deinem Gerät. Kostenlos, Open Source und ohne Konto.",
+    "api": "Du brauchst Screenshots in deiner Software? <a href=\"/api\">Nutze die API</a>",
     "alt": "Das OpenScreenShot-Popup über einem Dashboard mit Wochenumsätzen in Chrome, daneben das Ganzseiten-PNG dieses Dashboards, von der Kopfzeile bis zur Fußzeile."
   },
   "proof": {

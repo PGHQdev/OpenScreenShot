@@ -6,6 +6,7 @@
   "hero": {
     "title": "Full-page screenshots.",
     "sub": "Capture any regular web page, mark it up, and save it as an image or PDF. It all runs on your device. Free, open source, and no account.",
+    "api": "Building with screenshots? <a href=\"/api\">Use the API</a>",
     "alt": "The OpenScreenShot popup open over a weekly sales dashboard in Chrome, and beside it the full-page PNG of that dashboard, from the header to the footer."
   },
   "proof": {
