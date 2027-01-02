@@ -14,6 +14,7 @@ window.showSlide = (id) => {
 /** Puts a locale's headings and captures in place of the English ones. */
 window.localize = (headings, locale) => {
   document.documentElement.lang = locale.replace('_', '-');
+  document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
   for (const img of document.images) {
     const src = img.getAttribute('src');
     if (src.startsWith('captures/')) img.src = src.replace('captures/', `captures/${locale}/`);

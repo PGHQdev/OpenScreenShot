@@ -36,6 +36,7 @@ const SHOTS_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(SHOTS_DIR, '..', '..');
 const LOCALE = process.env.OSS_LOCALE || 'en';
 const LANG = LOCALE.replace('_', '-');
+const RTL = LOCALE === 'ar';
 const SUBDIR = LOCALE === 'en' ? '' : LOCALE;
 const CAPTURES_DIR = join(SHOTS_DIR, 'captures', SUBDIR);
 const SLIDES_DIR = join(ROOT, 'store/screenshots', SUBDIR);
@@ -56,6 +57,8 @@ const COPY =
     ? null
     : JSON.parse(await readFile(join(SHOTS_DIR, 'gallery-copy.json'), 'utf8'))[LOCALE];
 if (COPY === undefined) throw new Error(`gallery-copy.json has no "${LOCALE}"`);
+/** A sample page's x, mirrored where the page runs right to left. */
+const pageX = (x) => (RTL ? 1100 - x : x);
 const captureFile = (name) => join(CAPTURES_DIR, `gallery-${name}.png`);
 
 /** A tab whose documents carry the locale, which picks the right Han glyphs. */
@@ -95,6 +98,11 @@ async function openSample(browser, name, dpr, copy = COPY) {
   await page.goto(pathToFileURL(join(SHOTS_DIR, name)).href);
   // Without the fixed min-height the page ends where its content does.
   await page.addStyleTag({ content: 'body { min-height: 0 !important; }' });
+  if (copy && RTL) await page.$eval('html', (html) => (html.dir = 'rtl'));
+  // Tight tracking pulls joined letters apart.
+  if (copy && ['ar', 'hi'].includes(LOCALE)) {
+    await page.addStyleTag({ content: '* { letter-spacing: 0 !important; }' });
+  }
   if (copy) await page.evaluate(translatePage, copy.page);
   return page;
 }
@@ -212,16 +220,18 @@ async function openEditor(browser, base, messages, png, size, settings, viewport
   return page;
 }
 
-/** The right edge of each filled-in checkout field's text, in page pixels. */
+/** Where each filled-in checkout field's text ends, as an unmirrored page x. */
 async function fieldEnds(browser) {
   const page = await openSample(browser, 'page-checkout.html', 1);
-  const ends = await page.$$eval('label span', (spans) =>
+  const boxes = await page.$$eval('label span', (spans) =>
     spans.map((span) => {
       const range = document.createRange();
       range.selectNodeContents(span);
-      return range.getBoundingClientRect().right;
+      const { left, right } = range.getBoundingClientRect();
+      return { left, right };
     }),
   );
+  const ends = boxes.map(({ left, right }) => (RTL ? pageX(left) : right));
   await page.close();
   const [email, , , address, , , payment] = ends;
   return { email, address, payment };
@@ -236,8 +246,9 @@ async function tapeMarkup(
   base,
   messages,
   dir,
-  { name, region, density, key, last, marks, act },
+  { name, region: ltrRegion, density, key, last, marks, act },
 ) {
+  const region = RTL ? { ...ltrRegion, x: pageX(ltrRegion.x + ltrRegion.width) } : ltrRegion;
   const png = await samplePage(browser, 'page-checkout.html', density, region);
   const size = { width: region.width * density, height: region.height * density };
   const settings = {
@@ -280,7 +291,7 @@ async function tapeMarkup(
     return { x: rect.x + row.from, y: rect.y + column.from, width: row.to - row.from };
   });
   const scale = box.width / region.width;
-  const at = (x, y) => [box.x + (x - region.x) * scale, box.y + (y - region.y) * scale];
+  const at = (x, y) => [box.x + (pageX(x) - region.x) * scale, box.y + (y - region.y) * scale];
   const color = async (index) => {
     const swatch = (await page.$$('.stylebar .swatch'))[index];
     await swatch.click();
@@ -629,9 +640,10 @@ async function renderVideo(browser, tapes, work) {
 const video = process.argv.includes('--video');
 if (video && COPY) throw new Error('the video is English only');
 await assertDistFresh(ROOT);
-const messages = JSON.parse(
-  await readFile(join(ROOT, 'dist/_locales', LOCALE, 'messages.json'), 'utf8'),
-);
+const catalog = async (locale) =>
+  JSON.parse(await readFile(join(ROOT, 'dist/_locales', locale, 'messages.json'), 'utf8'));
+// Chrome falls back to English for each key that a partial catalog leaves out.
+const messages = { ...(await catalog('en')), ...(await catalog(LOCALE)) };
 const puppeteer = await loadPuppeteer(ROOT);
 const work = await mkdtemp(join(tmpdir(), 'oss-gallery-'));
 const server = await serveDist(join(ROOT, 'dist'));
