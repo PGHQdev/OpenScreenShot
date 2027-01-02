@@ -25,6 +25,9 @@
 // status` to show cws-4.jpg touched after a run whose inputs did not change;
 // a run's output is checked by looking at it, not by diffing it.
 //
+// The five store gallery slides and the store video are gallery.mjs's job; it
+// borrows the chrome stubs and the recorder seed from here.
+//
 // Run with: npm run build && npm run shots
 import sharp from 'sharp';
 import { execFile } from 'node:child_process';
@@ -57,8 +60,6 @@ const OUT_DIR = join(ROOT, 'site/src/assets');
 // README hero.
 const LOCALE = process.env.OSS_LOCALE || 'en';
 const STORE_DIR = join(ROOT, 'media/store', LOCALE === 'en' ? '' : LOCALE);
-// The five store gallery billboards (slide-1..5), uploaded in order.
-const SLIDES_DIR = join(ROOT, 'store/screenshots');
 // Poster marketing copy, one file per locale, filled into the `{{key}}`
 // slots of marquee.html and promo-tile.html before they are screenshotted.
 const COPY_DIR = join(SHOTS_DIR, 'copy');
@@ -163,7 +164,7 @@ function cropPhrase(messages) {
  * ---------------------------------------------------------------------- */
 
 /** The editor's chrome stub: i18n plus a `storage.local` seeded with `seed`. */
-function installEditorChromeStub(messages, seed) {
+export function installEditorChromeStub(messages, seed) {
   function getMessage(key, subs) {
     const entry = messages[key];
     if (!entry) return key;
@@ -196,7 +197,7 @@ function installEditorChromeStub(messages, seed) {
 }
 
 /** The popup's chrome stub: i18n, `storage.local`+`storage.session`, tabs/windows/permissions. */
-function installPopupChromeStub(messages, seed) {
+export function installPopupChromeStub(messages, seed) {
   function getMessage(key, subs) {
     const entry = messages[key];
     if (!entry) return key;
@@ -272,8 +273,8 @@ function installPopupChromeStub(messages, seed) {
   };
 }
 
-/** The recorder's chrome stub: i18n, empty storage, no live-recording surface. */
-function installRecorderChromeStub(messages) {
+/** The recorder's chrome stub: i18n, `storage.local` seeded with `seed`, no live-recording surface. */
+export function installRecorderChromeStub(messages, seed = {}) {
   function getMessage(key, subs) {
     const entry = messages[key];
     if (!entry) return key;
@@ -285,8 +286,8 @@ function installRecorderChromeStub(messages) {
     }
     return text;
   }
-  const area = () => {
-    const map = new Map();
+  const area = (initial = {}) => {
+    const map = new Map(Object.entries(initial));
     return {
       async get(keys) {
         const list = keys == null ? [...map.keys()] : Array.isArray(keys) ? keys : [keys];
@@ -309,7 +310,7 @@ function installRecorderChromeStub(messages) {
   globalThis.chrome = {
     i18n: { getMessage },
     storage: {
-      local: area(),
+      local: area(seed),
       session: area(),
       onChanged: { addListener: noop, removeListener: noop },
     },
@@ -343,14 +344,24 @@ function installRecorderChromeStub(messages) {
  * FPS, each advancing the scene one step, so the last frame always shows the
  * same picture. The encode of that stream is still wall-clock paced inside
  * MediaRecorder (module doc), which is why the WebM itself is not reproducible.
+ *
+ * `scene` replaces the default scene: `frames` long, `density` pixels per CSS
+ * pixel, one eased scroll (`pan`: by, from, to), and its own cursor `events`.
  */
-async function seedRecorderSession({ sessionId, segmentId, seedTime, pageDataUrl }) {
+export async function seedRecorderSession({
+  sessionId,
+  segmentId,
+  seedTime,
+  pageDataUrl,
+  scene = {},
+}) {
   const FPS = 30;
-  const FRAMES = 156;
+  const FRAMES = scene.frames ?? 156;
+  const density = scene.density ?? 1;
   const durationMs = Math.round((FRAMES * 1000) / FPS);
   const canvas = document.createElement('canvas');
-  canvas.width = 960;
-  canvas.height = 600;
+  canvas.width = 960 * density;
+  canvas.height = 600 * density;
   const ctx = canvas.getContext('2d');
 
   // What gets recorded is the same sample page the editor and popup shots
@@ -369,11 +380,17 @@ async function seedRecorderSession({ sessionId, segmentId, seedTime, pageDataUrl
   const drawnHeight = shot.naturalHeight * scale;
   const travel = Math.max(0, drawnHeight - canvas.height);
 
+  const smooth = (u) => {
+    const v = Math.min(1, Math.max(0, u));
+    return v * v * (3 - 2 * v);
+  };
   let frame = 0;
   const paint = () => {
     // Panned by frame, like everything else here, so the last frame is
     // always the same picture.
-    const top = -travel * (frame / Math.max(1, FRAMES - 1));
+    const top = scene.pan
+      ? -scene.pan.by * density * smooth((frame - scene.pan.from) / (scene.pan.to - scene.pan.from))
+      : -travel * (frame / Math.max(1, FRAMES - 1));
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(shot, 0, top, canvas.width, drawnHeight);
@@ -382,7 +399,10 @@ async function seedRecorderSession({ sessionId, segmentId, seedTime, pageDataUrl
   const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
     ? 'video/webm;codecs=vp9'
     : 'video/webm';
-  const recorder = new MediaRecorder(canvas.captureStream(FPS), { mimeType: mime });
+  const recorder = new MediaRecorder(canvas.captureStream(FPS), {
+    mimeType: mime,
+    ...(density > 1 ? { videoBitsPerSecond: 24_000_000 } : {}),
+  });
   const blobs = [];
   recorder.ondataavailable = (e) => {
     if (e.data.size > 0) blobs.push(e.data);
@@ -429,7 +449,7 @@ async function seedRecorderSession({ sessionId, segmentId, seedTime, pageDataUrl
     tx.objectStore('events').put({
       segmentId,
       seq: 0,
-      events: [
+      events: scene.events ?? [
         // Cluster A: two clicks 400ms apart, dnx ~0.06 — merges into one block.
         { kind: 'click', t: 500, x: 200, y: 260 },
         { kind: 'click', t: 900, x: 260, y: 300 },
@@ -948,25 +968,6 @@ async function renderPosters(browser) {
         .png({ palette: true, compressionLevel: 9, effort: 10 })
         .toFile(out);
       console.log(`✓ ${rel(out)} (${w}x${h})`);
-    }
-
-    // Store gallery billboards (P0.4): five 1280x800 statements in huge type
-    // on saturated fields, no UI captures. English only — the founder uploads
-    // one global set. 24-bit PNG with no alpha, as the store requires.
-    if (LOCALE === 'en') {
-      await mkdir(SLIDES_DIR, { recursive: true });
-      for (let i = 1; i <= 5; i++) {
-        const name = `slide-${i}`;
-        await assertPosterImagesLoad(browser, name);
-        const png = await screenshotPoster(name, STORE_SIZE.w, STORE_SIZE.h, work);
-        const out = join(SLIDES_DIR, `${name}.png`);
-        await sharp(png)
-          .resize(STORE_SIZE.w, STORE_SIZE.h)
-          .flatten({ background: '#ffffff' })
-          .png({ compressionLevel: 9 })
-          .toFile(out);
-        console.log(`✓ ${rel(out)} (${STORE_SIZE.w}x${STORE_SIZE.h})`);
-      }
     }
 
     // Store promo images and the popup store screenshot: exact sizes, JPEG.

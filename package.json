@@ -30,6 +30,7 @@
     "site:preview": "wrangler dev",
     "site:deploy": "wrangler deploy",
     "shots": "node scripts/shots/render.mjs",
+    "shots:gallery": "node scripts/shots/gallery.mjs",
     "smoke:a11y": "node tests/browser/a11y-smoke.mjs",
     "smoke:editor": "node tests/browser/editor-keyboard-smoke.mjs",
     "smoke:media": "node tests/browser/media-a11y-smoke.mjs",

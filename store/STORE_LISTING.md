@@ -46,15 +46,24 @@ Source: https://github.com/pghqdev/OpenScreenShot
 Privacy: https://openscreenshot.app/privacy/
 ```
 
-## Gallery slides
+## Gallery slides and video
 
-Upload the five billboards from `store/screenshots/`, in this order:
+`pnpm run shots:gallery` renders the five slides into `store/screenshots/`. Upload them in this
+order:
 
-1. `slide-1.png` — THE WHOLE PAGE. ONE CLICK.
-2. `slide-2.png` — SCROLLS. STITCHES. DONE.
-3. `slide-3.png` — ANNOTATE. NO PAYWALL.
-4. `slide-4.png` — WI-FI OFF. STILL WORKS.
-5. `slide-5.png` — MIT. READ THE SOURCE.
+1. `slide-1.png` — For pages longer than your screen
+2. `slide-2.png` — Show them where to click
+3. `slide-3.png` — Hide your email before you share
+4. `slide-4.png` — Turn the page into a PDF
+5. `slide-5.png` — Recordings that zoom where you click
+
+`pnpm run shots:gallery --video` also renders `store/video/openscreenshot.mp4` (1920x1080, silent,
+not tracked in git). Upload it to YouTube, then put the new link in the dashboard's promo video
+field.
+
+Each heading names one moment that a user has, in everyday words, and the picture shows that
+moment. Keep out paired fragments ("X. One click."), praise of the product, and words such as
+"effortless" or "seamless".
 
 Permission justifications, localized descriptions, and the rest of the
 dashboard walkthrough stay in `agent_docs/store-listing.md` (local, untracked).

@@ -37,3 +37,6 @@ cws-refresh-token.txt
 .venv/
 __pycache__/
 *.py[cod]
+
+# The store video: built by scripts/shots/gallery.mjs --video, kept on YouTube.
+store/video/
