@@ -79,13 +79,45 @@
     "message": "منطقة أصغر",
     "description": "Element picker: button to select a smaller nested element."
   },
+  "reopenLast": {
+    "message": "فتح الأخيرة",
+    "description": "Link in the popup that reopens the most recent capture in the editor."
+  },
+  "recRecordings": {
+    "message": "التسجيلات",
+    "description": "Link in the popup that opens the recorder page's session list."
+  },
+  "footerShortcuts": {
+    "message": "الاختصارات",
+    "description": "Short footer label for the link that opens Chrome's shortcut settings."
+  },
   "settingsTitle": {
     "message": "الإعدادات",
     "description": "Settings panel heading."
   },
+  "delayLabel": {
+    "message": "تأخير",
+    "description": "Label for the capture delay row in the popup."
+  },
+  "delayOff": {
+    "message": "بدون",
+    "description": "Delay option that captures immediately."
+  },
   "repeatLastRegion": {
     "message": "تكرار آخر منطقة",
     "description": "Footer link and context menu item that re-captures the previous region selection."
+  },
+  "popupSectionScreenshot": {
+    "message": "لقطة شاشة",
+    "description": "Popup: section heading above the three capture mode cards."
+  },
+  "popupSectionRecord": {
+    "message": "تسجيل",
+    "description": "Popup: section heading above the record card."
+  },
+  "recSourceLabel": {
+    "message": "مصدر التسجيل",
+    "description": "Popup: label above the mic / tab audio / webcam toggle chips."
   },
   "expressLabel": {
     "message": "وضع Express بنقرة واحدة",
@@ -107,13 +139,33 @@
     "message": "فعّله لتخطي التأكيد قبل الالتقاط.",
     "description": "Editor status bar, after editorExpressOff: asks the user to turn express mode on."
   },
-  "settingsExpressHint": {
-    "message": "نقرة واحدة على أيقونة شريط الأدوات تلتقط الصفحة الكاملة. أوقفه لاختيار وضع في كل مرة.",
-    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
-  },
   "expressMigratedNote": {
     "message": "النقر على الأيقونة يلتقط الآن الصفحة الكاملة. انقر بزر الفأرة الأيمن للأوضاع الأخرى.",
     "description": "One-time editor note after the update that made a toolbar click capture the full page."
+  },
+  "recTitle": {
+    "message": "تسجيل",
+    "description": "Popup: title of the record row when no session is pending."
+  },
+  "recSub": {
+    "message": "سجّل علامة التبويب هذه مع تكبير تلقائي",
+    "description": "Popup: subtitle of the record row."
+  },
+  "recMic": {
+    "message": "الميكروفون",
+    "description": "Popup: toggle chip for the microphone track."
+  },
+  "recTabAudio": {
+    "message": "صوت التبويب",
+    "description": "Popup: toggle chip for the tab audio track."
+  },
+  "recWebcam": {
+    "message": "كاميرا الويب",
+    "description": "Popup: toggle chip for the webcam track."
+  },
+  "recorderAddZoom": {
+    "message": "إضافة تكبير",
+    "description": "Recorder page: button that adds a zoom block at the playhead."
   },
   "setupPinTitle": {
     "message": "ثبّت OpenScreenShot",
@@ -123,9 +175,61 @@
     "message": "انقر على 🧩 في الأعلى، ثم على 📌 بجوار OpenScreenShot.",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
+  "editorToolSelect": {
+    "message": "تحديد",
+    "description": "Editor tool rail: the Select tool."
+  },
+  "editorToolShape": {
+    "message": "شكل",
+    "description": "Editor tool rail: the Shape tool (rectangle, rounded, oval, triangle)."
+  },
+  "editorToolArrow": {
+    "message": "سهم",
+    "description": "Editor tool rail: the Arrow tool."
+  },
+  "editorToolLine": {
+    "message": "خط",
+    "description": "Editor tool rail: the Line tool."
+  },
+  "editorToolPen": {
+    "message": "قلم",
+    "description": "Editor tool rail: the Pen (freehand) tool."
+  },
+  "editorToolHighlighter": {
+    "message": "قلم تمييز",
+    "description": "Editor tool rail: the Highlighter tool."
+  },
+  "editorToolText": {
+    "message": "نص",
+    "description": "Editor tool rail: the Text tool."
+  },
+  "editorToolStep": {
+    "message": "رقم الخطوة",
+    "description": "Editor tool rail: the numbered step-badge tool."
+  },
+  "editorToolBlur": {
+    "message": "تمويه",
+    "description": "Editor tool rail: the Blur/redaction tool. Also the Blur redaction-mode option."
+  },
+  "editorToolSpotlight": {
+    "message": "تسليط",
+    "description": "Editor tool rail: the Spotlight tool."
+  },
+  "editorToolCrop": {
+    "message": "اقتصاص",
+    "description": "Editor tool rail: the Crop tool."
+  },
+  "editorToolCut": {
+    "message": "إزالة جزء",
+    "description": "Editor tool rail: the Cut tool."
+  },
   "editorCopyIdle": {
     "message": "نسخ",
     "description": "Editor topbar: the Copy button’s resting label."
+  },
+  "editorExport": {
+    "message": "تصدير",
+    "description": "Editor: the Export button/dialog title, and its name in the shortcut sheet."
   },
   "editorMarkup": {
     "message": "تعديل",
@@ -142,6 +246,112 @@
   "editorPdfLabel": {
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
+  },
+  "editorMoreTools": {
+    "message": "أدوات أخرى",
+    "description": "Editor tool rail: accessible label and tooltip on the More overflow button."
+  },
+  "editorCancel": {
+    "message": "إلغاء",
+    "description": "Editor: Cancel button, used in the crop-confirm pill, the export dialog and the replace-image dialog."
+  },
+  "editorFormat": {
+    "message": "التنسيق",
+    "description": "Editor export dialog: the format field label."
+  },
+  "editorFormatPdfLabel": {
+    "message": "PDF",
+    "description": "Editor export dialog: the PDF format card’s name."
+  },
+  "editorFormatPdfHint": {
+    "message": "مستند · عدة صفحات",
+    "description": "Editor export dialog: the PDF format card’s hint."
+  },
+  "editorScale": {
+    "message": "المقياس",
+    "description": "Editor export dialog: the scale field label."
+  },
+  "editorWidth": {
+    "message": "العرض",
+    "description": "Editor export dialog: label before the width number field."
+  },
+  "editorQuality": {
+    "message": "الجودة · $PCT$%",
+    "description": "Editor export dialog: the quality slider label, with its current value.",
+    "placeholders": {
+      "pct": {
+        "content": "$1",
+        "example": "92"
+      }
+    }
+  },
+  "editorPageSize": {
+    "message": "حجم الصفحة",
+    "description": "Editor export dialog: the PDF page-size field label."
+  },
+  "editorA4": {
+    "message": "A4",
+    "description": "Editor export dialog: the A4 PDF page size."
+  },
+  "editorLetter": {
+    "message": "Letter",
+    "description": "Editor export dialog: the Letter PDF page size."
+  },
+  "editorFull": {
+    "message": "كاملة",
+    "description": "Editor export dialog: the Full (image-sized) PDF page size."
+  },
+  "editorOrientation": {
+    "message": "الاتجاه",
+    "description": "Editor export dialog: the PDF orientation field label."
+  },
+  "editorPortrait": {
+    "message": "عمودي",
+    "description": "Editor export dialog: portrait PDF orientation."
+  },
+  "editorLandscape": {
+    "message": "أفقي",
+    "description": "Editor export dialog: landscape PDF orientation."
+  },
+  "editorSplitPages": {
+    "message": "تقسيم على عدة صفحات",
+    "description": "Editor export dialog: checkbox label for multi-page PDF export."
+  },
+  "editorMargin": {
+    "message": "الهامش",
+    "description": "Editor export dialog: label before the PDF margin number field."
+  },
+  "editorFilename": {
+    "message": "اسم الملف",
+    "description": "Editor export dialog: label for the filename field."
+  },
+  "editorRememberSettings": {
+    "message": "تذكّر هذه الإعدادات",
+    "description": "Editor export dialog: checkbox label for persisting the chosen export settings."
+  },
+  "editorFormatPngLabel": {
+    "message": "PNG",
+    "description": "Editor export dialog: the PNG format card’s name."
+  },
+  "editorFormatPngHint": {
+    "message": "أفضل جودة · خلفية شفافة",
+    "description": "Editor export dialog: the PNG format card’s hint."
+  },
+  "editorFormatJpegLabel": {
+    "message": "JPEG",
+    "description": "Editor export dialog: the JPEG format card’s name."
+  },
+  "editorFormatJpegHint": {
+    "message": "ملف أصغر · خلفية ثابتة",
+    "description": "Editor export dialog: the JPEG format card’s hint."
+  },
+  "editorFormatWebpLabel": {
+    "message": "WebP",
+    "description": "Editor export dialog: the WebP format card’s name."
+  },
+  "editorFormatWebpHint": {
+    "message": "ملف صغير · جودة عالية",
+    "description": "Editor export dialog: the WebP format card’s hint."
   },
   "editorRateLabel": {
     "message": "قيّم",
@@ -224,5 +434,9 @@
   "errAccessLost": {
     "message": "لا يمكن للإضافة الوصول إلى هذه الصفحة. ربما تغيّرت علامة التبويب أو الصفحة. ارجع إلى الصفحة وأعد المحاولة.",
     "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
+  "settingsExpressHint": {
+    "message": "نقرة واحدة على أيقونة شريط الأدوات تلتقط الصفحة الكاملة. أوقفه لاختيار وضع في كل مرة.",
+    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
   }
 }

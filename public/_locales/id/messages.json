@@ -79,13 +79,45 @@
     "message": "Area lebih kecil",
     "description": "Element picker: button to select a smaller nested element."
   },
+  "reopenLast": {
+    "message": "Buka terakhir",
+    "description": "Link in the popup that reopens the most recent capture in the editor."
+  },
+  "recRecordings": {
+    "message": "Rekaman",
+    "description": "Link in the popup that opens the recorder page's session list."
+  },
+  "footerShortcuts": {
+    "message": "Pintasan",
+    "description": "Short footer label for the link that opens Chrome's shortcut settings."
+  },
   "settingsTitle": {
     "message": "Setelan",
     "description": "Settings panel heading."
   },
+  "delayLabel": {
+    "message": "Jeda",
+    "description": "Label for the capture delay row in the popup."
+  },
+  "delayOff": {
+    "message": "Mati",
+    "description": "Delay option that captures immediately."
+  },
   "repeatLastRegion": {
     "message": "Ulangi area terakhir",
     "description": "Footer link and context menu item that re-captures the previous region selection."
+  },
+  "popupSectionScreenshot": {
+    "message": "Screenshot",
+    "description": "Popup: section heading above the three capture mode cards."
+  },
+  "popupSectionRecord": {
+    "message": "Rekam",
+    "description": "Popup: section heading above the record card."
+  },
+  "recSourceLabel": {
+    "message": "Sumber rekaman",
+    "description": "Popup: label above the mic / tab audio / webcam toggle chips."
   },
   "expressLabel": {
     "message": "Mode Express sekali klik",
@@ -107,13 +139,33 @@
     "message": "Aktifkan untuk melewati konfirmasi sebelum tangkapan.",
     "description": "Editor status bar, after editorExpressOff: asks the user to turn express mode on."
   },
-  "settingsExpressHint": {
-    "message": "Sekali klik pada ikon bilah alat menangkap halaman penuh. Nonaktifkan untuk memilih mode setiap kali.",
-    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
-  },
   "expressMigratedNote": {
     "message": "Klik ikon kini menangkap halaman penuh. Klik kanan untuk mode lain.",
     "description": "One-time editor note after the update that made a toolbar click capture the full page."
+  },
+  "recTitle": {
+    "message": "Rekam",
+    "description": "Popup: title of the record row when no session is pending."
+  },
+  "recSub": {
+    "message": "Rekam tab ini dengan zoom otomatis",
+    "description": "Popup: subtitle of the record row."
+  },
+  "recMic": {
+    "message": "Mikrofon",
+    "description": "Popup: toggle chip for the microphone track."
+  },
+  "recTabAudio": {
+    "message": "Suara tab",
+    "description": "Popup: toggle chip for the tab audio track."
+  },
+  "recWebcam": {
+    "message": "Webcam",
+    "description": "Popup: toggle chip for the webcam track."
+  },
+  "recorderAddZoom": {
+    "message": "Tambah zoom",
+    "description": "Recorder page: button that adds a zoom block at the playhead."
   },
   "setupPinTitle": {
     "message": "Sematkan OpenScreenShot",
@@ -123,9 +175,61 @@
     "message": "Klik 🧩 di atas, lalu 📌 di samping OpenScreenShot.",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
+  "editorToolSelect": {
+    "message": "Pilih",
+    "description": "Editor tool rail: the Select tool."
+  },
+  "editorToolShape": {
+    "message": "Bentuk",
+    "description": "Editor tool rail: the Shape tool (rectangle, rounded, oval, triangle)."
+  },
+  "editorToolArrow": {
+    "message": "Panah",
+    "description": "Editor tool rail: the Arrow tool."
+  },
+  "editorToolLine": {
+    "message": "Garis",
+    "description": "Editor tool rail: the Line tool."
+  },
+  "editorToolPen": {
+    "message": "Pena",
+    "description": "Editor tool rail: the Pen (freehand) tool."
+  },
+  "editorToolHighlighter": {
+    "message": "Stabilo",
+    "description": "Editor tool rail: the Highlighter tool."
+  },
+  "editorToolText": {
+    "message": "Teks",
+    "description": "Editor tool rail: the Text tool."
+  },
+  "editorToolStep": {
+    "message": "Nomor langkah",
+    "description": "Editor tool rail: the numbered step-badge tool."
+  },
+  "editorToolBlur": {
+    "message": "Blur",
+    "description": "Editor tool rail: the Blur/redaction tool. Also the Blur redaction-mode option."
+  },
+  "editorToolSpotlight": {
+    "message": "Sorotan",
+    "description": "Editor tool rail: the Spotlight tool."
+  },
+  "editorToolCrop": {
+    "message": "Pangkas",
+    "description": "Editor tool rail: the Crop tool."
+  },
+  "editorToolCut": {
+    "message": "Potong",
+    "description": "Editor tool rail: the Cut tool."
+  },
   "editorCopyIdle": {
     "message": "Salin",
     "description": "Editor topbar: the Copy button’s resting label."
+  },
+  "editorExport": {
+    "message": "Ekspor",
+    "description": "Editor: the Export button/dialog title, and its name in the shortcut sheet."
   },
   "editorMarkup": {
     "message": "Edit",
@@ -142,6 +246,112 @@
   "editorPdfLabel": {
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
+  },
+  "editorMoreTools": {
+    "message": "Alat lainnya",
+    "description": "Editor tool rail: accessible label and tooltip on the More overflow button."
+  },
+  "editorCancel": {
+    "message": "Batal",
+    "description": "Editor: Cancel button, used in the crop-confirm pill, the export dialog and the replace-image dialog."
+  },
+  "editorFormat": {
+    "message": "Format",
+    "description": "Editor export dialog: the format field label."
+  },
+  "editorFormatPdfLabel": {
+    "message": "PDF",
+    "description": "Editor export dialog: the PDF format card’s name."
+  },
+  "editorFormatPdfHint": {
+    "message": "Dokumen · banyak halaman",
+    "description": "Editor export dialog: the PDF format card’s hint."
+  },
+  "editorScale": {
+    "message": "Skala",
+    "description": "Editor export dialog: the scale field label."
+  },
+  "editorWidth": {
+    "message": "Lebar",
+    "description": "Editor export dialog: label before the width number field."
+  },
+  "editorQuality": {
+    "message": "Kualitas · $PCT$%",
+    "description": "Editor export dialog: the quality slider label, with its current value.",
+    "placeholders": {
+      "pct": {
+        "content": "$1",
+        "example": "92"
+      }
+    }
+  },
+  "editorPageSize": {
+    "message": "Ukuran halaman",
+    "description": "Editor export dialog: the PDF page-size field label."
+  },
+  "editorA4": {
+    "message": "A4",
+    "description": "Editor export dialog: the A4 PDF page size."
+  },
+  "editorLetter": {
+    "message": "Letter",
+    "description": "Editor export dialog: the Letter PDF page size."
+  },
+  "editorFull": {
+    "message": "Penuh",
+    "description": "Editor export dialog: the Full (image-sized) PDF page size."
+  },
+  "editorOrientation": {
+    "message": "Orientasi",
+    "description": "Editor export dialog: the PDF orientation field label."
+  },
+  "editorPortrait": {
+    "message": "Potret",
+    "description": "Editor export dialog: portrait PDF orientation."
+  },
+  "editorLandscape": {
+    "message": "Lanskap",
+    "description": "Editor export dialog: landscape PDF orientation."
+  },
+  "editorSplitPages": {
+    "message": "Bagi menjadi beberapa halaman",
+    "description": "Editor export dialog: checkbox label for multi-page PDF export."
+  },
+  "editorMargin": {
+    "message": "Margin",
+    "description": "Editor export dialog: label before the PDF margin number field."
+  },
+  "editorFilename": {
+    "message": "Nama file",
+    "description": "Editor export dialog: label for the filename field."
+  },
+  "editorRememberSettings": {
+    "message": "Ingat setelan ini",
+    "description": "Editor export dialog: checkbox label for persisting the chosen export settings."
+  },
+  "editorFormatPngLabel": {
+    "message": "PNG",
+    "description": "Editor export dialog: the PNG format card’s name."
+  },
+  "editorFormatPngHint": {
+    "message": "Kualitas terbaik · latar transparan",
+    "description": "Editor export dialog: the PNG format card’s hint."
+  },
+  "editorFormatJpegLabel": {
+    "message": "JPEG",
+    "description": "Editor export dialog: the JPEG format card’s name."
+  },
+  "editorFormatJpegHint": {
+    "message": "File lebih kecil · latar solid",
+    "description": "Editor export dialog: the JPEG format card’s hint."
+  },
+  "editorFormatWebpLabel": {
+    "message": "WebP",
+    "description": "Editor export dialog: the WebP format card’s name."
+  },
+  "editorFormatWebpHint": {
+    "message": "File kecil · kualitas tinggi",
+    "description": "Editor export dialog: the WebP format card’s hint."
   },
   "editorRateLabel": {
     "message": "Beri nilai",
@@ -224,5 +434,9 @@
   "errAccessLost": {
     "message": "Ekstensi tidak memiliki akses ke halaman ini. Tab atau halaman mungkin telah berubah. Kembali ke halaman dan coba lagi.",
     "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
+  "settingsExpressHint": {
+    "message": "Sekali klik pada ikon bilah alat menangkap halaman penuh. Nonaktifkan untuk memilih mode setiap kali.",
+    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
   }
 }

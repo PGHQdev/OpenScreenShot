@@ -79,13 +79,45 @@
     "message": "Vùng nhỏ hơn",
     "description": "Element picker: button to select a smaller nested element."
   },
+  "reopenLast": {
+    "message": "Mở lại ảnh cuối",
+    "description": "Link in the popup that reopens the most recent capture in the editor."
+  },
+  "recRecordings": {
+    "message": "Bản ghi",
+    "description": "Link in the popup that opens the recorder page's session list."
+  },
+  "footerShortcuts": {
+    "message": "Phím tắt",
+    "description": "Short footer label for the link that opens Chrome's shortcut settings."
+  },
   "settingsTitle": {
     "message": "Cài đặt",
     "description": "Settings panel heading."
   },
+  "delayLabel": {
+    "message": "Hẹn giờ",
+    "description": "Label for the capture delay row in the popup."
+  },
+  "delayOff": {
+    "message": "Tắt",
+    "description": "Delay option that captures immediately."
+  },
   "repeatLastRegion": {
     "message": "Lặp lại vùng chọn trước",
     "description": "Footer link and context menu item that re-captures the previous region selection."
+  },
+  "popupSectionScreenshot": {
+    "message": "Ảnh chụp",
+    "description": "Popup: section heading above the three capture mode cards."
+  },
+  "popupSectionRecord": {
+    "message": "Quay",
+    "description": "Popup: section heading above the record card."
+  },
+  "recSourceLabel": {
+    "message": "Nguồn ghi",
+    "description": "Popup: label above the mic / tab audio / webcam toggle chips."
   },
   "expressLabel": {
     "message": "Chế độ Express một lần nhấp",
@@ -107,13 +139,33 @@
     "message": "Bật để bỏ qua bước xác nhận trước khi chụp.",
     "description": "Editor status bar, after editorExpressOff: asks the user to turn express mode on."
   },
-  "settingsExpressHint": {
-    "message": "Một lần nhấp vào biểu tượng trên thanh công cụ sẽ chụp toàn trang. Tắt để chọn chế độ mỗi lần.",
-    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
-  },
   "expressMigratedNote": {
     "message": "Nhấp vào biểu tượng giờ sẽ chụp toàn trang. Nhấp chuột phải để chọn chế độ khác.",
     "description": "One-time editor note after the update that made a toolbar click capture the full page."
+  },
+  "recTitle": {
+    "message": "Quay",
+    "description": "Popup: title of the record row when no session is pending."
+  },
+  "recSub": {
+    "message": "Quay thẻ này, tự động phóng to",
+    "description": "Popup: subtitle of the record row."
+  },
+  "recMic": {
+    "message": "Micrô",
+    "description": "Popup: toggle chip for the microphone track."
+  },
+  "recTabAudio": {
+    "message": "Âm thanh thẻ",
+    "description": "Popup: toggle chip for the tab audio track."
+  },
+  "recWebcam": {
+    "message": "Webcam",
+    "description": "Popup: toggle chip for the webcam track."
+  },
+  "recorderAddZoom": {
+    "message": "Thêm phóng to",
+    "description": "Recorder page: button that adds a zoom block at the playhead."
   },
   "setupPinTitle": {
     "message": "Ghim OpenScreenShot",
@@ -123,9 +175,61 @@
     "message": "Nhấp vào 🧩 ở trên, rồi nhấp 📌 bên cạnh OpenScreenShot.",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
+  "editorToolSelect": {
+    "message": "Chọn",
+    "description": "Editor tool rail: the Select tool."
+  },
+  "editorToolShape": {
+    "message": "Hình khối",
+    "description": "Editor tool rail: the Shape tool (rectangle, rounded, oval, triangle)."
+  },
+  "editorToolArrow": {
+    "message": "Mũi tên",
+    "description": "Editor tool rail: the Arrow tool."
+  },
+  "editorToolLine": {
+    "message": "Đường kẻ",
+    "description": "Editor tool rail: the Line tool."
+  },
+  "editorToolPen": {
+    "message": "Bút",
+    "description": "Editor tool rail: the Pen (freehand) tool."
+  },
+  "editorToolHighlighter": {
+    "message": "Bút tô sáng",
+    "description": "Editor tool rail: the Highlighter tool."
+  },
+  "editorToolText": {
+    "message": "Văn bản",
+    "description": "Editor tool rail: the Text tool."
+  },
+  "editorToolStep": {
+    "message": "Số bước",
+    "description": "Editor tool rail: the numbered step-badge tool."
+  },
+  "editorToolBlur": {
+    "message": "Làm mờ",
+    "description": "Editor tool rail: the Blur/redaction tool. Also the Blur redaction-mode option."
+  },
+  "editorToolSpotlight": {
+    "message": "Đèn rọi",
+    "description": "Editor tool rail: the Spotlight tool."
+  },
+  "editorToolCrop": {
+    "message": "Cắt ảnh",
+    "description": "Editor tool rail: the Crop tool."
+  },
+  "editorToolCut": {
+    "message": "Bỏ đoạn",
+    "description": "Editor tool rail: the Cut tool."
+  },
   "editorCopyIdle": {
     "message": "Sao chép",
     "description": "Editor topbar: the Copy button’s resting label."
+  },
+  "editorExport": {
+    "message": "Xuất",
+    "description": "Editor: the Export button/dialog title, and its name in the shortcut sheet."
   },
   "editorMarkup": {
     "message": "Chỉnh sửa",
@@ -142,6 +246,112 @@
   "editorPdfLabel": {
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
+  },
+  "editorMoreTools": {
+    "message": "Công cụ khác",
+    "description": "Editor tool rail: accessible label and tooltip on the More overflow button."
+  },
+  "editorCancel": {
+    "message": "Hủy",
+    "description": "Editor: Cancel button, used in the crop-confirm pill, the export dialog and the replace-image dialog."
+  },
+  "editorFormat": {
+    "message": "Định dạng",
+    "description": "Editor export dialog: the format field label."
+  },
+  "editorFormatPdfLabel": {
+    "message": "PDF",
+    "description": "Editor export dialog: the PDF format card’s name."
+  },
+  "editorFormatPdfHint": {
+    "message": "Tài liệu · nhiều trang",
+    "description": "Editor export dialog: the PDF format card’s hint."
+  },
+  "editorScale": {
+    "message": "Tỷ lệ",
+    "description": "Editor export dialog: the scale field label."
+  },
+  "editorWidth": {
+    "message": "Chiều rộng",
+    "description": "Editor export dialog: label before the width number field."
+  },
+  "editorQuality": {
+    "message": "Chất lượng · $PCT$%",
+    "description": "Editor export dialog: the quality slider label, with its current value.",
+    "placeholders": {
+      "pct": {
+        "content": "$1",
+        "example": "92"
+      }
+    }
+  },
+  "editorPageSize": {
+    "message": "Khổ trang",
+    "description": "Editor export dialog: the PDF page-size field label."
+  },
+  "editorA4": {
+    "message": "A4",
+    "description": "Editor export dialog: the A4 PDF page size."
+  },
+  "editorLetter": {
+    "message": "Letter",
+    "description": "Editor export dialog: the Letter PDF page size."
+  },
+  "editorFull": {
+    "message": "Toàn bộ",
+    "description": "Editor export dialog: the Full (image-sized) PDF page size."
+  },
+  "editorOrientation": {
+    "message": "Hướng",
+    "description": "Editor export dialog: the PDF orientation field label."
+  },
+  "editorPortrait": {
+    "message": "Dọc",
+    "description": "Editor export dialog: portrait PDF orientation."
+  },
+  "editorLandscape": {
+    "message": "Ngang",
+    "description": "Editor export dialog: landscape PDF orientation."
+  },
+  "editorSplitPages": {
+    "message": "Chia thành nhiều trang",
+    "description": "Editor export dialog: checkbox label for multi-page PDF export."
+  },
+  "editorMargin": {
+    "message": "Lề",
+    "description": "Editor export dialog: label before the PDF margin number field."
+  },
+  "editorFilename": {
+    "message": "Tên tệp",
+    "description": "Editor export dialog: label for the filename field."
+  },
+  "editorRememberSettings": {
+    "message": "Ghi nhớ các cài đặt này",
+    "description": "Editor export dialog: checkbox label for persisting the chosen export settings."
+  },
+  "editorFormatPngLabel": {
+    "message": "PNG",
+    "description": "Editor export dialog: the PNG format card’s name."
+  },
+  "editorFormatPngHint": {
+    "message": "Chất lượng tốt nhất · nền trong suốt",
+    "description": "Editor export dialog: the PNG format card’s hint."
+  },
+  "editorFormatJpegLabel": {
+    "message": "JPEG",
+    "description": "Editor export dialog: the JPEG format card’s name."
+  },
+  "editorFormatJpegHint": {
+    "message": "Tệp nhỏ hơn · nền đặc",
+    "description": "Editor export dialog: the JPEG format card’s hint."
+  },
+  "editorFormatWebpLabel": {
+    "message": "WebP",
+    "description": "Editor export dialog: the WebP format card’s name."
+  },
+  "editorFormatWebpHint": {
+    "message": "Tệp nhỏ · chất lượng cao",
+    "description": "Editor export dialog: the WebP format card’s hint."
   },
   "editorRateLabel": {
     "message": "Đánh giá",
@@ -224,5 +434,9 @@
   "errAccessLost": {
     "message": "Tiện ích không có quyền truy cập trang này. Thẻ hoặc trang có thể đã thay đổi. Hãy quay lại trang và thử lại.",
     "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
+  "settingsExpressHint": {
+    "message": "Một lần nhấp vào biểu tượng trên thanh công cụ sẽ chụp toàn trang. Tắt để chọn chế độ mỗi lần.",
+    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
   }
 }

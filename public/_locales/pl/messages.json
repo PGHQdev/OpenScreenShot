@@ -79,13 +79,45 @@
     "message": "Mniejszy obszar",
     "description": "Element picker: button to select a smaller nested element."
   },
+  "reopenLast": {
+    "message": "Otwórz ostatni",
+    "description": "Link in the popup that reopens the most recent capture in the editor."
+  },
+  "recRecordings": {
+    "message": "Nagrania",
+    "description": "Link in the popup that opens the recorder page's session list."
+  },
+  "footerShortcuts": {
+    "message": "Skróty",
+    "description": "Short footer label for the link that opens Chrome's shortcut settings."
+  },
   "settingsTitle": {
     "message": "Ustawienia",
     "description": "Settings panel heading."
   },
+  "delayLabel": {
+    "message": "Opóźnienie",
+    "description": "Label for the capture delay row in the popup."
+  },
+  "delayOff": {
+    "message": "Brak",
+    "description": "Delay option that captures immediately."
+  },
   "repeatLastRegion": {
     "message": "Powtórz ostatni obszar",
     "description": "Footer link and context menu item that re-captures the previous region selection."
+  },
+  "popupSectionScreenshot": {
+    "message": "Zrzut ekranu",
+    "description": "Popup: section heading above the three capture mode cards."
+  },
+  "popupSectionRecord": {
+    "message": "Nagrywanie",
+    "description": "Popup: section heading above the record card."
+  },
+  "recSourceLabel": {
+    "message": "Źródło nagrania",
+    "description": "Popup: label above the mic / tab audio / webcam toggle chips."
   },
   "expressLabel": {
     "message": "Tryb Express jednym kliknięciem",
@@ -107,13 +139,33 @@
     "message": "Włącz go, aby pomijać potwierdzenie przed przechwyceniem.",
     "description": "Editor status bar, after editorExpressOff: asks the user to turn express mode on."
   },
-  "settingsExpressHint": {
-    "message": "Jedno kliknięcie ikony na pasku narzędzi przechwytuje całą stronę. Wyłącz, aby za każdym razem wybierać tryb.",
-    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
-  },
   "expressMigratedNote": {
     "message": "Kliknięcie ikony przechwytuje teraz całą stronę. Inne tryby po kliknięciu prawym przyciskiem.",
     "description": "One-time editor note after the update that made a toolbar click capture the full page."
+  },
+  "recTitle": {
+    "message": "Nagraj",
+    "description": "Popup: title of the record row when no session is pending."
+  },
+  "recSub": {
+    "message": "Nagraj tę kartę z automatycznym powiększeniem",
+    "description": "Popup: subtitle of the record row."
+  },
+  "recMic": {
+    "message": "Mikrofon",
+    "description": "Popup: toggle chip for the microphone track."
+  },
+  "recTabAudio": {
+    "message": "Dźwięk karty",
+    "description": "Popup: toggle chip for the tab audio track."
+  },
+  "recWebcam": {
+    "message": "Kamera",
+    "description": "Popup: toggle chip for the webcam track."
+  },
+  "recorderAddZoom": {
+    "message": "Dodaj powiększenie",
+    "description": "Recorder page: button that adds a zoom block at the playhead."
   },
   "setupPinTitle": {
     "message": "Przypnij OpenScreenShot",
@@ -123,9 +175,61 @@
     "message": "Kliknij 🧩 powyżej, a potem 📌 obok OpenScreenShot.",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
+  "editorToolSelect": {
+    "message": "Zaznacz",
+    "description": "Editor tool rail: the Select tool."
+  },
+  "editorToolShape": {
+    "message": "Kształt",
+    "description": "Editor tool rail: the Shape tool (rectangle, rounded, oval, triangle)."
+  },
+  "editorToolArrow": {
+    "message": "Strzałka",
+    "description": "Editor tool rail: the Arrow tool."
+  },
+  "editorToolLine": {
+    "message": "Linia",
+    "description": "Editor tool rail: the Line tool."
+  },
+  "editorToolPen": {
+    "message": "Pióro",
+    "description": "Editor tool rail: the Pen (freehand) tool."
+  },
+  "editorToolHighlighter": {
+    "message": "Zakreślacz",
+    "description": "Editor tool rail: the Highlighter tool."
+  },
+  "editorToolText": {
+    "message": "Tekst",
+    "description": "Editor tool rail: the Text tool."
+  },
+  "editorToolStep": {
+    "message": "Numer kroku",
+    "description": "Editor tool rail: the numbered step-badge tool."
+  },
+  "editorToolBlur": {
+    "message": "Rozmycie",
+    "description": "Editor tool rail: the Blur/redaction tool. Also the Blur redaction-mode option."
+  },
+  "editorToolSpotlight": {
+    "message": "Reflektor",
+    "description": "Editor tool rail: the Spotlight tool."
+  },
+  "editorToolCrop": {
+    "message": "Przytnij",
+    "description": "Editor tool rail: the Crop tool."
+  },
+  "editorToolCut": {
+    "message": "Wytnij",
+    "description": "Editor tool rail: the Cut tool."
+  },
   "editorCopyIdle": {
     "message": "Kopiuj",
     "description": "Editor topbar: the Copy button’s resting label."
+  },
+  "editorExport": {
+    "message": "Eksport",
+    "description": "Editor: the Export button/dialog title, and its name in the shortcut sheet."
   },
   "editorMarkup": {
     "message": "Edytuj",
@@ -142,6 +246,112 @@
   "editorPdfLabel": {
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
+  },
+  "editorMoreTools": {
+    "message": "Więcej narzędzi",
+    "description": "Editor tool rail: accessible label and tooltip on the More overflow button."
+  },
+  "editorCancel": {
+    "message": "Anuluj",
+    "description": "Editor: Cancel button, used in the crop-confirm pill, the export dialog and the replace-image dialog."
+  },
+  "editorFormat": {
+    "message": "Format",
+    "description": "Editor export dialog: the format field label."
+  },
+  "editorFormatPdfLabel": {
+    "message": "PDF",
+    "description": "Editor export dialog: the PDF format card’s name."
+  },
+  "editorFormatPdfHint": {
+    "message": "Dokument · wiele stron",
+    "description": "Editor export dialog: the PDF format card’s hint."
+  },
+  "editorScale": {
+    "message": "Skala",
+    "description": "Editor export dialog: the scale field label."
+  },
+  "editorWidth": {
+    "message": "Szerokość",
+    "description": "Editor export dialog: label before the width number field."
+  },
+  "editorQuality": {
+    "message": "Jakość · $PCT$%",
+    "description": "Editor export dialog: the quality slider label, with its current value.",
+    "placeholders": {
+      "pct": {
+        "content": "$1",
+        "example": "92"
+      }
+    }
+  },
+  "editorPageSize": {
+    "message": "Rozmiar strony",
+    "description": "Editor export dialog: the PDF page-size field label."
+  },
+  "editorA4": {
+    "message": "A4",
+    "description": "Editor export dialog: the A4 PDF page size."
+  },
+  "editorLetter": {
+    "message": "Letter",
+    "description": "Editor export dialog: the Letter PDF page size."
+  },
+  "editorFull": {
+    "message": "Cała",
+    "description": "Editor export dialog: the Full (image-sized) PDF page size."
+  },
+  "editorOrientation": {
+    "message": "Orientacja",
+    "description": "Editor export dialog: the PDF orientation field label."
+  },
+  "editorPortrait": {
+    "message": "Pionowa",
+    "description": "Editor export dialog: portrait PDF orientation."
+  },
+  "editorLandscape": {
+    "message": "Pozioma",
+    "description": "Editor export dialog: landscape PDF orientation."
+  },
+  "editorSplitPages": {
+    "message": "Podziel na wiele stron",
+    "description": "Editor export dialog: checkbox label for multi-page PDF export."
+  },
+  "editorMargin": {
+    "message": "Margines",
+    "description": "Editor export dialog: label before the PDF margin number field."
+  },
+  "editorFilename": {
+    "message": "Nazwa pliku",
+    "description": "Editor export dialog: label for the filename field."
+  },
+  "editorRememberSettings": {
+    "message": "Zapamiętaj te ustawienia",
+    "description": "Editor export dialog: checkbox label for persisting the chosen export settings."
+  },
+  "editorFormatPngLabel": {
+    "message": "PNG",
+    "description": "Editor export dialog: the PNG format card’s name."
+  },
+  "editorFormatPngHint": {
+    "message": "Najlepsza jakość · przezroczyste tło",
+    "description": "Editor export dialog: the PNG format card’s hint."
+  },
+  "editorFormatJpegLabel": {
+    "message": "JPEG",
+    "description": "Editor export dialog: the JPEG format card’s name."
+  },
+  "editorFormatJpegHint": {
+    "message": "Mniejszy plik · jednolite tło",
+    "description": "Editor export dialog: the JPEG format card’s hint."
+  },
+  "editorFormatWebpLabel": {
+    "message": "WebP",
+    "description": "Editor export dialog: the WebP format card’s name."
+  },
+  "editorFormatWebpHint": {
+    "message": "Mały plik · wysoka jakość",
+    "description": "Editor export dialog: the WebP format card’s hint."
   },
   "editorRateLabel": {
     "message": "Oceń",
@@ -224,5 +434,9 @@
   "errAccessLost": {
     "message": "Rozszerzenie nie ma dostępu do tej strony. Karta lub strona mogła się zmienić. Wróć na stronę i spróbuj ponownie.",
     "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
+  "settingsExpressHint": {
+    "message": "Jedno kliknięcie ikony na pasku narzędzi przechwytuje całą stronę. Wyłącz, aby za każdym razem wybierać tryb.",
+    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
   }
 }

@@ -79,13 +79,45 @@
     "message": "Daha küçük alan",
     "description": "Element picker: button to select a smaller nested element."
   },
+  "reopenLast": {
+    "message": "Sonuncuyu aç",
+    "description": "Link in the popup that reopens the most recent capture in the editor."
+  },
+  "recRecordings": {
+    "message": "Kayıtlar",
+    "description": "Link in the popup that opens the recorder page's session list."
+  },
+  "footerShortcuts": {
+    "message": "Kısayollar",
+    "description": "Short footer label for the link that opens Chrome's shortcut settings."
+  },
   "settingsTitle": {
     "message": "Ayarlar",
     "description": "Settings panel heading."
   },
+  "delayLabel": {
+    "message": "Gecikme",
+    "description": "Label for the capture delay row in the popup."
+  },
+  "delayOff": {
+    "message": "Yok",
+    "description": "Delay option that captures immediately."
+  },
   "repeatLastRegion": {
     "message": "Son bölgeyi tekrarla",
     "description": "Footer link and context menu item that re-captures the previous region selection."
+  },
+  "popupSectionScreenshot": {
+    "message": "Ekran görüntüsü",
+    "description": "Popup: section heading above the three capture mode cards."
+  },
+  "popupSectionRecord": {
+    "message": "Kayıt",
+    "description": "Popup: section heading above the record card."
+  },
+  "recSourceLabel": {
+    "message": "Kayıt kaynağı",
+    "description": "Popup: label above the mic / tab audio / webcam toggle chips."
   },
   "expressLabel": {
     "message": "Tek tıkla Express modu",
@@ -107,13 +139,33 @@
     "message": "Yakalamadan önceki onayı atlamak için açın.",
     "description": "Editor status bar, after editorExpressOff: asks the user to turn express mode on."
   },
-  "settingsExpressHint": {
-    "message": "Araç çubuğu simgesine tek tıklama tam sayfayı yakalar. Her seferinde mod seçmek için kapatın.",
-    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
-  },
   "expressMigratedNote": {
     "message": "Simgeye tıklamak artık tam sayfayı yakalıyor. Diğer modlar için sağ tıklayın.",
     "description": "One-time editor note after the update that made a toolbar click capture the full page."
+  },
+  "recTitle": {
+    "message": "Kaydet",
+    "description": "Popup: title of the record row when no session is pending."
+  },
+  "recSub": {
+    "message": "Bu sekmeyi otomatik yakınlaştırmayla kaydedin",
+    "description": "Popup: subtitle of the record row."
+  },
+  "recMic": {
+    "message": "Mikrofon",
+    "description": "Popup: toggle chip for the microphone track."
+  },
+  "recTabAudio": {
+    "message": "Sekme sesi",
+    "description": "Popup: toggle chip for the tab audio track."
+  },
+  "recWebcam": {
+    "message": "Web kamerası",
+    "description": "Popup: toggle chip for the webcam track."
+  },
+  "recorderAddZoom": {
+    "message": "Yakınlaştırma ekle",
+    "description": "Recorder page: button that adds a zoom block at the playhead."
   },
   "setupPinTitle": {
     "message": "OpenScreenShot'ı sabitleyin",
@@ -123,9 +175,61 @@
     "message": "Yukarıdaki 🧩 simgesine, ardından OpenScreenShot yanındaki 📌 simgesine tıklayın.",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
+  "editorToolSelect": {
+    "message": "Seç",
+    "description": "Editor tool rail: the Select tool."
+  },
+  "editorToolShape": {
+    "message": "Şekil",
+    "description": "Editor tool rail: the Shape tool (rectangle, rounded, oval, triangle)."
+  },
+  "editorToolArrow": {
+    "message": "Ok",
+    "description": "Editor tool rail: the Arrow tool."
+  },
+  "editorToolLine": {
+    "message": "Çizgi",
+    "description": "Editor tool rail: the Line tool."
+  },
+  "editorToolPen": {
+    "message": "Kalem",
+    "description": "Editor tool rail: the Pen (freehand) tool."
+  },
+  "editorToolHighlighter": {
+    "message": "Vurgulayıcı",
+    "description": "Editor tool rail: the Highlighter tool."
+  },
+  "editorToolText": {
+    "message": "Metin",
+    "description": "Editor tool rail: the Text tool."
+  },
+  "editorToolStep": {
+    "message": "Adım numarası",
+    "description": "Editor tool rail: the numbered step-badge tool."
+  },
+  "editorToolBlur": {
+    "message": "Bulanıklık",
+    "description": "Editor tool rail: the Blur/redaction tool. Also the Blur redaction-mode option."
+  },
+  "editorToolSpotlight": {
+    "message": "Spot ışığı",
+    "description": "Editor tool rail: the Spotlight tool."
+  },
+  "editorToolCrop": {
+    "message": "Kırp",
+    "description": "Editor tool rail: the Crop tool."
+  },
+  "editorToolCut": {
+    "message": "Kes",
+    "description": "Editor tool rail: the Cut tool."
+  },
   "editorCopyIdle": {
     "message": "Kopyala",
     "description": "Editor topbar: the Copy button’s resting label."
+  },
+  "editorExport": {
+    "message": "Dışa aktar",
+    "description": "Editor: the Export button/dialog title, and its name in the shortcut sheet."
   },
   "editorMarkup": {
     "message": "Düzenle",
@@ -142,6 +246,112 @@
   "editorPdfLabel": {
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
+  },
+  "editorMoreTools": {
+    "message": "Diğer araçlar",
+    "description": "Editor tool rail: accessible label and tooltip on the More overflow button."
+  },
+  "editorCancel": {
+    "message": "İptal",
+    "description": "Editor: Cancel button, used in the crop-confirm pill, the export dialog and the replace-image dialog."
+  },
+  "editorFormat": {
+    "message": "Biçim",
+    "description": "Editor export dialog: the format field label."
+  },
+  "editorFormatPdfLabel": {
+    "message": "PDF",
+    "description": "Editor export dialog: the PDF format card’s name."
+  },
+  "editorFormatPdfHint": {
+    "message": "Belge · çok sayfalı",
+    "description": "Editor export dialog: the PDF format card’s hint."
+  },
+  "editorScale": {
+    "message": "Ölçek",
+    "description": "Editor export dialog: the scale field label."
+  },
+  "editorWidth": {
+    "message": "Genişlik",
+    "description": "Editor export dialog: label before the width number field."
+  },
+  "editorQuality": {
+    "message": "Kalite · %$PCT$",
+    "description": "Editor export dialog: the quality slider label, with its current value.",
+    "placeholders": {
+      "pct": {
+        "content": "$1",
+        "example": "92"
+      }
+    }
+  },
+  "editorPageSize": {
+    "message": "Sayfa boyutu",
+    "description": "Editor export dialog: the PDF page-size field label."
+  },
+  "editorA4": {
+    "message": "A4",
+    "description": "Editor export dialog: the A4 PDF page size."
+  },
+  "editorLetter": {
+    "message": "Letter",
+    "description": "Editor export dialog: the Letter PDF page size."
+  },
+  "editorFull": {
+    "message": "Tam",
+    "description": "Editor export dialog: the Full (image-sized) PDF page size."
+  },
+  "editorOrientation": {
+    "message": "Yön",
+    "description": "Editor export dialog: the PDF orientation field label."
+  },
+  "editorPortrait": {
+    "message": "Dikey",
+    "description": "Editor export dialog: portrait PDF orientation."
+  },
+  "editorLandscape": {
+    "message": "Yatay",
+    "description": "Editor export dialog: landscape PDF orientation."
+  },
+  "editorSplitPages": {
+    "message": "Birden çok sayfaya böl",
+    "description": "Editor export dialog: checkbox label for multi-page PDF export."
+  },
+  "editorMargin": {
+    "message": "Kenar boşluğu",
+    "description": "Editor export dialog: label before the PDF margin number field."
+  },
+  "editorFilename": {
+    "message": "Dosya adı",
+    "description": "Editor export dialog: label for the filename field."
+  },
+  "editorRememberSettings": {
+    "message": "Bu ayarları hatırla",
+    "description": "Editor export dialog: checkbox label for persisting the chosen export settings."
+  },
+  "editorFormatPngLabel": {
+    "message": "PNG",
+    "description": "Editor export dialog: the PNG format card’s name."
+  },
+  "editorFormatPngHint": {
+    "message": "En iyi kalite · saydam arka plan",
+    "description": "Editor export dialog: the PNG format card’s hint."
+  },
+  "editorFormatJpegLabel": {
+    "message": "JPEG",
+    "description": "Editor export dialog: the JPEG format card’s name."
+  },
+  "editorFormatJpegHint": {
+    "message": "Daha küçük dosya · düz arka plan",
+    "description": "Editor export dialog: the JPEG format card’s hint."
+  },
+  "editorFormatWebpLabel": {
+    "message": "WebP",
+    "description": "Editor export dialog: the WebP format card’s name."
+  },
+  "editorFormatWebpHint": {
+    "message": "Küçük dosya · yüksek kalite",
+    "description": "Editor export dialog: the WebP format card’s hint."
   },
   "editorRateLabel": {
     "message": "Değerlendir",
@@ -224,5 +434,9 @@
   "errAccessLost": {
     "message": "Uzantının bu sayfaya erişimi yok. Sekme veya sayfa değişmiş olabilir. Sayfaya dönüp tekrar deneyin.",
     "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
+  "settingsExpressHint": {
+    "message": "Araç çubuğu simgesine tek tıklama tam sayfayı yakalar. Her seferinde mod seçmek için kapatın.",
+    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
   }
 }

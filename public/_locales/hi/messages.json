@@ -79,13 +79,45 @@
     "message": "छोटा क्षेत्र",
     "description": "Element picker: button to select a smaller nested element."
   },
+  "reopenLast": {
+    "message": "पिछला फिर खोलें",
+    "description": "Link in the popup that reopens the most recent capture in the editor."
+  },
+  "recRecordings": {
+    "message": "रिकॉर्डिंग",
+    "description": "Link in the popup that opens the recorder page's session list."
+  },
+  "footerShortcuts": {
+    "message": "शॉर्टकट",
+    "description": "Short footer label for the link that opens Chrome's shortcut settings."
+  },
   "settingsTitle": {
     "message": "सेटिंग",
     "description": "Settings panel heading."
   },
+  "delayLabel": {
+    "message": "देरी",
+    "description": "Label for the capture delay row in the popup."
+  },
+  "delayOff": {
+    "message": "बंद",
+    "description": "Delay option that captures immediately."
+  },
   "repeatLastRegion": {
     "message": "पिछला क्षेत्र दोहराएँ",
     "description": "Footer link and context menu item that re-captures the previous region selection."
+  },
+  "popupSectionScreenshot": {
+    "message": "स्क्रीनशॉट",
+    "description": "Popup: section heading above the three capture mode cards."
+  },
+  "popupSectionRecord": {
+    "message": "रिकॉर्ड",
+    "description": "Popup: section heading above the record card."
+  },
+  "recSourceLabel": {
+    "message": "रिकॉर्डिंग का स्रोत",
+    "description": "Popup: label above the mic / tab audio / webcam toggle chips."
   },
   "expressLabel": {
     "message": "वन-क्लिक Express मोड",
@@ -107,13 +139,33 @@
     "message": "कैप्चर से पहले पुष्टि छोड़ने के लिए इसे चालू करें।",
     "description": "Editor status bar, after editorExpressOff: asks the user to turn express mode on."
   },
-  "settingsExpressHint": {
-    "message": "टूलबार आइकन पर एक क्लिक से पूरा पेज कैप्चर होता है। हर बार मोड चुनने के लिए इसे बंद करें।",
-    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
-  },
   "expressMigratedNote": {
     "message": "आइकन पर क्लिक अब पूरा पेज कैप्चर करता है। अन्य मोड के लिए राइट-क्लिक करें।",
     "description": "One-time editor note after the update that made a toolbar click capture the full page."
+  },
+  "recTitle": {
+    "message": "रिकॉर्ड करें",
+    "description": "Popup: title of the record row when no session is pending."
+  },
+  "recSub": {
+    "message": "इस टैब को ऑटो ज़ूम के साथ रिकॉर्ड करें",
+    "description": "Popup: subtitle of the record row."
+  },
+  "recMic": {
+    "message": "माइक",
+    "description": "Popup: toggle chip for the microphone track."
+  },
+  "recTabAudio": {
+    "message": "टैब की आवाज़",
+    "description": "Popup: toggle chip for the tab audio track."
+  },
+  "recWebcam": {
+    "message": "वेबकैम",
+    "description": "Popup: toggle chip for the webcam track."
+  },
+  "recorderAddZoom": {
+    "message": "ज़ूम जोड़ें",
+    "description": "Recorder page: button that adds a zoom block at the playhead."
   },
   "setupPinTitle": {
     "message": "OpenScreenShot पिन करें",
@@ -123,9 +175,61 @@
     "message": "ऊपर 🧩 पर क्लिक करें, फिर OpenScreenShot के आगे 📌 पर।",
     "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
   },
+  "editorToolSelect": {
+    "message": "चुनें",
+    "description": "Editor tool rail: the Select tool."
+  },
+  "editorToolShape": {
+    "message": "आकृति",
+    "description": "Editor tool rail: the Shape tool (rectangle, rounded, oval, triangle)."
+  },
+  "editorToolArrow": {
+    "message": "तीर",
+    "description": "Editor tool rail: the Arrow tool."
+  },
+  "editorToolLine": {
+    "message": "रेखा",
+    "description": "Editor tool rail: the Line tool."
+  },
+  "editorToolPen": {
+    "message": "पेन",
+    "description": "Editor tool rail: the Pen (freehand) tool."
+  },
+  "editorToolHighlighter": {
+    "message": "हाइलाइटर",
+    "description": "Editor tool rail: the Highlighter tool."
+  },
+  "editorToolText": {
+    "message": "टेक्स्ट",
+    "description": "Editor tool rail: the Text tool."
+  },
+  "editorToolStep": {
+    "message": "चरण संख्या",
+    "description": "Editor tool rail: the numbered step-badge tool."
+  },
+  "editorToolBlur": {
+    "message": "ब्लर",
+    "description": "Editor tool rail: the Blur/redaction tool. Also the Blur redaction-mode option."
+  },
+  "editorToolSpotlight": {
+    "message": "स्पॉटलाइट",
+    "description": "Editor tool rail: the Spotlight tool."
+  },
+  "editorToolCrop": {
+    "message": "क्रॉप करें",
+    "description": "Editor tool rail: the Crop tool."
+  },
+  "editorToolCut": {
+    "message": "हिस्सा हटाएँ",
+    "description": "Editor tool rail: the Cut tool."
+  },
   "editorCopyIdle": {
     "message": "कॉपी",
     "description": "Editor topbar: the Copy button’s resting label."
+  },
+  "editorExport": {
+    "message": "एक्सपोर्ट करें",
+    "description": "Editor: the Export button/dialog title, and its name in the shortcut sheet."
   },
   "editorMarkup": {
     "message": "संपादित करें",
@@ -142,6 +246,112 @@
   "editorPdfLabel": {
     "message": "PDF",
     "description": "Editor topbar: label on the one-click PDF export button."
+  },
+  "editorMoreTools": {
+    "message": "और टूल",
+    "description": "Editor tool rail: accessible label and tooltip on the More overflow button."
+  },
+  "editorCancel": {
+    "message": "रद्द करें",
+    "description": "Editor: Cancel button, used in the crop-confirm pill, the export dialog and the replace-image dialog."
+  },
+  "editorFormat": {
+    "message": "फ़ॉर्मैट",
+    "description": "Editor export dialog: the format field label."
+  },
+  "editorFormatPdfLabel": {
+    "message": "PDF",
+    "description": "Editor export dialog: the PDF format card’s name."
+  },
+  "editorFormatPdfHint": {
+    "message": "दस्तावेज़ · कई पेज",
+    "description": "Editor export dialog: the PDF format card’s hint."
+  },
+  "editorScale": {
+    "message": "स्केल",
+    "description": "Editor export dialog: the scale field label."
+  },
+  "editorWidth": {
+    "message": "चौड़ाई",
+    "description": "Editor export dialog: label before the width number field."
+  },
+  "editorQuality": {
+    "message": "क्वालिटी · $PCT$%",
+    "description": "Editor export dialog: the quality slider label, with its current value.",
+    "placeholders": {
+      "pct": {
+        "content": "$1",
+        "example": "92"
+      }
+    }
+  },
+  "editorPageSize": {
+    "message": "पेज का आकार",
+    "description": "Editor export dialog: the PDF page-size field label."
+  },
+  "editorA4": {
+    "message": "A4",
+    "description": "Editor export dialog: the A4 PDF page size."
+  },
+  "editorLetter": {
+    "message": "Letter",
+    "description": "Editor export dialog: the Letter PDF page size."
+  },
+  "editorFull": {
+    "message": "पूरा",
+    "description": "Editor export dialog: the Full (image-sized) PDF page size."
+  },
+  "editorOrientation": {
+    "message": "ओरिएंटेशन",
+    "description": "Editor export dialog: the PDF orientation field label."
+  },
+  "editorPortrait": {
+    "message": "पोर्ट्रेट",
+    "description": "Editor export dialog: portrait PDF orientation."
+  },
+  "editorLandscape": {
+    "message": "लैंडस्केप",
+    "description": "Editor export dialog: landscape PDF orientation."
+  },
+  "editorSplitPages": {
+    "message": "कई पेजों में बाँटें",
+    "description": "Editor export dialog: checkbox label for multi-page PDF export."
+  },
+  "editorMargin": {
+    "message": "मार्जिन",
+    "description": "Editor export dialog: label before the PDF margin number field."
+  },
+  "editorFilename": {
+    "message": "फ़ाइल का नाम",
+    "description": "Editor export dialog: label for the filename field."
+  },
+  "editorRememberSettings": {
+    "message": "ये सेटिंग याद रखें",
+    "description": "Editor export dialog: checkbox label for persisting the chosen export settings."
+  },
+  "editorFormatPngLabel": {
+    "message": "PNG",
+    "description": "Editor export dialog: the PNG format card’s name."
+  },
+  "editorFormatPngHint": {
+    "message": "सबसे अच्छी क्वालिटी · पारदर्शी बैकग्राउंड",
+    "description": "Editor export dialog: the PNG format card’s hint."
+  },
+  "editorFormatJpegLabel": {
+    "message": "JPEG",
+    "description": "Editor export dialog: the JPEG format card’s name."
+  },
+  "editorFormatJpegHint": {
+    "message": "छोटी फ़ाइल · ठोस बैकग्राउंड",
+    "description": "Editor export dialog: the JPEG format card’s hint."
+  },
+  "editorFormatWebpLabel": {
+    "message": "WebP",
+    "description": "Editor export dialog: the WebP format card’s name."
+  },
+  "editorFormatWebpHint": {
+    "message": "छोटी फ़ाइल · अच्छी क्वालिटी",
+    "description": "Editor export dialog: the WebP format card’s hint."
   },
   "editorRateLabel": {
     "message": "रेट करें",
@@ -224,5 +434,9 @@
   "errAccessLost": {
     "message": "एक्सटेंशन के पास इस पेज का एक्सेस नहीं है। हो सकता है कि टैब या पेज बदल गया हो। पेज पर वापस जाएँ और दोबारा कोशिश करें।",
     "description": "Capture error: no access to the page, usually because the tab changed or navigated while a capture ran."
+  },
+  "settingsExpressHint": {
+    "message": "टूलबार आइकन पर एक क्लिक से पूरा पेज कैप्चर होता है। हर बार मोड चुनने के लिए इसे बंद करें।",
+    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
   }
 }
