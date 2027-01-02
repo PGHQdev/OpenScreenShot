@@ -60,9 +60,6 @@ const OUT_DIR = join(ROOT, 'site/src/assets');
 // README hero.
 const LOCALE = process.env.OSS_LOCALE || 'en';
 const STORE_DIR = join(ROOT, 'media/store', LOCALE === 'en' ? '' : LOCALE);
-// Poster marketing copy, one file per locale, filled into the `{{key}}`
-// slots of marquee.html and promo-tile.html before they are screenshotted.
-const COPY_DIR = join(SHOTS_DIR, 'copy');
 const STORE_SIZE = { w: 1280, h: 800 };
 // sample-page.html's full length; its body min-height matches, so the
 // capture ends at the page's own footer.
@@ -853,31 +850,7 @@ const SHOTS = [
 const README_HERO = join(ROOT, 'media/hero.jpg');
 const README_HERO_WIDTH = 1600;
 
-/**
- * The poster template with its `{{key}}` slots filled from copy/<locale>.json,
- * written beside the template as `<name>.<locale>.html` so poster.css,
- * brand-mark.svg, captures/ and sample-page.html keep resolving. A template
- * with no slots is used as it is. The caller removes the filled file.
- */
-async function localizePoster(name) {
-  const src = resolve(SHOTS_DIR, `${name}.html`);
-  const html = await readFile(src, 'utf8');
-  if (!html.includes('{{')) return { src, cleanup: async () => {} };
-  const copy = JSON.parse(await readFile(join(COPY_DIR, `${LOCALE}.json`), 'utf8'));
-  const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const filled = html.replace(/\{\{(\w+)\}\}/g, (_, key) => {
-    if (typeof copy[key] !== 'string') {
-      throw new Error(`${name}.html: copy/${LOCALE}.json has no "${key}"`);
-    }
-    return escape(copy[key]);
-  });
-  const out = resolve(SHOTS_DIR, `${name}.${LOCALE}.html`);
-  await writeFile(out, filled);
-  return { src: out, cleanup: () => rm(out, { force: true }) };
-}
-
 async function screenshotPoster(name, w, h, work) {
-  const { src, cleanup } = await localizePoster(name);
   const png = join(work, `${name}.png`);
   await execFileP(
     CHROME,
@@ -891,10 +864,10 @@ async function screenshotPoster(name, w, h, work) {
       `--screenshot=${png}`,
       `--window-size=${w},${h}`,
       '--force-device-scale-factor=2',
-      `file://${src}`,
+      `file://${resolve(SHOTS_DIR, `${name}.html`)}`,
     ],
     { timeout: 30_000 },
-  ).finally(cleanup);
+  );
   return png;
 }
 
@@ -907,14 +880,13 @@ async function screenshotPoster(name, w, h, work) {
  * with a hole in it and a `✓` in the log — the same silent-degradation class
  * the dist/ freshness guard closed on the other half of this pipeline. Every
  * poster but shot-2 embeds a real capture, and all of them ship: hero.webp
- * and media/hero.jpg, shot-3..5.webp, og-card.png, marquee.jpg,
- * promo-tile.jpg and cws-3.jpg.
+ * and media/hero.jpg, shot-3..5.webp, og-card.png and
+ * cws-3.jpg.
  */
 async function assertPosterImagesLoad(browser, name) {
-  const { src, cleanup } = await localizePoster(name);
   const page = await browser.newPage();
   try {
-    await page.goto(`file://${src}`, { waitUntil: 'networkidle0' });
+    await page.goto(`file://${resolve(SHOTS_DIR, `${name}.html`)}`, { waitUntil: 'networkidle0' });
     const broken = await page.evaluate(() =>
       [...document.images]
         .filter((img) => !img.complete || img.naturalWidth === 0)
@@ -925,7 +897,6 @@ async function assertPosterImagesLoad(browser, name) {
     }
   } finally {
     await page.close();
-    await cleanup();
   }
 }
 
@@ -970,30 +941,18 @@ async function renderPosters(browser) {
       console.log(`✓ ${rel(out)} (${w}x${h})`);
     }
 
-    // Store promo images and the popup store screenshot: exact sizes, JPEG.
-    // Rendered at 2x like the shots, then downscaled straight into the store
-    // directory.
-    // The store's promo tiles cannot be localized (the dashboard takes one
-    // global pair), so a non-en run renders only its cws-3 screenshot.
-    for (const { name, out: outName = name, w, h } of [
-      ...(LOCALE === 'en'
-        ? [
-            { name: 'promo-tile', w: 440, h: 280 },
-            { name: 'marquee', w: 1400, h: 560 },
-          ]
-        : []),
-      { name: 'store-popup', out: 'cws-3', w: STORE_SIZE.w, h: STORE_SIZE.h },
-    ]) {
-      await assertPosterImagesLoad(browser, name);
-      const png = await screenshotPoster(name, w, h, work);
-      const out = join(STORE_DIR, `${outName}.jpg`);
-      await sharp(png)
-        .resize(w, h, { fit: 'cover' })
-        .flatten({ background: '#f2f0ea' })
-        .jpeg({ quality: 92 })
-        .toFile(out);
-      console.log(`✓ ${rel(out)} (${w}x${h})`);
-    }
+    // The popup store screenshot: exact size, JPEG. Rendered at 2x like the
+    // shots, then downscaled straight into the store directory. The promo
+    // tiles come from gallery.mjs.
+    await assertPosterImagesLoad(browser, 'store-popup');
+    const png = await screenshotPoster('store-popup', STORE_SIZE.w, STORE_SIZE.h, work);
+    const out = join(STORE_DIR, 'cws-3.jpg');
+    await sharp(png)
+      .resize(STORE_SIZE.w, STORE_SIZE.h, { fit: 'cover' })
+      .flatten({ background: '#f2f0ea' })
+      .jpeg({ quality: 92 })
+      .toFile(out);
+    console.log(`✓ ${rel(out)} (${STORE_SIZE.w}x${STORE_SIZE.h})`);
   } finally {
     await rm(work, { recursive: true, force: true });
   }

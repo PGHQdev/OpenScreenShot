@@ -3,76 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <title>marquee promo — 1400x560</title>
-    <link rel="stylesheet" href="poster.css" />
+    <link rel="stylesheet" href="gallery.css" />
     <style>
       html,
       body {
         width: 1400px;
-        height: 560px;
+        background: #e8f0fe;
       }
-      .copy {
+      .name {
         position: absolute;
-        left: 80px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 540px;
+        left: 72px;
+        top: 104px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 30px;
       }
-      .copy .wordmark {
-        font-size: 19px;
-        margin-bottom: 30px;
+      .name img {
+        width: 56px;
       }
-      .copy h1 {
-        font-size: 56px;
-        margin-bottom: 20px;
+      h1 {
+        inset: 196px auto auto 72px;
+        font-size: 68px;
+        line-height: 92px;
+        text-align: left;
       }
-      .copy .sub {
-        font-size: 18px;
-        margin-bottom: 26px;
-        max-width: 480px;
+      .pill {
+        --pill: #c2d7fb;
+        --pill-ink: #0b57d0;
       }
-      .copy .chip {
-        font-size: 14px;
-        padding: 7px 15px;
+      p {
+        position: absolute;
+        left: 72px;
+        top: 412px;
+        font-size: 26px;
+        color: #535861;
       }
-      .window {
-        left: 700px;
-        top: 70px;
-        width: 780px;
-        height: 560px;
+      .result {
+        left: 690px;
+        right: auto;
+        top: 44px;
+        width: 320px;
+        transform: none;
       }
-      .window-body img {
-        width: 1280px;
-        height: 800px;
-        transform: scale(0.609375);
+      .ui {
+        left: 800px;
+        top: 214px;
+        width: 560px;
+        border-radius: 16px;
+        transform: none;
       }
     </style>
   </head>
   <body>
-    <div class="ground"></div>
-    <div class="copy">
-      <div class="wordmark">
-        <img src="brand-mark.svg" width="34" height="34" alt="" />
-        OpenScreenShot
-      </div>
-      <h1>{{marqueeTitle}} <span class="muted">{{marqueeTitleMuted}}</span></h1>
-      <p class="sub">{{marqueeSub}}</p>
-      <p class="langs">{{langLine}}</p>
-      <div class="chips">
-        <span class="chip"><span class="dot"></span>{{chipFree}}</span>
-        <span class="chip"><span class="dot"></span>{{chipOpenSource}}</span>
-        <span class="chip"><span class="dot"></span>{{chipNoAccount}}</span>
-        <span class="chip"><span class="dot"></span>{{chipNoUpload}}</span>
-        <span class="chip"><span class="dot"></span>{{chipLanguages}}</span>
-      </div>
-    </div>
-    <div class="window">
-      <div class="window-top">
-        <span class="lights"><i></i><i></i><i></i></span>
-        <span class="urlbar">OpenScreenShot — Editor</span>
-      </div>
-      <div class="window-body">
-        <img src="captures/editor.png" alt="" />
-      </div>
-    </div>
+    <div class="name"><img src="brand-mark.svg" alt="" />OpenScreenShot</div>
+    <h1>
+      Screenshot<br />the
+      <span class="pill">whole page</span>
+    </h1>
+    <p>Free and open source</p>
+    <img class="result" src="captures/gallery-page.png" alt="" />
+    <img class="ui" src="captures/gallery-steps.png" alt="" />
   </body>
 </html>

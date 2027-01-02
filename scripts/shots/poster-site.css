@@ -2,7 +2,7 @@
  * 2026-08 site brand (agent_docs/plans/2026-08-31-site-atlas-rewrite-design.md).
  *
  * poster.css keeps the paper-era art direction for the store posters
- * (promo-tile, marquee, store-popup) and must not change with site restyles;
+ * (store-popup) and must not change with site restyles;
  * this file is that same window-and-ground vocabulary redrawn neutral, so a
  * poster sits cleanly inside the site's white cards and gradient hero frame.
  *

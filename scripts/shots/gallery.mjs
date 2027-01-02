@@ -1,7 +1,8 @@
-// Renders the Chrome Web Store gallery: five slides (store/screenshots/) and,
-// with --video, the store video (store/video/openscreenshot.mp4, not tracked).
+// Renders the Chrome Web Store gallery: five slides (store/screenshots/),
+// the two promo tiles (media/store/) and, with --video, the store video
+// (store/video/openscreenshot.mp4, not tracked).
 //
-// Both come from gallery.html, and every piece of product UI in them is the
+// Slides and video come from gallery.html, and every piece of product UI in them is the
 // built dist/, driven headless with real pointer input. Each interaction is
 // taped one frame per pointer step; the slide shows a tape's last frame, and
 // the video plays the tape with a drawn cursor, because headless Chrome draws
@@ -9,6 +10,11 @@
 //
 // Run with: pnpm run build && pnpm run shots:gallery [--video]
 // The video needs ffmpeg on the PATH.
+//
+// OSS_LOCALE=de renders the slides in German into store/screenshots/de/: the
+// UI from that locale's catalog, the headings and the sample shop's text from
+// gallery-copy.json. The tiles and the video are English only, because the
+// store takes one of each.
 import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -28,26 +34,74 @@ const CHROME =
   process.env.CHROME_BIN ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const SHOTS_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(SHOTS_DIR, '..', '..');
-const CAPTURES_DIR = join(SHOTS_DIR, 'captures');
-const SLIDES_DIR = join(ROOT, 'store/screenshots');
+const LOCALE = process.env.OSS_LOCALE || 'en';
+const LANG = LOCALE.replace('_', '-');
+const SUBDIR = LOCALE === 'en' ? '' : LOCALE;
+const CAPTURES_DIR = join(SHOTS_DIR, 'captures', SUBDIR);
+const SLIDES_DIR = join(ROOT, 'store/screenshots', SUBDIR);
 const VIDEO = join(ROOT, 'store/video/openscreenshot.mp4');
-const GALLERY = pathToFileURL(join(SHOTS_DIR, 'gallery.html')).href;
 const SLIDES = ['page', 'steps', 'blur', 'pdf', 'zoom'];
+const TILES = [
+  { name: 'promo-tile', width: 440, height: 280 },
+  { name: 'marquee', width: 1400, height: 560 },
+];
 const FPS = 30;
 const DPR = 3;
 const SETTINGS = { theme: 'light' };
 const SEED_TIME = Date.UTC(2026, 7, 30, 9, 0, 0);
 
 const settle = (ms) => new Promise((done) => setTimeout(done, ms));
+const COPY =
+  LOCALE === 'en'
+    ? null
+    : JSON.parse(await readFile(join(SHOTS_DIR, 'gallery-copy.json'), 'utf8'))[LOCALE];
+if (COPY === undefined) throw new Error(`gallery-copy.json has no "${LOCALE}"`);
 const captureFile = (name) => join(CAPTURES_DIR, `gallery-${name}.png`);
 
-/** A sample page at its content height, or the `clip` region of it, as PNG bytes. */
-async function samplePage(browser, name, dpr, clip) {
+/** A tab whose documents carry the locale, which picks the right Han glyphs. */
+async function newPage(browser) {
   const page = await browser.newPage();
+  await page.evaluateOnNewDocument((lang) => {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.lang = lang;
+    });
+  }, LANG);
+  return page;
+}
+
+/** Swaps the sample page's English text for the locale's, in the page. */
+function translatePage(strings) {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const texts = [];
+  while (walker.nextNode()) if (walker.currentNode.data.trim()) texts.push(walker.currentNode);
+  // System CJK fonts have taller lines. Each element keeps the height of its
+  // English line, so every row stays where the scripted pointer expects it.
+  const heights = texts.map((text) => {
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const normal = getComputedStyle(text.parentElement).lineHeight === 'normal';
+    return normal ? range.getClientRects()[0].height : null;
+  });
+  texts.forEach((text, i) => {
+    if (heights[i]) text.parentElement.style.lineHeight = `${heights[i]}px`;
+    const translated = strings[text.data.trim()];
+    if (translated) text.data = translated;
+  });
+}
+
+async function openSample(browser, name, dpr, copy = COPY) {
+  const page = await newPage(browser);
   await page.setViewport({ width: 1100, height: 2100, deviceScaleFactor: dpr });
   await page.goto(pathToFileURL(join(SHOTS_DIR, name)).href);
   // Without the fixed min-height the page ends where its content does.
   await page.addStyleTag({ content: 'body { min-height: 0 !important; }' });
+  if (copy) await page.evaluate(translatePage, copy.page);
+  return page;
+}
+
+/** A sample page at its content height, or the `clip` region of it, as PNG bytes. */
+async function samplePage(browser, name, dpr, clip) {
+  const page = await openSample(browser, name, dpr);
   const height = await page.evaluate(() => document.body.offsetHeight);
   const whole = { x: 0, y: 0, width: 1100, height };
   const png = Buffer.from(await page.screenshot({ type: 'png', clip: clip ?? whole }));
@@ -139,7 +193,7 @@ async function centreOf(page, selector, text) {
 }
 
 async function openEditor(browser, base, messages, png, size, settings, viewport) {
-  const page = await browser.newPage();
+  const page = await newPage(browser);
   await page.setViewport({ ...viewport, deviceScaleFactor: DPR });
   await page.evaluateOnNewDocument(installEditorChromeStub, messages, {
     'openscreenshot:settings': { ...SETTINGS, ...settings },
@@ -156,6 +210,21 @@ async function openEditor(browser, base, messages, png, size, settings, viewport
   await page.waitForSelector('.toolbar');
   await settle(900);
   return page;
+}
+
+/** The right edge of each filled-in checkout field's text, in page pixels. */
+async function fieldEnds(browser) {
+  const page = await openSample(browser, 'page-checkout.html', 1);
+  const ends = await page.$$eval('label span', (spans) =>
+    spans.map((span) => {
+      const range = document.createRange();
+      range.selectNodeContents(span);
+      return range.getBoundingClientRect().right;
+    }),
+  );
+  await page.close();
+  const [email, , , address, , , payment] = ends;
+  return { email, address, payment };
 }
 
 /**
@@ -220,7 +289,7 @@ async function tapeMarkup(
   };
 
   const tape = new Tape(page, name, clip, dir, [clip.x + 560, clip.y + clip.height - 20]);
-  await act({ page, tape, at, color });
+  await act({ page, tape, at, color, ends: await fieldEnds(browser) });
   const drawn = await page.$eval('.toolbar-count span', (el) => Number(el.textContent));
   if (drawn !== marks) throw new Error(`gallery ${name}: expected ${marks} marks, found ${drawn}`);
   // Drop the last mark's handles, and the focus ring with them.
@@ -242,11 +311,11 @@ const tapeSteps = (browser, base, messages, dir) =>
     last: 's',
     density: 3,
     marks: 4,
-    act: async ({ page, tape, at, color }) => {
+    act: async ({ page, tape, at, color, ends }) => {
       await color(2); // yellow
       await tape.move(at(60, 613), 14);
       await tape.press();
-      await tape.move(at(230, 613), 16);
+      await tape.move(at(ends.payment - 2, 613), 16);
       await tape.release();
       // Deselect, because a color click also recolors the selected mark. The
       // tool comes straight back, so the style bar keeps the stage in place.
@@ -271,7 +340,7 @@ const tapeBlur = (browser, base, messages, dir) =>
     last: 'b',
     density: 2,
     marks: 2,
-    act: async ({ page, tape, at }) => {
+    act: async ({ page, tape, at, ends }) => {
       // The default strength suits a 1x capture; at 2x it leaves the text readable.
       const slider = `.stylebar input[aria-label="${messages.editorAriaBlurStrength.message}"]`;
       await page.focus(slider);
@@ -281,8 +350,8 @@ const tapeBlur = (browser, base, messages, dir) =>
       if (strength !== '16') throw new Error(`gallery blur: the strength is ${strength}`);
       await settle(200);
       for (const [from, to] of [
-        [at(54, 177), at(214, 209)],
-        [at(54, 387), at(200, 419)],
+        [at(54, 177), at(ends.email + 8, 209)],
+        [at(54, 387), at(ends.address + 8, 419)],
       ]) {
         await tape.move(from, 16);
         await tape.press();
@@ -328,23 +397,39 @@ async function tapePdf(browser, base, messages, dir) {
   return tape.frames;
 }
 
+/** How far a translation moves the store page's button, in page pixels. */
+async function buttonShift(browser) {
+  const [english, translated] = await Promise.all(
+    [null, COPY].map(async (copy) => {
+      const page = await openSample(browser, 'page-store.html', 1, copy);
+      const centre = await centreOf(page, '.cta');
+      await page.close();
+      return centre;
+    }),
+  );
+  return [translated[0] - english[0], translated[1] - english[1]];
+}
+
 /** The recorder's preview and timeline, played through its two auto zooms. */
 // The tape ends inside the second zoom, before the recording's last frames.
 const RECORDING = { ms: 7000, end: 5900, still: 2200 };
 async function tapeZoom(browser, base, messages, dir) {
-  const page = await browser.newPage();
+  const page = await newPage(browser);
   await page.setViewport({ width: 1200, height: 660, deviceScaleFactor: 2 });
   await page.evaluateOnNewDocument(installRecorderChromeStub, messages, {
     'openscreenshot:settings': SETTINGS,
   });
   await page.goto(`${base}/src/recorder/index.html`, { waitUntil: 'load' });
-  // Cursor events are in the recorded 960x600 viewport. The page scrolls
+  // Cursor events are in the recorded 960x600 viewport, which shows the
+  // 1100-wide page scaled down. The page scrolls
   // between the two clicks, while the auto zoom is out.
+  const [dx, dy] = (await buttonShift(browser)).map((d) => (d * 960) / 1100);
+  const button = [150 + dx, 268 + dy];
   const path = [
     [0, 620, 470],
     [500, 620, 470],
-    [1300, 150, 268],
-    [3000, 150, 268],
+    [1300, ...button],
+    [3000, ...button],
     [4700, 478, 330],
     [7000, 478, 330],
   ];
@@ -359,7 +444,7 @@ async function tapeZoom(browser, base, messages, dir) {
     }
   }
   events.push(
-    { kind: 'click', t: 1400, x: 150, y: 268 },
+    { kind: 'click', t: 1400, x: button[0], y: button[1] },
     { kind: 'click', t: 4900, x: 478, y: 330 },
   );
   events.sort((a, b) => a.t - b.t);
@@ -386,6 +471,7 @@ async function tapeZoom(browser, base, messages, dir) {
   const clip = await boxOf(page, '.rec-main');
   const track = await boxOf(page, '.rec-tl-ruler');
   const ruler = { ...track, y: track.y + track.height / 2 };
+  await page.waitForFunction(() => document.querySelector('.rec-video')?.duration > 0);
   const total = await page.$eval('.rec-video', (el) => el.duration * 1000);
   const seek = async (ms) => {
     await page.mouse.move(ruler.x + (ruler.width * ms) / total, ruler.y);
@@ -427,7 +513,7 @@ async function tapeZoom(browser, base, messages, dir) {
 }
 
 async function capturePopup(browser, base, messages) {
-  const page = await browser.newPage();
+  const page = await newPage(browser);
   await page.setViewport({ width: 340, height: 900, deviceScaleFactor: DPR });
   await page.evaluateOnNewDocument(installPopupChromeStub, messages, {
     'openscreenshot:settings': SETTINGS,
@@ -435,6 +521,9 @@ async function capturePopup(browser, base, messages) {
   await page.goto(`${base}/src/popup/index.html`, { waitUntil: 'networkidle0' });
   await page.waitForSelector('.modes');
   await settle(300);
+  await page.waitForFunction(() =>
+    document.getAnimations().every((animation) => animation.playState !== 'running'),
+  );
   const height = await page.$eval('.app', (el) => Math.ceil(el.getBoundingClientRect().bottom));
   await page.screenshot({
     path: captureFile('popup'),
@@ -443,24 +532,32 @@ async function capturePopup(browser, base, messages) {
   await page.close();
 }
 
-async function openGallery(browser, viewport) {
+async function openTemplate(browser, name, viewport) {
   const page = await browser.newPage();
   page.on('pageerror', (err) => {
     throw err;
   });
   await page.setViewport(viewport);
-  await page.goto(GALLERY, { waitUntil: 'networkidle0' });
+  await page.goto(pathToFileURL(join(SHOTS_DIR, name)).href, { waitUntil: 'networkidle0' });
+  if (COPY) {
+    await page.evaluate((headings, lang) => window.localize(headings, lang), COPY.headings, LOCALE);
+    await page.waitForNetworkIdle();
+  }
   await page.evaluate(() => document.fonts.ready);
   const broken = await page.evaluate(() =>
     [...document.images].filter((img) => !img.naturalWidth).map((img) => img.getAttribute('src')),
   );
-  if (broken.length > 0) throw new Error(`gallery.html: did not load: ${broken.join(', ')}`);
+  if (broken.length > 0) throw new Error(`${name}: did not load: ${broken.join(', ')}`);
   return page;
 }
 
 async function renderSlides(browser) {
   await mkdir(SLIDES_DIR, { recursive: true });
-  const page = await openGallery(browser, { width: 1280, height: 800, deviceScaleFactor: 2 });
+  const page = await openTemplate(browser, 'gallery.html', {
+    width: 1280,
+    height: 800,
+    deviceScaleFactor: 2,
+  });
   for (const [i, id] of SLIDES.entries()) {
     await page.evaluate((scene) => window.showSlide(scene), id);
     const png = await page.screenshot({ type: 'png' });
@@ -471,9 +568,27 @@ async function renderSlides(browser) {
       .flatten({ background: '#ffffff' })
       .png({ compressionLevel: 9 })
       .toFile(out);
-    console.log(`✓ store/screenshots/slide-${i + 1}.png`);
+    console.log(`✓ ${join('store/screenshots', SUBDIR, `slide-${i + 1}.png`)}`);
   }
   await page.close();
+}
+
+/** The store takes one pair of tiles for every language, at exact sizes. */
+async function renderTiles(browser) {
+  for (const { name, width, height } of TILES) {
+    const page = await openTemplate(browser, `${name}.html`, {
+      width,
+      height,
+      deviceScaleFactor: 2,
+    });
+    const png = await page.screenshot({ type: 'png' });
+    await sharp(png)
+      .resize(width, height)
+      .jpeg({ quality: 95, chromaSubsampling: '4:4:4' })
+      .toFile(join(ROOT, `media/store/${name}.jpg`));
+    await page.close();
+    console.log(`✓ media/store/${name}.jpg`);
+  }
 }
 
 async function renderVideo(browser, tapes, work) {
@@ -483,7 +598,11 @@ async function renderVideo(browser, tapes, work) {
   const counts = await Promise.all(
     Array.from({ length: workers }, async (_, worker) => {
       // 1280x720 at 1.5x is 1920x1080.
-      const page = await openGallery(browser, { width: 1280, height: 720, deviceScaleFactor: 1.5 });
+      const page = await openTemplate(browser, 'gallery.html', {
+        width: 1280,
+        height: 720,
+        deviceScaleFactor: 1.5,
+      });
       const count = await page.evaluate((t) => window.loadVideo(t), tapes);
       for (let n = worker; n < count; n += workers) {
         await page.evaluate((i) => window.showFrame(i), n);
@@ -508,8 +627,11 @@ async function renderVideo(browser, tapes, work) {
 }
 
 const video = process.argv.includes('--video');
+if (video && COPY) throw new Error('the video is English only');
 await assertDistFresh(ROOT);
-const messages = JSON.parse(await readFile(join(ROOT, 'dist/_locales/en/messages.json'), 'utf8'));
+const messages = JSON.parse(
+  await readFile(join(ROOT, 'dist/_locales', LOCALE, 'messages.json'), 'utf8'),
+);
 const puppeteer = await loadPuppeteer(ROOT);
 const work = await mkdtemp(join(tmpdir(), 'oss-gallery-'));
 const server = await serveDist(join(ROOT, 'dist'));
@@ -533,6 +655,7 @@ try {
     samplePage(browser, 'page-store.html', 2).then((png) => writeFile(captureFile('page'), png)),
   ]);
   await renderSlides(browser);
+  if (!COPY) await renderTiles(browser);
   if (video) await renderVideo(browser, { steps, blur, pdf, zoom }, work);
 } finally {
   await browser.close();
@@ -540,3 +663,5 @@ try {
   server.close();
   await rm(work, { recursive: true, force: true });
 }
+// A leftover timer otherwise holds the finished process open for five minutes.
+process.exit();

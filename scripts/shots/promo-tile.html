@@ -3,62 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <title>promo tile — 440x280</title>
-    <link rel="stylesheet" href="poster.css" />
+    <link rel="stylesheet" href="gallery.css" />
     <style>
       html,
       body {
         width: 440px;
-        height: 280px;
+        background: #d3e3fd;
       }
-      .copy {
+      .mark {
         position: absolute;
         left: 30px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 250px;
+        top: 62px;
+        width: 60px;
       }
-      .copy .wordmark {
-        font-size: 13px;
-        margin-bottom: 14px;
+      h1 {
+        inset: 134px auto auto 30px;
+        font-size: 30px;
+        line-height: 38px;
       }
-      .copy .wordmark img {
-        width: 22px;
-        height: 22px;
+      p {
+        position: absolute;
+        left: 30px;
+        top: 178px;
+        font-size: 18px;
+        color: #0b57d0;
       }
-      .copy h1 {
-        font-size: 26px;
-        margin-bottom: 10px;
-      }
-      .copy .sub {
-        font-size: 12px;
-        max-width: 230px;
-      }
-      /* the popup, cut mid-card by the tile's edge */
-      .popup {
-        left: 300px;
-        top: 34px;
-        border-radius: 12px;
-      }
-      .popup img {
-        width: 260px;
+      .result {
+        right: 24px;
+        top: 30px;
+        width: 128px;
+        border-radius: 8px;
+        transform: none;
       }
     </style>
   </head>
   <body>
-    <div class="ground"></div>
-    <div class="copy">
-      <div class="wordmark">
-        <img src="brand-mark.svg" width="22" height="22" alt="" />
-        OpenScreenShot
-      </div>
-      <h1>{{promoTitle}} <span class="muted">{{promoTitleMuted}}</span></h1>
-      <p class="sub">{{promoSub}}</p>
-      <div class="chips">
-        <span class="chip"><span class="dot"></span>{{chipLanguages}}</span>
-      </div>
-    </div>
-    <div class="popup">
-      <img src="captures/popup.png" alt="" />
-    </div>
+    <img class="mark" src="brand-mark.svg" alt="" />
+    <h1>OpenScreenShot</h1>
+    <p>Full page screenshots</p>
+    <img class="result" src="captures/gallery-page.png" alt="" />
   </body>
 </html>

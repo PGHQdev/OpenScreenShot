@@ -11,6 +11,25 @@ window.showSlide = (id) => {
   for (const el of document.querySelectorAll('.scene')) el.classList.toggle('on', el.id === id);
 };
 
+/** Puts a locale's headings and captures in place of the English ones. */
+window.localize = (headings, locale) => {
+  document.documentElement.lang = locale.replace('_', '-');
+  for (const img of document.images) {
+    const src = img.getAttribute('src');
+    if (src.startsWith('captures/')) img.src = src.replace('captures/', `captures/${locale}/`);
+  }
+  for (const [id, [before, phrase, after]] of Object.entries(headings)) {
+    const h1 = document.querySelector(`#${id} h1`);
+    const pill = h1.querySelector('.pill');
+    pill.lastChild.data = phrase;
+    h1.replaceChildren(before, pill, after);
+    const text = document.createRange();
+    text.selectNodeContents(h1);
+    const { width } = text.getBoundingClientRect();
+    if (width > 1200) h1.style.transform = `scale(${1200 / width})`;
+  }
+};
+
 const IN = 12;
 const OUT = 6;
 const HOLD = 26;

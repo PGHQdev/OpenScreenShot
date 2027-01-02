@@ -7,6 +7,12 @@
   font-weight: 500;
 }
 @font-face {
+  font-family: 'Google Sans';
+  src: url('fonts/google-sans-cyrillic-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
   font-family: 'Roboto';
   src: url('../../public/fonts/roboto-variable.ttf') format('truetype');
   font-weight: 100 900;
@@ -56,6 +62,14 @@ h1 {
   color: var(--pill-ink);
   vertical-align: top;
   margin-top: 3px;
+}
+:lang(ja) h1 {
+  font-family: 'Google Sans', 'Hiragino Sans', sans-serif;
+  font-weight: 600;
+  font-synthesis: none;
+}
+:is(:lang(ja), :lang(ko), :lang(zh)) .pill {
+  margin-inline: 12px;
 }
 .pill svg {
   width: 46px;
