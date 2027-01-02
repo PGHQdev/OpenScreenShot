@@ -1119,13 +1119,14 @@ body {
   padding: var(--s-2) var(--s-1);
 }
 .tool-btn {
-  width: 80px;
+  /* The whole rail: the longest translated labels need 84px on one line. */
+  width: 100%;
   height: auto;
   min-height: 56px;
   flex: 0 0 auto;
   flex-direction: column;
   gap: var(--s-1);
-  padding: var(--s-2) var(--s-1);
+  padding: var(--s-2) 0;
   border-radius: var(--r-md);
 }
 .tool-btn.is-active {
